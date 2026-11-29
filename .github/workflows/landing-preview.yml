@@ -75,7 +75,7 @@ jobs:
     environment: preview-hosting
     concurrency:
       group: landing-preview-pr-${{ needs.resolve.outputs.pr }}
-      cancel-in-progress: false
+      queue: max # Keep publish and cleanup requests from displacing each other.
     defaults:
       run:
         shell: bash
