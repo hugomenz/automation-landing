@@ -7,11 +7,21 @@ on:
   pull_request:
     branches:
       - main
+    types: [opened, reopened, synchronize, labeled]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
+    if: github.event.action != 'labeled' || github.event.label.name == 'deploy-preview'
     runs-on: ubuntu-latest
+    concurrency:
+      group: landing-ci-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    env:
+      PREVIEW_BUILD: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'deploy-preview') }}
 
     defaults:
       run:
@@ -19,10 +29,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -35,7 +48,18 @@ jobs:
         run: npm test
 
       - name: Build landing
+        if: github.event_name != 'pull_request' || env.PREVIEW_BUILD == 'true'
         run: npm run build
 
       - name: Verify prerendered routes
+        if: github.event_name != 'pull_request' || env.PREVIEW_BUILD == 'true'
         run: npm run verify:prerender
+
+      - name: Upload preview build
+        if: env.PREVIEW_BUILD == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: landing-preview-${{ github.run_attempt }}
+          path: apps/landing/dist/landing/browser
+          if-no-files-found: error
+          retention-days: 1
