@@ -40,5 +40,5 @@ a {
 
 a:hover,
 a:focus-visible {
-  color: var(--accent-bright);
+  color: var(--accent);
 }

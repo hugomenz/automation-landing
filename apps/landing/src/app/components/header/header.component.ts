@@ -1,4 +1,6 @@
+import { DOCUMENT } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -12,6 +14,8 @@ import { PAGE_PAIRS, PRIMARY_NAVIGATION } from '../../content/page.helpers';
 import { PAGE_BY_KEY } from '../../content/page.registry';
 import { PageLocaleService } from '../../core/page-locale.service';
 
+type ThemePreference = 'system' | 'light' | 'dark';
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -20,11 +24,13 @@ import { PageLocaleService } from '../../core/page-locale.service';
   styleUrl: './header.component.css',
 })
 export class HeaderComponent {
+  private readonly document = inject(DOCUMENT);
   private readonly pageLocale = inject(PageLocaleService);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly navToggle = viewChild<ElementRef<HTMLButtonElement>>('navToggle');
 
   readonly menuOpen = signal(false);
+  readonly theme = signal<ThemePreference | null>(null);
   readonly language = this.pageLocale.language;
   readonly languagePath = this.pageLocale.languagePath;
   readonly navigation = computed(() => PRIMARY_NAVIGATION[this.language()]);
@@ -39,6 +45,10 @@ export class HeaderComponent {
           brandLabel: 'Hugo Martin, Startseite',
           navigationLabel: 'Hauptnavigation',
           menu: 'Menü',
+          theme: 'Darstellung',
+          system: 'System',
+          light: 'Hell',
+          dark: 'Dunkel',
           languageLabel: this.languagePath() === '/en/' && this.currentPath() !== '/'
             ? 'EN, English home'
             : 'EN, English version',
@@ -51,6 +61,10 @@ export class HeaderComponent {
           brandLabel: 'Hugo Martin, English home',
           navigationLabel: 'Primary navigation',
           menu: 'Menu',
+          theme: 'Theme',
+          system: 'System',
+          light: 'Light',
+          dark: 'Dark',
           languageLabel: 'DE, Deutsche Version',
           languageText: 'DE',
           homePath: PAGE_PAIRS.home[1],
@@ -58,6 +72,30 @@ export class HeaderComponent {
           contact: 'Contact',
         },
   );
+
+  constructor() {
+    afterNextRender(() => {
+      const theme = this.document.documentElement.getAttribute('data-theme');
+      this.theme.set(theme === 'light' || theme === 'dark' ? theme : 'system');
+    });
+  }
+
+  setTheme(value: string): void {
+    if (value !== 'system' && value !== 'light' && value !== 'dark') return;
+
+    const root = this.document.documentElement;
+    if (value === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', value);
+    this.theme.set(value);
+
+    try {
+      const storage = this.document.defaultView?.localStorage;
+      if (value === 'system') storage?.removeItem('site-theme');
+      else storage?.setItem('site-theme', value);
+    } catch {
+      // The current page can still apply the selected theme.
+    }
+  }
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);

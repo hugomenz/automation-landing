@@ -12,7 +12,7 @@
   scroll-padding: 16px;
 }
 
-.contact-dialog::backdrop { background: rgb(13 44 67 / 66%); }
+.contact-dialog::backdrop { background: rgb(0 0 0 / 66%); }
 
 .dialog-content {
   position: relative;

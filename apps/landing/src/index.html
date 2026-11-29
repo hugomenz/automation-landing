@@ -7,7 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index,follow" />
     <meta name="author" content="Hugo Martin Menz" />
-    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const theme = localStorage.getItem('site-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch {
+        // The CSS follows the system preference when storage is unavailable.
+      }
+    </script>
     <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/hugo-martin-m.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href="https://www.hugomenz.de/sitemap.xml" />

@@ -15,45 +15,45 @@
 }
 
 :root {
+  color-scheme: light dark;
   --header-offset: 76px;
   --gutter: clamp(18px, 4vw, 42px);
   --maxw: 1200px;
   --radius: 10px;
   --radius-sm: 6px;
 
-  --bg: #f7f8f5;
-  --surface: #ffffff;
-  --surface-2: #eef3f5;
-  --text: #1d2b36;
-  --text-secondary: #4c5e6a;
-  --text-muted: #596c78;
-  --border: #c6d3dc;
-  --border-muted: #d7e1e6;
-  --control-border: #738998;
+  --bg: light-dark(#f7f8f5, #171717);
+  --surface: light-dark(#ffffff, #202020);
+  --surface-2: light-dark(#eff1f2, #262626);
+  --text: light-dark(#1d2b36, #f0f0f0);
+  --text-secondary: light-dark(#4c5e6a, #c8c8c8);
+  --text-muted: light-dark(#596c78, #aaaaaa);
+  --border: light-dark(#c6d3dc, #464646);
+  --border-muted: light-dark(#d7e1e6, #363636);
+  --control-border: light-dark(#738998, #828282);
 
-  --accent: #245b82;
-  --accent-bright: #245b82;
-  --accent-action: #163a56;
-  --accent-action-hover: #0d2c43;
-  --on-accent: #ffffff;
-  --accent-ring: #d3e4ef;
-  --accent-warm: #dcc678;
-  --accent-warm-soft: #f6f0db;
+  --accent: light-dark(#245b82, #a8c7fa);
+  --accent-action: light-dark(#163a56, #a8c7fa);
+  --accent-action-hover: light-dark(#0d2c43, #c5dcff);
+  --on-accent: light-dark(#ffffff, #171717);
+  --accent-ring: light-dark(#d3e4ef, #334862);
 
-  --success-action: #246438;
-  --error: #a1312b;
-  --error-text: #912b26;
-  --error-soft: #fbefec;
+  --error: light-dark(#a1312b, #f6a5a0);
+  --error-text: light-dark(#912b26, #ffc6c2);
+  --error-soft: light-dark(#fbefec, #2a2424);
 
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --shadow-soft: 0 6px 18px rgb(29 43 54 / 8%);
 }
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
 html {
-  color-scheme: light;
+  background: var(--bg);
+  accent-color: var(--accent);
   scroll-padding-top: var(--header-offset);
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
@@ -77,7 +77,7 @@ select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent-bright);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -154,8 +154,11 @@ img, svg { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   :root { --header-offset: 72px; }
+}
+
+@media (max-width: 720px) {
   h1 { font-size: clamp(2rem, 7.8vw, 3rem); }
 }
 

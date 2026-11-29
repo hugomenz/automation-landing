@@ -65,7 +65,7 @@ textarea { resize: vertical; }
 .form-success {
   color: var(--text);
   background: var(--surface-2);
-  border-color: var(--success-action);
+  border: 1px solid var(--border);
 }
 
 .form-success .btn { margin-top: 16px; }

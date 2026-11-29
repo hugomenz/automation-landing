@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { FOOTER_GROUPS } from './components/site-footer/site-footer.component';
 import { PAGE_REGISTRY } from './content/page.registry';
@@ -190,6 +191,38 @@ describe('interaction and accessibility guardrails', () => {
   it('preserves visible focus and reduced-motion handling', () => {
     expect(globalStyles).toContain(':focus-visible');
     expect(globalStyles).toContain('@media (prefers-reduced-motion: reduce)');
+  });
+
+  it.each([
+    { saved: 'dark', expected: 'dark' },
+    { saved: 'light', expected: 'light' },
+    { saved: 'system', expected: undefined },
+    { saved: 'unsupported', expected: undefined },
+    { saved: null, expected: undefined },
+    { saved: new Error('Storage blocked'), expected: undefined },
+  ])('applies a valid saved appearance before hydration', ({ saved, expected }) => {
+    const script = /<script>([\s\S]*?)<\/script>/.exec(documentHead)?.[1];
+    expect(script).toBeTruthy();
+    const attributes = new Map<string, string>();
+
+    runInNewContext(script!, {
+      localStorage: {
+        getItem(key: string) {
+          expect(key).toBe('site-theme');
+          if (saved instanceof Error) throw saved;
+          return saved;
+        },
+      },
+      document: {
+        documentElement: {
+          setAttribute(name: string, value: string) {
+            attributes.set(name, value);
+          },
+        },
+      },
+    });
+
+    expect(attributes.get('data-theme')).toBe(expected);
   });
 
   it('keeps an accessible current-section index on content pages', () => {

@@ -12,10 +12,9 @@ The service pages have different routes into the material. Process automation sh
 
 Use the shared tokens in `apps/landing/src/styles.css`.
 
-- Use off-white `#f7f8f5` for the main canvas, white for form controls and service listings, and pale blue `#eef3f5` for project evidence and profile sections.
-- Headings and text use the ink colours. Links and focus use blue `#245b82`. Use navy `#163a56` for primary actions.
-- The warm Canary Islands tint `#f6f0db` marks the project enquiry at the end of a page. Use neutral rules for structure and the stronger control border for inputs.
-- Reserve error and success colours for actual form outcomes. Use flat surfaces and visible text labels.
+- Use off-white `#f7f8f5` in light mode and neutral charcoal `#171717` in dark mode. Use nearby neutrals for project evidence, profile sections and contact surfaces.
+- Use blue for links, focus and primary actions. Use red for errors and label every form outcome in text. Use neutral rules for structure and the stronger control border for inputs.
+- Use the system appearance by default. The header offers a native light, dark and system selector and remembers explicit choices in the browser.
 - IBM Plex Sans and IBM Plex Mono are bundled as Latin WOFF2 files with their OFL licences. Sans is the reading face. Mono is for brief workflow stages and language labels.
 
 ## Layout and navigation
@@ -28,13 +27,13 @@ The contact routes contain the same form as the service dialogs. They let visito
 
 ## LinkedIn banners
 
-The LinkedIn covers use a navy background, the clean M from the supplied `ChatGPT Image 15 jul 2026, 19_26_29.png` reference and subtle blue and yellow waves. Preserve the white M, its short right stem and separate cyan dot. This treatment is limited to the banner artwork; the website interface remains light.
+The LinkedIn covers use a navy background, the clean M from the supplied `ChatGPT Image 15 jul 2026, 19_26_29.png` reference and subtle blue and yellow waves. Preserve the white M, its short right stem and separate cyan dot. This treatment belongs to the banner artwork.
 
 Both PNG sources are 2172 × 724 pixels and are stored without resizing or pixel edits. Use a centred 4:1 crop for `linkedin-profile-banner.png` and a centred 6:1 crop for `linkedin-company-banner.png`. The `linkedin_banner.png` compatibility alias matches the company cover. Keep the left area clear for LinkedIn's portrait or company logo.
 
 Both banners use `KI-Agenten & Prozessautomatisierung` as the service line and `MCP- & API-Integration · Individuelle Anwendungen` as the supporting line. Angular and GitHub Copilot belong in the detailed offer. Keep `Hugo Martin` and `hugomenz.de`. Do not add RFQ claims, UX/UI services, credentials or a second wordmark. The auxiliary `/brand-assets.html` download page previews the intended crops and stays outside the navigation and sitemap with `noindex`.
 
-The current website social preview uses the native vector source `og-services.svg`, exported as `og-ai-services.png`. Keep the light website treatment, the original M and the same service hierarchy. `og-services.png` remains a compatibility copy. Raster LinkedIn banners are managed separately and must not be silently overwritten by social-preview exports.
+The current website social preview uses the native vector source `og-services.svg`, exported as `og-ai-services.png`. Keep its light background, the original M and the same service hierarchy. `og-services.png` remains a compatibility copy. Raster LinkedIn banners are managed separately and must not be silently overwritten by social-preview exports.
 
 ## Components
 

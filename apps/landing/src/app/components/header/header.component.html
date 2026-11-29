@@ -16,13 +16,23 @@
       {{ copy().menu }}
     </button>
 
-    <nav class="nav-links" id="primary-nav" [attr.aria-label]="copy().navigationLabel">
-      @for (item of navigation(); track item.href) {
-        <a [href]="item.href" [attr.aria-current]="currentPath() === item.href ? 'page' : null" (click)="closeMenu()">
-          {{ item.label }}
-        </a>
-      }
-    </nav>
+    <div class="nav-panel" id="primary-nav">
+      <nav class="nav-links" [attr.aria-label]="copy().navigationLabel">
+        @for (item of navigation(); track item.href) {
+          <a [href]="item.href" [attr.aria-current]="currentPath() === item.href ? 'page' : null" (click)="closeMenu()">
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+      <label class="theme-control" [style.visibility]="theme() === null ? 'hidden' : null">
+        {{ copy().theme }}
+        <select #themeSelect [value]="theme() ?? 'system'" (change)="setTheme(themeSelect.value)">
+          <option value="system">{{ copy().system }}</option>
+          <option value="light">{{ copy().light }}</option>
+          <option value="dark">{{ copy().dark }}</option>
+        </select>
+      </label>
+    </div>
 
     <div class="header-actions">
       <a

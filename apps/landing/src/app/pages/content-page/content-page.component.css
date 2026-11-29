@@ -186,7 +186,7 @@
   max-width: 68ch;
   margin-top: 22px;
   padding: 16px 20px;
-  background: var(--accent-warm-soft);
+  background: var(--surface-2);
 }
 
 .faq-list {
@@ -209,7 +209,7 @@ summary:hover { color: var(--accent); }
 details[open] summary { color: var(--accent); }
 details p { max-width: 68ch; padding: 0 14px 18px 18px; color: var(--text-secondary); }
 
-.final-cta { background: var(--accent-warm-soft); }
+.final-cta { background: var(--surface-2); }
 
 .final-cta-inner {
   display: grid;
