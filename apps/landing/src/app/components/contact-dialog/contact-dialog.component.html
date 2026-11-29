@@ -1,105 +1,29 @@
-@if (contactDialog.isOpen()) {
-  <div class="contact-dialog-backdrop" (click)="close()">
-    <section
-      #dialog
-      class="contact-dialog"
-      role="dialog"
-      tabindex="-1"
-      aria-modal="true"
-      aria-labelledby="contact-dialog-title"
-      aria-describedby="contact-dialog-description contact-dialog-confidentiality"
-      (click)="$event.stopPropagation()"
+<dialog
+  #dialog
+  class="contact-dialog"
+  aria-labelledby="contact-dialog-title"
+  (cancel)="close($event)"
+  (click)="closeOnBackdrop($event)"
+>
+  <div class="dialog-content">
+    <button
+      type="button"
+      class="dialog-close"
+      [attr.aria-label]="language() === 'de' ? 'Kontaktformular schließen' : 'Close contact form'"
+      (click)="close()"
     >
-      <button
-        type="button"
-        class="contact-dialog-close"
-        [attr.aria-label]="copy().closeLabel"
-        (click)="close()"
-      >
-        <span aria-hidden="true">×</span>
-      </button>
-
-      <p class="eyebrow">{{ copy().eyebrow }}</p>
-      <h2 id="contact-dialog-title">{{ copy().title }}</h2>
-      <p class="contact-dialog-body" id="contact-dialog-description">{{ copy().body }}</p>
-      <p class="contact-confidentiality" id="contact-dialog-confidentiality">
-        {{ copy().confidentiality }}
-      </p>
-
-      <form [formGroup]="form" (ngSubmit)="submit()" class="contact-form" novalidate>
-        <label class="contact-field">
-          <span class="contact-label mono">{{ copy().name }} *</span>
-          <input
-            #nameInput
-            type="text"
-            class="contact-input"
-            formControlName="name"
-            autocomplete="name"
-            required
-            [class.contact-input-error]="submitted() && form.controls.name.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.name.invalid"
-          />
-        </label>
-
-        <label class="contact-field">
-          <span class="contact-label mono">{{ copy().email }} *</span>
-          <input
-            type="email"
-            class="contact-input"
-            formControlName="email"
-            autocomplete="email"
-            required
-            [class.contact-input-error]="submitted() && form.controls.email.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.email.invalid"
-          />
-        </label>
-
-        <label class="contact-field contact-field-full">
-          <span class="contact-label mono">{{ copy().phone }}</span>
-          <input
-            type="tel"
-            class="contact-input"
-            formControlName="phone"
-            autocomplete="tel"
-            [class.contact-input-error]="submitted() && form.controls.phone.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.phone.invalid"
-          />
-        </label>
-
-        <label class="contact-field contact-field-full">
-          <span class="contact-label mono">{{ copy().message }} *</span>
-          <textarea
-            class="contact-input contact-textarea"
-            formControlName="message"
-            rows="7"
-            required
-            [placeholder]="copy().messagePlaceholder"
-            [class.contact-input-error]="submitted() && form.controls.message.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.message.invalid"
-          ></textarea>
-          <div class="contact-field-footer">
-            <span class="contact-character-count">{{ messageLength() }}/1000 {{ copy().messageHint }}</span>
-          </div>
-        </label>
-
-        @if (errors().length > 0) {
-          <div class="contact-errors contact-field-full" role="alert">
-            <p class="contact-errors-title">{{ copy().errorSummary }}</p>
-            <ul class="contact-errors-list">
-              @for (error of errors(); track error) {
-                <li>{{ error }}</li>
-              }
-            </ul>
-          </div>
-        }
-
-        <div class="contact-actions contact-field-full">
-          <button type="submit" class="btn btn-primary" [disabled]="isSending()">
-            {{ isSending() ? copy().sending : copy().submit }}
-          </button>
-          <p class="contact-powered mono">{{ copy().protection }}</p>
-        </div>
-      </form>
-    </section>
+      <span aria-hidden="true">×</span>
+    </button>
+    <h2 id="contact-dialog-title" tabindex="-1" autofocus>{{ copy[language()].title }}</h2>
+    @if (contactDialog.hasOpened()) {
+      @if (contactDialog.context() !== 'general') {
+        <p class="dialog-topic">{{ copy[language()].topics[contactDialog.context()].label }}</p>
+      }
+      <app-contact-form
+        [language]="language()"
+        [context]="contactDialog.context()"
+        idPrefix="dialog-contact"
+      />
+    }
   </div>
-}
+</dialog>

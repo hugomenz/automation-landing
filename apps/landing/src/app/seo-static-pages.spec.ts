@@ -40,7 +40,7 @@ describe('sitemap and robots', () => {
     for (const block of urlBlocks) {
       const lastmods = [...block.matchAll(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/g)]
         .map((match) => match[1]);
-      expect(lastmods, sitemapLocations(block)[0]).toEqual(['2026-11-24']);
+      expect(lastmods, sitemapLocations(block)[0]).toEqual(['2026-11-29']);
     }
     expect(sitemap).not.toMatch(/<(?:changefreq|priority)>/i);
   });

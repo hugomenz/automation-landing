@@ -1,0 +1,28 @@
+<figure class="project" [class.project-featured]="featured()">
+  <img
+    [src]="project().image.src"
+    [srcset]="project().image.srcset"
+    sizes="(max-width: 820px) 92vw, 500px"
+    [width]="project().image.width"
+    [height]="project().image.height"
+    [alt]="project().image.alt"
+    [attr.loading]="featured() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="featured() ? 'high' : null"
+    decoding="async"
+  />
+  <figcaption>
+    @if (featured()) {
+      <p class="project-name">{{ project().title }}</p>
+    } @else {
+      <h3 class="project-name">{{ project().name }}</h3>
+      <p class="project-description">{{ project().description }}</p>
+    }
+    <p class="project-status">{{ project().status }}</p>
+    <div class="project-links">
+      <a [href]="project().demoUrl">{{ project().demoLabel }}</a>
+      @if (!featured()) {
+        <a [href]="project().repoUrl">{{ project().repoLabel }}</a>
+      }
+    </div>
+  </figcaption>
+</figure>

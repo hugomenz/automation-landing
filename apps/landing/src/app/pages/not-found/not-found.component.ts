@@ -10,7 +10,7 @@ import { PageLocaleService } from '../../core/page-locale.service';
   template: `
     <section class="not-found">
       <div class="container">
-        <p class="eyebrow">404</p>
+        <p>404</p>
         <h1>{{ isEnglish ? 'Page not found' : 'Seite nicht gefunden' }}</h1>
         <p>{{ isEnglish ? 'This page no longer exists or has moved.' : 'Diese Seite existiert nicht mehr oder wurde verschoben.' }}</p>
         <div class="actions">
@@ -27,7 +27,7 @@ import { PageLocaleService } from '../../core/page-locale.service';
   styles: `
     .not-found { padding-block: clamp(80px, 12vw, 160px); }
     h1 { margin-top: 16px; max-width: 20ch; }
-    p:not(.eyebrow) { margin-top: 20px; color: var(--text-secondary); max-width: 42rem; }
+    p + h1 + p { margin-top: 20px; color: var(--text-secondary); max-width: 42rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   `,
 })

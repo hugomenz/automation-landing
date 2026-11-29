@@ -18,16 +18,15 @@ export const N8N_CONSULTING_STUTTGART = {
     { label: 'n8n-Beratung Stuttgart', path: '/n8n-beratung-stuttgart/' },
   ],
   hero: {
-    kicker: 'n8n · Schnittstellen · Stuttgart',
     h1: 'n8n-Beratung für einen konkreten Arbeitsablauf',
     lead: 'Ich helfe Ihnen, wiederkehrende Aufgaben mit n8n zu verbinden: Daten aus Formularen übernehmen, Systeme über APIs anbinden oder einen bestehenden Workflow weiterentwickeln.',
     primaryCta: contactAction('de', 'process-automation'),
     secondaryCta: { label: 'Mögliche Aufgaben ansehen', href: '#aufgaben' },
-    trustLine: 'Persönlich aus Stuttgart · nebenberuflich · Zusammenarbeit auch remote',
   },
   sections: [
     {
       id: 'aufgaben',
+      navLabel: 'Aufgaben',
       heading: 'Mit einem überschaubaren Ablauf beginnen',
       intro: 'Mögliche Aufgaben für ein erstes Projekt:',
       items: [
@@ -48,20 +47,18 @@ export const N8N_CONSULTING_STUTTGART = {
     },
     {
       id: 'vorgehen',
+      navLabel: 'Vorgehen',
       heading: 'Vom aktuellen Ablauf zur überprüfbaren Umsetzung',
       items: [
         {
-          label: '01',
           title: 'Aufgabe und Systeme verstehen',
           body: 'Wir gehen den aktuellen Ablauf durch und bestimmen Auslöser, Eingaben und gewünschtes Ergebnis. Auch Ausnahmen und die spätere Betreuung werden besprochen.',
         },
         {
-          label: '02',
           title: 'Workflow umsetzen und gemeinsam prüfen',
           body: 'Ich baue oder erweitere den vereinbarten Workflow. An passenden Beispielen prüfen wir die Datenübertragung und die zuvor festgelegten Fehlerfälle.',
         },
         {
-          label: '03',
           title: 'Dokumentieren und übergeben',
           body: 'Sie erhalten den Workflow und eine Erklärung seiner Schritte, Voraussetzungen und Grenzen. Wir halten fest, wie er betrieben und bei Bedarf angepasst wird.',
         },
@@ -71,6 +68,7 @@ export const N8N_CONSULTING_STUTTGART = {
     },
     {
       id: 'werkzeugwahl',
+      navLabel: 'Werkzeugwahl',
       heading: 'Das Werkzeug muss zu Ihrem Arbeitsablauf passen',
       paragraphs: [
         'Wenn Sie bereits n8n verwenden, prüfen wir den vorhandenen Aufbau und die konkrete Aufgabe. Wenn Sie noch kein Werkzeug gewählt haben, berücksichtigen wir Ihre Systeme, Zugänge und die spätere Betreuung.',
@@ -81,6 +79,7 @@ export const N8N_CONSULTING_STUTTGART = {
     },
     {
       id: 'zusammenarbeit',
+      navLabel: 'Zusammenarbeit',
       heading: 'Direkte Zusammenarbeit mit Hugo Martin',
       paragraphs: [
         'Ich bin in Stuttgart und biete technische Dienstleistungen nebenberuflich an. Unsere Zusammenarbeit kann remote erfolgen, mit abgestimmten Terminen und einem gemeinsamen Review.',

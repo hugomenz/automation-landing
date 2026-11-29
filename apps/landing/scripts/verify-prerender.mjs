@@ -319,10 +319,28 @@ function validatePage(page) {
           : page.path === '/kontakt/' || page.path === '/en/contact/'
             ? 'ContactPage'
             : page.path === '/' || page.path === '/en/'
-              ? 'Organization'
+              ? 'WebSite'
               : 'Service';
       if (!types.has(expectedPrimaryType)) {
         errors.push('JSON-LD is missing ' + expectedPrimaryType);
+      }
+
+      const isHome = page.path === '/' || page.path === '/en/';
+      if (isHome) {
+        const projects = graph.filter((entry) => entry?.['@type'] === 'SoftwareSourceCode');
+        if (projects.length !== 2 || projects.some((project) => !html.includes(project.url))) {
+          errors.push('homepage must link to both projects described in JSON-LD');
+        }
+      }
+      if (types.has('Service')) {
+        const service = graph.find((entry) => entry?.['@type'] === 'Service');
+        const provider = graph.find((entry) => entry?.['@id'] === service.provider?.['@id']);
+        if (provider?.['@type'] !== 'Person') {
+          errors.push('Service provider must resolve to the independent engineer');
+        }
+      }
+      if (types.has('ContactPage') && !/<form\b/i.test(html)) {
+        errors.push('contact page must prerender the contact form');
       }
 
       const forbiddenTypes = [

@@ -5,8 +5,7 @@
 .breadcrumbs {
   border-bottom: 1px solid var(--border-muted);
   color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.9rem;
 }
 
 ol {
@@ -27,13 +26,15 @@ li {
 
 li + li::before {
   content: '/';
-  color: var(--border);
+  color: var(--text-muted);
 }
 
 a {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
   color: var(--text-secondary);
 }
 
