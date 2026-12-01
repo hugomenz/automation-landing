@@ -56,6 +56,24 @@ npm start -- --host 127.0.0.1 --port 4301
 
 GitHub Actions runs tests, the production build and prerender checks before deploying the main branch to GitHub Pages.
 
+## Pull request previews
+
+Add the `deploy-preview` label to an open PR targeting `main`. Landing CI builds its head commit and the preview workflow posts a link in the PR. New commits cancel superseded builds and update that same URL and comment after a successful deployment. Remove the label or close the PR to delete the preview. Ordinary PRs still run unit tests. The build step runs for labeled PRs, pushes to `main`, and manual CI runs.
+
+### One-time setup
+
+1. Set up a Cloudflare Workers account with a [`workers.dev` subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). Each preview uses a separate static-only Worker, for example `automation-landing-preview-pr-123.<subdomain>.workers.dev`.
+2. In this repository, create the `preview-hosting` environment under **Settings → Environments**. Limit deployments to the `main` branch. Add `CLOUDFLARE_ACCOUNT_ID` as an environment variable and `CLOUDFLARE_API_TOKEN` as an environment secret. Scope the token to this Cloudflare account with [Workers deployment permissions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/#1-authentication).
+3. Create the repository label if it is missing.
+
+   ```bash
+   gh label create deploy-preview --repo hugomenz/automation-landing --color 1d76db --description "Build and publish a temporary PR preview"
+   ```
+
+The publisher starts once its workflow is on `main`. For the first check, label a test PR, open the link in the PR comment, push a commit and verify the same link and comment update. Remove the label and check that the preview is gone. GitHub's existing approval settings apply to builds from forks. The publisher uses the prerendered artifact as static files and runs with credentials scoped to the `preview-hosting` environment.
+
+Preview URLs are public and carry a `noindex` response header. Live contact delivery is disabled on these URLs. Production continues to use the GitHub Pages workflow.
+
 ## Service overview and social previews
 
 The canonical overview pages are `/leistungen/` and `/en/services/`. They summarize the current offer without presenting examples as completed client projects. Existing detailed service URLs remain stable, including `/leistungen/github-copilot/` and `/en/github-copilot/`, which now cover AI agents, MCP and developer workflows.
