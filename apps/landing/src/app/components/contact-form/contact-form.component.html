@@ -1,0 +1,103 @@
+@if (delivery() === 'success') {
+  <div #feedback class="form-success" tabindex="-1" role="region" [attr.aria-label]="copy().success">
+    <h3>{{ copy().success }}</h3>
+    <p>{{ copy().next }}</p>
+    <button class="btn btn-secondary" type="button" (click)="newEnquiry()">{{ copy().newEnquiry }}</button>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="contact-form" novalidate [attr.aria-busy]="isSending()">
+    @if (hasErrors()) {
+      <div #feedback class="form-error" tabindex="-1" role="region" [attr.aria-label]="copy().errorSummary">
+        <h3>{{ copy().errorSummary }}</h3>
+        <ul>
+          @for (field of fields; track field) {
+            @if (errors()[field]; as message) {
+              <li><a [href]="'#' + fieldId(field)" (click)="focusField($event, field)">{{ message }}</a></li>
+            }
+          }
+        </ul>
+      </div>
+    }
+    @if (deliveryError(); as message) {
+      <div #feedback class="form-error" tabindex="-1" role="region" [attr.aria-label]="copy().deliveryHeading">
+        <h3>{{ copy().deliveryHeading }}</h3>
+        <p>{{ message }}</p>
+      </div>
+    }
+
+    <div class="contact-field">
+      <label [for]="fieldId('name')">{{ copy().name }}</label>
+      @if (errors().name; as message) {
+        <p class="field-error" [id]="fieldId('name') + '-error'">{{ message }}</p>
+      }
+      <input
+        [id]="fieldId('name')" formControlName="name" type="text" autocomplete="name" required
+        [readOnly]="isSending()" [attr.aria-invalid]="errors().name ? 'true' : null"
+        [attr.aria-describedby]="errors().name ? fieldId('name') + '-error' : null"
+      />
+    </div>
+
+    <div class="contact-field">
+      <label [for]="fieldId('email')">{{ copy().email }}</label>
+      @if (errors().email; as message) {
+        <p class="field-error" [id]="fieldId('email') + '-error'">{{ message }}</p>
+      }
+      <input
+        [id]="fieldId('email')" formControlName="email" type="email" autocomplete="email" required
+        [readOnly]="isSending()" [attr.aria-invalid]="errors().email ? 'true' : null"
+        [attr.aria-describedby]="errors().email ? fieldId('email') + '-error' : null"
+      />
+    </div>
+
+    <div class="contact-field">
+      <label [for]="fieldId('phone')">{{ copy().phone }}</label>
+      @if (errors().phone; as message) {
+        <p class="field-error" [id]="fieldId('phone') + '-error'">{{ message }}</p>
+      }
+      <input
+        [id]="fieldId('phone')" formControlName="phone" type="tel" autocomplete="tel"
+        [readOnly]="isSending()" [attr.aria-invalid]="errors().phone ? 'true' : null"
+        [attr.aria-describedby]="errors().phone ? fieldId('phone') + '-error' : null"
+      />
+    </div>
+
+    @if (topicId(); as id) {
+      <div class="contact-field" [id]="id">
+        <label [for]="idPrefix() + '-topic'">{{ copy().topic }}</label>
+        <select [id]="idPrefix() + '-topic'" formControlName="topic">
+          @for (topic of topics; track topic) {
+            <option [value]="topic">{{ copy().topics[topic].label }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    <div class="contact-field contact-field-full">
+      <label [for]="fieldId('message')">{{ copy().message }}</label>
+      <p class="field-hint" [id]="fieldId('message') + '-hint'">
+        {{ copy().messageHint }} {{ topicHint() }}
+      </p>
+      @if (errors().message; as message) {
+        <p class="field-error" [id]="fieldId('message') + '-error'">{{ message }}</p>
+      }
+      <textarea
+        [id]="fieldId('message')" formControlName="message" rows="4" required [readOnly]="isSending()"
+        [attr.aria-invalid]="errors().message ? 'true' : null"
+        [attr.aria-describedby]="fieldId('message') + '-hint ' + idPrefix() + '-confidentiality' + (errors().message ? ' ' + fieldId('message') + '-error' : '')"
+      ></textarea>
+      <div class="message-meta">
+        <p class="field-hint" [id]="idPrefix() + '-confidentiality'">{{ copy().confidentiality }}</p>
+        <span class="field-hint" aria-hidden="true">{{ messageLength() }}/1000</span>
+      </div>
+    </div>
+
+    <div class="contact-field-full">
+      <button type="submit" class="btn btn-primary" [disabled]="!ready() || isSending()">
+        {{ isSending() ? copy().sending : copy().submit }}
+      </button>
+      <p class="field-hint" [hidden]="ready()">{{ copy().noScript }}</p>
+    </div>
+  </form>
+  <p class="visually-hidden" role="status">{{ isSending() ? copy().sending : '' }}</p>
+  <a class="contact-alternative" [href]="linkedIn" target="_blank" rel="noreferrer">{{ copy().linkedIn }}</a>
+}

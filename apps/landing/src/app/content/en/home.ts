@@ -1,5 +1,7 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, projectDiagram } from '../page.helpers';
+import { contactAction, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
+import { projectUrls } from '../projects';
+import { serviceChoices } from '../service-choices';
 
 export const HOME_EN = {
   key: 'home-en',
@@ -9,119 +11,85 @@ export const HOME_EN = {
   seo: pageSeo(
     'en',
     '/en/',
-    'AI Agents & Process Automation | Hugo Martin',
-    'AI agents, MCP and API integration, process automation and custom web applications. IT services from Hugo Martin in Stuttgart and remotely.',
+    'Workflow automation, AI agents and web apps | Hugo Martin',
+    'Hugo Martin connects your systems, automates manual work and builds AI agents and internal web apps. Independent software development in Stuttgart and remotely.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('en', '/'),
   breadcrumbs: [{ label: 'Home', path: '/en/' }],
   hero: {
-    kicker: 'IT services · Stuttgart',
-    h1: 'Integrate AI agents. Automate processes. Build applications.',
-    lead: 'I am Hugo Martin. I support small businesses and development teams with AI agents, connected workflows and custom web applications. I connect existing tools and data through MCP and APIs.',
+    h1: 'Less manual work between your tools',
+    lead: 'I connect tools, automate recurring tasks and build internal web apps for small businesses and development teams.',
     primaryCta: contactAction('en'),
-    secondaryCta: { label: 'Explore services', href: '/en/services/' },
-    trustLine: 'One point of contact · specific tasks · documented handover',
-    diagram: projectDiagram('en'),
+    secondaryCta: { label: 'Explore services', href: '#services' },
+    detail: 'Hugo Martin · Independent software developer in Stuttgart',
+    project: 'automation-lab',
   },
   sections: [
     {
       id: 'services',
-      heading: 'Technical implementation for your workflows',
-      intro: 'We start with the task: which information is needed, which systems are involved and which step should become easier?',
-      items: [
-        {
-          label: '01',
-          title: 'AI agents and MCP integration',
-          body: 'Set up agents for specific tasks and connect them to existing tools and data through MCP or APIs. Define their tasks, access and review steps.',
-          link: { label: 'Explore AI agents and MCP', href: '/en/github-copilot/' },
-        },
-        {
-          label: '02',
-          title: 'Process automation and API integration',
-          body: 'Connect forms, email, CRM and other systems. Build recurring workflows with n8n, Make or Power Automate and simplify manual handovers.',
-          link: { label: 'Explore process automation', href: '/en/process-automation/' },
-        },
-        {
-          label: '03',
-          title: 'Custom web applications',
-          body: 'Build web apps and internal tools with Angular, extend existing applications and implement existing design systems as component libraries.',
-          link: { label: 'Explore web applications', href: '/en/angular-development/' },
-        },
-        {
-          label: '04',
-          title: 'AI-assisted development workflows',
-          body: 'Adapt GitHub Copilot to your repository with project knowledge, custom skills and agents. Coordinate tasks and automate recurring development work.',
-          link: { label: 'Explore development workflows', href: '/en/github-copilot/#development' },
-        },
-      ],
-      layout: 'list',
+      heading: 'What I can help with',
+      items: serviceChoices.en,
+      layout: 'directory',
+    },
+    {
+      id: 'projects',
+      heading: 'Independent projects you can try',
+      projects: ['automation-lab', 'menz-ui'],
+      links: [{ label: 'All Automation Lab demos (German)', href: projectUrls.automationLab }],
     },
     {
       id: 'starting-point',
-      heading: 'A small, clear task is a useful starting point',
-      intro: 'These examples show possible project scopes. Together, we choose the part you need.',
-      items: [
-        {
-          title: 'An agent connected to an existing tool',
-          body: 'Define a specific task, connect the suitable MCP server or API and check the workflow with agreed examples.',
-        },
-        {
-          title: 'An internal tool connected to data',
-          body: 'A team enters or reviews data in an Angular application. Forms, validation and API connections are built for the agreed workflow.',
-        },
-        {
-          title: 'A workflow between two existing tools',
-          body: 'For example, read form data, update a record and notify the right person. The workflow also covers errors and exceptions.',
-        },
+      heading: 'Where a first project can start',
+      points: [
+        'Connect a form to your CRM and make invalid entries easier to spot.',
+        'Use an agent to collect information your team currently looks up by hand.',
+        'Add a view to an Angular app where your team can check or edit data.',
       ],
-      layout: 'list',
     },
     {
       id: 'working-together',
-      heading: 'Clear scope and direct collaboration',
-      paragraphs: [
-        'You describe the task, the tools involved and the result you want. We identify a practical scope and any information needed before development.',
-        'Before starting, we agree on scope, cost and timing. We then build and review one specific part. The handover includes the agreed files or workflows and clear documentation.',
-        'I work independently and offer these services alongside my main job. We agree on availability and any further support for each project.',
+      heading: 'How we work together',
+      ordered: true,
+      items: [
+        { title: 'Describe the task', body: 'Tell me about the current workflow, the tools and what you want to improve.' },
+        { title: 'Agree on the scope', body: 'We agree on what to deliver, how to check it, the cost and the schedule.' },
+        { title: 'Build and hand over', body: 'We check the work using examples we agreed on. You get the agreed files and instructions for running or extending the work.' },
       ],
-      layout: 'text',
     },
     {
       id: 'about-me',
-      heading: 'Hugo Martin. Technical background, practical development.',
+      heading: 'Hugo Martin',
       paragraphs: [
-        'I moved from mechanical engineering into software development. Today, I work as a UX Engineer at EPLAN on a shared Angular component library and tools for developers.',
-        'A main focus is AI-assisted development with GitHub Copilot: custom skills and agents, MCP connections and coordination of recurring tasks. This technical experience also shapes my independent work.',
+        'I moved from mechanical engineering into software development. My main role is UX Engineer at EPLAN, where I work on an Angular component library and developer tools.',
+        'I take on independent projects alongside my main role, in Stuttgart and remotely. You work directly with me and we agree on availability before starting.',
       ],
-      links: [{ label: 'More about me', href: '/en/about/' }],
+      links: [{ label: 'About me', href: PAGE_PAIRS.about[1] }],
       layout: 'profile',
     },
   ],
   faq: {
     id: 'questions',
-    heading: 'Before your first project',
+    heading: 'Before starting a project',
     items: [
       {
-        question: 'Do I need a complete specification?',
-        answer: 'A short description is enough for the first contact: what happens today, which tools are involved and what should change? We use that to define a suitable first scope.',
+        question: 'What should I include in an enquiry?',
+        answer: 'Describe the current workflow, the tools you use and what should change. You can get in touch with a short description before you have a full specification.',
       },
       {
-        question: 'Can you help with an existing system?',
-        answer: 'Yes. An MCP or API connection, an agent workflow, a feature or an Angular component can be a useful starting point.',
+        question: 'Can you work with my existing systems?',
+        answer: 'Yes. An API connection, an agent for one task or a feature in an existing Angular project can be a good place to start. We check the available interfaces and access together.',
       },
       {
-        question: 'How do we agree on price and availability?',
-        answer: 'Both depend on the task, access requirements and effort. Before you commission the work, I provide a clear proposal for scope, cost and timing. We plan around my part-time availability.',
+        question: 'How do you agree on cost and timing?',
+        answer: 'Before you commission any work, I propose a scope, cost and schedule based on the task and my availability alongside my main role.',
       },
     ],
   },
   finalCta: {
-    heading: 'Which task would you like to work on?',
-    body: 'Briefly describe your current workflow, the tools you use and the result you want. We can then discuss a practical next step.',
+    heading: 'Which workflow would you like to improve?',
+    body: 'Tell me where your team loses time today and what would make the work easier.',
     action: contactAction('en'),
-    note: 'A short description is enough for the first contact.',
   },
-  footer: pageFooter('en'),
-  schemaKinds: ['Person', 'Organization', 'WebSite', 'FAQPage'],
+  schemaKinds: ['Person', 'WebSite', 'FAQPage'],
 } as const satisfies PageDefinition;

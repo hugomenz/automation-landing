@@ -2,82 +2,51 @@
 
 ## Position and visual idea
 
-The site presents Hugo Martin's independent IT services with AI agents and process automation first, followed by MCP/API integration, custom web applications and AI-assisted development workflows. The service pages explain practical work, scope and collaboration. The site must not present a packaged RFQ product or imply that visual UX/UI design is offered.
+Hugo Martin provides independent software engineering in Stuttgart and remotely. The site starts with the work a business wants to make easier, then shows the corresponding service. The four entry points are process automation, AI agents and MCP, Angular web applications, and AI-assisted development.
 
-MCP is explained through its use: connecting AI applications with tools and context. Agent work covers defined tasks, relevant integrations, reusable skills and coordinated steps. Angular work covers web applications, internal tools, component libraries and the technical implementation of existing design systems. GitHub Copilot is a concrete development specialty within this wider offer. Claims must remain grounded in Hugo's actual experience.
+The homepage pairs the first project enquiry with a real screenshot from the Industrial Automation Lab. The project section identifies both the lab and Menz UI as independent projects and links to the demos and source code. Describe synthetic data and approval boundaries where they apply.
 
-The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
+The service pages have different routes into the material. Process automation shows a worked handover between tools. The AI agent page explains access and human decisions before introducing GitHub Copilot. Angular leads with a component demo and explains how existing design rules become usable code. Keep the offer about technical implementation and preserve existing service URLs.
 
-## Colour tokens
+## Colour and typography
 
-Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.
+Use the shared tokens in `apps/landing/src/styles.css`.
 
-- Backgrounds: `--bg` `#f7f8f5`, `--surface` `#ffffff`, `--surface-2` `#eef3f5`.
-- Text: `--text` `#1d2b36`, `--text-secondary` `#4c5e6a`, `--text-muted` `#596c78`.
-- Rules: `--border` `#c6d3dc`, `--border-muted` `#d7e1e6`.
-- Blue: `--accent` and `--accent-bright` `#245b82`.
-- Primary actions: `--accent-action` `#163a56`, hover `#0d2c43`, with `--on-accent` white text.
-- Yellow accent: `--accent-warm` `#dcc678`, flat tint `--accent-warm-soft` `#f6f0db`.
-- Use `--accent-warm-text` `#77591b` when coloured text is necessary. Light yellow is decorative and must not carry essential text.
-- Error and success colours are reserved for real form or system states.
+- Use off-white `#f7f8f5` in light mode and neutral charcoal `#171717` in dark mode. Use nearby neutrals for project evidence, profile sections and contact surfaces.
+- Use blue for links, focus and primary actions. Use red for errors and label every form outcome in text. Use neutral rules for structure and the stronger control border for inputs.
+- Use the system appearance by default. The header offers a native light, dark and system selector and remembers explicit choices in the browser.
+- IBM Plex Sans and IBM Plex Mono are bundled as Latin WOFF2 files with their OFL licences. Sans is the reading face. Mono is for brief workflow stages and language labels.
 
-Use flat backgrounds. Avoid gradients, glass effects, neon colours, decorative glow and transparent dark surfaces. Rules can be subtle; focus indicators and meaningful control boundaries need sufficient contrast.
+## Layout and navigation
 
-## Typography
+Use a 1,200 px container including responsive gutters. Keep the introduction and main action visible before any long process explanation. Use ruled rows for service comparisons, a native disclosure for FAQs and a short in-flow index on longer service pages.
 
-- IBM Plex Sans is the reading and interface face.
-- IBM Plex Mono is for short process labels, navigation metadata and technical terms.
-- Headings use weight 700 and restrained negative tracking.
-- Body copy is 16px on desktop and at least 15.5px on narrow screens, with a line height around 1.6.
-- Long prose is limited to approximately 65 to 75 characters per line.
-- Avoid a second display face, giant full-sentence headlines, clipping and forced single-line headings.
+Use the original M at `/hugo-martin-m.svg`, with its white letter and cyan dot on navy. The header links to the service overview, independent projects, about and contact. Language links use the registered page pair. On German-only pages label the fallback as the English home.
 
-## Layout and spacing
-
-The content width is 1120px, including responsive inline padding. Base spacing values are 4, 8, 12, 16, 20, 24, 32, 40, 52, 64, 80 and 112px.
-
-Use one H1 and a clear lead. A hero can contain a process diagram or the existing portrait. Keep no more than two hero actions. Service descriptions should use ruled rows with a short title, explanation and a relevant link. Sequential work uses numbered ledger rows.
-
-Comparisons can use two adjacent columns separated by a rule. Do not turn every section into a repeated card grid. Alternate white and off-white surfaces to separate longer sections.
-
-Default radius is 10px and control radius is 8px. Prefer borders and spacing over elevation. Reserve the soft shadow for navigation overlays or a genuinely elevated surface.
-
-## Identity and navigation
-
-- Visible name: Hugo Martin.
-- Header subtitle: KI-Agenten · Automatisierung · Web-Apps, or the English equivalent.
-- Use the original M mark at `/hugo-martin-m.svg`: a white rounded M on navy with a cyan dot. Preserve this original mark. The former asset URLs remain aliases for compatibility.
-- Header navigation covers AI agents/MCP, automation, web apps, about and contact. Existing detailed service routes remain stable.
-- The service overview at `/leistungen/` and `/en/services/` provides a concise introduction and a current destination for profile media.
-- The primary header action starts a general project conversation.
-- Language links use the current page's registered alternate. If a German-only page links to the English home, its accessible label must say so.
-- No RFQ demo CTA or old product slogan in shared navigation.
+The contact routes contain the same form as the service dialogs. They let visitors choose a topic. Contextual links use a modal dialog and also have a crawlable contact-page destination. Preserve the legacy routes, form payload and existing language pairs.
 
 ## LinkedIn banners
 
-The LinkedIn covers use a navy background, the clean M from the supplied `ChatGPT Image 15 jul 2026, 19_26_29.png` reference and subtle blue and yellow waves. Preserve the white M, its short right stem and separate cyan dot. This treatment is limited to the banner artwork; the website interface remains light.
+The LinkedIn covers use a navy background, the clean M from the supplied `ChatGPT Image 15 jul 2026, 19_26_29.png` reference and subtle blue and yellow waves. Preserve the white M, its short right stem and separate cyan dot. This treatment belongs to the banner artwork.
 
 Both PNG sources are 2172 × 724 pixels and are stored without resizing or pixel edits. Use a centred 4:1 crop for `linkedin-profile-banner.png` and a centred 6:1 crop for `linkedin-company-banner.png`. The `linkedin_banner.png` compatibility alias matches the company cover. Keep the left area clear for LinkedIn's portrait or company logo.
 
 Both banners use `KI-Agenten & Prozessautomatisierung` as the service line and `MCP- & API-Integration · Individuelle Anwendungen` as the supporting line. Angular and GitHub Copilot belong in the detailed offer. Keep `Hugo Martin` and `hugomenz.de`. Do not add RFQ claims, UX/UI services, credentials or a second wordmark. The auxiliary `/brand-assets.html` download page previews the intended crops and stays outside the navigation and sitemap with `noindex`.
 
-The current website social preview uses the native vector source `og-services.svg`, exported as `og-ai-services.png`. Keep the light website treatment, the original M and the same service hierarchy. `og-services.png` remains a compatibility copy. Raster LinkedIn banners are managed separately and must not be silently overwritten by social-preview exports.
+The current website social preview uses the native vector source `og-services.svg`, exported as `og-ai-services.png`. Keep its light background, the original M and the same service hierarchy. `og-services.png` remains a compatibility copy. Raster LinkedIn banners are managed separately and must not be silently overwritten by social-preview exports.
 
 ## Components
 
-- The generic service flow presents the sequence supplied by page content. It has no hardcoded implementation statuses or RFQ labels.
-- Process ledgers use numbered rows and remain readable on mobile.
-- Callouts use a small yellow rule and a flat pale tint.
-- FAQ sections use native details and summary with visible keyboard focus.
-- The profile section uses the existing photo and factual biography.
-- Buttons are rectangular with clear labels and 44px minimum touch height.
-- Section navigation is unavailable to keyboard and assistive technology while visually hidden.
+- Use screenshots from the actual project demos. Export responsive WebP files with intrinsic dimensions. Load the featured screenshot with high priority and defer those lower on the page.
+- Keep process examples short. Present distinct inputs, checks and outcomes in order.
+- Keep navigation and primary controls at least 44 CSS px high where the layout permits. Underline text links and keep a visible focus indicator.
+- Use a native dialog for contextual contact forms. Keep the draft when the dialog closes. Provide linked error summaries, field errors, a persistent delivery result and a LinkedIn alternative.
 
 ## Accessibility and motion
 
-Normal text must meet WCAG AA contrast against its intended background. A decorative yellow accent never substitutes for a text label. Focus indicators use a strong blue outline. All navigation is available by keyboard, and closing the mobile menu with Escape returns focus to its trigger.
+Test keyboard navigation, dialog dismissal and focus return, validation and the narrow layout. Use native controls and semantics before adding ARIA. Make sure the sticky header clears anchor targets and the form stays usable when validation adds content.
 
-Controls may use 140 to 220ms colour or state transitions. Content remains visible without scroll animation. Respect prefers-reduced-motion. No pulsing dots, marquees, parallax, bounce effects or image zoom on hover.
+Use brief colour transitions and respect reduced motion. Keep meaningful content visible without animation.
 
 ## Content boundaries
 

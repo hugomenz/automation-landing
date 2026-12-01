@@ -1,5 +1,6 @@
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
+import { projectUrls } from '../projects';
 
 export const ANGULAR_DEVELOPMENT_DE = {
   key: 'angular-development-de',
@@ -19,17 +20,17 @@ export const ANGULAR_DEVELOPMENT_DE = {
     { label: 'Angular-Entwicklung', path: '/leistungen/angular-entwicklung/' },
   ],
   hero: {
-    kicker: 'Angular · TypeScript · Komponentenbibliotheken',
-    h1: 'Individuelle Web-Anwendungen und interne Tools mit Angular',
-    lead: 'Ich entwickle Angular-Anwendungen, interne Tools und wiederverwendbare Komponenten. Bestehende Gestaltungsvorgaben und Designsysteme setze ich technisch in Angular um.',
+    h1: 'Web-Anwendungen und Angular-Entwicklung',
+    lead: 'Ich entwickle interne Tools und erweitere bestehende Angular-Anwendungen. Ihr Team kann Daten an einem Ort erfassen und prüfen oder gemeinsame Komponenten in mehreren Anwendungen nutzen.',
+    project: 'menz-ui',
     primaryCta: contactAction('de', 'angular'),
     secondaryCta: { label: 'Mögliche Aufgaben', href: '#aufgaben' },
-    trustLine: 'Technische Umsetzung · bestehende Systeme erweitern · klarer Umfang',
   },
   sections: [
     {
       id: 'aufgaben',
-      heading: 'Unterstützung an einer konkreten Stelle Ihrer Anwendung',
+      navLabel: 'Aufgaben',
+      heading: 'An welcher Stelle brauchen Sie Hilfe?',
       items: [
         {
           title: 'Anwendungen und interne Tools',
@@ -48,21 +49,29 @@ export const ANGULAR_DEVELOPMENT_DE = {
     },
     {
       id: 'designsysteme',
-      heading: 'Ein bestehendes Designsystem in Angular nutzbar machen',
-      paragraphs: [
-        'Ihr Designsystem oder Ihre vorhandene Komponentenbibliothek liefert die Gestaltungsvorgaben. Mein Beitrag ist die technische Umsetzung: Komponentenstruktur, TypeScript-Schnittstellen, Zustände und Verhalten in Angular.',
-        'Dabei geht es auch darum, wie andere Entwickler die Komponenten einsetzen. Verständliche Beispiele, dokumentierte Eigenschaften und ein konsistentes Verhalten gehören zur vereinbarten Umsetzung.',
+      navLabel: 'Designsysteme',
+      heading: 'Von Ihren Designvorgaben zu nutzbaren Angular-Komponenten',
+      columns: [
+        {
+          heading: 'Was Sie mitbringen',
+          points: [
+            'Bestehende Designvorgaben oder eine Komponentenbibliothek.',
+            'Beispiele, wie Ihr Team die Komponenten einsetzen soll.',
+          ],
+        },
+        {
+          heading: 'Was ich umsetze',
+          points: [
+            'Komponenten mit klaren Eingaben, Ereignissen und Zuständen.',
+            'Relevante Tests, Anwendungsbeispiele und Dokumentation für Entwickler.',
+          ],
+        },
       ],
-      points: [
-        'Vorhandene Vorgaben und Anwendungsfälle gemeinsam klären.',
-        'Komponenten mit klaren Eingaben und Ereignissen umsetzen.',
-        'Relevante Zustände und vereinbarte Prüffälle abdecken.',
-        'Verwendung und technische Entscheidungen dokumentieren.',
-      ],
-      layout: 'text',
+      links: [{ label: 'Ein Beispiel in Menz UI ausprobieren', href: projectUrls.menzUiGerman }],
     },
     {
       id: 'ergebnis',
+      navLabel: 'Lieferumfang',
       heading: 'Was wir als Ergebnis vereinbaren können',
       intro: 'Der konkrete Lieferumfang wird vor dem Start festgelegt. Ein kleines Projekt kann zum Beispiel Folgendes umfassen:',
       points: [
@@ -75,6 +84,7 @@ export const ANGULAR_DEVELOPMENT_DE = {
     },
     {
       id: 'start',
+      navLabel: 'Projektstart',
       heading: 'Für den Start brauche ich Ihre Aufgabe und den technischen Rahmen',
       paragraphs: [
         'Hilfreich sind eine kurze Beschreibung der Anwendung, die eingesetzte Angular-Version, vorhandene Gestaltungsvorgaben und das gewünschte Verhalten. Den nötigen Zugriff auf Code und Systeme klären wir im nächsten Schritt.',
@@ -133,35 +143,37 @@ export const GITHUB_COPILOT_DE = {
     { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/' },
   ],
   hero: {
-    kicker: 'KI-Agenten · MCP-Integration · GitHub Copilot',
-    h1: 'KI-Agenten, MCP und GitHub Copilot für Ihre Arbeitsabläufe',
-    lead: 'Ich richte Agenten für konkrete Aufgaben ein und verbinde sie mit den benötigten Tools und Daten. Dazu gehören MCP- und API-Anbindungen, eigene Skills sowie koordinierte Entwicklungsabläufe mit GitHub Copilot.',
+    h1: 'KI-Agenten mit Zugriff auf Ihre Tools',
+    lead: 'Ein KI-Agent kann Informationen aus Ihren Systemen sammeln, prüfen und für Ihr Team aufbereiten. Ich richte den Agenten für eine konkrete Aufgabe ein und vereinbare mit Ihnen, was er lesen darf und wann ein Mensch entscheidet.',
     primaryCta: contactAction('de', 'copilot'),
-    secondaryCta: { label: 'Leistungsumfang ansehen', href: '#umfang' },
-    trustLine: 'Konkrete Aufgaben · passende Tool-Anbindung · prüfbare Ergebnisse',
+    secondaryCta: { label: 'GitHub Copilot im Team', href: '#entwicklung' },
   },
   sections: [
     {
       id: 'umfang',
-      heading: 'Agenten in vorhandene Arbeitsabläufe einbinden',
-      items: [
+      navLabel: 'Rechte und Freigaben',
+      heading: 'Welche Rechte braucht der Agent?',
+      intro: 'MCP steht für Model Context Protocol. Über diese Schnittstelle findet und nutzt ein KI-Agent Werkzeuge aus anderen Systemen. Je nach Aufgabe binde ich einen passenden MCP-Server oder eine vorhandene API an.',
+      columns: [
         {
-          title: 'KI-Agenten für klar definierte Aufgaben',
-          body: 'Aufgabe, benötigten Kontext und erwartetes Ergebnis festlegen. Anweisungen und Tools so einrichten, dass sich der Ablauf anhand konkreter Beispiele prüfen lässt.',
+          heading: 'Lesen und vorbereiten',
+          points: [
+            'Nur die Informationen und Werkzeuge bereitstellen, die zur Aufgabe gehören.',
+            'Belege und Unsicherheiten so zeigen, dass Ihr Team sie prüfen kann.',
+          ],
         },
         {
-          title: 'MCP- und API-Integration',
-          body: 'MCP steht für Model Context Protocol. Darüber können KI-Anwendungen Werkzeuge und Kontext aus angebundenen Systemen nutzen. Ich richte passende MCP-Verbindungen ein und binde vorhandene APIs in den vereinbarten Ablauf ein.',
-        },
-        {
-          title: 'Skills und Agenten-Orchestrierung',
-          body: 'Wiederkehrende Aufgaben als Skills beschreiben, Arbeit auf passende Agenten verteilen und die Übergaben zwischen ihren Schritten festlegen.',
+          heading: 'Prüfen und freigeben',
+          points: [
+            'Vor schreibenden Aktionen festlegen, wer sie freigibt.',
+            'Fehlende Daten, verweigerten Zugriff und fehlgeschlagene Aufrufe am Beispiel testen.',
+          ],
         },
       ],
-      layout: 'list',
     },
     {
       id: 'entwicklung',
+      navLabel: 'GitHub Copilot',
       heading: 'KI-gestützte Entwicklungsabläufe mit GitHub Copilot',
       paragraphs: [
         'Ich stimme GitHub Copilot auf Ihr Repository ab: Projektkonventionen, Dokumentation, eigene Skills, Agenten und die passenden Werkzeuge werden Teil eines klaren Entwicklungsablaufs.',
@@ -177,30 +189,14 @@ export const GITHUB_COPILOT_DE = {
     },
     {
       id: 'projektbeispiel',
-      heading: 'Ein möglicher Einstieg: ein Agent mit einer Tool-Anbindung',
-      intro: 'Ein Beispiel für einen klar abgegrenzten Projektumfang:',
-      items: [
-        {
-          label: '01',
-          title: 'Eine Aufgabe und das gewünschte Ergebnis auswählen',
-          body: 'Welche Informationen soll der Agent nutzen? Welche Aktion wird gebraucht, und wer prüft das Ergebnis?',
-        },
-        {
-          label: '02',
-          title: 'Kontext und Verbindung einrichten',
-          body: 'Die passende MCP- oder API-Verbindung einrichten und die vereinbarten Zugriffe, Eingaben und Prüfschritte dokumentieren.',
-        },
-        {
-          label: '03',
-          title: 'Am Beispiel prüfen und nachbessern',
-          body: 'Den Ablauf mit vereinbarten Eingaben erproben, Fehlerfälle durchgehen und die Konfiguration gemeinsam überarbeiten.',
-        },
-      ],
-      ordered: true,
-      layout: 'ledger',
+      navLabel: 'Demo',
+      heading: 'Ein Agent bereitet den Auftrag vor. Ihr Team prüft.',
+      intro: 'Im Industrial Automation Lab läuft diese Auftragsprüfung mit synthetischen Daten. Sie sehen, wie die Demo eine Preisabweichung markiert und den Entwurf zur Prüfung vorlegt.',
+      links: [{ label: 'Auftragsprüfung im Automation Lab ausprobieren', href: projectUrls.orderIntake }],
     },
     {
       id: 'uebergabe',
+      navLabel: 'Übergabe',
       heading: 'Eine Einrichtung, die Sie weiterverwenden können',
       points: [
         'Die vereinbarten Agentenkonfigurationen, Anweisungen und Skills.',
@@ -263,18 +259,25 @@ export const PROCESS_AUTOMATION_DE = {
     { label: 'Prozessautomatisierung', path: '/leistungen/prozessautomatisierung/' },
   ],
   hero: {
-    kicker: 'n8n · Make · Power Automate · APIs',
-    h1: 'Wiederkehrende Abläufe zwischen Ihren Tools automatisieren',
-    lead: 'Ich verbinde bestehende Systeme über APIs und setze klar beschriebene Geschäftsabläufe um. Der Einstieg ist ein konkreter Ablauf mit definierten Eingaben, Aktionen und Fehlerfällen.',
+    h1: 'Wiederkehrende Abläufe automatisieren',
+    lead: 'Ich verbinde Formulare, E-Mail, CRM und andere Systeme. Ihr Team kann wiederkehrende Übergaben automatisieren und sieht, wo eine Angabe fehlt oder ein Schritt geprüft werden muss.',
+    diagram: {
+      fileLabel: 'Beispiel: Formular mit CRM verbinden',
+      nodes: [
+        { stage: 'Eingang', label: 'Anfrage aus einem Formular übernehmen' },
+        { stage: 'Prüfung', label: 'Pflichtangaben und vorhandene Datensätze abgleichen' },
+        { stage: 'Übergabe', label: 'CRM aktualisieren oder den Fall zur Prüfung vorlegen' },
+      ],
+      footer: 'Bei einem Fehler bleibt der betroffene Schritt nachvollziehbar.',
+    },
     primaryCta: contactAction('de', 'process-automation'),
     secondaryCta: { label: 'Mögliche Abläufe ansehen', href: '#ablaeufe' },
-    trustLine: 'Vorhandene Tools verbinden · Ausnahmen klären · nachvollziehbar übergeben',
   },
   sections: [
     {
       id: 'ablaeufe',
-      heading: 'Mögliche Aufgaben für eine erste Automatisierung',
-      intro: 'Diese Beispiele beschreiben mögliche Projektumfänge. Welche Schritte sinnvoll sind, prüfen wir an Ihrem tatsächlichen Ablauf.',
+      navLabel: 'Beispiele',
+      heading: 'Wo sich Prozessautomatisierung lohnt',
       items: [
         {
           title: 'Formular und CRM verbinden',
@@ -292,7 +295,14 @@ export const PROCESS_AUTOMATION_DE = {
       layout: 'list',
     },
     {
+      id: 'demo-auftragseingang',
+      navLabel: 'Demo',
+      heading: 'Auftragseingang im Industrial Automation Lab',
+      projects: ['automation-lab'],
+    },
+    {
       id: 'werkzeuge',
+      navLabel: 'Werkzeuge',
       heading: 'Das Werkzeug folgt dem Ablauf und Ihrer Umgebung',
       paragraphs: [
         'Je nach Aufgabe arbeite ich mit n8n, Make oder Power Automate. APIs und Webhooks verbinden die beteiligten Systeme. Wir betrachten auch, wer den Workflow später betreibt und pflegt.',
@@ -303,20 +313,18 @@ export const PROCESS_AUTOMATION_DE = {
     },
     {
       id: 'ablauf',
+      navLabel: 'Vorgehen',
       heading: 'Vom manuellen Schritt zum dokumentierten Workflow',
       items: [
         {
-          label: '01',
           title: 'Den heutigen Ablauf aufnehmen',
           body: 'Auslöser, Daten, beteiligte Tools, Verantwortliche und Ausnahmen gemeinsam beschreiben.',
         },
         {
-          label: '02',
           title: 'Einen begrenzten Workflow umsetzen',
           body: 'Die vereinbarten Schritte verbinden und anhand ausgewählter Beispiele prüfen.',
         },
         {
-          label: '03',
           title: 'Betrieb und Übergabe klären',
           body: 'Dokumentation, Fehlermeldungen, Zugänge und Verantwortlichkeiten für den weiteren Betrieb festhalten.',
         },
@@ -326,6 +334,7 @@ export const PROCESS_AUTOMATION_DE = {
     },
     {
       id: 'lieferumfang',
+      navLabel: 'Lieferumfang',
       heading: 'Ein Ergebnis, mit dem Sie weiterarbeiten können',
       points: [
         'Ein Workflow mit dem vereinbarten Auslöser und den benötigten Aktionen.',

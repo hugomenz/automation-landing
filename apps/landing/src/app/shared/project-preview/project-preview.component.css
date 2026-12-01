@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.project img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+figcaption {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.project-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.project-featured figcaption {
+  gap: 3px;
+  padding-top: 12px;
+}
+
+.project-featured .project-name {
+  font-size: 1.02rem;
+}
+
+.project-status {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.project-description {
+  max-width: 46ch;
+  color: var(--text-secondary);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-links a:hover {
+  color: var(--accent-action-hover);
+}

@@ -1,7 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { PageDefinition, SchemaKind } from '../content/page.types';
+import type { PageDefinition, SchemaKind } from '../content/page.types';
+import { type ProjectKey, projects } from '../content/projects';
 import { resolveAbsoluteUrl, siteConfig } from '../site.config';
 import { PageLocaleService } from './page-locale.service';
 
@@ -39,6 +40,10 @@ export class SeoService {
     this.updateProperty('og:image:alt', page.seo.openGraph.imageAlt);
     this.updateProperty('og:site_name', page.seo.openGraph.siteName);
     this.updateProperty('og:locale', page.seo.openGraph.locale);
+    this.meta.removeTag("property='og:locale:alternate'");
+    if (page.seo.alternates) {
+      this.updateProperty('og:locale:alternate', page.lang === 'de' ? 'en_GB' : 'de_DE');
+    }
     this.updateName('twitter:card', page.seo.twitter.card);
     this.updateName('twitter:title', page.seo.twitter.title);
     this.updateName('twitter:description', page.seo.twitter.description);
@@ -98,12 +103,14 @@ export class SeoService {
     const graph: JsonLd[] = [];
 
     if (kinds.has('BreadcrumbList')) graph.push(this.breadcrumbSchema(page, canonical));
-    if (kinds.has('Person')) graph.push(this.personSchema());
-    if (kinds.has('Organization')) graph.push(this.organizationSchema(page));
-    if (kinds.has('WebSite')) graph.push(this.websiteSchema(page));
+    if (kinds.has('Person') || kinds.has('Service') || kinds.has('ContactPage') || page.hero.project) {
+      graph.push(this.personSchema());
+    }
+    if (kinds.has('WebSite')) graph.push(this.websiteSchema());
     if (kinds.has('Service')) graph.push(this.serviceSchema(page, canonical));
     if (kinds.has('ContactPage')) graph.push(this.contactPageSchema(page, canonical));
     if (kinds.has('FAQPage') && page.faq) graph.push(this.faqSchema(page, canonical));
+    graph.push(...this.projectSchemas(page, canonical));
 
     return graph;
   }
@@ -130,36 +137,44 @@ export class SeoService {
       '@type': 'Person',
       '@id': `${siteConfig.baseUrl}#person`,
       name: siteConfig.name,
+      alternateName: siteConfig.brandName,
       url: resolveAbsoluteUrl('/ueber-hugo-martin/'),
       image: resolveAbsoluteUrl(siteConfig.founder.portraitSrc),
       jobTitle: siteConfig.founder.jobTitle,
-      sameAs: [siteConfig.social.linkedin],
+      sameAs: [siteConfig.social.linkedin, siteConfig.social.github],
       knowsAbout: siteConfig.knowsAbout,
     };
   }
 
-  private organizationSchema(page: PageDefinition): JsonLd {
-    return {
-      '@type': 'Organization',
-      '@id': `${siteConfig.baseUrl}#organization`,
-      name: siteConfig.brandName,
-      url: siteConfig.baseUrl,
-      description: page.lang === 'de'
-        ? 'IT-Dienstleistungen für KI-Agenten, MCP- und API-Integration, Prozessautomatisierung und individuelle Web-Anwendungen.'
-        : 'IT services for AI agents, MCP and API integration, process automation and custom web applications.',
-      image: resolveAbsoluteUrl(siteConfig.socialImage.src),
-      founder: { '@id': `${siteConfig.baseUrl}#person` },
-    };
-  }
-
-  private websiteSchema(page: PageDefinition): JsonLd {
+  private websiteSchema(): JsonLd {
     return {
       '@type': 'WebSite',
       '@id': `${siteConfig.baseUrl}#website`,
       name: siteConfig.brandName,
       url: siteConfig.baseUrl,
-      inLanguage: page.lang,
+      inLanguage: ['de', 'en'],
+      publisher: { '@id': `${siteConfig.baseUrl}#person` },
     };
+  }
+
+  private projectSchemas(page: PageDefinition, canonical: string): JsonLd[] {
+    const sectionProjects = new Set(page.sections.flatMap((section) => section.projects ?? []));
+    const visibleProjects = new Set<ProjectKey>(sectionProjects);
+    if (page.hero.project) visibleProjects.add(page.hero.project);
+
+    return [...visibleProjects].map((key) => {
+      const project = projects[key][page.lang];
+      return {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${canonical}#project-${key}`,
+        name: project.name,
+        description: sectionProjects.has(key) ? project.description : project.title,
+        url: project.demoUrl,
+        codeRepository: project.repoUrl,
+        image: resolveAbsoluteUrl(project.image.src),
+        author: { '@id': `${siteConfig.baseUrl}#person` },
+      };
+    });
   }
 
   private serviceSchema(page: PageDefinition, canonical: string): JsonLd {
@@ -169,9 +184,8 @@ export class SeoService {
       name: page.hero.h1,
       description: page.seo.description,
       url: canonical,
-      inLanguage: page.lang,
       areaServed: siteConfig.areaServed,
-      provider: { '@id': `${siteConfig.baseUrl}#organization` },
+      provider: { '@id': `${siteConfig.baseUrl}#person` },
     };
   }
 

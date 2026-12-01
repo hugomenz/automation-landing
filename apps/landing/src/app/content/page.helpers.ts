@@ -1,7 +1,6 @@
 import type {
   ContactContext,
   ContentLink,
-  HeroDiagram,
   HreflangAlternate,
   PageFooterCopy,
   PageHeaderCopy,
@@ -73,43 +72,39 @@ export function contactAction(
   label?: string,
 ): ContentLink {
   return {
-    label: label ?? (lang === 'de' ? 'Projekt besprechen' : 'Discuss your project'),
+    label: label ?? (lang === 'de' ? 'Projekt anfragen' : 'Discuss your project'),
     href: '#contact-form',
     contactContext: context,
     dataCta: `contact-${context}-${lang}`,
   };
 }
 
+export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly ContentLink[]> = {
+  de: [
+    { label: 'Leistungen', href: PAGE_PAIRS.services[0] },
+    { label: 'Projekte', href: '/#projekte' },
+    { label: 'Über mich', href: PAGE_PAIRS.about[0] },
+  ],
+  en: [
+    { label: 'Services', href: PAGE_PAIRS.services[1] },
+    { label: 'Projects', href: '/en/#projects' },
+    { label: 'About', href: PAGE_PAIRS.about[1] },
+  ],
+};
+
 export function pageHeader(
   lang: PageLanguage,
   alternatePath: PagePath,
   context: ContactContext = 'general',
 ): PageHeaderCopy {
-  return lang === 'de'
-    ? {
-        brand: 'Hugo Martin',
-        subtitle: 'KI-Agenten · Automatisierung · Web-Apps',
-        navigation: [
-          { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
-          { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
-          { label: 'Web-Apps', href: PAGE_PAIRS.angular[0] },
-          { label: 'Über mich', href: PAGE_PAIRS.about[0] },
-          { label: 'EN', href: alternatePath, lang: 'en' },
-        ],
-        cta: contactAction(lang, context),
-      }
-    : {
-        brand: 'Hugo Martin',
-        subtitle: 'AI agents · Automation · Web apps',
-        navigation: [
-          { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
-          { label: 'Automation', href: PAGE_PAIRS.automation[1] },
-          { label: 'Web apps', href: PAGE_PAIRS.angular[1] },
-          { label: 'About me', href: PAGE_PAIRS.about[1] },
-          { label: 'DE', href: alternatePath, lang: 'de' },
-        ],
-        cta: contactAction(lang, context),
-      };
+  const alternate: ContentLink = lang === 'de'
+    ? { label: 'EN', href: alternatePath, lang: 'en' }
+    : { label: 'DE', href: alternatePath, lang: 'de' };
+
+  return {
+    navigation: [...PRIMARY_NAVIGATION[lang], alternate],
+    cta: contactAction(lang, context),
+  };
 }
 
 export function pageFooter(lang: PageLanguage): PageFooterCopy {
@@ -124,30 +119,4 @@ export function pageFooter(lang: PageLanguage): PageFooterCopy {
         ? { label: 'Alle Leistungen', href: '/leistungen/' }
         : { label: 'All services', href: '/en/services/' },
   };
-}
-
-export function projectDiagram(lang: PageLanguage): HeroDiagram {
-  return lang === 'de'
-    ? {
-        fileLabel: 'Ihr Projekt, Schritt für Schritt',
-        nodes: [
-          { stage: 'Aufgabe', label: 'Problem und Arbeitsablauf verstehen' },
-          { stage: 'Umfang', label: 'Ergebnis und Grenzen vereinbaren' },
-          { stage: 'Umsetzen', label: 'Einen konkreten Baustein entwickeln' },
-          { stage: 'Prüfen', label: 'Am vereinbarten Beispiel testen' },
-          { stage: 'Übergeben', label: 'Dokumentieren und erklären' },
-        ],
-        footer: 'Ein konkretes Problem. Ein nachvollziehbares Ergebnis.',
-      }
-    : {
-        fileLabel: 'Your project, step by step',
-        nodes: [
-          { stage: 'Task', label: 'Understand the problem and workflow' },
-          { stage: 'Scope', label: 'Agree on the result and boundaries' },
-          { stage: 'Build', label: 'Develop one specific part' },
-          { stage: 'Review', label: 'Test it against the agreed example' },
-          { stage: 'Handover', label: 'Document and explain the solution' },
-        ],
-        footer: 'One specific problem. A result you can review.',
-      };
 }

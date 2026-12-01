@@ -1,7 +1,6 @@
 <figure class="flow-panel">
   <figcaption>
-    <span class="flow-marker" aria-hidden="true"></span>
-    <span class="mono">{{ diagram().fileLabel }}</span>
+    {{ diagram().fileLabel }}
   </figcaption>
 
   <ol class="flow-nodes">
@@ -13,5 +12,5 @@
     }
   </ol>
 
-  <p class="flow-footer mono">{{ diagram().footer }}</p>
+  <p class="flow-footer">{{ diagram().footer }}</p>
 </figure>

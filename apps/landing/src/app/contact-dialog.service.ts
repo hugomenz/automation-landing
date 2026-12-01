@@ -1,7 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
-
-export type ContactDialogContext = 'general' | 'angular' | 'copilot' | 'process-automation';
+import type { ContactContext } from './content/page.types';
 
 @Injectable({ providedIn: 'root' })
 export class ContactDialogService {
@@ -9,33 +8,23 @@ export class ContactDialogService {
   private previouslyFocusedElement: HTMLElement | null = null;
 
   readonly isOpen = signal(false);
-  readonly context = signal<ContactDialogContext>('general');
+  readonly hasOpened = signal(false);
+  readonly context = signal<ContactContext>('general');
 
-  open(
-    context: ContactDialogContext = 'general',
-    restoreFocusTo: HTMLElement | null = null,
-  ): void {
-    if (!this.isOpen()) {
-      const activeElement = this.document.activeElement;
-      this.previouslyFocusedElement =
-        restoreFocusTo ??
-        (activeElement && 'focus' in activeElement ? (activeElement as HTMLElement) : null);
-    }
-
+  open(context: ContactContext, trigger: HTMLElement): void {
+    this.previouslyFocusedElement = trigger;
     this.context.set(context);
+    this.hasOpened.set(true);
     this.isOpen.set(true);
   }
 
   close(): void {
     this.isOpen.set(false);
-
     const elementToRestore = this.previouslyFocusedElement;
     this.previouslyFocusedElement = null;
 
-    setTimeout(() => {
-      if (!this.isOpen() && elementToRestore?.isConnected) {
-        elementToRestore.focus();
-      }
-    }, 0);
+    this.document.defaultView?.requestAnimationFrame(() => {
+      if (!this.isOpen() && elementToRestore?.isConnected) elementToRestore.focus();
+    });
   }
 }

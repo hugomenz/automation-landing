@@ -6,6 +6,7 @@ export const siteConfig = {
   baseUrl: 'https://www.hugomenz.de/',
   social: {
     linkedin: 'https://www.linkedin.com/in/hugomartin-menz/',
+    github: 'https://github.com/hugomenz',
   },
   founder: {
     portraitSrc: '/hugo.jfif',

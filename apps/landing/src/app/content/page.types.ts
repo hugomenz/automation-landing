@@ -1,3 +1,5 @@
+import type { ProjectKey } from './projects';
+
 export type PageLanguage = 'de' | 'en';
 
 export type PageLocale = 'de_DE' | 'en_GB';
@@ -28,7 +30,6 @@ export type SchemaKind =
   | 'BreadcrumbList'
   | 'ContactPage'
   | 'FAQPage'
-  | 'Organization'
   | 'Person'
   | 'Service'
   | 'WebSite';
@@ -99,12 +100,12 @@ export interface PagePortrait {
 }
 
 export interface PageHero {
-  readonly kicker?: string;
   readonly h1: string;
   readonly lead?: string;
   readonly primaryCta?: ContentLink;
   readonly secondaryCta?: ContentLink;
-  readonly trustLine?: string;
+  readonly detail?: string;
+  readonly project?: ProjectKey;
   readonly diagram?: HeroDiagram;
   readonly portrait?: PagePortrait;
 }
@@ -126,7 +127,7 @@ export interface SectionColumn {
 export type SectionLayout =
   | 'cards'
   | 'comparison'
-  | 'contact'
+  | 'directory'
   | 'list'
   | 'ledger'
   | 'profile'
@@ -135,12 +136,13 @@ export type SectionLayout =
 
 export interface PageSection {
   readonly id: string;
-  readonly eyebrow?: string;
+  readonly navLabel?: string;
   readonly heading: string;
   readonly intro?: string;
   readonly paragraphs?: readonly string[];
   readonly points?: readonly string[];
   readonly items?: readonly SectionItem[];
+  readonly projects?: readonly ProjectKey[];
   readonly columns?: readonly SectionColumn[];
   readonly links?: readonly ContentLink[];
   readonly callout?: string;
@@ -155,13 +157,11 @@ export interface FaqItem {
 
 export interface FaqBlock {
   readonly id: string;
-  readonly eyebrow?: string;
   readonly heading: string;
   readonly items: readonly FaqItem[];
 }
 
 export interface FinalCta {
-  readonly eyebrow?: string;
   readonly heading: string;
   readonly body: string;
   readonly action: ContentLink;
@@ -169,8 +169,6 @@ export interface FinalCta {
 }
 
 export interface PageHeaderCopy {
-  readonly brand: string;
-  readonly subtitle: string;
   readonly navigation: readonly ContentLink[];
   readonly cta: ContentLink;
 }

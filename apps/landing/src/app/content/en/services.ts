@@ -1,5 +1,6 @@
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
+import { projectUrls } from '../projects';
 
 export const ANGULAR_DEVELOPMENT_EN = {
   key: 'angular-development-en',
@@ -19,16 +20,16 @@ export const ANGULAR_DEVELOPMENT_EN = {
     { label: 'Angular development', path: '/en/angular-development/' },
   ],
   hero: {
-    kicker: 'Angular · TypeScript · Component libraries',
-    h1: 'Custom web applications and internal tools with Angular',
-    lead: 'I develop Angular applications, internal tools and reusable components. I implement existing design guidelines and design systems in Angular.',
+    h1: 'Web applications and Angular development',
+    lead: 'I build internal tools and extend existing Angular apps. Your team can check and update data in one place or use shared components across applications.',
+    project: 'menz-ui',
     primaryCta: contactAction('en', 'angular'),
     secondaryCta: { label: 'Explore possible tasks', href: '#tasks' },
-    trustLine: 'Technical implementation · extend existing systems · clear scope',
   },
   sections: [
     {
       id: 'tasks',
+      navLabel: 'Tasks',
       heading: 'Support for a specific part of your application',
       items: [
         {
@@ -48,21 +49,29 @@ export const ANGULAR_DEVELOPMENT_EN = {
     },
     {
       id: 'design-systems',
-      heading: 'Make an existing design system usable in Angular',
-      paragraphs: [
-        'Your design system or existing component library provides the design guidelines. My work is the technical implementation: component structure, TypeScript interfaces, states and behaviour in Angular.',
-        'This also includes how other developers use the components. Clear examples, documented properties and consistent behaviour are part of the agreed implementation.',
+      navLabel: 'Design systems',
+      heading: 'Turn existing design rules into Angular components',
+      columns: [
+        {
+          heading: 'What you bring',
+          points: [
+            'Existing design rules or a component library.',
+            'Examples of how your team needs to use the components.',
+          ],
+        },
+        {
+          heading: 'What I build',
+          points: [
+            'Components with clear inputs, events and states.',
+            'Tests, usage examples and documentation for developers.',
+          ],
+        },
       ],
-      points: [
-        'Understand the existing guidelines and use cases together.',
-        'Build components with clear inputs and events.',
-        'Cover relevant states and agreed test cases.',
-        'Document usage and technical decisions.',
-      ],
-      layout: 'text',
+      links: [{ label: 'Try an example in Menz UI', href: projectUrls.menzUi }],
     },
     {
       id: 'deliverables',
+      navLabel: 'Deliverables',
       heading: 'What we can agree to deliver',
       intro: 'We define the deliverables before starting. A small project could include:',
       points: [
@@ -75,6 +84,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
     },
     {
       id: 'getting-started',
+      navLabel: 'Getting started',
       heading: 'Start with the task and its technical context',
       paragraphs: [
         'A short description of the application, its Angular version, existing design guidelines and the behaviour you need is helpful. We discuss access to code and systems in the next step.',
@@ -133,35 +143,37 @@ export const GITHUB_COPILOT_EN = {
     { label: 'AI agents & MCP', path: '/en/github-copilot/' },
   ],
   hero: {
-    kicker: 'AI agents · MCP integration · GitHub Copilot',
-    h1: 'AI agents, MCP and GitHub Copilot for your workflows',
-    lead: 'I set up agents for specific tasks and connect them to the tools and data they need. This includes MCP and API connections, custom skills and coordinated development workflows with GitHub Copilot.',
+    h1: 'AI agents that work with your tools',
+    lead: 'An AI agent can collect, check and prepare information for your team. I set it up for a specific task and agree with you on what it can read and when a person should make the decision.',
     primaryCta: contactAction('en', 'copilot'),
-    secondaryCta: { label: 'Explore the service', href: '#scope' },
-    trustLine: 'Specific tasks · suitable tool connections · results you can check',
+    secondaryCta: { label: 'GitHub Copilot for your team', href: '#development' },
   },
   sections: [
     {
       id: 'scope',
-      heading: 'Integrate agents into existing workflows',
-      items: [
+      navLabel: 'Access and approval',
+      heading: 'What access does the agent need?',
+      intro: 'MCP stands for Model Context Protocol. It lets an AI agent find and use tools from other systems. Depending on the task, I connect a suitable MCP server or an existing API.',
+      columns: [
         {
-          title: 'AI agents for clearly defined tasks',
-          body: 'Define the task, required context and expected result. Set up instructions and tools so the workflow can be checked with specific examples.',
+          heading: 'Read and prepare',
+          points: [
+            'Give the agent access to the information and tools it needs for the task.',
+            'Show sources and uncertainties where your team can check them.',
+          ],
         },
         {
-          title: 'MCP and API integration',
-          body: 'MCP stands for Model Context Protocol. It lets AI applications use tools and context from connected systems. I configure suitable MCP connections and integrate existing APIs into the agreed workflow.',
-        },
-        {
-          title: 'Skills and agent orchestration',
-          body: 'Describe recurring tasks as skills, assign work to suitable agents and define the handovers between their steps.',
+          heading: 'Review and approve',
+          points: [
+            'Agree who can approve actions that change data.',
+            'Test missing data, denied access and failed tool calls using examples.',
+          ],
         },
       ],
-      layout: 'list',
     },
     {
       id: 'development',
+      navLabel: 'GitHub Copilot',
       heading: 'AI-assisted development workflows with GitHub Copilot',
       paragraphs: [
         'I adapt GitHub Copilot to your repository. Project conventions, documentation, custom skills, agents and suitable tools become part of a clear development workflow.',
@@ -177,30 +189,14 @@ export const GITHUB_COPILOT_EN = {
     },
     {
       id: 'project-example',
-      heading: 'A possible starting point: an agent connected to one tool',
-      intro: 'An example of a clearly defined project scope:',
-      items: [
-        {
-          label: '01',
-          title: 'Choose a task and the intended result',
-          body: 'Which information should the agent use? Which action is needed, and who reviews the result?',
-        },
-        {
-          label: '02',
-          title: 'Set up context and the connection',
-          body: 'Configure the suitable MCP or API connection and document the agreed access, inputs and review steps.',
-        },
-        {
-          label: '03',
-          title: 'Check the example and improve the setup',
-          body: 'Try the workflow with agreed inputs, review error cases and refine the configuration together.',
-        },
-      ],
-      ordered: true,
-      layout: 'ledger',
+      navLabel: 'Demo',
+      heading: 'An agent prepares the order. Your team reviews it.',
+      intro: 'The Industrial Automation Lab uses sample data. You can see how the demo flags a price difference and puts the draft up for review.',
+      links: [{ label: 'Try the Automation Lab order review (German)', href: projectUrls.orderIntake }],
     },
     {
       id: 'handover',
+      navLabel: 'Handover',
       heading: 'A setup you can continue using',
       points: [
         'The agreed agent configurations, instructions and skills.',
@@ -263,18 +259,25 @@ export const PROCESS_AUTOMATION_EN = {
     { label: 'Process automation', path: '/en/process-automation/' },
   ],
   hero: {
-    kicker: 'n8n · Make · Power Automate · APIs',
-    h1: 'Automate recurring work between the tools you already use',
-    lead: 'I connect existing systems through APIs and build clearly described business workflows. We start with one specific process, defined inputs, actions and error cases.',
+    h1: 'Process automation for your existing tools',
+    lead: 'I connect forms, email, your CRM and other systems. Your team can automate routine handovers and see when information is missing or a step needs review.',
+    diagram: {
+      fileLabel: 'Example: connect a form to your CRM',
+      nodes: [
+        { stage: 'Receive', label: 'Collect a new enquiry from a form' },
+        { stage: 'Check', label: 'Check required details and existing records' },
+        { stage: 'Hand over', label: 'Update the CRM or send the case for review' },
+      ],
+      footer: 'If a step fails, your team can see where it happened.',
+    },
     primaryCta: contactAction('en', 'process-automation'),
     secondaryCta: { label: 'Explore possible workflows', href: '#workflows' },
-    trustLine: 'Connect existing tools · define exceptions · document the handover',
   },
   sections: [
     {
       id: 'workflows',
+      navLabel: 'Examples',
       heading: 'Possible tasks for a first automation project',
-      intro: 'These examples describe possible project scopes. We look at your actual process to decide which steps make sense.',
       items: [
         {
           title: 'Connect a form to your CRM',
@@ -292,7 +295,14 @@ export const PROCESS_AUTOMATION_EN = {
       layout: 'list',
     },
     {
+      id: 'order-intake-demo',
+      navLabel: 'Demo',
+      heading: 'Order intake in the Industrial Automation Lab',
+      projects: ['automation-lab'],
+    },
+    {
       id: 'tools',
+      navLabel: 'Tools',
       heading: 'Choose the tool around the process and your setup',
       paragraphs: [
         'Depending on the task, I work with n8n, Make or Power Automate. APIs and webhooks connect the systems involved. We also consider who will run and maintain the workflow.',
@@ -303,20 +313,18 @@ export const PROCESS_AUTOMATION_EN = {
     },
     {
       id: 'process',
+      navLabel: 'Process',
       heading: 'From a manual step to a documented workflow',
       items: [
         {
-          label: '01',
           title: 'Map the current process',
           body: 'Describe the trigger, data, tools, responsibilities and exceptions together.',
         },
         {
-          label: '02',
           title: 'Build a focused workflow',
           body: 'Connect the agreed steps and check them with selected examples.',
         },
         {
-          label: '03',
           title: 'Agree on operation and handover',
           body: 'Document the workflow, error messages, access requirements and responsibilities for ongoing operation.',
         },
@@ -326,6 +334,7 @@ export const PROCESS_AUTOMATION_EN = {
     },
     {
       id: 'deliverables',
+      navLabel: 'Deliverables',
       heading: 'A result you can work with',
       points: [
         'A workflow with the agreed trigger and required actions.',

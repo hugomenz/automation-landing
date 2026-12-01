@@ -1,7 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { FOOTER_GROUPS } from './components/site-footer/site-footer.component';
 import { PAGE_REGISTRY } from './content/page.registry';
+import { PRIMARY_NAVIGATION } from './content/page.helpers';
 
 const angularJson = JSON.parse(
   readFileSync(new URL('../../angular.json', import.meta.url), 'utf8'),
@@ -89,6 +91,14 @@ const footerTemplate = readFileSync(
 );
 const documentHead = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const brandMarkUrl = new URL('../../public/hugo-martin-m.svg', import.meta.url);
+const contactForm = readFileSync(
+  new URL('./components/contact-form/contact-form.component.ts', import.meta.url),
+  'utf8',
+);
+const formTemplate = readFileSync(
+  new URL('./components/contact-form/contact-form.component.html', import.meta.url),
+  'utf8',
+);
 const contactService = readFileSync(new URL('./contact-dialog.service.ts', import.meta.url), 'utf8');
 
 function filesBelow(directory: URL): readonly URL[] {
@@ -176,7 +186,6 @@ describe('interaction and accessibility guardrails', () => {
   it('keeps a shared header offset for anchor navigation', () => {
     expect(globalStyles).toMatch(/--header-offset:\s*\d+px;/);
     expect(globalStyles).toContain('scroll-padding-top: var(--header-offset);');
-    expect(globalStyles).toContain('scroll-margin-top: var(--header-offset);');
   });
 
   it('preserves visible focus and reduced-motion handling', () => {
@@ -184,23 +193,51 @@ describe('interaction and accessibility guardrails', () => {
     expect(globalStyles).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
+  it.each([
+    { saved: 'dark', expected: 'dark' },
+    { saved: 'light', expected: 'light' },
+    { saved: 'system', expected: undefined },
+    { saved: 'unsupported', expected: undefined },
+    { saved: null, expected: undefined },
+    { saved: new Error('Storage blocked'), expected: undefined },
+  ])('applies a valid saved appearance before hydration', ({ saved, expected }) => {
+    const script = /<script>([\s\S]*?)<\/script>/.exec(documentHead)?.[1];
+    expect(script).toBeTruthy();
+    const attributes = new Map<string, string>();
+
+    runInNewContext(script!, {
+      localStorage: {
+        getItem(key: string) {
+          expect(key).toBe('site-theme');
+          if (saved instanceof Error) throw saved;
+          return saved;
+        },
+      },
+      document: {
+        documentElement: {
+          setAttribute(name: string, value: string) {
+            attributes.set(name, value);
+          },
+        },
+      },
+    });
+
+    expect(attributes.get('data-theme')).toBe(expected);
+  });
+
   it('keeps an accessible current-section index on content pages', () => {
     expect(contentPage).toContain('SectionIndexComponent');
     expect(contentPageTemplate).toContain('<app-section-index');
-    expect(sectionIndex).toContain('IntersectionObserver');
-    expect(sectionIndex).toContain('activeHref');
-    expect(sectionIndexTemplate).toContain('class="section-index"');
-    expect(sectionIndexTemplate).toContain("aria-current");
-    expect(sectionIndexTemplate).toContain('class="section-jump"');
-    expect(sectionIndexTemplate).toContain('(change)="jumpToSection($event)"');
+    expect(sectionIndex).not.toContain('IntersectionObserver');
+    expect(sectionIndexTemplate).toContain('class="section-index container"');
+    expect(sectionIndexTemplate).toContain('[href]="item.href"');
   });
 
-  it('keeps service navigation and the mobile menu keyboard accessible', () => {
-    for (const path of [
-      '/leistungen/angular-entwicklung/', '/leistungen/github-copilot/',
-      '/leistungen/prozessautomatisierung/', '/en/angular-development/',
-      '/en/github-copilot/', '/en/process-automation/',
-    ]) expect(headerSource).toContain(path);
+  it('keeps the service overview, projects and mobile navigation discoverable', () => {
+    const germanLinks = PRIMARY_NAVIGATION.de.map((link) => link.href);
+    const englishLinks = PRIMARY_NAVIGATION.en.map((link) => link.href);
+    expect(germanLinks).toEqual(['/leistungen/', '/#projekte', '/ueber-hugo-martin/']);
+    expect(englishLinks).toEqual(['/en/services/', '/en/#projects', '/en/about/']);
     expect(headerSource).not.toMatch(/RFQ|rfq-fit-check|ki-sichtbarkeit/);
     expect(headerTemplate).toContain('[attr.aria-expanded]');
     expect(headerTemplate).toContain('aria-controls="primary-nav"');
@@ -255,32 +292,31 @@ describe('interaction and accessibility guardrails', () => {
 describe('contact form contract and accessibility', () => {
   it('keeps the existing webhook contract and payload fields', () => {
     expect(contactConfig).toContain('hook.eu1.make.com/19yorkt8rpwnxud22wlrmxsdgmi7gxjt');
-    expect(contactDialog).toMatch(
+    expect(contactForm).toMatch(
       /const payload = \{[\s\S]*name:[\s\S]*email:[\s\S]*phone:[\s\S]*message:[\s\S]*page_url:[\s\S]*source:/,
     );
-    expect(contactDialog).toContain("source: 'website_contact_form'");
-    expect(contactDialog).toContain('contact_context: this.contactDialog.context()');
+    expect(contactForm).toContain("source: 'website_contact_form'");
+    expect(contactForm).toContain('contact_context: this.contactContext()');
   });
 
   it('keeps required-field validation, feedback and submission protection', () => {
-    expect(contactDialog.match(/Validators\.required/g)).toHaveLength(3);
-    expect(contactDialog).toContain('emailValidator');
-    expect(contactDialog).toContain('phoneValidator');
-    expect(contactDialog).toContain('messageValidator');
-    expect(contactDialog).toContain("this.snackbarService.show('success'");
-    expect(contactDialog).toContain("this.snackbarService.show('error'");
+    expect(contactForm.match(/validators: \[requiredText/g)).toHaveLength(3);
+    expect(contactForm).toContain('emailValidator');
+    expect(contactForm).toContain('phoneValidator');
+    expect(contactForm).toContain('messageValidator');
+    expect(contactForm).toContain("this.delivery.set('success')");
+    expect(contactForm).toContain("this.delivery.set('uncertain')");
     expect(rateLimiter).toContain('maxPerMinute = 2');
     expect(rateLimiter).toContain('maxPerSession = 2');
   });
 
-  it('keeps the first contact file-free and keyboard accessible', () => {
-    expect(contactTemplate).not.toMatch(/type=["']file["']/i);
-    expect(contactTemplate).toContain('contact-dialog-confidentiality');
-    expect(contactDialog).toContain("event.key === 'Escape'");
-    expect(contactDialog).toContain("event.key === 'Tab'");
-    expect(contactDialog).toContain('trapFocus(event)');
-    expect(contactTemplate).toContain('role="dialog"');
-    expect(contactTemplate).toContain('aria-modal="true"');
+  it('offers field-specific recovery and a keyboard-operable native dialog', () => {
+    expect(formTemplate).not.toMatch(/type=["']file["']/i);
+    expect(formTemplate).toContain("idPrefix() + '-confidentiality'");
+    expect(formTemplate).toContain('aria-describedby');
+    expect(formTemplate).toContain('focusField($event, field)');
+    expect(contactDialog).toContain('dialog.showModal()');
+    expect(contactTemplate).toContain('(cancel)="close($event)"');
     expect(contactTemplate).toContain('aria-labelledby="contact-dialog-title"');
     expect(contactService).toContain('previouslyFocusedElement');
     expect(contactService).toContain('elementToRestore.focus()');

@@ -1,5 +1,6 @@
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
+import { serviceChoices } from '../service-choices';
 
 export const SERVICES_OVERVIEW_EN = {
   key: 'services-overview-en',
@@ -19,43 +20,16 @@ export const SERVICES_OVERVIEW_EN = {
     { label: 'Services', path: '/en/services/' },
   ],
   hero: {
-    kicker: 'IT services · Hugo Martin',
     h1: 'AI agents, automation and web applications',
     lead: 'I support small businesses and development teams with technical implementation: connecting agents to tools, automating manual workflows and building suitable applications.',
     primaryCta: contactAction('en'),
-    trustLine: 'Stuttgart and remote · direct contact · clear project scope',
   },
   sections: [
     {
       id: 'offer',
       heading: 'How I can help',
-      items: [
-        {
-          label: '01',
-          title: 'AI agents, MCP and API integration',
-          body: 'Set up agents for specific tasks and connect them to the tools and data they need. This includes suitable MCP connections, existing APIs, custom skills and clear handovers between agents.',
-          link: { label: 'AI agents and MCP', href: '/en/github-copilot/' },
-        },
-        {
-          label: '02',
-          title: 'Process automation',
-          body: 'Build recurring workflows across forms, email, CRM and other systems. Depending on the task, I use n8n, Make, Power Automate, APIs or webhooks.',
-          link: { label: 'Process automation', href: '/en/process-automation/' },
-        },
-        {
-          label: '03',
-          title: 'Custom web applications and internal tools',
-          body: 'Build web apps with Angular, extend existing applications and connect APIs. I implement existing design systems and component libraries technically in Angular.',
-          link: { label: 'Web applications with Angular', href: '/en/angular-development/' },
-        },
-        {
-          label: '04',
-          title: 'AI-assisted development workflows',
-          body: 'Adapt GitHub Copilot to your repository with project knowledge, skills, agents and MCP tools. Coordinate recurring tasks and improve Developer Experience.',
-          link: { label: 'GitHub Copilot and development workflows', href: '/en/github-copilot/#development' },
-        },
-      ],
-      layout: 'list',
+      items: serviceChoices.en,
+      layout: 'directory',
     },
     {
       id: 'working-together',

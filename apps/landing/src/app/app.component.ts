@@ -3,7 +3,6 @@ import { RouterOutlet } from '@angular/router';
 import { ContactDialogComponent } from './components/contact-dialog/contact-dialog.component';
 import { HeaderComponent } from './components/header/header.component';
 import { SiteFooterComponent } from './components/site-footer/site-footer.component';
-import { SnackbarContainerComponent } from './components/snackbar-container/snackbar-container.component';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +13,6 @@ import { SnackbarContainerComponent } from './components/snackbar-container/snac
     HeaderComponent,
     SiteFooterComponent,
     ContactDialogComponent,
-    SnackbarContainerComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',

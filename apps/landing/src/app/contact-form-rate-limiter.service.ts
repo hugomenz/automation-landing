@@ -9,14 +9,11 @@ export class ContactFormRateLimiterService {
   private readonly rateWindowMs = 60_000;
   private readonly maxPerMinute = 2;
   private readonly maxPerSession = 2;
+  private timestamps: number[] = [];
+  private sessionCount = 0;
 
-  canSubmit(): { allowed: boolean; reason?: RateLimitReason } {
-    const now = Date.now();
-    const recentTimestamps = this.getTimestamps().filter(
-      (timestamp) => now - timestamp < this.rateWindowMs,
-    );
-
-    if (recentTimestamps.length >= this.maxPerMinute) {
+  canSubmit(): { allowed: true } | { allowed: false; reason: RateLimitReason } {
+    if (this.recentTimestamps().length >= this.maxPerMinute) {
       return { allowed: false, reason: 'minute' };
     }
 
@@ -28,27 +25,38 @@ export class ContactFormRateLimiterService {
   }
 
   recordSubmission(): void {
-    const timestamps = this.getTimestamps();
-    timestamps.push(Date.now());
-    sessionStorage.setItem(this.rateLimitKey, JSON.stringify(timestamps));
-    sessionStorage.setItem(this.sessionLimitKey, String(this.getSessionCount() + 1));
+    this.timestamps = [...this.recentTimestamps(), Date.now()];
+    this.sessionCount = this.getSessionCount() + 1;
+    try {
+      sessionStorage.setItem(this.rateLimitKey, JSON.stringify(this.timestamps));
+      sessionStorage.setItem(this.sessionLimitKey, String(this.sessionCount));
+    } catch {
+      // Keep the per-page limit when browser storage is unavailable.
+    }
   }
 
-  private getTimestamps(): number[] {
+  private recentTimestamps(): number[] {
+    let stored: unknown;
     try {
-      const stored = sessionStorage.getItem(this.rateLimitKey);
-      return stored ? (JSON.parse(stored) as number[]) : [];
+      stored = JSON.parse(sessionStorage.getItem(this.rateLimitKey) ?? '[]');
     } catch {
-      return [];
+      stored = [];
     }
+
+    const now = Date.now();
+    const timestamps = new Set([...(Array.isArray(stored) ? stored : []), ...this.timestamps]);
+    return [...timestamps].filter(
+      (timestamp): timestamp is number =>
+        typeof timestamp === 'number' && timestamp <= now && now - timestamp < this.rateWindowMs,
+    );
   }
 
   private getSessionCount(): number {
     try {
-      const stored = sessionStorage.getItem(this.sessionLimitKey);
-      return stored ? Number.parseInt(stored, 10) : 0;
+      const count = Number.parseInt(sessionStorage.getItem(this.sessionLimitKey) ?? '0', 10);
+      return Number.isFinite(count) ? Math.max(count, this.sessionCount) : this.sessionCount;
     } catch {
-      return 0;
+      return this.sessionCount;
     }
   }
 }

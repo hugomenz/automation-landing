@@ -19,7 +19,6 @@ export const ABOUT_HUGO_MARTIN_DE = {
     { label: 'Über Hugo Martin', path: '/ueber-hugo-martin/' },
   ],
   hero: {
-    kicker: 'Hugo Martin · Stuttgart',
     h1: 'Technische Arbeit mit Blick auf den ganzen Ablauf',
     lead: 'Ich komme aus dem Maschinenbau und arbeite heute in der Softwareentwicklung. Ich verbinde die Arbeit an Anwendungen mit KI-Agenten, MCP-Anbindungen und der Automatisierung wiederkehrender Aufgaben.',
     primaryCta: contactAction('de'),
@@ -28,7 +27,6 @@ export const ABOUT_HUGO_MARTIN_DE = {
       href: 'https://www.linkedin.com/in/hugomartin-menz/',
       external: true,
     },
-    trustLine: 'Persönlicher Ansprechpartner · nebenberuflich · Deutsch, Englisch und Spanisch',
     portrait: {
       src: '/hugo.jfif',
       alt: 'Porträt von Hugo Martin',
@@ -107,63 +105,25 @@ export const CONTACT_DE = {
     { label: 'Kontakt', path: '/kontakt/' },
   ],
   hero: {
-    kicker: 'Kontakt · Projektanfrage',
-    h1: 'Wobei kann ich Sie technisch unterstützen?',
-    lead: 'Ob KI-Agenten, MCP-Integration, Prozessautomatisierung oder eine Web-Anwendung: Beschreiben Sie die Aufgabe, Ihre vorhandenen Tools und das gewünschte Ergebnis.',
-    primaryCta: contactAction('de', 'general', 'Anfrage schreiben'),
-    trustLine: 'Direkter Kontakt mit Hugo Martin · Stuttgart und remote',
+    h1: 'Ihr Projekt direkt mit mir besprechen',
+    lead: 'Was kostet Ihr Team heute Zeit? Beschreiben Sie den Ablauf, die beteiligten Tools und was am Ende einfacher sein soll.',
   },
   sections: [
     {
       id: 'ihre-anfrage',
-      heading: 'Diese Informationen helfen beim Einstieg',
-      intro: 'Eine kurze Beschreibung genügt. Hilfreich sind:',
+      heading: 'Was in Ihre Anfrage gehört',
       points: [
-        'Die Aufgabe und das Ergebnis, das Sie erreichen möchten.',
-        'Die Anwendung, das Repository oder die Tools, mit denen Sie arbeiten.',
-        'Was bereits vorhanden ist und wo Sie Unterstützung brauchen.',
-        'Ein gewünschter Zeitraum und wichtige Rahmenbedingungen.',
+        'Die Aufgabe und das gewünschte Ergebnis',
+        'Die Tools, die heute beteiligt sind',
+        'Ein Termin, falls er den Umfang bestimmt',
       ],
-      layout: 'list',
-    },
-    {
-      id: 'thema',
-      heading: 'Worum geht es in Ihrem Projekt?',
-      items: [
-        {
-          title: 'KI-Agenten und MCP',
-          body: 'MCP- und API-Anbindungen, eigene Skills, Agenten-Orchestrierung und GitHub Copilot.',
-          link: contactAction('de', 'copilot', 'Agenten-Aufgabe besprechen'),
-        },
-        {
-          title: 'Prozessautomatisierung',
-          body: 'Abläufe zwischen Formularen, E-Mail, CRM und weiteren Systemen verbinden.',
-          link: contactAction('de', 'process-automation', 'Ablauf besprechen'),
-        },
-        {
-          title: 'Web-Anwendungen mit Angular',
-          body: 'Anwendungen, Komponentenbibliotheken, interne Tools und API-Anbindungen.',
-          link: contactAction('de', 'angular', 'Angular-Aufgabe besprechen'),
-        },
-      ],
-      layout: 'list',
     },
     {
       id: 'naechster-schritt',
-      heading: 'So geht es nach Ihrer Anfrage weiter',
+      heading: 'Was nach dem Absenden passiert',
       paragraphs: [
-        'Ich prüfe Ihre Beschreibung und melde mich, um offene Fragen und die technische Ausgangslage zu klären. Danach können wir einen passenden Projektumfang vereinbaren.',
-        'Ich arbeite nebenberuflich. Verfügbarkeit, Kosten, Termine und die Übergabe stimmen wir vor einer Beauftragung ab.',
+        'Ich melde mich per E-Mail und kläre mit Ihnen die nächsten Schritte. Umfang, Kosten und meine nebenberufliche Verfügbarkeit stimmen wir vor einer Beauftragung ab.',
       ],
-      links: [
-        { label: 'Mehr über meinen Hintergrund', href: '/ueber-hugo-martin/' },
-        {
-          label: 'Mein LinkedIn-Profil',
-          href: 'https://www.linkedin.com/in/hugomartin-menz/',
-          external: true,
-        },
-      ],
-      layout: 'text',
     },
   ],
   finalCta: {
@@ -192,12 +152,10 @@ export const STUTTGART = {
     { label: 'Stuttgart', path: '/standorte/stuttgart/' },
   ],
   hero: {
-    kicker: 'Stuttgart · Baden-Württemberg · remote',
     h1: 'KI-Agenten und Prozessautomatisierung aus Stuttgart',
     lead: 'Ich unterstütze kleine Unternehmen und Entwicklungsteams bei konkreten technischen Aufgaben. Sie arbeiten direkt mit mir, mit einem vereinbarten Umfang und einer nachvollziehbaren Übergabe.',
     primaryCta: contactAction('de'),
     secondaryCta: { label: 'Über mich', href: '/ueber-hugo-martin/' },
-    trustLine: 'Hugo Martin · persönlich · nebenberuflich',
   },
   sections: [
     {
