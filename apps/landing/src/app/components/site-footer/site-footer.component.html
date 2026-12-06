@@ -12,22 +12,26 @@
     @for (group of copy().groups; track group.label; let last = $last) {
       <nav class="footer-group" [attr.aria-label]="group.label">
         <strong>{{ group.label }}</strong>
-        @for (link of group.links; track link.href) {
-          <a [href]="link.href">{{ link.label }}</a>
-        }
-        @if (last) {
-          <a
-            [href]="languagePath()"
-            [attr.hreflang]="language() === 'de' ? 'en' : 'de-DE'"
-            [attr.lang]="language() === 'de' ? 'en' : 'de'"
-          >{{ copy().languageLabel }}</a>
-        }
+        <ul class="footer-links" role="list">
+          @for (link of group.links; track link.href) {
+            <li><a [href]="link.href">{{ link.label }}</a></li>
+          }
+          @if (last) {
+            <li>
+              <a
+                [href]="languagePath()"
+                [attr.hreflang]="language() === 'de' ? 'en' : 'de-DE'"
+                [attr.lang]="language() === 'de' ? 'en' : 'de'"
+              >{{ copy().languageLabel }}</a>
+            </li>
+          }
+        </ul>
       </nav>
     }
   </div>
 
   <div class="container footer-bottom">
     <span>© Hugo Martin</span>
-    <span class="footer-location mono"><i aria-hidden="true"></i>Stuttgart · Remote</span>
+    <mz-badge tone="neutral">Stuttgart · Remote</mz-badge>
   </div>
 </footer>

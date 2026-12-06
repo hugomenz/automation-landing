@@ -10,7 +10,7 @@ The visual language is a light technical workspace. Keep precise typography, thi
 
 ## Colour tokens
 
-Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.
+Use the shared tokens in `apps/landing/src/styles.css` for the page. Menz buttons and badges intentionally use their own stock light theme.
 
 - Backgrounds: `--bg` `#f7f8f5`, `--surface` `#ffffff`, `--surface-2` `#eef3f5`.
 - Text: `--text` `#1d2b36`, `--text-secondary` `#4c5e6a`, `--text-muted` `#596c78`.
@@ -70,7 +70,7 @@ The current website social preview uses the native vector source `og-services.sv
 - Callouts use a small yellow rule and a flat pale tint.
 - FAQ sections use native details and summary with visible keyboard focus.
 - The profile section uses the existing photo and factual biography.
-- Buttons are rectangular with clear labels and 44px minimum touch height.
+- Buttons use Menz UI defaults, with clear labels and a 44px minimum touch height.
 - Section navigation is unavailable to keyboard and assistive technology while visually hidden.
 
 ## Accessibility and motion
@@ -89,6 +89,17 @@ Avoid exposing internal implementation states, archived research, old RFQ termin
 
 The German service leaf helps an agency owner decide whether a duplicate or missing document handoff justifies a small technical pilot. The object of the page is one document receipt, not an AI dashboard. Make the three packages easy to compare by task and scope: a standard setup, a cross-system workflow or a connected process. Keep pricing clear, with extensive support and licences separate.
 
-Considered a text ledger, a feature matrix, and three pricing cards. The cards let the buyer compare scope at a glance and stack cleanly on narrow screens. Use the [shadcn/ui Card](https://ui.shadcn.com/docs/components/base/card) header/content/footer anatomy as a design reference, implemented in Angular with existing buttons and tokens. No React/Tailwind, registry code or new dependencies. Only Workflow is visually emphasized and labelled by its actual scope, not implied sales popularity. Keep the 503 example in a separate short test ledger and move caveats into native disclosures.
+Considered a text ledger, a feature matrix, and three pricing cards. The cards let the buyer compare scope at a glance and stack cleanly on narrow screens. The earlier [shadcn/ui Card](https://ui.shadcn.com/docs/components/base/card) anatomy was a reference, not a dependency. The Angular version keeps that local list structure, with stock Menz actions and a real scope badge. No React, Tailwind or registry scripts. Only Workflow is visually emphasized and labelled by its actual scope, not implied sales popularity. Keep the 503 example in a separate short test ledger and move caveats into native disclosures.
 
 Reuse the existing keyboard-accessible contact dialog, keep the same form destination, and never ask for invoices, credentials or customer data. Test the contact flow with a local intercepted response only; no real delivery from a preview.
+
+## Angular-native UI decisions
+
+Start with a buyer's task: navigate to an appropriate service, compare what is included and ask about that scope. A scope comparison needs cards; a service catalogue needs linked entries; a process needs a sequence. Do not solve all three with a card grid. We rejected both a dashboard-like skin and uniform promotional tiles in favor of a concise service directory and a dedicated comparison. Prices, promises and project evidence come only from the registered content.
+
+Use the actual Angular 21 **Menz UI Foundations** `MzButton` for actions and `MzBadge` for compact factual metadata. The two MIT source components are pinned, with license and origin in `shared/menz-ui/`; the stock `tokens.css` and its built-in light theme supply their colors, type, spacing, focus and reduced-motion behavior. No local button or badge theme. Do not render ordinary navigation and prose links as filled buttons. Pricing cards are local semantic lists using Menz actions and badge; Menz does not provide a Card. The contact dialog's focus containment is behavioral, not a second visual theme.
+
+- Service entries and ordered handoffs share a ruled ledger. Keep title, existing index (only once) and explanation together. Reading sections place heading and copy in adjacent desktop columns and in source order on phones.
+- The homepage diagram uses a native ordered sequence, not a display of invented progress. FAQ items stay native disclosures and the mobile section picker stays a native select. Preserve headings, landmarks, anchor destinations and native form controls.
+- Align role, single price, scope and contact across neighboring pricing cards. Use one scope badge, no popularity or urgency claims. A single existing border treatment marks the two-tool scope, not a recommendation for every customer.
+- Do not send customer details to a real endpoint during UI review. Check opening, recovering and repeating tasks, narrow widths, keyboard and reduced motion. A static render cannot establish successful delivery.

@@ -193,6 +193,8 @@ describe('interaction and accessibility guardrails', () => {
     expect(sectionIndexTemplate).toContain("aria-current");
     expect(sectionIndexTemplate).toContain('class="section-jump"');
     expect(sectionIndexTemplate).toContain('(change)="jumpToSection($event)"');
+    expect(sectionIndexTemplate).toContain('<ul class="section-index-list" role="list">');
+    expect(sectionIndex).toContain('view.history.replaceState(view.history.state');
   });
 
   it('keeps service navigation and the mobile menu keyboard accessible', () => {
@@ -277,8 +279,10 @@ describe('contact form contract and accessibility', () => {
     expect(contactTemplate).not.toMatch(/type=["']file["']/i);
     expect(contactTemplate).toContain('contact-dialog-confidentiality');
     expect(contactDialog).toContain("event.key === 'Escape'");
-    expect(contactDialog).toContain("event.key === 'Tab'");
-    expect(contactDialog).toContain('trapFocus(event)');
+    expect(contactDialog).toContain("from '@angular/cdk/a11y'");
+    expect(contactTemplate).toContain('cdkTrapFocus');
+    expect(contactDialog).not.toContain('trapFocus(event)');
+    expect(contactTemplate).toContain('[attr.aria-describedby]="fieldDescription(');
     expect(contactTemplate).toContain('role="dialog"');
     expect(contactTemplate).toContain('aria-modal="true"');
     expect(contactTemplate).toContain('aria-labelledby="contact-dialog-title"');

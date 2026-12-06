@@ -2,6 +2,7 @@
   <div class="contact-dialog-backdrop" (click)="close()">
     <section
       #dialog
+      cdkTrapFocus
       class="contact-dialog"
       role="dialog"
       tabindex="-1"
@@ -12,6 +13,8 @@
     >
       <button
         type="button"
+        mzButton
+        variant="quiet"
         class="contact-dialog-close"
         [attr.aria-label]="copy().closeLabel"
         (click)="close()"
@@ -38,6 +41,7 @@
             required
             [class.contact-input-error]="submitted() && form.controls.name.invalid"
             [attr.aria-invalid]="submitted() && form.controls.name.invalid"
+            [attr.aria-describedby]="fieldDescription('name')"
           />
         </label>
 
@@ -51,6 +55,7 @@
             required
             [class.contact-input-error]="submitted() && form.controls.email.invalid"
             [attr.aria-invalid]="submitted() && form.controls.email.invalid"
+            [attr.aria-describedby]="fieldDescription('email')"
           />
         </label>
 
@@ -63,6 +68,7 @@
             autocomplete="tel"
             [class.contact-input-error]="submitted() && form.controls.phone.invalid"
             [attr.aria-invalid]="submitted() && form.controls.phone.invalid"
+            [attr.aria-describedby]="fieldDescription('phone')"
           />
         </label>
 
@@ -76,9 +82,10 @@
             [placeholder]="copy().messagePlaceholder"
             [class.contact-input-error]="submitted() && form.controls.message.invalid"
             [attr.aria-invalid]="submitted() && form.controls.message.invalid"
+            [attr.aria-describedby]="fieldDescription('message')"
           ></textarea>
           <div class="contact-field-footer">
-            <span class="contact-character-count">{{ messageLength() }}/1000 {{ copy().messageHint }}</span>
+            <span class="contact-character-count" id="contact-message-count">{{ messageLength() }}/1000 {{ copy().messageHint }}</span>
           </div>
         </label>
 
@@ -86,15 +93,15 @@
           <div class="contact-errors contact-field-full" role="alert">
             <p class="contact-errors-title">{{ copy().errorSummary }}</p>
             <ul class="contact-errors-list">
-              @for (error of errors(); track error) {
-                <li>{{ error }}</li>
+              @for (error of errors(); track error.field) {
+                <li [id]="'contact-error-' + error.field">{{ error.message }}</li>
               }
             </ul>
           </div>
         }
 
         <div class="contact-actions contact-field-full">
-          <button type="submit" class="btn btn-primary" [disabled]="isSending()">
+          <button type="submit" mzButton variant="primary" [disabled]="isSending()">
             {{ isSending() ? copy().sending : copy().submit }}
           </button>
           <p class="contact-powered mono">{{ copy().protection }}</p>

@@ -1,4 +1,4 @@
-<a class="skip-link" href="#content">
+<a class="skip-link" [href]="skipHref()" (click)="skipToContent($event)">
   {{ language() === 'de' ? 'Zum Inhalt springen' : 'Skip to content' }}
 </a>
 
@@ -15,14 +15,16 @@
     <button
       #navToggle
       type="button"
+      mzButton
+      variant="secondary"
       class="nav-toggle"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="primary-nav"
       [attr.aria-label]="copy().menuLabel"
       (click)="toggleMenu()"
     >
-      <span class="nav-toggle-bar"></span>
-      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
     </button>
 
     <div class="header-actions" id="primary-nav">
@@ -46,7 +48,7 @@
           [attr.lang]="language() === 'de' ? 'en' : 'de'"
           (click)="closeMenu()"
         >{{ copy().languageText }}</a>
-        <button type="button" class="nav-cta" data-cta="service-contact-header" (click)="openContactForm()">
+        <button type="button" mzButton variant="primary" class="nav-cta" data-cta="service-contact-header" (click)="openContactForm()">
           {{ copy().cta }}
         </button>
       </div>

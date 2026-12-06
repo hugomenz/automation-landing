@@ -1,4 +1,4 @@
-/* shadcn/ui Card anatomy adapted to the site's Angular template and tokens. */
+:host { display: block; }
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -38,17 +38,8 @@
 }
 
 .pricing-card-top h3 { font-size: 1.15rem; }
-.pricing-badge {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--accent-soft);
-  color: var(--accent-action);
-  font-size: .8125rem;
-  font-weight: 700;
-}
-
 .pricing-card-header .pricing-amount {
-  margin-block: 10px 6px;
+  margin-block: 12px 6px;
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -.035em;
@@ -63,7 +54,19 @@
   border-top: 1px solid var(--border-muted);
 }
 .pricing-features li + li { margin-top: 6px; }
+.pricing-features li::marker { color: var(--accent); }
 .pricing-card-footer { margin-top: auto; }
+
+/* Shared tracks align the price, differences and inquiry action without fixed card heights. */
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .pricing-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 12px; }
+    .pricing-card-header { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; }
+    .pricing-card-header .pricing-amount { margin: 0; align-self: center; }
+    .pricing-card-top { align-content: center; }
+    .pricing-card-footer { align-self: end; }
+  }
+}
 
 @media (max-width: 760px) {
   .pricing-grid { grid-template-columns: minmax(0, 1fr); }

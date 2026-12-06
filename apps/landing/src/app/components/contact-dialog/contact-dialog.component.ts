@@ -1,12 +1,15 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { DOCUMENT } from '@angular/common';
 import {
+  afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   ElementRef,
   HostListener,
   inject,
+  Injector,
   OnDestroy,
   signal,
   viewChild,
@@ -29,8 +32,14 @@ import {
 } from '../../contact-form-rate-limiter.service';
 import { PageLocaleService } from '../../core/page-locale.service';
 import { SnackbarService } from '../../snackbar.service';
+import { MzButton } from '../../shared/menz-ui';
 
-type ContactFormStatus = 'idle' | 'success' | 'error';
+type ContactField = 'name' | 'email' | 'phone' | 'message';
+
+interface ContactFieldError {
+  field: ContactField;
+  message: string;
+}
 
 const emailValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   if (!control.value) return null;
@@ -197,13 +206,16 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
 @Component({
   selector: 'app-contact-dialog',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [CdkTrapFocus, MzButton, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact-dialog.component.html',
   styleUrl: './contact-dialog.component.css',
 })
 export class ContactDialogComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
+  private dialogRevision = 0;
+  private successCloseTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly pageLocale = inject(PageLocaleService);
   private readonly snackbarService = inject(SnackbarService);
   private readonly rateLimiter = inject(ContactFormRateLimiterService);
@@ -223,7 +235,6 @@ export class ContactDialogComponent implements OnDestroy {
     return copyByContext[this.contactDialog.context()][this.pageLocale.language()];
   });
   readonly isSending = signal(false);
-  readonly status = signal<ContactFormStatus>('idle');
   readonly submitted = signal(false);
 
   readonly form = new FormGroup({
@@ -253,80 +264,100 @@ export class ContactDialogComponent implements OnDestroy {
   });
 
   readonly messageLength = computed(() => this.formValue().message?.length ?? 0);
-  readonly errors = computed(() => {
+  readonly errors = computed<readonly ContactFieldError[]>(() => {
     this.formValue();
     this.formStatus();
-
     if (!this.submitted()) return [];
 
-    const errors: string[] = [];
-    const name = this.form.controls.name;
-    const email = this.form.controls.email;
-    const phone = this.form.controls.phone;
-    const message = this.form.controls.message;
+    const errors: ContactFieldError[] = [];
+    const copy = this.copy();
+    const { name, email, phone, message } = this.form.controls;
 
-    if (name.hasError('required')) errors.push(this.copy().nameRequired);
+    if (name.hasError('required')) errors.push({ field: 'name', message: copy.nameRequired });
     if (email.hasError('required')) {
-      errors.push(this.copy().emailRequired);
+      errors.push({ field: 'email', message: copy.emailRequired });
     } else if (email.hasError('invalidEmail')) {
-      errors.push(this.copy().emailInvalid);
+      errors.push({ field: 'email', message: copy.emailInvalid });
     }
-    if (phone.hasError('invalidPhone')) errors.push(this.copy().phoneInvalid);
+    if (phone.hasError('invalidPhone')) errors.push({ field: 'phone', message: copy.phoneInvalid });
     if (message.hasError('required')) {
-      errors.push(this.copy().messageRequired);
+      errors.push({ field: 'message', message: copy.messageRequired });
     } else if (message.hasError('messageTooShort')) {
-      errors.push(this.copy().messageTooShort);
+      errors.push({ field: 'message', message: copy.messageTooShort });
     } else if (message.hasError('messageTooLong')) {
-      errors.push(this.copy().messageTooLong);
+      errors.push({ field: 'message', message: copy.messageTooLong });
     }
 
     return errors;
   });
+  readonly errorByField = computed(() => new Map(this.errors().map(({ field, message }) => [field, message])));
+
+  fieldDescription(field: ContactField): string | null {
+    const errorId = this.errorByField().has(field) ? `contact-error-${field}` : null;
+    return field === 'message'
+      ? [errorId, 'contact-message-count'].filter(Boolean).join(' ')
+      : errorId;
+  }
+
   readonly canSubmit = computed(() => {
     this.formStatus();
     return this.form.valid && !this.isSending();
   });
 
   constructor() {
-    effect(() => {
-      const isOpen = this.contactDialog.isOpen();
-      this.document.body.style.overflow = isOpen ? 'hidden' : '';
+    // Let CDK trap Tab; the existing service remembers the precise opener
+    // (including the mobile toggle) and restores focus after the dialog closes.
+    afterRenderEffect({
+      write: () => this.nameInput()?.nativeElement.focus(),
+    });
 
-      if (isOpen) {
-        setTimeout(() => this.nameInput()?.nativeElement.focus(), 0);
-      }
+    afterRenderEffect({
+      earlyRead: () => this.contactDialog.isOpen() ? this.document.body.style.overflow : null,
+      write: (previousOverflow, onCleanup) => {
+        const previous = previousOverflow();
+        if (previous === null) return;
+
+        this.document.body.style.overflow = 'hidden';
+        onCleanup(() => {
+          this.document.body.style.overflow = previous;
+        });
+      },
     });
   }
 
   ngOnDestroy(): void {
-    this.document.body.style.overflow = '';
+    this.cancelSuccessClose();
+    this.dialogRevision++;
   }
 
   @HostListener('document:keydown', ['$event'])
   handleDocumentKeydown(event: KeyboardEvent): void {
-    if (!this.contactDialog.isOpen()) return;
-
-    if (event.key === 'Escape') {
+    if (this.contactDialog.isOpen() && event.key === 'Escape') {
       event.preventDefault();
       this.close();
-      return;
     }
-
-    if (event.key === 'Tab') this.trapFocus(event);
   }
 
   close(): void {
+    this.cancelSuccessClose();
+    this.dialogRevision++;
     this.contactDialog.close();
     this.submitted.set(false);
     this.form.reset();
-    this.status.set('idle');
   }
 
   async submit(): Promise<void> {
     this.submitted.set(true);
     this.form.markAllAsTouched();
 
-    if (!this.canSubmit()) return;
+    if (!this.canSubmit()) {
+      if (this.form.invalid) {
+        afterNextRender({
+          write: () => this.dialog()?.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
+        }, { injector: this.injector });
+      }
+      return;
+    }
 
     const rateLimit = this.rateLimiter.canSubmit();
     if (!rateLimit.allowed) {
@@ -350,6 +381,7 @@ export class ContactDialogComponent implements OnDestroy {
       contact_context: this.contactDialog.context(),
     };
 
+    const revision = this.dialogRevision;
     this.isSending.set(true);
 
     try {
@@ -363,13 +395,13 @@ export class ContactDialogComponent implements OnDestroy {
 
       this.rateLimiter.recordSubmission();
       this.snackbarService.show('success', this.copy().success);
-      this.status.set('success');
-      this.submitted.set(false);
-      this.form.reset();
-      setTimeout(() => this.close(), 300);
+      if (this.dialogRevision === revision) {
+        this.submitted.set(false);
+        this.form.reset();
+        this.successCloseTimer = setTimeout(() => this.close(), 300);
+      }
     } catch {
       this.snackbarService.show('error', this.copy().error);
-      this.status.set('error');
     } finally {
       this.isSending.set(false);
     }
@@ -379,35 +411,10 @@ export class ContactDialogComponent implements OnDestroy {
     return reason === 'session' ? this.copy().rateSession : this.copy().rateMinute;
   }
 
-  private trapFocus(event: KeyboardEvent): void {
-    const dialog = this.dialog()?.nativeElement;
-    if (!dialog) return;
-
-    const focusableElements = Array.from(
-      dialog.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      ),
-    ).filter(
-      (element) => !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true',
-    );
-
-    if (focusableElements.length === 0) {
-      event.preventDefault();
-      dialog.focus();
-      return;
-    }
-
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-    const activeElement = this.document.activeElement;
-    const focusIsOutsideDialog = !activeElement || !dialog.contains(activeElement);
-
-    if (event.shiftKey && (activeElement === firstElement || focusIsOutsideDialog)) {
-      event.preventDefault();
-      lastElement.focus();
-    } else if (!event.shiftKey && (activeElement === lastElement || focusIsOutsideDialog)) {
-      event.preventDefault();
-      firstElement.focus();
+  private cancelSuccessClose(): void {
+    if (this.successCloseTimer !== null) {
+      clearTimeout(this.successCloseTimer);
+      this.successCloseTimer = null;
     }
   }
 }

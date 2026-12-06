@@ -1,9 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import {
   AfterViewInit,
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
-  computed,
   inject,
   input,
   OnDestroy,
@@ -25,19 +25,13 @@ export interface SectionNavigationItem {
 })
 export class SectionIndexComponent implements AfterViewInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly items = input.required<readonly SectionNavigationItem[]>();
   readonly language = input.required<PageLanguage>();
   readonly pagePath = input.required<PagePath>();
   readonly activeHref = signal<`#${string}`>('#contact');
   readonly visible = signal(false);
-  readonly activeLabel = computed(
-    () =>
-      this.items().find((item) => item.href === this.activeHref())?.label ??
-      this.items()[0]?.label ??
-      '',
-  );
-
   private observer: IntersectionObserver | null = null;
   private readonly updateVisibility = () => {
     const view = this.document.defaultView;
@@ -57,6 +51,12 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
 
     this.updateVisibility();
     view.addEventListener('scroll', this.updateVisibility, { passive: true });
+    const onHashChange = (): void => {
+      const current = this.items().find((item) => item.href === view.location.hash);
+      if (current) this.activeHref.set(current.href);
+    };
+    view.addEventListener('hashchange', onHashChange);
+    this.destroyRef.onDestroy(() => view.removeEventListener('hashchange', onHashChange));
 
     if (typeof view.IntersectionObserver === 'undefined') {
       return;
@@ -104,6 +104,10 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
 
     this.activeHref.set(href);
     section.scrollIntoView();
-    this.document.defaultView?.history.replaceState(null, '', `${this.pagePath()}${href}`);
+    const view = this.document.defaultView;
+    if (view) {
+      // Preserve the Router's history state and any inbound query parameters.
+      view.history.replaceState(view.history.state, '', `${this.pagePath()}${view.location.search}${href}`);
+    }
   }
 }

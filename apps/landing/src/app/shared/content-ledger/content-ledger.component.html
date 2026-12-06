@@ -1,0 +1,24 @@
+<ng-template #rows>
+  @for (item of items(); track $index; let number = $index) {
+    <li class="ledger-row">
+      <div class="ledger-title">
+        @if (item.label || ordered()) {
+          <span class="ledger-key">{{ item.label || (number + 1).toString().padStart(2, '0') }}</span>
+        }
+        @if (item.title) { <h3>{{ item.title }}</h3> }
+      </div>
+      <div class="ledger-detail">
+        @if (item.body) { <p>{{ item.body }}</p> }
+        @if (item.points) {
+          <ul>@for (point of item.points; track point) { <li>{{ point }}</li> }</ul>
+        }
+        @if (item.link) { <app-content-link [link]="item.link" /> }
+      </div>
+    </li>
+  }
+</ng-template>
+@if (ordered()) {
+  <ol class="ledger" role="list"><ng-container [ngTemplateOutlet]="rows" /></ol>
+} @else {
+  <ul class="ledger" role="list"><ng-container [ngTemplateOutlet]="rows" /></ul>
+}

@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import './app/shared/menz-ui/tokens.css';
 
 :root {
   --header-offset: 88px;
@@ -159,7 +160,7 @@ svg {
 }
 
 .section {
-  padding-block: clamp(64px, 9vw, 116px);
+  padding-block: clamp(52px, 7vw, 84px);
   scroll-margin-top: var(--header-offset);
   border-top: 1px solid var(--border-muted);
   position: relative;
@@ -167,7 +168,7 @@ svg {
 
 .section-head {
   max-width: 44rem;
-  margin-bottom: clamp(32px, 5vw, 52px);
+  margin-bottom: clamp(24px, 3.5vw, 40px);
 }
 
 .section-head h2 {
@@ -205,50 +206,6 @@ svg {
 
 .mono {
   font-family: var(--mono);
-}
-
-/* Buttons ----------------------------------------------------------------- */
-
-.btn {
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  gap: 8px;
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 600;
-  justify-content: center;
-  min-height: 46px;
-  padding: 11px 20px;
-  cursor: pointer;
-  transition:
-    background 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
-}
-
-.btn-primary {
-  background: var(--accent-action);
-  border-color: var(--accent-action);
-  color: var(--on-accent);
-}
-
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background: var(--accent-action-hover);
-}
-
-.btn-secondary {
-  background: var(--surface);
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.btn-secondary:hover,
-.btn-secondary:focus-visible {
-  border-color: var(--text-secondary);
-  background: var(--surface-2);
 }
 
 /* Scroll reveal ----------------------------------------------------------- */

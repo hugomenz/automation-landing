@@ -5,17 +5,21 @@
     [attr.inert]="visible() ? null : ''"
     [attr.aria-label]="language() === 'de' ? 'Inhaltsverzeichnis' : 'On-page navigation'"
   >
-    @for (item of items(); track item.href) {
-      <a
-        class="section-index-link"
-        [class.is-active]="activeHref() === item.href"
-        [attr.aria-current]="activeHref() === item.href ? 'location' : null"
-        [href]="pagePath() + item.href"
-      >
-        <span class="section-index-line" aria-hidden="true"></span>
-        <span class="section-index-label">{{ item.label }}</span>
-      </a>
-    }
+    <ul class="section-index-list" role="list">
+      @for (item of items(); track item.href) {
+        <li>
+          <a
+            class="section-index-link"
+            [class.is-active]="activeHref() === item.href"
+            [attr.aria-current]="activeHref() === item.href ? 'location' : null"
+            [href]="pagePath() + item.href"
+          >
+            <span class="section-index-line" aria-hidden="true"></span>
+            <span class="section-index-label">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
   </nav>
 
   <label class="section-jump" [class.is-visible]="visible()" [attr.inert]="visible() ? null : ''">

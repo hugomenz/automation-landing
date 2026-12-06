@@ -28,7 +28,7 @@
           </div>
         }
         @if (page.hero.trustLine) {
-          <p class="trust-line mono"><span aria-hidden="true">●</span>{{ page.hero.trustLine }}</p>
+          <p class="trust-line">{{ page.hero.trustLine }}</p>
         }
       </div>
 
@@ -56,6 +56,7 @@
       class="section content-section"
       [class.section-alt]="sectionIndex % 2 === 1"
       [class.section-profile]="section.layout === 'profile'"
+      [class.section-reading]="section.layout === 'text' && !section.items && !section.columns"
       [class.section-contact]="section.layout === 'contact'"
       [id]="section.id"
     >
@@ -124,38 +125,8 @@
           @if (section.items) {
             @if (section.layout === 'pricing') {
               <app-pricing-grid [items]="section.items" />
-            } @else if (section.ordered) {
-              <ol class="item-grid step-grid order-ledger">
-                @for (item of section.items; track $index) {
-                  <li class="item-card">
-                    @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
-                    @if (item.title) { <h3>{{ item.title }}</h3> }
-                    @if (item.body) { <p>{{ item.body }}</p> }
-                    @if (item.points) {
-                      <ul>
-                        @for (point of item.points; track point) { <li>{{ point }}</li> }
-                      </ul>
-                    }
-                    @if (item.link) { <app-content-link [link]="item.link" /> }
-                  </li>
-                }
-              </ol>
             } @else {
-              <div class="item-grid" [class.list-layout]="section.layout === 'list'">
-                @for (item of section.items; track $index) {
-                  <article class="item-card">
-                    @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
-                    @if (item.title) { <h3>{{ item.title }}</h3> }
-                    @if (item.body) { <p>{{ item.body }}</p> }
-                    @if (item.points) {
-                      <ul>
-                        @for (point of item.points; track point) { <li>{{ point }}</li> }
-                      </ul>
-                    }
-                    @if (item.link) { <app-content-link [link]="item.link" /> }
-                  </article>
-                }
-              </div>
+              <app-content-ledger [items]="section.items" [ordered]="!!section.ordered" />
             }
           }
 
@@ -177,7 +148,7 @@
 
   @if (page.faq) {
     <section class="section faq-section" [id]="page.faq.id">
-      <div class="container">
+      <div class="container faq-layout">
         <div class="section-head">
           @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }
           <h2>{{ page.faq.heading }}</h2>

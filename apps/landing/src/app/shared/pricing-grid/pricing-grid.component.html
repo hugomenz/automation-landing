@@ -4,7 +4,7 @@
       <header class="pricing-card-header">
         <div class="pricing-card-top">
           <h3>{{ item.title }}</h3>
-          @if (item.label) { <span class="pricing-badge">{{ item.label }}</span> }
+          @if (item.label) { <mz-badge tone="accent">{{ item.label }}</mz-badge> }
         </div>
         <p class="pricing-amount">{{ item.price }}</p>
         <p class="pricing-description">{{ item.body }}</p>

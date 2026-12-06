@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,8 +10,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { ContactDialogService } from '../../contact-dialog.service';
+import { getPageByKey } from '../../content/page.registry';
 import type { PageKey, PageLanguage, PagePath } from '../../content/page.types';
 import { PageLocaleService } from '../../core/page-locale.service';
+import { MzButton } from '../../shared/menz-ui';
 
 interface NavigationItem {
   readonly label: string;
@@ -38,6 +41,7 @@ const NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
 @Component({
   selector: 'app-header',
   standalone: true,
+  imports: [MzButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
@@ -45,6 +49,7 @@ const NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
 export class HeaderComponent {
   private readonly pageLocale = inject(PageLocaleService);
   private readonly contactDialog = inject(ContactDialogService);
+  private readonly document = inject(DOCUMENT);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly navToggle = viewChild<ElementRef<HTMLButtonElement>>('navToggle');
 
@@ -53,6 +58,10 @@ export class HeaderComponent {
   readonly languagePath = this.pageLocale.languagePath;
   readonly pageKey = this.pageLocale.pageKey;
   readonly navigation = computed(() => NAVIGATION[this.language()]);
+  readonly skipHref = computed(() => {
+    const key = this.pageKey();
+    return `${key ? getPageByKey(key).path : this.copy().homePath}#content`;
+  });
   readonly copy = computed(() =>
     this.language() === 'de'
       ? {
@@ -86,6 +95,20 @@ export class HeaderComponent {
 
   closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  skipToContent(event: MouseEvent): void {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+
+    const content = this.document.getElementById('content');
+    if (content) {
+      event.preventDefault();
+      this.closeMenu();
+      content.focus({ preventScroll: true });
+      content.scrollIntoView();
+    }
   }
 
   openContactForm(): void {

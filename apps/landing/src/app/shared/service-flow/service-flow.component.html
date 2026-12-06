@@ -1,10 +1,9 @@
 <figure class="flow-panel">
   <figcaption>
-    <span class="flow-marker" aria-hidden="true"></span>
     <span class="mono">{{ diagram().fileLabel }}</span>
   </figcaption>
 
-  <ol class="flow-nodes">
+  <ol class="flow-nodes" role="list">
     @for (node of diagram().nodes; track node.stage) {
       <li class="flow-node">
         <span class="node-stage mono">{{ node.stage }}</span>

@@ -18,7 +18,6 @@ figcaption {
   font-size: 0.72rem;
 }
 
-.flow-marker { width: 8px; height: 8px; flex: 0 0 auto; background: var(--accent-warm); }
 .flow-nodes { display: grid; padding: 6px 24px; list-style: none; }
 
 .flow-node {
