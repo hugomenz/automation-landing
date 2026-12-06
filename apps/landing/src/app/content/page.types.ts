@@ -10,6 +10,7 @@ export type PageKey =
   | 'angular-development-de'
   | 'github-copilot-de'
   | 'process-automation-de'
+  | 'beleguebergabe-de'
   | 'about-hugo-martin-de'
   | 'contact-de'
   | 'stuttgart'

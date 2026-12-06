@@ -17,6 +17,7 @@ const REQUIRED_PATHS = [
   '/leistungen/angular-entwicklung/',
   '/leistungen/github-copilot/',
   '/leistungen/prozessautomatisierung/',
+  '/leistungen/beleguebergabe-automatisieren/',
   '/ueber-hugo-martin/',
   '/kontakt/',
   '/standorte/stuttgart/',
@@ -52,7 +53,7 @@ function sortedAlternates(page: PageDefinition): readonly string[] {
 }
 
 describe('public service page registry', () => {
-  it('publishes the 16 agreed routes and passes registry validation', () => {
+  it('publishes the agreed routes and passes registry validation', () => {
     expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length);
     expect(new Set(PUBLIC_PAGE_PATHS)).toEqual(new Set(REQUIRED_PATHS));
     expect(validatePageRegistry()).toEqual([]);
@@ -160,8 +161,8 @@ describe('bilingual pages', () => {
     }
   });
 
-  it('does not invent translations for the two local German pages', () => {
-    for (const key of ['stuttgart', 'n8n-consulting-stuttgart'] as const) {
+  it('does not invent translations for unpaired German pages', () => {
+    for (const key of ['stuttgart', 'n8n-consulting-stuttgart', 'beleguebergabe-de'] as const) {
       const page = getPageByKey(key);
       expect(page.lang).toBe('de');
       expect(page.seo.alternates).toBeUndefined();
@@ -185,6 +186,7 @@ describe('service positioning and contact intent', () => {
       ['angular-development-de', 'angular'], ['angular-development-en', 'angular'],
       ['github-copilot-de', 'copilot'], ['github-copilot-en', 'copilot'],
       ['process-automation-de', 'process-automation'], ['process-automation-en', 'process-automation'],
+      ['beleguebergabe-de', 'process-automation'],
     ] as const;
     for (const [key, context] of serviceContexts) {
       const page = getPageByKey(key);
@@ -223,15 +225,42 @@ describe('content trust guardrails', () => {
     expect(content).not.toMatch(/Future FrontEnd|UX\/UI.Design|UX.design services|UI.design services/i);
   });
 
-  it('does not invent clients, guarantees, performance figures or prices', () => {
+  it('does not invent credentials, guarantees, performance figures or extra prices', () => {
     const unsupportedClaims = [
       /\b(?:unsere Kunden|our clients|trusted by|Marktführer|market leader)\b/i,
       /\b(?:garantiert|guaranteed results|Fehlerfrei|error.free|Vollautomatisch)\b/i,
       /\b(?:Kundenreferenz|Kundenlogo|Testimonial|client logo)\b/i,
       /\b\d+(?:[.,]\d+)?\s*%/i,
       /\b\d+(?:[.,]\d+)?\s*(?:Stunden?|Tage?)\s+(?:Zeit\s+)?sparen\b/i,
-      /(?:€|EUR)\s*\d|\d[\d.,]*\s*(?:€|EUR|Euro)\b/i,
     ];
     for (const claim of unsupportedClaims) expect(content, String(claim)).not.toMatch(claim);
+    const money = /(?:€|\bEUR\b)\s*\d[\d.,]*|\b\d[\d.,]*\s*(?:€|\bEUR\b|\bEuro\b)/i;
+    for (const page of PAGE_REGISTRY) {
+      const text = indexableText(page);
+      const unapproved = page.key === 'beleguebergabe-de'
+        ? text.replace(/(?<![\d.,])590\s*€\s+netto\b/gi, '')
+        : text;
+      expect(unapproved, page.key).not.toMatch(money);
+    }
+  });
+});
+
+describe('invoice handoff pilot', () => {
+  const pilot = getPageByKey('beleguebergabe-de');
+
+  it('is findable from both the services hub and the process automation page', () => {
+    for (const key of ['services-overview-de', 'process-automation-de'] as const) {
+      expect(getPageLinks(getPageByKey(key)).some(({ href }) => href === pilot.path), key)
+        .toBe(true);
+    }
+  });
+
+  it('makes the fixed net price and the synthetic recovery example explicit', () => {
+    const content = indexableText(pilot);
+    expect(content).toMatch(/(?<![\d.,])590\s*€\s+netto\b/i);
+    expect(content).toMatch(/Testdaten|synthetisch/i);
+    expect(content).toMatch(/503/);
+    expect(content).toMatch(/(?:ein(?:en)?|1)\s+(?:Eintrag|Datensatz|Beleg)|kein(?:e|en)?\s+(?:Dublett|Duplikat)/i);
+    expect(content).toMatch(/(?:dieselbe|gleiche|ursprüngliche)\s+(?:Empfangs)?[Bb]estätigung|(?:denselben|gleichen|ursprünglichen)\s+Beleg/i);
   });
 });

@@ -357,7 +357,13 @@ function validatePage(page) {
     if (/\bRFQ\b|RFQ-Fit-Check|Industrial AI Visibility|KI-Sichtbarkeit für Industrieunternehmen/i.test(mainText)) {
       errors.push('main content still contains the previous product marketing');
     }
-    if (/(?:€|EUR)\s*\d|\d[\d.,]*\s*(?:€|EUR|Euro)\b|\b\d+(?:[.,]\d+)?\s*%/i.test(mainText)) {
+    const isInvoicePilot = page.path === '/leistungen/beleguebergabe-automatisieren/';
+    const approvedPilotPrice = /(?<![\d.,])590\s*€\s+netto\b/gi;
+    const unapprovedText = isInvoicePilot ? mainText.replace(approvedPilotPrice, '') : mainText;
+    if (isInvoicePilot && unapprovedText === mainText) {
+      errors.push('invoice handoff pilot is missing its verified net price');
+    }
+    if (/(?:€|\bEUR\b)\s*\d[\d.,]*|\b\d[\d.,]*\s*(?:€|\bEUR\b|\bEuro\b)|\b\d+(?:[.,]\d+)?\s*%/i.test(unapprovedText)) {
       errors.push('main content contains unconfirmed numeric prices or performance figures');
     }
 

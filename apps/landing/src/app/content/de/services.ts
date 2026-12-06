@@ -287,6 +287,10 @@ export const PROCESS_AUTOMATION_DE = {
         {
           title: 'Interne Benachrichtigungen und Dokumente',
           body: 'Statusmeldungen, Erinnerungen oder Dokumente aus vorhandenen Daten vorbereiten. Notwendige Prüfungen lassen sich als eigener Schritt einplanen.',
+          link: {
+            label: 'Pilot für die Übergabe von Rechnungsbelegen',
+            href: '/leistungen/beleguebergabe-automatisieren/',
+          },
         },
       ],
       layout: 'list',

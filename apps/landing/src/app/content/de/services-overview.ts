@@ -55,6 +55,10 @@ export const SERVICES_OVERVIEW_DE = {
           link: { label: 'GitHub Copilot und Entwicklungsabläufe', href: '/leistungen/github-copilot/#entwicklung' },
         },
       ],
+      links: [{
+        label: 'Pilot für die Übergabe von Rechnungsbelegen',
+        href: '/leistungen/beleguebergabe-automatisieren/',
+      }],
       layout: 'list',
     },
     {

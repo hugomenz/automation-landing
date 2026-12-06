@@ -1,4 +1,5 @@
 import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE, STUTTGART } from './de/company-pages';
+import { BELEGUEBERGABE_DE } from './de/beleguebergabe';
 import { HOME_DE } from './de/home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
 import { N8N_CONSULTING_STUTTGART } from './de/n8n-page';
@@ -48,6 +49,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ANGULAR_DEVELOPMENT_DE,
   GITHUB_COPILOT_DE,
   PROCESS_AUTOMATION_DE,
+  BELEGUEBERGABE_DE,
   ABOUT_HUGO_MARTIN_DE,
   CONTACT_DE,
   STUTTGART,

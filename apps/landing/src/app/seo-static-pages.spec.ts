@@ -36,11 +36,15 @@ describe('sitemap and robots', () => {
     }
   });
 
-  it('records the known full-site revision date once on each page', () => {
+  it('records the revision date of each page without changing existing dates', () => {
     for (const block of urlBlocks) {
       const lastmods = [...block.matchAll(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/g)]
         .map((match) => match[1]);
-      expect(lastmods, sitemapLocations(block)[0]).toEqual(['2026-11-24']);
+      const [location] = sitemapLocations(block);
+      const expected = new URL(location).pathname === '/leistungen/beleguebergabe-automatisieren/'
+        ? '2026-12-06'
+        : '2026-11-24';
+      expect(lastmods, location).toEqual([expected]);
     }
     expect(sitemap).not.toMatch(/<(?:changefreq|priority)>/i);
   });
