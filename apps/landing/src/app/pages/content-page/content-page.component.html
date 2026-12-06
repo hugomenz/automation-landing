@@ -122,7 +122,9 @@
           }
 
           @if (section.items) {
-            @if (section.ordered) {
+            @if (section.layout === 'pricing') {
+              <app-pricing-grid [items]="section.items" />
+            } @else if (section.ordered) {
               <ol class="item-grid step-grid order-ledger">
                 @for (item of section.items; track $index) {
                   <li class="item-card">

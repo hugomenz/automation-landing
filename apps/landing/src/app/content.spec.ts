@@ -190,7 +190,8 @@ describe('service positioning and contact intent', () => {
     ] as const;
     for (const [key, context] of serviceContexts) {
       const page = getPageByKey(key);
-      for (const action of [page.hero.primaryCta, page.finalCta.action]) {
+      const actions = key === 'beleguebergabe-de' ? [page.finalCta.action] : [page.hero.primaryCta, page.finalCta.action];
+      for (const action of actions) {
         expect(action?.href, key).toBe('#contact-form');
         expect(action?.contactContext, key).toBe(context);
       }
@@ -257,6 +258,19 @@ describe('invoice handoff pilot', () => {
 
   it('keeps the test example link on this service page with the root base href', () => {
     expect(pilot.hero.secondaryCta.href).toBe(`${pilot.path}#testbeispiel`);
+    expect(pilot.hero.primaryCta.href).toBe(`${pilot.path}#pilot`);
+  });
+
+  it('presents the three packages, with just one highlighted and a contact action each', () => {
+    const pricing = pilot.sections.find(({ id }) => id === 'pilot');
+    expect(pricing?.layout).toBe('pricing');
+    expect(pricing?.items?.map(({ price }) => price)).toEqual([
+      '390 € netto', '790 € netto', 'ab 1.490 € netto',
+    ]);
+    expect(pricing?.items?.filter(({ featured }) => featured).map(({ title }) => title))
+      .toEqual(['Workflow']);
+    expect(pricing?.items?.every(({ link }) => link?.contactContext === 'process-automation'))
+      .toBe(true);
   });
 
   it('makes all three net prices and the synthetic recovery example explicit', () => {

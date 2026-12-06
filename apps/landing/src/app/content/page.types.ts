@@ -111,6 +111,8 @@ export interface PageHero {
 }
 
 export interface SectionItem {
+  readonly price?: string;
+  readonly featured?: boolean;
   readonly title?: string;
   readonly body?: string;
   readonly points?: readonly string[];
@@ -130,6 +132,7 @@ export type SectionLayout =
   | 'contact'
   | 'list'
   | 'ledger'
+  | 'pricing'
   | 'profile'
   | 'steps'
   | 'text';

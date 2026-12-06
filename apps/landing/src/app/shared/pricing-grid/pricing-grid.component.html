@@ -1,0 +1,24 @@
+<ul class="pricing-grid" role="list">
+  @for (item of items(); track item.title) {
+    <li class="pricing-card" [class.pricing-card-featured]="item.featured">
+      <header class="pricing-card-header">
+        <div class="pricing-card-top">
+          <h3>{{ item.title }}</h3>
+          @if (item.label) { <span class="pricing-badge">{{ item.label }}</span> }
+        </div>
+        <p class="pricing-amount">{{ item.price }}</p>
+        <p class="pricing-description">{{ item.body }}</p>
+      </header>
+      @if (item.points) {
+        <ul class="pricing-features">
+          @for (point of item.points; track point) { <li>{{ point }}</li> }
+        </ul>
+      }
+      @if (item.link) {
+        <div class="pricing-card-footer">
+          <app-content-link [link]="item.link" [variant]="item.featured ? 'primary' : 'secondary'" />
+        </div>
+      }
+    </li>
+  }
+</ul>
