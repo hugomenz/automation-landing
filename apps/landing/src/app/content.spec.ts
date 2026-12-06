@@ -238,7 +238,7 @@ describe('content trust guardrails', () => {
     for (const page of PAGE_REGISTRY) {
       const text = indexableText(page);
       const unapproved = page.key === 'beleguebergabe-de'
-        ? text.replace(/(?<![\d.,])590\s*€\s+netto\b/gi, '')
+        ? text.replace(/(?<![\d.,])(?:390|790|1\.490)\s*€\s+netto\b/gi, '')
         : text;
       expect(unapproved, page.key).not.toMatch(money);
     }
@@ -259,9 +259,11 @@ describe('invoice handoff pilot', () => {
     expect(pilot.hero.secondaryCta.href).toBe(`${pilot.path}#testbeispiel`);
   });
 
-  it('makes the fixed net price and the synthetic recovery example explicit', () => {
+  it('makes all three net prices and the synthetic recovery example explicit', () => {
     const content = indexableText(pilot);
-    expect(content).toMatch(/(?<![\d.,])590\s*€\s+netto\b/i);
+    for (const price of ['390 € netto', '790 € netto', '1.490 € netto']) {
+      expect(content).toContain(price);
+    }
     expect(content).toMatch(/Testdaten|synthetisch/i);
     expect(content).toMatch(/503/);
     expect(content).toMatch(/(?:ein(?:en)?|1)\s+(?:Eintrag|Datensatz|Beleg)|kein(?:e|en)?\s+(?:Dublett|Duplikat)/i);

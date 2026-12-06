@@ -358,7 +358,7 @@ function validatePage(page) {
       errors.push('main content still contains the previous product marketing');
     }
     const isInvoicePilot = page.path === '/leistungen/beleguebergabe-automatisieren/';
-    const approvedPilotPrice = /(?<![\d.,])590\s*€\s+netto\b/gi;
+    const approvedPilotPrice = /(?<![\d.,])(?:390|790|1\.490)\s*€\s+netto\b/gi;
     const unapprovedText = isInvoicePilot ? mainText.replace(approvedPilotPrice, '') : mainText;
     if (isInvoicePilot && unapprovedText === mainText) {
       errors.push('invoice handoff pilot is missing its verified net price');

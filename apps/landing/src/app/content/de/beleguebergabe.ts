@@ -14,7 +14,7 @@ export const BELEGUEBERGABE_DE = {
     'de',
     PATH,
     'Belegübergabe automatisieren für Agenturen | Hugo Martin',
-    'Fehlende oder doppelte Rechnungsbelege zwischen zwei vorhandenen Tools? Technischer Pilot für Agenturen: Fehler prüfen, beheben und nachvollziehbar übergeben.',
+    'Fehlende oder doppelte Rechnungsbelege zwischen zwei vorhandenen Tools? Automatisierungspakete für Agenturen: einrichten, verbinden oder eine bestehende Übergabe reparieren.',
   ),
   header: {
     ...HEADER,
@@ -31,10 +31,10 @@ export const BELEGUEBERGABE_DE = {
   hero: {
     kicker: 'Prozessautomatisierung für Agenturen und IT-Dienstleister',
     h1: 'Rechnungsbelege zuverlässig übergeben, ohne Systemwechsel',
-    lead: 'Eine Rechnung taucht doppelt auf oder nach einem Fehler lässt sich nicht erkennen, ob sie angekommen ist. Ich prüfe den Übergang zwischen zwei vorhandenen Tools und behebe einen konkreten, nachstellbaren Fehler.',
+    lead: 'Eine Rechnung taucht doppelt auf oder nach einem Fehler lässt sich nicht erkennen, ob sie angekommen ist. Ich richte eine neue Übergabe zwischen Ihren Tools ein oder repariere einen nachstellbaren Fehler im bestehenden Ablauf.',
     primaryCta: CTA,
     secondaryCta: { label: 'Beispiel mit Testdaten ansehen', href: `${PATH}#testbeispiel` },
-    trustLine: 'Ein Fehlerbild · zwei vorhandene Tools · 590 € netto bei passendem Umfang',
+    trustLine: 'Drei Pakete · einmalige Einrichtung ab 390 € netto · keine Pflichtwartung',
   },
   sections: [
     {
@@ -53,6 +53,43 @@ export const BELEGUEBERGABE_DE = {
           title: 'Ein Beleg bleibt hängen',
           body: 'Eine Zuordnung fehlt oder die Übergabe bricht ab. Im Arbeitsablauf ist nicht sichtbar, was noch geprüft werden muss.',
         },
+      ],
+      layout: 'list',
+    },
+    {
+      id: 'pilot',
+      eyebrow: 'Einmalige Einrichtung · Preise für Unternehmen',
+      heading: 'Drei Pakete für Ihre Belegübergabe',
+      intro: 'Wählen Sie nach Aufgabe, nicht nach Tool. Vor dem Start klären wir den Umfang, die Schnittstellen und das Ergebnis, an dem Sie die Automation abnehmen.',
+      items: [
+        {
+          title: 'Start: 390 € netto',
+          body: 'Ein klarer Standardablauf in Ihrer vorhandenen Umgebung. Zum Beispiel: Rechnungen aus einem freigegebenen Postfach geordnet in einer Ablage bereitstellen.',
+          points: [
+            'Eine Quelle, ein Ziel, eine feste Regel und vorhandene Standardfunktionen.',
+            'Einrichtung, Test am vereinbarten Beispiel und kurze Übergabe. Keine individuelle Schnittstelle.',
+          ],
+        },
+        {
+          title: 'Workflow: 790 € netto',
+          body: 'Ein neuer oder reparierter Ablauf zwischen zwei vorhandenen Tools. Zum Beispiel: Belege übergeben, Empfang prüfen und unklare Fälle zur Kontrolle markieren.',
+          points: [
+            'Ein Übergabetyp, eine definierte Ausnahme, Prüfung in der Testumgebung und dokumentierter Rückweg.',
+            'Technische Inbetriebnahme im vereinbarten Umfang nach Freigabe und sofern die nötigen Zugänge vorhanden sind.',
+          ],
+        },
+        {
+          title: 'Prozess: ab 1.490 € netto',
+          body: 'Bis zu zwei zusammenhängende Abläufe. Zum Beispiel: Belege zuordnen und zur Freigabe vorlegen, danach bestätigte Belege an das Ziel übergeben.',
+          points: [
+            'Festpreis nach kurzer Prüfung, mit benannten Zuständigkeiten und gemeinsamem Abnahmetest.',
+            'Dokumentation, Übergabe und auf Wunsch ein separates Angebot für weitere Betreuung.',
+          ],
+        },
+      ],
+      paragraphs: [
+        'Die Preise gelten einmalig und zuzüglich gesetzlicher Umsatzsteuer, soweit sie anfällt. Lizenzen und Zusatzaufwand werden vorab separat ausgewiesen. Vereinbarte Mängel können Sie in den ersten 14 Tagen nach der Übergabe melden; es gibt kein Pflichtabo.',
+        'Buchungen, Zahlungen und steuerliche Beurteilungen bleiben bei Ihnen oder Ihrer Kanzlei. Keine Datenmigration. Zugang und Termin für die Inbetriebnahme klären wir vor Beauftragung.',
       ],
       layout: 'list',
     },
@@ -83,32 +120,6 @@ export const BELEGUEBERGABE_DE = {
       callout: 'Der Test zeigt das Prinzip, nicht die Eignung Ihrer Schnittstelle. Kann das Ziel eine frühere Übergabe nicht bestätigen, bleibt der Fall offen und sichtbar, statt blind erneut zu senden.',
     },
     {
-      id: 'pilot',
-      eyebrow: 'Klarer Festpreis',
-      heading: '590 € netto für ein passendes Pilotprojekt',
-      intro: 'Ein nachstellbarer Fehler, zwei vorhandene Systeme. Vor dem Start klären wir, ob sich die Aufgabe im Pilotumfang testen und beheben lässt.',
-      columns: [
-        {
-          heading: 'Im Pilot enthalten',
-          points: [
-            'Fehler eingrenzen und das gewünschte Ergebnis festhalten.',
-            'Eine Korrektur in der Testumgebung umsetzen und gemeinsam abnehmen.',
-            'Ablauf, Testergebnis und Schritte zur Rückkehr dokumentieren und übergeben.',
-            'Vereinbarte Mängel innerhalb von 14 Tagen nach der Übergabe nachbessern.',
-          ],
-        },
-        {
-          heading: 'Nicht Teil des Pilotprojekts',
-          points: [
-            'Kein Systemwechsel, keine Datenmigration und keine laufende Verpflichtung.',
-            'Keine Buchungen, Zahlungen, Steuer- oder Rechtsberatung.',
-            'Zusätzliche Lizenzen und Arbeiten außerhalb des Umfangs werden vorab separat ausgewiesen.',
-          ],
-        },
-      ],
-      layout: 'comparison',
-    },
-    {
       id: 'werkzeuge',
       heading: 'Was schon funktioniert, bleibt',
       paragraphs: [
@@ -128,8 +139,8 @@ export const BELEGUEBERGABE_DE = {
         answer: 'Nein. Ich bearbeite den technischen Übergang zwischen vorhandenen Tools. Prüfung, Buchung, Zahlung und steuerliche Beurteilung bleiben bei Ihnen oder Ihrer Kanzlei.',
       },
       {
-        question: 'Was passiert, wenn der Fehler nicht zum Pilotprojekt passt?',
-        answer: 'Wir vereinbaren den Festpreis nur, wenn der Fehler nachstellbar ist und die nötigen Testzugänge und Schnittstellen passen. Reicht eine vorhandene Funktion aus, sage ich Ihnen das vorab.',
+        question: 'Was passiert, wenn die Aufgabe nicht ins Paket passt?',
+        answer: 'Sie erhalten vorab einen klaren Leistungsumfang. Reicht eine vorhandene Funktion aus, empfehle ich nur die nötige Einrichtung. Passt die Aufgabe nicht ins Paket, bekommen Sie vor Beauftragung ein separates Angebot oder eine Absage.',
       },
       {
         question: 'Muss ich für die Anfrage echte Belege schicken?',

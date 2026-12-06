@@ -87,8 +87,8 @@ Avoid exposing internal implementation states, archived research, old RFQ termin
 
 ## Belegübergabe pilot
 
-The German service leaf helps an agency owner decide whether a duplicate or missing document handoff justifies a small technical pilot. The object of the page is one document receipt, not an AI dashboard. Keep the 590 € net fixed scope visible; show why a repeatable failure and two existing systems are the fit criteria.
+The German service leaf helps an agency owner decide whether a duplicate or missing document handoff justifies a small technical pilot. The object of the page is one document receipt, not an AI dashboard. Make the three packages easy to compare by task and scope: a standard setup, a cross-system workflow or a connected process. Keep pricing clear, with extensive support and licences separate.
 
-A separate dashboard or pricing-card grid would imply ongoing product access. A long consultancy narrative would hide the concrete failure. Reuse the service layout: one test-data receipt sequence, diagnostic rows, one price and a contact action. Retain the shared hierarchy, widths, tokens and typography. Do not introduce a decorative animation or a separate component library. Clearly label synthetic outcomes, native-tool alternatives and the boundary between technical transfer and bookkeeping.
+A separate dashboard or pricing-card grid would imply ongoing product access. A long consultancy narrative would hide the concrete failure. Reuse the service layout: one test-data receipt sequence, diagnostic rows, three ruled package rows and a contact action. Retain the shared hierarchy, widths, tokens and typography. Do not introduce a decorative animation or a separate component library. Clearly label synthetic outcomes, native-tool alternatives and the boundary between technical transfer and bookkeeping.
 
 Reuse the existing keyboard-accessible contact dialog, keep the same form destination, and never ask for invoices, credentials or customer data. Test the contact flow with a local intercepted response only; no real delivery from a preview.
