@@ -53,13 +53,17 @@ const phoneValidator: ValidatorFn = (control: AbstractControl): ValidationErrors
   return /^[+\d\s\-().]{7,}$/.test(control.value) ? null : { invalidPhone: true };
 };
 
-const messageValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
-  if (!control.value) return null;
-  const length = String(control.value).length;
-  if (length < 20) return { messageTooShort: true };
-  if (length > 1000) return { messageTooLong: true };
-  return null;
-};
+const MESSAGE_LIMIT = 1000;
+
+function messageValidator(limit: () => number): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    if (!control.value) return null;
+    const value = String(control.value);
+    if (value.trim().length < 20) return { messageTooShort: true };
+    if (value.length > limit()) return { messageTooLong: true };
+    return null;
+  };
+}
 
 const GENERAL_CONTACT_COPY = {
   de: {
@@ -82,7 +86,7 @@ const GENERAL_CONTACT_COPY = {
     phoneInvalid: 'Bitte geben Sie eine gültige Telefonnummer ein.',
     messageRequired: 'Bitte beschreiben Sie kurz Ihr Vorhaben.',
     messageTooShort: 'Mindestens 20 Zeichen erforderlich.',
-    messageTooLong: 'Maximal 1000 Zeichen erlaubt.',
+    messageTooLong: (limit: number) => `Maximal ${limit} Zeichen erlaubt.`,
     errorSummary: 'Bitte korrigieren Sie die folgenden Fehler:',
     submit: 'Projekt besprechen',
     sending: 'Wird gesendet …',
@@ -114,7 +118,7 @@ const GENERAL_CONTACT_COPY = {
     phoneInvalid: 'Please enter a valid phone number.',
     messageRequired: 'Please briefly describe your project.',
     messageTooShort: 'At least 20 characters are required.',
-    messageTooLong: 'A maximum of 1000 characters is allowed.',
+    messageTooLong: (limit: number) => `Use up to ${limit} characters.`,
     errorSummary: 'Please correct the following errors:',
     submit: 'Discuss your project',
     sending: 'Sending …',
@@ -237,6 +241,12 @@ export class ContactDialogComponent implements OnDestroy {
   readonly isSending = signal(false);
   readonly submitted = signal(false);
 
+  private readonly packagePrefix = computed(() => {
+    const chosen = this.contactDialog.handoffPackage();
+    return chosen ? `Paket: ${chosen}\n\n` : '';
+  });
+  readonly messageLimit = computed(() => MESSAGE_LIMIT - this.packagePrefix().length);
+
   readonly form = new FormGroup({
     name: new FormControl('', {
       validators: [Validators.required],
@@ -251,7 +261,7 @@ export class ContactDialogComponent implements OnDestroy {
       nonNullable: true,
     }),
     message: new FormControl('', {
-      validators: [Validators.required, messageValidator],
+      validators: [Validators.required, messageValidator(this.messageLimit)],
       nonNullable: true,
     }),
   });
@@ -285,7 +295,7 @@ export class ContactDialogComponent implements OnDestroy {
     } else if (message.hasError('messageTooShort')) {
       errors.push({ field: 'message', message: copy.messageTooShort });
     } else if (message.hasError('messageTooLong')) {
-      errors.push({ field: 'message', message: copy.messageTooLong });
+      errors.push({ field: 'message', message: copy.messageTooLong(this.messageLimit()) });
     }
 
     return errors;
@@ -375,7 +385,7 @@ export class ContactDialogComponent implements OnDestroy {
       name: formValue.name.trim(),
       email: formValue.email.trim(),
       phone: formValue.phone.trim(),
-      message: formValue.message.trim(),
+      message: this.packagePrefix() + formValue.message.trim(),
       page_url: window.location.href,
       source: 'website_contact_form',
       contact_context: this.contactDialog.context(),

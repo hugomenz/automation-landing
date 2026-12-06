@@ -23,6 +23,7 @@ interface NavigationItem {
 
 const NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
   de: [
+    { label: 'Leistungen', path: '/leistungen/', pageKey: 'services-overview-de' },
     { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/', pageKey: 'github-copilot-de' },
     { label: 'Automatisierung', path: '/leistungen/prozessautomatisierung/', pageKey: 'process-automation-de' },
     { label: 'Web-Apps', path: '/leistungen/angular-entwicklung/', pageKey: 'angular-development-de' },
@@ -30,6 +31,7 @@ const NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
     { label: 'Kontakt', path: '/kontakt/', pageKey: 'contact-de' },
   ],
   en: [
+    { label: 'Services', path: '/en/services/', pageKey: 'services-overview-en' },
     { label: 'AI agents & MCP', path: '/en/github-copilot/', pageKey: 'github-copilot-en' },
     { label: 'Automation', path: '/en/process-automation/', pageKey: 'process-automation-en' },
     { label: 'Web apps', path: '/en/angular-development/', pageKey: 'angular-development-en' },

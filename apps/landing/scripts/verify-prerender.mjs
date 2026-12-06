@@ -144,6 +144,15 @@ function validatePage(page) {
   );
   const imageTags = html.match(/<img\b[^>]*>/gi) ?? [];
 
+  // The async full stylesheet can arrive after the first visible frame.
+  // Check the theme on the initial document and the CSS available at that point.
+  const bodyTag = html.match(/<body\b[^>]*>/i)?.[0] ?? '';
+  const criticalCss = tagContents(html, 'style').join('\n');
+  if (attributes(bodyTag).get('data-theme') !== 'light' ||
+      !/\[data-theme=["']?light["']?\]\s*\{[^}]*--mz-accent\s*:/i.test(criticalCss)) {
+    errors.push('stock light Menz tokens must be in the first-paint CSS');
+  }
+
   if (htmlTags.length !== 1) {
     errors.push(`expected one <html> element, found ${htmlTags.length}`);
   } else {

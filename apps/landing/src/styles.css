@@ -4,53 +4,45 @@
 :root {
   --header-offset: 88px;
 
-  /* A light technical workspace with restrained Canary Islands colours. */
-  --bg: #f7f8f5;
-  --surface: #ffffff;
-  --surface-2: #eef3f5;
-  --elevated: #ffffff;
-  --border: #c6d3dc;
-  --border-muted: #d7e1e6;
-
-  --text: #1d2b36;
-  --text-secondary: #4c5e6a;
-  --text-muted: #596c78;
-
-  --accent: #245b82;
-  --accent-bright: #245b82;
-  --accent-action: #163a56;
-  --accent-action-hover: #0d2c43;
-  --on-accent: #ffffff;
-  --accent-soft: #eaf1f5;
-  --accent-border: #9bb5c8;
-  --accent-glow: transparent;
-  --accent-ring: #d3e4ef;
-
-  --accent-warm: #dcc678;
-  --accent-warm-text: #77591b;
-  --accent-warm-soft: #f6f0db;
-  --accent-warm-border: #d5c482;
-  --accent-warm-glow: transparent;
-
-  --success-action: #246438;
-  --success-action-text: #ffffff;
-  --error: #a1312b;
-  --error-text: #912b26;
-  --error-soft: #fbefec;
-  --error-ring: #ecd1cc;
-  --error-border: #d7aaa2;
-  --error-action: #912b26;
-  --error-action-text: #ffffff;
-  --error-icon: #a1312b;
-
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --maxw: 1120px;
+  --maxw: 1160px;
   --radius: 10px;
   --radius-sm: 8px;
   --shadow: 0 16px 36px rgba(29, 43, 54, 0.08);
   --shadow-soft: 0 6px 18px rgba(29, 43, 54, 0.06);
+}
+
+/* Page surfaces inherit the same light Menz theme as buttons and badges. */
+body {
+  --bg: var(--mz-bg);
+  --surface: var(--mz-panel);
+  --surface-2: var(--mz-raised);
+  --elevated: var(--mz-panel);
+  --border: var(--mz-line);
+  --border-muted: var(--mz-line);
+  --text: var(--mz-text);
+  --text-secondary: var(--mz-muted);
+  --text-muted: var(--mz-muted);
+  --accent: var(--mz-accent);
+  --accent-bright: var(--mz-accent);
+  --accent-action: var(--mz-text);
+  --accent-soft: var(--mz-raised);
+  --accent-border: var(--mz-line);
+  --accent-ring: color-mix(in srgb, var(--mz-accent) 20%, var(--mz-panel));
+  --accent-warm: var(--mz-warning);
+  --accent-warm-soft: color-mix(in srgb, var(--mz-warning) 8%, var(--mz-panel));
+  --success-action: var(--mz-accent);
+  --success-action-text: var(--mz-on-accent);
+  --error: var(--mz-danger);
+  --error-text: var(--mz-danger);
+  --error-soft: color-mix(in srgb, var(--mz-danger) 6%, var(--mz-panel));
+  --error-ring: color-mix(in srgb, var(--mz-danger) 22%, var(--mz-panel));
+  --error-border: var(--mz-danger);
+  --error-action: var(--mz-danger);
+  --error-action-text: var(--mz-on-accent);
+  --error-icon: var(--mz-danger);
 }
 
 * {
@@ -194,14 +186,6 @@ svg {
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  background: var(--accent-warm);
 }
 
 .mono {

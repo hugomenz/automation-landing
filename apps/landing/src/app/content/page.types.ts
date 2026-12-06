@@ -25,6 +25,8 @@ export type PageKey =
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
 
+export type HandoffPackage = 'Start' | 'Workflow' | 'Prozess';
+
 export type SchemaKind =
   | 'BreadcrumbList'
   | 'ContactPage'
@@ -73,6 +75,7 @@ export interface ContentLink {
   readonly lang?: PageLanguage;
   readonly dataCta?: string;
   readonly contactContext?: ContactContext;
+  readonly handoffPackage?: HandoffPackage;
   readonly external?: boolean;
 }
 
@@ -81,15 +84,19 @@ export interface BreadcrumbItem {
   readonly path?: PagePath;
 }
 
-export interface HeroDiagramNode {
-  readonly stage: string;
-  readonly label: string;
-}
-
-export interface HeroDiagram {
-  readonly fileLabel: string;
-  readonly nodes: readonly HeroDiagramNode[];
-  readonly footer: string;
+export interface ReceiptExample {
+  readonly caption: string;
+  readonly sampleLabel: string;
+  readonly documentLabel: string;
+  readonly filename: string;
+  readonly referenceLabel: string;
+  readonly reference: string;
+  readonly events: readonly {
+    readonly time: string;
+    readonly title: string;
+    readonly detail: string;
+    readonly tone?: 'warning' | 'accent';
+  }[];
 }
 
 export interface PagePortrait {
@@ -106,7 +113,7 @@ export interface PageHero {
   readonly primaryCta?: ContentLink;
   readonly secondaryCta?: ContentLink;
   readonly trustLine?: string;
-  readonly diagram?: HeroDiagram;
+  readonly receipt?: ReceiptExample;
   readonly portrait?: PagePortrait;
 }
 
@@ -129,6 +136,7 @@ export interface SectionColumn {
 export type SectionLayout =
   | 'cards'
   | 'comparison'
+  | 'directory'
   | 'contact'
   | 'list'
   | 'ledger'
@@ -150,6 +158,7 @@ export interface PageSection {
   readonly callout?: string;
   readonly ordered?: boolean;
   readonly layout?: SectionLayout;
+  readonly receipt?: ReceiptExample;
 }
 
 export interface FaqItem {

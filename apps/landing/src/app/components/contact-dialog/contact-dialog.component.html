@@ -23,7 +23,9 @@
       </button>
 
       <p class="eyebrow">{{ copy().eyebrow }}</p>
-      <h2 id="contact-dialog-title">{{ copy().title }}</h2>
+      <h2 id="contact-dialog-title">
+        @if (contactDialog.handoffPackage(); as chosen) { {{ chosen }} anfragen } @else { {{ copy().title }} }
+      </h2>
       <p class="contact-dialog-body" id="contact-dialog-description">{{ copy().body }}</p>
       <p class="contact-confidentiality" id="contact-dialog-confidentiality">
         {{ copy().confidentiality }}
@@ -85,7 +87,7 @@
             [attr.aria-describedby]="fieldDescription('message')"
           ></textarea>
           <div class="contact-field-footer">
-            <span class="contact-character-count" id="contact-message-count">{{ messageLength() }}/1000 {{ copy().messageHint }}</span>
+            <span class="contact-character-count" id="contact-message-count">{{ messageLength() }}/{{ messageLimit() }} {{ copy().messageHint }}</span>
           </div>
         </label>
 

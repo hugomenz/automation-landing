@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, projectDiagram } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, receiptExample } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
 export const HOME_EN = {
@@ -16,13 +16,11 @@ export const HOME_EN = {
   header: pageHeader('en', '/'),
   breadcrumbs: [{ label: 'Home', path: '/en/' }],
   hero: {
-    kicker: 'IT services · Stuttgart',
-    h1: 'Integrate AI agents. Automate processes. Build applications.',
-    lead: 'I am Hugo Martin. I support small businesses and development teams with AI agents, connected workflows and custom web applications. I connect existing tools and data through MCP and APIs.',
-    primaryCta: contactAction('en'),
-    secondaryCta: { label: 'Explore services', href: '/en/services/' },
-    trustLine: 'One point of contact · specific tasks · documented handover',
-    diagram: projectDiagram('en'),
+    h1: 'Did the invoice arrive?',
+    lead: 'I connect the tools small teams use. When an invoice gets stuck between the inbox and accounting, your team can see what has already been saved.',
+    primaryCta: { label: 'Invoice handoff packages (German)', href: '/leistungen/beleguebergabe-automatisieren/' },
+    secondaryCta: { label: 'All services', href: '/en/services/' },
+    receipt: receiptExample('en'),
   },
   sections: [
     {

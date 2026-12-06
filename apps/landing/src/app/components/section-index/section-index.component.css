@@ -21,7 +21,7 @@
   opacity: 0;
   pointer-events: none;
   scrollbar-width: thin;
-  transform: translate3d(18px, -50%, 0);
+  transform: translate3d(12px, -50%, 0);
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
@@ -86,7 +86,7 @@
   display: none;
 }
 
-@media (max-width: 1380px) {
+@media (max-width: 1500px) {
   .section-index {
     display: none;
   }

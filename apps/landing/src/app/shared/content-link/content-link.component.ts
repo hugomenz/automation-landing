@@ -32,7 +32,8 @@ export class ContentLinkComponent {
   });
   readonly opensDialog = computed(() => this.link().href === '#contact-form');
 
-  openContactForm(): void {
-    this.contactDialog.open(this.link().contactContext ?? 'general');
+  openContactForm(opener: HTMLButtonElement): void {
+    const link = this.link();
+    this.contactDialog.open(link.contactContext ?? 'general', opener, link.handoffPackage);
   }
 }

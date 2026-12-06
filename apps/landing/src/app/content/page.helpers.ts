@@ -1,7 +1,7 @@
 import type {
   ContactContext,
   ContentLink,
-  HeroDiagram,
+  ReceiptExample,
   HreflangAlternate,
   PageFooterCopy,
   PageHeaderCopy,
@@ -90,6 +90,7 @@ export function pageHeader(
         brand: 'Hugo Martin',
         subtitle: 'KI-Agenten · Automatisierung · Web-Apps',
         navigation: [
+          { label: 'Leistungen', href: PAGE_PAIRS.services[0] },
           { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
           { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
           { label: 'Web-Apps', href: PAGE_PAIRS.angular[0] },
@@ -102,6 +103,7 @@ export function pageHeader(
         brand: 'Hugo Martin',
         subtitle: 'AI agents · Automation · Web apps',
         navigation: [
+          { label: 'Services', href: PAGE_PAIRS.services[1] },
           { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
           { label: 'Automation', href: PAGE_PAIRS.automation[1] },
           { label: 'Web apps', href: PAGE_PAIRS.angular[1] },
@@ -126,28 +128,31 @@ export function pageFooter(lang: PageLanguage): PageFooterCopy {
   };
 }
 
-export function projectDiagram(lang: PageLanguage): HeroDiagram {
+export function receiptExample(lang: PageLanguage): ReceiptExample {
+  const document = { filename: 'B-1042.pdf', reference: 'B-1042' };
   return lang === 'de'
     ? {
-        fileLabel: 'Ihr Projekt, Schritt für Schritt',
-        nodes: [
-          { stage: 'Aufgabe', label: 'Problem und Arbeitsablauf verstehen' },
-          { stage: 'Umfang', label: 'Ergebnis und Grenzen vereinbaren' },
-          { stage: 'Umsetzen', label: 'Einen konkreten Baustein entwickeln' },
-          { stage: 'Prüfen', label: 'Am vereinbarten Beispiel testen' },
-          { stage: 'Übergeben', label: 'Dokumentieren und erklären' },
+        ...document,
+        caption: 'Postfach → Belegablage',
+        sampleLabel: 'Synthetische Testdaten',
+        documentLabel: 'Rechnungsbeleg',
+        referenceLabel: 'Belegkennung',
+        events: [
+          { time: '09:14:00', title: 'PDF gespeichert', detail: 'Die Ablage speichert den Anhang unter der Kennung B-1042.' },
+          { time: '09:14:01', title: 'Antwort fehlt', detail: 'HTTP 503. Das Postfach hat noch keine Empfangsbestätigung.', tone: 'warning' },
+          { time: '09:14:12', title: 'Empfang bestätigt', detail: 'Die Abfrage mit B-1042 liefert die ursprüngliche Bestätigung. Ein Beleg in der Ablage.', tone: 'accent' },
         ],
-        footer: 'Ein konkretes Problem. Ein nachvollziehbares Ergebnis.',
       }
     : {
-        fileLabel: 'Your project, step by step',
-        nodes: [
-          { stage: 'Task', label: 'Understand the problem and workflow' },
-          { stage: 'Scope', label: 'Agree on the result and boundaries' },
-          { stage: 'Build', label: 'Develop one specific part' },
-          { stage: 'Review', label: 'Test it against the agreed example' },
-          { stage: 'Handover', label: 'Document and explain the solution' },
+        ...document,
+        caption: 'Inbox → Document archive',
+        sampleLabel: 'Synthetic test data',
+        documentLabel: 'Invoice',
+        referenceLabel: 'Document ID',
+        events: [
+          { time: '09:14:00', title: 'PDF saved', detail: 'The archive saves the attachment under B-1042.' },
+          { time: '09:14:01', title: 'No reply', detail: 'HTTP 503. The inbox has no confirmation yet.', tone: 'warning' },
+          { time: '09:14:12', title: 'Receipt confirmed', detail: 'A lookup for B-1042 returns the original confirmation. The archive holds one copy.', tone: 'accent' },
         ],
-        footer: 'One specific problem. A result you can review.',
       };
 }

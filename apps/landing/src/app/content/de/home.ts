@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, projectDiagram } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, receiptExample } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
 export const HOME_DE = {
@@ -16,13 +16,11 @@ export const HOME_DE = {
   header: pageHeader('de', '/en/'),
   breadcrumbs: [{ label: 'Startseite', path: '/' }],
   hero: {
-    kicker: 'IT-Dienstleistungen · Stuttgart',
-    h1: 'KI-Agenten integrieren. Prozesse automatisieren. Anwendungen entwickeln.',
-    lead: 'Ich bin Hugo Martin. Ich unterstütze kleine Unternehmen und Entwicklungsteams mit KI-Agenten, vernetzten Arbeitsabläufen und individuellen Web-Anwendungen. Dazu verbinde ich vorhandene Tools und Daten über MCP und APIs.',
-    primaryCta: contactAction('de'),
-    secondaryCta: { label: 'Leistungen ansehen', href: '/leistungen/' },
-    trustLine: 'Ein Ansprechpartner · konkrete Aufgaben · dokumentierte Übergabe',
-    diagram: projectDiagram('de'),
+    h1: 'Ist der Beleg angekommen?',
+    lead: 'Ich verbinde die Tools kleiner Unternehmen. Wenn ein Beleg zwischen Postfach und Buchhaltung hängen bleibt, sieht Ihr Team, was schon gespeichert ist.',
+    primaryCta: { label: 'Pakete zur Belegübergabe', href: '/leistungen/beleguebergabe-automatisieren/' },
+    secondaryCta: { label: 'Alle Leistungen', href: '/leistungen/' },
+    receipt: receiptExample('de'),
   },
   sections: [
     {

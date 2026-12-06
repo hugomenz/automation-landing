@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   min-height: 80px;
 }
 
@@ -49,8 +49,8 @@
 .header-actions,
 .nav-links,
 .header-controls { display: flex; align-items: center; }
-.header-actions { gap: 22px; }
-.nav-links { gap: 17px; }
+.header-actions { gap: 16px; }
+.nav-links { gap: 12px; }
 
 .nav-links a,
 .language-link {
@@ -69,14 +69,8 @@
 .language-link:hover,
 .language-link:focus-visible { color: var(--accent); }
 .nav-links a.is-active { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
-.header-controls { gap: 14px; }
+.header-controls { gap: 12px; flex-shrink: 0; white-space: nowrap; }
 .language-link { font-family: var(--mono); font-size: 0.75rem; }
-
-.nav-cta {
-  padding-inline: 14px;
-  font-size: 0.83rem;
-  white-space: nowrap;
-}
 
 .nav-toggle {
   display: none;
@@ -91,7 +85,7 @@
 
 .nav-toggle-bar { display: block; width: 100%; height: 2px; background: var(--text); transition: transform 160ms ease; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .nav-toggle { display: inline-flex; }
   .site-header.is-open .nav-toggle-bar:first-child { transform: translateY(4px) rotate(45deg); }
   .site-header.is-open .nav-toggle-bar:last-child { transform: translateY(-4px) rotate(-45deg); }

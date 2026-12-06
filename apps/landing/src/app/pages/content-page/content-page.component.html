@@ -1,39 +1,55 @@
 <article
   class="page"
   [class.page-home]="isHome"
-  [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
+  [class.page-directory]="directory"
+  [class.page-pilot]="isPilot"
 >
   @if (!isHome) {
     <app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang" />
   }
 
   <header class="page-hero">
-    <div class="container" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
+    <div class="container opening" [class.with-portrait]="page.hero.portrait">
       <div class="hero-copy">
-        @if (page.hero.kicker) {
-          <p class="eyebrow">{{ page.hero.kicker }}</p>
-        }
-        <h1>{{ page.hero.h1 }}</h1>
-        @if (page.hero.lead) {
-          <p class="hero-lead">{{ page.hero.lead }}</p>
-        }
-        @if (page.hero.primaryCta || page.hero.secondaryCta) {
-          <div class="hero-actions">
-            @if (page.hero.primaryCta) {
-              <app-content-link [link]="page.hero.primaryCta" variant="primary" />
-            }
-            @if (page.hero.secondaryCta) {
-              <app-content-link [link]="page.hero.secondaryCta" variant="secondary" />
-            }
-          </div>
-        }
-        @if (page.hero.trustLine) {
-          <p class="trust-line">{{ page.hero.trustLine }}</p>
-        }
+        <div class="hero-title">
+          @if (page.hero.kicker) { <p class="eyebrow">{{ page.hero.kicker }}</p> }
+          <h1>{{ page.hero.h1 }}</h1>
+        </div>
+        <div class="hero-detail">
+          @if (page.hero.lead) { <p class="hero-lead">{{ page.hero.lead }}</p> }
+          @if (page.hero.primaryCta || page.hero.secondaryCta) {
+            <div class="hero-actions">
+              @if (page.hero.primaryCta) {
+                <app-content-link [link]="page.hero.primaryCta" [variant]="isPilot ? 'text' : 'primary'" />
+              }
+              @if (page.hero.secondaryCta) {
+                <app-content-link [link]="page.hero.secondaryCta" variant="text" />
+              }
+            </div>
+          }
+          @if (page.hero.trustLine) { <p class="trust-line">{{ page.hero.trustLine }}</p> }
+        </div>
       </div>
 
-      @if (page.hero.diagram) {
-        <app-service-flow [diagram]="page.hero.diagram" />
+      @if (page.hero.receipt) {
+        <app-service-flow [receipt]="page.hero.receipt" />
+      } @else if (directory) {
+        <section class="service-directory" [id]="directory.id">
+          <h2 class="visually-hidden">{{ directory.heading }}</h2>
+          <ul role="list">
+            @for (item of directory.items; track item.link?.href) {
+              @if (item.link) {
+                <li>
+                  <a [href]="item.link.href">
+                    <strong>{{ item.link.label }}</strong>
+                    <span class="directory-arrow" aria-hidden="true">→</span>
+                    <span class="directory-detail">{{ item.body }}</span>
+                  </a>
+                </li>
+              }
+            }
+          </ul>
+        </section>
       } @else if (page.hero.portrait) {
         <figure class="hero-portrait">
           <img
@@ -51,10 +67,12 @@
 
   <app-section-index [items]="sectionNavigation" [language]="page.lang" [pagePath]="page.path" />
 
-  @for (section of page.sections; track section.id; let sectionIndex = $index) {
+  @for (section of sections; track section.id; let sectionIndex = $index) {
     <section
       class="section content-section"
       [class.section-alt]="sectionIndex % 2 === 1"
+      [class.section-prices]="section.layout === 'pricing'"
+      [class.section-example]="section.receipt"
       [class.section-profile]="section.layout === 'profile'"
       [class.section-reading]="section.layout === 'text' && !section.items && !section.columns"
       [class.section-contact]="section.layout === 'contact'"
@@ -74,16 +92,14 @@
 
           @if (section.layout === 'profile') {
             <figure class="profile-portrait">
-              <div class="profile-avatar">
-                <img
-                  [src]="portrait.portraitSrc"
-                  [alt]="portrait.portraitAlt"
-                  width="400"
-                  height="400"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <img
+                [src]="portrait.portraitSrc"
+                [alt]="portrait.portraitAlt"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
               <figcaption class="mono">Hugo Martin · Stuttgart</figcaption>
             </figure>
           }
@@ -130,6 +146,9 @@
             }
           }
 
+          @if (section.receipt) {
+            <app-service-flow [receipt]="section.receipt" />
+          }
           @if (section.callout) {
             <aside class="callout"><p>{{ section.callout }}</p></aside>
           }

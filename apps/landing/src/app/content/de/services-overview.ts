@@ -19,47 +19,22 @@ export const SERVICES_OVERVIEW_DE = {
     { label: 'Leistungen', path: '/leistungen/' },
   ],
   hero: {
-    kicker: 'IT-Dienstleistungen · Hugo Martin',
-    h1: 'KI-Agenten, Automatisierung und Web-Anwendungen',
-    lead: 'Ich unterstütze kleine Unternehmen und Entwicklungsteams bei der technischen Umsetzung: Agenten mit Tools verbinden, manuelle Abläufe automatisieren und passende Anwendungen entwickeln.',
-    primaryCta: contactAction('de'),
-    trustLine: 'Stuttgart und remote · direkter Kontakt · klarer Projektumfang',
+    h1: 'Welche Arbeit bleibt bei Ihnen hängen?',
+    lead: 'Belege von Hand ablegen, Daten übertragen oder interne Tools pflegen: Wählen Sie den Einstieg, der zu Ihrem Alltag passt.',
+    primaryCta: contactAction('de', 'general', 'Eigene Aufgabe besprechen'),
   },
   sections: [
     {
       id: 'angebot',
-      heading: 'Wobei ich Sie unterstütze',
+      heading: 'Leistung nach Aufgabe wählen',
+      layout: 'directory',
       items: [
-        {
-          label: '01',
-          title: 'KI-Agenten, MCP und API-Integration',
-          body: 'Agenten für konkrete Aufgaben einrichten und mit den benötigten Tools und Daten verbinden. Dazu gehören passende MCP-Verbindungen, vorhandene APIs, eigene Skills und klar beschriebene Übergaben zwischen Agenten.',
-          link: { label: 'KI-Agenten und MCP', href: '/leistungen/github-copilot/' },
-        },
-        {
-          label: '02',
-          title: 'Prozessautomatisierung',
-          body: 'Wiederkehrende Abläufe zwischen Formularen, E-Mail, CRM und anderen Systemen umsetzen. Je nach Aufgabe mit n8n, Make, Power Automate, APIs oder Webhooks.',
-          link: { label: 'Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' },
-        },
-        {
-          label: '03',
-          title: 'Individuelle Web-Anwendungen und interne Tools',
-          body: 'Web-Apps mit Angular entwickeln, vorhandene Anwendungen erweitern und APIs anbinden. Bestehende Designsysteme und Komponentenbibliotheken setze ich technisch in Angular um.',
-          link: { label: 'Web-Anwendungen mit Angular', href: '/leistungen/angular-entwicklung/' },
-        },
-        {
-          label: '04',
-          title: 'KI-gestützte Entwicklungsabläufe',
-          body: 'GitHub Copilot mit Projektwissen, Skills, Agenten und MCP-Tools auf Ihr Repository abstimmen. Wiederkehrende Aufgaben koordinieren und die Developer Experience verbessern.',
-          link: { label: 'GitHub Copilot und Entwicklungsabläufe', href: '/leistungen/github-copilot/#entwicklung' },
-        },
+        { link: { label: 'Rechnungsbelege übergeben', href: '/leistungen/beleguebergabe-automatisieren/' }, body: 'Vom Postfach in die Ablage. Drei Pakete für Einrichtung und Reparatur.' },
+        { link: { label: 'Abläufe zwischen Tools automatisieren', href: '/leistungen/prozessautomatisierung/' }, body: 'Formulare, E-Mail und CRM über APIs oder Webhooks verbinden.' },
+        { link: { label: 'KI-Agenten anbinden', href: '/leistungen/github-copilot/' }, body: 'Einem Agenten über MCP Zugriff auf die benötigten Daten und Werkzeuge geben.' },
+        { link: { label: 'Interne Web-Anwendung entwickeln', href: '/leistungen/angular-entwicklung/' }, body: 'Formulare, Freigaben und Datenansichten mit Angular umsetzen.' },
+        { link: { label: 'GitHub Copilot einrichten', href: '/leistungen/github-copilot/#entwicklung' }, body: 'Projektwissen und wiederkehrende Aufgaben im Repository hinterlegen.' },
       ],
-      links: [{
-        label: 'Pilot für die Übergabe von Rechnungsbelegen',
-        href: '/leistungen/beleguebergabe-automatisieren/',
-      }],
-      layout: 'list',
     },
     {
       id: 'zusammenarbeit',

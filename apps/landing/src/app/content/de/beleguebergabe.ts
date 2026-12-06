@@ -1,9 +1,13 @@
-import { contactAction, pageFooter, pageHeader, pageSeo } from '../page.helpers';
-import type { PageDefinition } from '../page.types';
+import { contactAction, pageFooter, pageHeader, pageSeo, receiptExample } from '../page.helpers';
+import type { HandoffPackage, PageDefinition } from '../page.types';
 
 const PATH = '/leistungen/beleguebergabe-automatisieren/' as const;
 const CTA = contactAction('de', 'process-automation', 'Belegübergabe prüfen lassen');
 const HEADER = pageHeader('de', '/en/', 'process-automation');
+
+function packageInquiry(handoffPackage: HandoffPackage) {
+  return { ...contactAction('de', 'process-automation', `${handoffPackage} anfragen`), handoffPackage };
+}
 
 export const BELEGUEBERGABE_DE = {
   key: 'beleguebergabe-de',
@@ -26,62 +30,43 @@ export const BELEGUEBERGABE_DE = {
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
     { label: 'Leistungen', path: '/leistungen/' },
-    { label: 'Belegübergabe automatisieren', path: PATH },
+    { label: 'Belegübergabe', path: PATH },
   ],
   hero: {
-    kicker: 'Prozessautomatisierung für Agenturen und IT-Dienstleister',
-    h1: 'Rechnungsbelege übergeben, ohne Systemwechsel',
-    lead: 'Ich verbinde Ihre vorhandenen Tools oder repariere eine Übergabe, bei der Belege fehlen oder doppelt ankommen.',
+    h1: 'Belegübergabe einrichten lassen',
+    lead: 'Ich verbinde Postfach und Belegablage oder repariere eine fehlerhafte Übergabe.',
     primaryCta: { label: 'Pakete vergleichen', href: `${PATH}#pilot` },
-    secondaryCta: { label: 'Beispiel mit Testdaten ansehen', href: `${PATH}#testbeispiel` },
-    trustLine: 'Einmalige Einrichtung ab 390 € netto · keine Pflichtwartung',
+    secondaryCta: { label: 'Testbeispiel ansehen', href: `${PATH}#testbeispiel` },
   },
   sections: [
     {
       id: 'pilot',
-      eyebrow: 'Einmalige Preise für Unternehmen',
-      heading: 'Drei Pakete. Drei klare Umfänge.',
+      heading: 'Einmalige Einrichtung',
+      layout: 'pricing',
       items: [
         {
-          title: 'Start',
-          price: '390 € netto',
-          body: 'Ein Standardablauf. Beispiel: Postfach → Ablage.',
-          points: ['Eine Quelle, ein Ziel, eine feste Regel', 'Einrichtung mit vorhandenen Funktionen', 'Test und kurze Übergabe'],
-          link: contactAction('de', 'process-automation', 'Start anfragen'),
+          title: 'Start', price: '390 € netto',
+          body: 'Eine Quelle, ein Ziel, eine feste Regel.',
+          link: packageInquiry('Start'),
         },
         {
-          title: 'Workflow',
-          label: 'Für zwei Tools',
-          price: '790 € netto',
-          featured: true,
-          body: 'Neu einrichten oder eine fehlerhafte Übergabe reparieren.',
-          points: ['Zwei Tools, ein Ablauf, eine Ausnahme', 'Empfang prüfen und Fehler sichtbar machen', 'Inbetriebnahme nach Freigabe und mit passenden Zugängen'],
-          link: contactAction('de', 'process-automation', 'Workflow anfragen'),
+          title: 'Workflow', price: '790 € netto', featured: true,
+          body: 'Zwei Tools. Empfang prüfen, einen Fehlerfall abfangen.',
+          link: packageInquiry('Workflow'),
         },
         {
-          title: 'Prozess',
-          price: 'ab 1.490 € netto',
-          body: 'Zwei Abläufe verbinden. Beispiel: Freigabe → Übergabe.',
-          points: ['Bis zu zwei zusammenhängende Abläufe', 'Zuständigkeiten und gemeinsame Abnahme', 'Dokumentation und Übergabe'],
-          link: contactAction('de', 'process-automation', 'Prozess anfragen'),
+          title: 'Prozess', price: 'ab 1.490 € netto',
+          body: 'Bis zu zwei Abläufe mit gemeinsamer Abnahme.',
+          link: packageInquiry('Prozess'),
         },
       ],
-      callout: 'Lizenzen und Extras nach Absprache. Keine Migration, Buchung, Zahlung oder Steuerberatung.',
-      layout: 'pricing',
+      callout: 'Lizenzen und Extras nach Absprache. Keine Pflichtwartung, Migration, Buchung, Zahlung oder Steuerberatung.',
     },
     {
       id: 'testbeispiel',
-      eyebrow: 'Testdaten · kein Kundenprojekt',
-      heading: 'Ein Fehler. Ein Beleg statt drei.',
-      intro: 'Nachgestellt mit Termindaten und einem simulierten CRM. Kein Test mit Ihrem Buchhaltungssystem.',
-      ordered: true,
-      layout: 'ledger',
-      items: [
-        { title: 'Gespeichert, aber HTTP 503', body: 'Die Bestätigung bleibt aus.' },
-        { title: 'Vorher: drei Einträge', body: 'Wiederholungen erzeugen Dubletten.' },
-        { title: 'Nachher: ein Eintrag', body: 'Dieselbe Kennung liefert die ursprüngliche Bestätigung.' },
-      ],
-      callout: 'Kein Nachweis im Ziel? Der Fall bleibt zur Prüfung offen, statt blind erneut zu senden.',
+      heading: 'Wenn die Bestätigung ausbleibt',
+      receipt: receiptExample('de'),
+      callout: 'Fehlt auch bei der Rückfrage der Nachweis, bleibt der Beleg zur Prüfung offen.',
     },
   ],
   faq: {
@@ -89,12 +74,16 @@ export const BELEGUEBERGABE_DE = {
     heading: 'Kurz geklärt',
     items: [
       {
+        question: 'Was gehört zur Übergabe?',
+        answer: 'Bei Start teste ich die vorhandene Ablageregel mit Ihnen. Workflow geht nach Freigabe und mit passenden Zugängen in Betrieb. Bei Prozess dokumentiere ich auch die Zuständigkeiten und die gemeinsame Abnahme.',
+      },
+      {
         question: 'Welche Tools kommen infrage?',
-        answer: 'Zuerst die vorhandene Funktion. Wenn sie nicht reicht, prüfe ich Power Automate für Microsoft 365 oder n8n für die Übergabe zwischen Tools. Keine Pflicht zu neuer Software.',
+        answer: 'Ich prüfe zuerst die vorhandenen Funktionen. Bei Bedarf nutze ich Power Automate für Microsoft 365 oder n8n.',
       },
       {
         question: 'Was kommt zum Preis hinzu?',
-        answer: 'Die Preise gelten einmalig, zuzüglich gesetzlicher Umsatzsteuer, soweit sie anfällt. Lizenzen und Zusatzaufwand werden vorab separat ausgewiesen. Vereinbarte Mängel können Sie in den ersten 14 Tagen nach der Übergabe melden.',
+        answer: 'Gesetzliche Umsatzsteuer, soweit sie anfällt. Lizenzen und Zusatzaufwand weise ich vorab aus. Vereinbarte Mängel können Sie in den ersten 14 Tagen nach Übergabe melden.',
       },
       {
         question: 'Welche Daten brauchen Sie für die Anfrage?',

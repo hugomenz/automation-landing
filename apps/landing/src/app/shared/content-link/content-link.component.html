@@ -1,10 +1,11 @@
 @if (opensDialog()) {
   <button
+    #opener
     type="button"
     mzButton
     [variant]="appearance()"
     [attr.data-cta]="link().dataCta ?? null"
-    (click)="openContactForm()"
+    (click)="openContactForm(opener)"
   >
     {{ link().label }}
   </button>

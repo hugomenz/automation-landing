@@ -273,6 +273,12 @@ describe('invoice handoff pilot', () => {
       .toBe(true);
   });
 
+  it('carries each selected package and leaves the generic inquiry unassigned', () => {
+    const prices = pilot.sections.find(section => section.id === 'pilot');
+    expect(prices?.items?.map(item => item.link?.handoffPackage)).toEqual(['Start', 'Workflow', 'Prozess']);
+    expect(pilot.finalCta.action.handoffPackage).toBeUndefined();
+  });
+
   it('makes all three net prices and the synthetic recovery example explicit', () => {
     const content = indexableText(pilot);
     for (const price of ['390 € netto', '790 € netto', '1.490 € netto']) {
