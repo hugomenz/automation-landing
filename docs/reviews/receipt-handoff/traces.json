@@ -1,0 +1,1979 @@
+{
+  "antes": {
+    "browser": "149.0.7827.0",
+    "conditions": {
+      "cache": "disabled",
+      "latency_ms": 180,
+      "download_bytes_per_s": 160000,
+      "upload_bytes_per_s": 64000,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    "first": {
+      "events": [
+        {
+          "t": 537,
+          "cause": "DOM",
+          "bg": "rgb(193, 255, 128)",
+          "fg": "rgb(20, 35, 11)",
+          "accent": "#c1ff80",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 688,
+          "cause": "DOM",
+          "bg": "rgb(193, 255, 128)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 720,
+          "cause": "frame",
+          "bg": "rgb(181, 241, 120)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 736,
+          "cause": "frame",
+          "bg": "rgb(155, 212, 102)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 753,
+          "cause": "frame",
+          "bg": "rgb(126, 179, 81)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 763,
+          "cause": "frame",
+          "bg": "rgb(101, 151, 64)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 780,
+          "cause": "frame",
+          "bg": "rgb(83, 131, 52)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 797,
+          "cause": "frame",
+          "bg": "rgb(70, 116, 43)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 814,
+          "cause": "frame",
+          "bg": "rgb(61, 106, 37)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 830,
+          "cause": "frame",
+          "bg": "rgb(55, 99, 32)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 847,
+          "cause": "frame",
+          "bg": "rgb(51, 95, 30)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 864,
+          "cause": "frame",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 4030,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          204,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          496,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          496,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          497,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          532,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          679,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          4030,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "13",
+          null
+        ],
+        [
+          4030,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          4030,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796564570634.1,
+      "paint": [
+        [
+          "first-paint",
+          508
+        ],
+        [
+          "first-contentful-paint",
+          536
+        ]
+      ],
+      "resources": [
+        [
+          "styles-GQ746A4J.css",
+          676
+        ],
+        [
+          "main-DNRJT5P6.js",
+          3992
+        ]
+      ],
+      "button": {
+        "x": 1081.46875,
+        "y": 18,
+        "width": 158.53125,
+        "height": 44,
+        "top": 18,
+        "right": 1240,
+        "bottom": 62,
+        "left": 1081.46875
+      }
+    },
+    "reload": {
+      "events": [
+        {
+          "t": 527,
+          "cause": "DOM",
+          "bg": "rgb(193, 255, 128)",
+          "fg": "rgb(20, 35, 11)",
+          "accent": "#c1ff80",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 672,
+          "cause": "DOM",
+          "bg": "rgb(193, 255, 128)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 687,
+          "cause": "frame",
+          "bg": "rgb(181, 241, 120)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 704,
+          "cause": "frame",
+          "bg": "rgb(155, 212, 102)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 720,
+          "cause": "frame",
+          "bg": "rgb(126, 179, 81)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 737,
+          "cause": "frame",
+          "bg": "rgb(101, 151, 64)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 754,
+          "cause": "frame",
+          "bg": "rgb(83, 131, 52)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 770,
+          "cause": "frame",
+          "bg": "rgb(70, 116, 43)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 787,
+          "cause": "frame",
+          "bg": "rgb(61, 106, 37)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 804,
+          "cause": "frame",
+          "bg": "rgb(55, 99, 32)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 820,
+          "cause": "frame",
+          "bg": "rgb(51, 95, 30)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 837,
+          "cause": "frame",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 4009,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          199,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          489,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          489,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          490,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          527,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          668,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          4008,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "13",
+          null
+        ],
+        [
+          4008,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          4008,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796564575026.9,
+      "paint": [
+        [
+          "first-paint",
+          492
+        ],
+        [
+          "first-contentful-paint",
+          528
+        ]
+      ],
+      "resources": [
+        [
+          "styles-GQ746A4J.css",
+          667
+        ],
+        [
+          "main-DNRJT5P6.js",
+          3986
+        ]
+      ],
+      "button": {
+        "x": 1081.46875,
+        "y": 18,
+        "width": 158.53125,
+        "height": 44,
+        "top": 18,
+        "right": 1240,
+        "bottom": 62,
+        "left": 1081.46875
+      }
+    },
+    "navigation": {
+      "events": [
+        {
+          "t": 519,
+          "cause": "DOM",
+          "bg": "rgb(193, 255, 128)",
+          "fg": "rgb(20, 35, 11)",
+          "accent": "#c1ff80",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 711,
+          "cause": "DOM",
+          "bg": "rgb(193, 255, 128)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 740,
+          "cause": "frame",
+          "bg": "rgb(181, 241, 120)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 757,
+          "cause": "frame",
+          "bg": "rgb(155, 212, 102)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 773,
+          "cause": "frame",
+          "bg": "rgb(126, 179, 81)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 790,
+          "cause": "frame",
+          "bg": "rgb(101, 151, 64)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 807,
+          "cause": "frame",
+          "bg": "rgb(83, 131, 52)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 823,
+          "cause": "frame",
+          "bg": "rgb(70, 116, 43)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 840,
+          "cause": "frame",
+          "bg": "rgb(61, 106, 37)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 857,
+          "cause": "frame",
+          "bg": "rgb(55, 99, 32)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 873,
+          "cause": "frame",
+          "bg": "rgb(51, 95, 30)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 890,
+          "cause": "frame",
+          "bg": "rgb(49, 93, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 906,
+          "cause": "frame",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 3765,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          242,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          481,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          481,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          482,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          519,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          707,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          3765,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "11",
+          null
+        ],
+        [
+          3765,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          3765,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796564579440.5,
+      "paint": [
+        [
+          "first-paint",
+          492
+        ],
+        [
+          "first-contentful-paint",
+          512
+        ]
+      ],
+      "resources": [
+        [
+          "styles-GQ746A4J.css",
+          707
+        ],
+        [
+          "main-DNRJT5P6.js",
+          3743
+        ]
+      ],
+      "button": {
+        "x": 1081.46875,
+        "y": 18,
+        "width": 158.53125,
+        "height": 44,
+        "top": 18,
+        "right": 1240,
+        "bottom": 62,
+        "left": 1081.46875
+      }
+    },
+    "interaction": {
+      "idle": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "none",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "focusVisible": false
+      },
+      "keyboard": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "none",
+        "outline": "rgb(101, 72, 164) solid 3px",
+        "focusVisible": true
+      }
+    }
+  },
+  "aislado": {
+    "browser": "149.0.7827.0",
+    "conditions": {
+      "cache": "disabled",
+      "latency_ms": 180,
+      "download_bytes_per_s": 160000,
+      "upload_bytes_per_s": 64000,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    "first": {
+      "events": [
+        {
+          "t": 520,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 668,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 4063,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          202,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          482,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          482,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          501,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          519,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          661,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          4062,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "13",
+          null
+        ],
+        [
+          4062,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          4062,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796564742035.9,
+      "paint": [
+        [
+          "first-paint",
+          500
+        ],
+        [
+          "first-contentful-paint",
+          528
+        ]
+      ],
+      "resources": [
+        [
+          "styles-GQ746A4J.css",
+          660
+        ],
+        [
+          "main-DNRJT5P6.js",
+          3963
+        ]
+      ],
+      "button": {
+        "x": 1081.46875,
+        "y": 18,
+        "width": 158.53125,
+        "height": 44,
+        "top": 18,
+        "right": 1240,
+        "bottom": 62,
+        "left": 1081.46875
+      }
+    },
+    "reload": {
+      "events": [
+        {
+          "t": 523,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 669,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 3998,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          196,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          486,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          486,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          504,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          523,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          666,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          3998,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "13",
+          null
+        ],
+        [
+          3998,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          3998,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796564746475.7,
+      "paint": [
+        [
+          "first-paint",
+          488
+        ],
+        [
+          "first-contentful-paint",
+          520
+        ]
+      ],
+      "resources": [
+        [
+          "styles-GQ746A4J.css",
+          664
+        ],
+        [
+          "main-DNRJT5P6.js",
+          3974
+        ]
+      ],
+      "button": {
+        "x": 1081.46875,
+        "y": 18,
+        "width": 158.53125,
+        "height": 44,
+        "top": 18,
+        "right": 1240,
+        "bottom": 62,
+        "left": 1081.46875
+      }
+    },
+    "navigation": {
+      "events": [
+        {
+          "t": 515,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 676,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "11",
+          "sameButton": true
+        },
+        {
+          "t": 3784,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          206,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          476,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          476,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          477,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          514,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          674,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          3784,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "11",
+          null
+        ],
+        [
+          3784,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          3784,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796564750863.1,
+      "paint": [
+        [
+          "first-paint",
+          484
+        ],
+        [
+          "first-contentful-paint",
+          516
+        ]
+      ],
+      "resources": [
+        [
+          "styles-GQ746A4J.css",
+          672
+        ],
+        [
+          "main-DNRJT5P6.js",
+          3759
+        ]
+      ],
+      "button": {
+        "x": 1081.46875,
+        "y": 18,
+        "width": 158.53125,
+        "height": 44,
+        "top": 18,
+        "right": 1240,
+        "bottom": 62,
+        "left": 1081.46875
+      }
+    },
+    "interaction": {
+      "idle": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "none",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "focusVisible": false
+      },
+      "keyboard": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "none",
+        "outline": "rgb(101, 72, 164) solid 3px",
+        "focusVisible": true
+      }
+    }
+  },
+  "despues": {
+    "browser": "149.0.7827.0",
+    "conditions": {
+      "cache": "disabled",
+      "latency_ms": 180,
+      "download_bytes_per_s": 160000,
+      "upload_bytes_per_s": 64000,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    "first": {
+      "events": [
+        {
+          "t": 569,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 680,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 4065,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          204,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          531,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          531,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          551,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          569,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          673,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          4065,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "13",
+          null
+        ],
+        [
+          4065,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          4065,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796565412374,
+      "paint": [
+        [
+          "first-paint",
+          596
+        ],
+        [
+          "first-contentful-paint",
+          644
+        ]
+      ],
+      "resources": [
+        [
+          "styles-NITRTS3H.css",
+          672
+        ],
+        [
+          "main-ZCANEQWS.js",
+          4019
+        ]
+      ],
+      "button": {
+        "x": 1084.96875,
+        "y": 18,
+        "width": 175.03125,
+        "height": 44,
+        "top": 18,
+        "right": 1260,
+        "bottom": 62,
+        "left": 1084.96875
+      }
+    },
+    "reload": {
+      "events": [
+        {
+          "t": 567,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 673,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "13",
+          "sameButton": true
+        },
+        {
+          "t": 4032,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          204,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          529,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          529,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          548,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          567,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          670,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          4031,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "13",
+          null
+        ],
+        [
+          4031,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          4031,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796565416801.5,
+      "paint": [
+        [
+          "first-paint",
+          532
+        ],
+        [
+          "first-contentful-paint",
+          572
+        ]
+      ],
+      "resources": [
+        [
+          "styles-NITRTS3H.css",
+          669
+        ],
+        [
+          "main-ZCANEQWS.js",
+          4007
+        ]
+      ],
+      "button": {
+        "x": 1084.96875,
+        "y": 18,
+        "width": 175.03125,
+        "height": 44,
+        "top": 18,
+        "right": 1260,
+        "bottom": 62,
+        "left": 1084.96875
+      }
+    },
+    "navigation": {
+      "events": [
+        {
+          "t": 508,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "print",
+          "ssr": "10",
+          "sameButton": true
+        },
+        {
+          "t": 663,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": "10",
+          "sameButton": true
+        },
+        {
+          "t": 3772,
+          "cause": "DOM",
+          "bg": "rgb(49, 92, 28)",
+          "fg": "rgb(255, 255, 255)",
+          "accent": "#315c1c",
+          "theme": "light",
+          "themeOwner": "body",
+          "buttonClass": "mz-button nav-cta",
+          "variant": "primary",
+          "hover": false,
+          "focus": false,
+          "sheet": "all",
+          "ssr": null,
+          "sameButton": true
+        }
+      ],
+      "changes": [
+        [
+          199,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          469,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          469,
+          "childList",
+          "HTML",
+          null,
+          null,
+          ""
+        ],
+        [
+          470,
+          "childList",
+          "APP-ROOT",
+          null,
+          null,
+          ""
+        ],
+        [
+          507,
+          "childList",
+          "BUTTON",
+          null,
+          null,
+          ""
+        ],
+        [
+          659,
+          "attributes",
+          "LINK",
+          "media",
+          "print",
+          "all"
+        ],
+        [
+          3771,
+          "attributes",
+          "APP-ROOT",
+          "ngh",
+          "10",
+          null
+        ],
+        [
+          3771,
+          "attributes",
+          "BUTTON",
+          "class",
+          "mz-button nav-cta",
+          "mz-button nav-cta"
+        ],
+        [
+          3771,
+          "attributes",
+          "BUTTON",
+          "data-variant",
+          "primary",
+          "primary"
+        ]
+      ],
+      "origin": 1796565421220.3,
+      "paint": [
+        [
+          "first-paint",
+          480
+        ],
+        [
+          "first-contentful-paint",
+          500
+        ]
+      ],
+      "resources": [
+        [
+          "styles-NITRTS3H.css",
+          657
+        ],
+        [
+          "main-ZCANEQWS.js",
+          3723
+        ]
+      ],
+      "button": {
+        "x": 1084.96875,
+        "y": 18,
+        "width": 175.03125,
+        "height": 44,
+        "top": 18,
+        "right": 1260,
+        "bottom": 62,
+        "left": 1084.96875
+      }
+    },
+    "interaction": {
+      "idle": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "none",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "focusVisible": false
+      },
+      "keyboard": {
+        "bg": "rgb(49, 92, 28)",
+        "fg": "rgb(255, 255, 255)",
+        "transform": "none",
+        "outline": "rgb(101, 72, 164) solid 3px",
+        "focusVisible": true
+      }
+    }
+  }
+}
