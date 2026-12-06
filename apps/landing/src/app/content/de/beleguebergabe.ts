@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, receiptExample } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo } from '../page.helpers';
 import type { HandoffPackage, PageDefinition } from '../page.types';
 
 const PATH = '/leistungen/beleguebergabe-automatisieren/' as const;
@@ -33,10 +33,10 @@ export const BELEGUEBERGABE_DE = {
     { label: 'Belegübergabe', path: PATH },
   ],
   hero: {
-    h1: 'Belegübergabe einrichten lassen',
+    h1: 'Belegübergabe',
     lead: 'Ich verbinde Postfach und Belegablage oder repariere eine fehlerhafte Übergabe.',
     primaryCta: { label: 'Pakete vergleichen', href: `${PATH}#pilot` },
-    secondaryCta: { label: 'Testbeispiel ansehen', href: `${PATH}#testbeispiel` },
+    secondaryCta: { label: 'Beispiel ansehen', href: `${PATH}#testbeispiel` },
   },
   sections: [
     {
@@ -51,7 +51,7 @@ export const BELEGUEBERGABE_DE = {
         },
         {
           title: 'Workflow', price: '790 € netto', featured: true,
-          body: 'Zwei Tools. Empfang prüfen, einen Fehlerfall abfangen.',
+          body: 'Für zwei Tools mit Empfangsnachweis. Ein Fehlerfall inklusive.',
           link: packageInquiry('Workflow'),
         },
         {
@@ -64,9 +64,18 @@ export const BELEGUEBERGABE_DE = {
     },
     {
       id: 'testbeispiel',
-      heading: 'Wenn die Bestätigung ausbleibt',
-      receipt: receiptExample('de'),
-      callout: 'Fehlt auch bei der Rückfrage der Nachweis, bleibt der Beleg zur Prüfung offen.',
+      heading: 'Beispiel einer Belegübergabe',
+      paragraphs: [
+        'Eine Rechnung kommt als PDF per E-Mail. Die Ablage speichert den Anhang, aber die Bestätigung bleibt aus. Der Ablauf prüft, ob der Beleg schon vorhanden ist. So wird er beim zweiten Versuch nicht doppelt abgelegt.',
+      ],
+      receipt: {
+        summary: 'Technischen Ablauf ansehen',
+        steps: [
+          'Der Anhang erhält eine feste Kennung, bevor er in die Ablage geschrieben wird.',
+          'Nach einem Verbindungsfehler (etwa HTTP 503) fragt der Ablauf die Ablage mit derselben Kennung ab.',
+          'Liegt die ursprüngliche Bestätigung vor, bleibt es bei einem Beleg. Andernfalls bleibt der Vorgang zur manuellen Prüfung offen.',
+        ],
+      },
     },
   ],
   faq: {

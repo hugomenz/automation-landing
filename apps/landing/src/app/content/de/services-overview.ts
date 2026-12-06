@@ -19,8 +19,8 @@ export const SERVICES_OVERVIEW_DE = {
     { label: 'Leistungen', path: '/leistungen/' },
   ],
   hero: {
-    h1: 'Welche Arbeit bleibt bei Ihnen hängen?',
-    lead: 'Belege von Hand ablegen, Daten übertragen oder interne Tools pflegen: Wählen Sie den Einstieg, der zu Ihrem Alltag passt.',
+    h1: 'IT-Dienstleistungen',
+    lead: 'Ich automatisiere Büroabläufe und entwickle Webanwendungen für Teams, die mit ihren vorhandenen Systemen weiterarbeiten wollen.',
     primaryCta: contactAction('de', 'general', 'Eigene Aufgabe besprechen'),
   },
   sections: [

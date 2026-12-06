@@ -5,67 +5,57 @@
   [class.page-pilot]="isPilot"
 >
   @if (!isHome) {
-    <app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang" />
+    <app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang">
+      <app-section-index [items]="sectionNavigation" [language]="page.lang" [pagePath]="page.path" />
+    </app-breadcrumbs>
   }
 
   <header class="page-hero">
-    <div class="container opening" [class.with-portrait]="page.hero.portrait">
+    <div class="container opening">
       <div class="hero-copy">
         <div class="hero-title">
-          @if (page.hero.kicker) { <p class="eyebrow">{{ page.hero.kicker }}</p> }
+          @if (page.hero.portrait; as photo) {
+            <img class="portrait" [src]="photo.src" [alt]="photo.alt" [width]="photo.width" [height]="photo.height" decoding="async" />
+          }
           <h1>{{ page.hero.h1 }}</h1>
         </div>
-        <div class="hero-detail">
-          @if (page.hero.lead) { <p class="hero-lead">{{ page.hero.lead }}</p> }
-          @if (page.hero.primaryCta || page.hero.secondaryCta) {
-            <div class="hero-actions">
-              @if (page.hero.primaryCta) {
-                <app-content-link [link]="page.hero.primaryCta" [variant]="isPilot ? 'text' : 'primary'" />
-              }
-              @if (page.hero.secondaryCta) {
-                <app-content-link [link]="page.hero.secondaryCta" variant="text" />
-              }
-            </div>
-          }
-          @if (page.hero.trustLine) { <p class="trust-line">{{ page.hero.trustLine }}</p> }
-        </div>
+        @if (page.hero.lead) { <p class="hero-lead">{{ page.hero.lead }}</p> }
+        @if (page.hero.primaryCta || page.hero.secondaryCta) {
+          <div class="hero-actions">
+            @if (page.hero.primaryCta) {
+              <app-content-link [class.home-contact]="isHome" [link]="page.hero.primaryCta" [variant]="isPilot ? 'text' : 'primary'" />
+            }
+            @if (page.hero.secondaryCta) {
+              <app-content-link [link]="page.hero.secondaryCta" variant="text" />
+            }
+          </div>
+        }
       </div>
 
-      @if (page.hero.receipt) {
-        <app-service-flow [receipt]="page.hero.receipt" />
-      } @else if (directory) {
+      @if (directory) {
         <section class="service-directory" [id]="directory.id">
-          <h2 class="visually-hidden">{{ directory.heading }}</h2>
+          <div class="directory-heading">
+            <h2 [class.visually-hidden]="!isHome">{{ directory.heading }}</h2>
+            @if (isHome) {
+              <app-section-index [items]="sectionNavigation" [language]="page.lang" [pagePath]="page.path" />
+            }
+          </div>
           <ul role="list">
             @for (item of directory.items; track item.link?.href) {
               @if (item.link) {
                 <li>
                   <a [href]="item.link.href">
                     <strong>{{ item.link.label }}</strong>
-                    <span class="directory-arrow" aria-hidden="true">→</span>
-                    <span class="directory-detail">{{ item.body }}</span>
+                    <span>{{ item.body }}</span>
                   </a>
                 </li>
               }
             }
           </ul>
         </section>
-      } @else if (page.hero.portrait) {
-        <figure class="hero-portrait">
-          <img
-            [src]="page.hero.portrait.src"
-            [alt]="page.hero.portrait.alt"
-            [width]="page.hero.portrait.width"
-            [height]="page.hero.portrait.height"
-            decoding="async"
-          />
-          <figcaption class="mono">Hugo Martin · Stuttgart</figcaption>
-        </figure>
       }
     </div>
   </header>
-
-  <app-section-index [items]="sectionNavigation" [language]="page.lang" [pagePath]="page.path" />
 
   @for (section of sections; track section.id; let sectionIndex = $index) {
     <section
@@ -81,28 +71,14 @@
       <div class="container section-layout">
         <div class="section-content">
           <div class="section-head">
-            @if (section.eyebrow) {
-              <p class="eyebrow">{{ section.eyebrow }}</p>
+            @if (section.layout === 'profile') {
+              <img class="portrait" [src]="portrait.portraitSrc" [alt]="page.lang === 'de' ? portrait.portraitAlt : 'Portrait of Hugo Martin'" width="400" height="400" loading="lazy" decoding="async" />
             }
             <h2>{{ section.heading }}</h2>
             @if (section.intro) {
               <p class="section-intro">{{ section.intro }}</p>
             }
           </div>
-
-          @if (section.layout === 'profile') {
-            <figure class="profile-portrait">
-              <img
-                [src]="portrait.portraitSrc"
-                [alt]="portrait.portraitAlt"
-                width="400"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="mono">Hugo Martin · Stuttgart</figcaption>
-            </figure>
-          }
 
           @if (section.paragraphs) {
             <div class="prose">
@@ -169,7 +145,6 @@
     <section class="section faq-section" [id]="page.faq.id">
       <div class="container faq-layout">
         <div class="section-head">
-          @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }
           <h2>{{ page.faq.heading }}</h2>
         </div>
         <div class="faq-list">
@@ -187,13 +162,12 @@
   <section class="section final-cta" id="contact">
     <div class="container final-cta-inner">
       <div>
-        @if (page.finalCta.eyebrow) { <p class="eyebrow">{{ page.finalCta.eyebrow }}</p> }
         <h2>{{ page.finalCta.heading }}</h2>
         <p>{{ page.finalCta.body }}</p>
       </div>
       <div class="final-cta-action">
         <app-content-link [link]="page.finalCta.action" variant="primary" />
-        @if (page.finalCta.note) { <p class="mono">{{ page.finalCta.note }}</p> }
+        @if (page.finalCta.note) { <p>{{ page.finalCta.note }}</p> }
       </div>
     </div>
   </section>

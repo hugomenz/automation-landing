@@ -149,8 +149,8 @@ function validatePage(page) {
   const bodyTag = html.match(/<body\b[^>]*>/i)?.[0] ?? '';
   const criticalCss = tagContents(html, 'style').join('\n');
   if (attributes(bodyTag).get('data-theme') !== 'light' ||
-      !/\[data-theme=["']?light["']?\]\s*\{[^}]*--mz-accent\s*:/i.test(criticalCss)) {
-    errors.push('stock light Menz tokens must be in the first-paint CSS');
+      !/body\[data-theme=["']?light["']?\]\s*\{[^}]*--mz-accent\s*:\s*var\(--brand-ink\)/i.test(criticalCss)) {
+    errors.push('the brand button colour must be in the first-paint CSS');
   }
 
   if (htmlTags.length !== 1) {

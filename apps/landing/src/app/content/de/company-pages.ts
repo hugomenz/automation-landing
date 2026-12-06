@@ -19,16 +19,14 @@ export const ABOUT_HUGO_MARTIN_DE = {
     { label: 'Über Hugo Martin', path: '/ueber-hugo-martin/' },
   ],
   hero: {
-    kicker: 'Hugo Martin · Stuttgart',
-    h1: 'Technische Arbeit mit Blick auf den ganzen Ablauf',
-    lead: 'Ich komme aus dem Maschinenbau und arbeite heute in der Softwareentwicklung. Ich verbinde die Arbeit an Anwendungen mit KI-Agenten, MCP-Anbindungen und der Automatisierung wiederkehrender Aufgaben.',
+    h1: 'Über Hugo Martin',
+    lead: 'Bei EPLAN entwickle ich als UX Engineer Angular-Komponenten und Werkzeuge für Entwickler. Nebenberuflich baue ich Webanwendungen und automatisiere Abläufe für Unternehmen.',
     primaryCta: contactAction('de'),
     secondaryCta: {
       label: 'Mein Profil auf LinkedIn',
       href: 'https://www.linkedin.com/in/hugomartin-menz/',
       external: true,
     },
-    trustLine: 'Persönlicher Ansprechpartner · nebenberuflich · Deutsch, Englisch und Spanisch',
     portrait: {
       src: '/hugo.jfif',
       alt: 'Porträt von Hugo Martin',
@@ -39,7 +37,7 @@ export const ABOUT_HUGO_MARTIN_DE = {
   sections: [
     {
       id: 'hintergrund',
-      heading: 'Vom Maschinenbau zu Anwendungen und Entwicklungsabläufen',
+      heading: 'Vom Maschinenbau zur Softwareentwicklung',
       paragraphs: [
         'Mein beruflicher Weg begann im Maschinenbau, in der Konstruktion und der technischen Projektarbeit. Dabei habe ich gelernt, Anforderungen zu klären, Abhängigkeiten zu verstehen und technische Entscheidungen nachvollziehbar zu machen.',
         'Heute arbeite ich bei EPLAN als UX Engineer. Dort beschäftige ich mich mit Angular, gemeinsamen Komponentenbibliotheken, internen Tools und Entwicklungsabläufen. Auch GitHub Copilot mit eigenen Skills, Agenten und Automatisierung gehört zu meiner technischen Arbeit. Dabei erprobe ich MCP-Anbindungen und koordinierte Agenten-Workflows.',
@@ -107,11 +105,9 @@ export const CONTACT_DE = {
     { label: 'Kontakt', path: '/kontakt/' },
   ],
   hero: {
-    kicker: 'Kontakt · Projektanfrage',
-    h1: 'Wobei kann ich Sie technisch unterstützen?',
+    h1: 'Kontakt aufnehmen',
     lead: 'Ob KI-Agenten, MCP-Integration, Prozessautomatisierung oder eine Web-Anwendung: Beschreiben Sie die Aufgabe, Ihre vorhandenen Tools und das gewünschte Ergebnis.',
     primaryCta: contactAction('de', 'general', 'Anfrage schreiben'),
-    trustLine: 'Direkter Kontakt mit Hugo Martin · Stuttgart und remote',
   },
   sections: [
     {
@@ -192,12 +188,10 @@ export const STUTTGART = {
     { label: 'Stuttgart', path: '/standorte/stuttgart/' },
   ],
   hero: {
-    kicker: 'Stuttgart · Baden-Württemberg · remote',
-    h1: 'KI-Agenten und Prozessautomatisierung aus Stuttgart',
+    h1: 'Automatisierung in Stuttgart',
     lead: 'Ich unterstütze kleine Unternehmen und Entwicklungsteams bei konkreten technischen Aufgaben. Sie arbeiten direkt mit mir, mit einem vereinbarten Umfang und einer nachvollziehbaren Übergabe.',
     primaryCta: contactAction('de'),
     secondaryCta: { label: 'Über mich', href: '/ueber-hugo-martin/' },
-    trustLine: 'Hugo Martin · persönlich · nebenberuflich',
   },
   sections: [
     {

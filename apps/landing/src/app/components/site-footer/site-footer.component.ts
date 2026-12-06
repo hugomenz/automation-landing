@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import type { PageLanguage } from '../../content/page.types';
 import { PageLocaleService } from '../../core/page-locale.service';
-import { MzBadge } from '../../shared/menz-ui';
 import { siteConfig } from '../../site.config';
 
 interface FooterLink {
@@ -57,7 +56,6 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
 @Component({
   selector: 'app-site-footer',
   standalone: true,
-  imports: [MzBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './site-footer.component.html',
   styleUrl: './site-footer.component.css',

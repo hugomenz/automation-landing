@@ -67,7 +67,6 @@ function messageValidator(limit: () => number): ValidatorFn {
 
 const GENERAL_CONTACT_COPY = {
   de: {
-    eyebrow: 'Kontakt mit Hugo Martin',
     title: 'Wobei brauchen Sie Unterstützung?',
     body:
       'Beschreiben Sie kurz Ihr Vorhaben: KI-Agenten, eine MCP- oder API-Anbindung, ein automatisierter Ablauf oder eine individuelle Web-Anwendung.',
@@ -99,7 +98,6 @@ const GENERAL_CONTACT_COPY = {
     messageHint: 'Zeichen',
   },
   en: {
-    eyebrow: 'Contact Hugo Martin',
     title: 'How can I help?',
     body:
       'Briefly describe your project: AI agents, an MCP or API connection, an automated workflow or a custom web application.',
@@ -135,7 +133,6 @@ const GENERAL_CONTACT_COPY = {
 const ANGULAR_CONTACT_COPY = {
   de: {
     ...GENERAL_CONTACT_COPY.de,
-    eyebrow: 'Angular-Entwicklung',
     title: 'Was möchten Sie mit Angular umsetzen?',
     body:
       'Geht es um eine Webanwendung, ein internes Tool oder eine bestehende Komponentenbibliothek? Beschreiben Sie die Aufgabe und den aktuellen Stand.',
@@ -146,7 +143,6 @@ const ANGULAR_CONTACT_COPY = {
   },
   en: {
     ...GENERAL_CONTACT_COPY.en,
-    eyebrow: 'Angular development',
     title: 'What would you like to build with Angular?',
     body:
       'Tell me about your web application, internal tool or existing component library, and where you need technical support.',
@@ -160,7 +156,6 @@ const ANGULAR_CONTACT_COPY = {
 const COPILOT_CONTACT_COPY = {
   de: {
     ...GENERAL_CONTACT_COPY.de,
-    eyebrow: 'KI-Agenten & MCP',
     title: 'Welche Aufgabe möchten Sie mit KI unterstützen?',
     body:
       'Beschreiben Sie die Aufgabe und die Tools und Daten, die ein Agent nutzen soll. Auch bestehende Copilot-Einrichtungen, Skills und Entwicklungsabläufe können der Ausgangspunkt sein.',
@@ -171,7 +166,6 @@ const COPILOT_CONTACT_COPY = {
   },
   en: {
     ...GENERAL_CONTACT_COPY.en,
-    eyebrow: 'AI agents & MCP',
     title: 'Which task would you like AI to support?',
     body:
       'Describe the task and the tools and data an agent should use. Existing Copilot setups, skills and development workflows can also be the starting point.',
@@ -185,7 +179,6 @@ const COPILOT_CONTACT_COPY = {
 const PROCESS_AUTOMATION_CONTACT_COPY = {
   de: {
     ...GENERAL_CONTACT_COPY.de,
-    eyebrow: 'Prozessautomatisierung',
     title: 'Welchen Ablauf möchten Sie vereinfachen?',
     body:
       'Beschreiben Sie den heutigen Ablauf, die beteiligten Systeme und wiederkehrende Arbeit. So können wir den Bedarf und einen passenden Projektumfang klären.',
@@ -196,7 +189,6 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
   },
   en: {
     ...GENERAL_CONTACT_COPY.en,
-    eyebrow: 'Process automation',
     title: 'Which workflow would you like to simplify?',
     body:
       'Briefly describe the current process, tools and repetitive work. This helps us understand the need and define a suitable project scope.',

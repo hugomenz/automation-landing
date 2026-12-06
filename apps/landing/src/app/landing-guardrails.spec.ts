@@ -176,7 +176,7 @@ describe('interaction and accessibility guardrails', () => {
   it('keeps a shared header offset for anchor navigation', () => {
     expect(globalStyles).toMatch(/--header-offset:\s*\d+px;/);
     expect(globalStyles).toContain('scroll-padding-top: var(--header-offset);');
-    expect(globalStyles).toContain('scroll-margin-top: var(--header-offset);');
+    expect(globalStyles).not.toContain('scroll-margin-top: var(--header-offset);');
   });
 
   it('preserves visible focus and reduced-motion handling', () => {
@@ -191,8 +191,9 @@ describe('interaction and accessibility guardrails', () => {
     expect(sectionIndex).toContain('activeHref');
     expect(sectionIndexTemplate).toContain('class="section-index"');
     expect(sectionIndexTemplate).toContain("aria-current");
-    expect(sectionIndexTemplate).toContain('class="section-jump"');
-    expect(sectionIndexTemplate).toContain('(change)="jumpToSection($event)"');
+    expect(sectionIndexTemplate).toContain('<details #disclosure');
+    expect(sectionIndexTemplate).toContain('(click)="jumpToSection($event, item.href)"');
+    expect(sectionIndexTemplate).toContain('(keydown.escape)');
     expect(sectionIndexTemplate).toContain('<ul class="section-index-list" role="list">');
     expect(sectionIndex).toContain('view.history.replaceState(view.history.state');
   });

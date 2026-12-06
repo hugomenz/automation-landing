@@ -1,37 +1,16 @@
 @if (items().length > 1) {
-  <nav
-    class="section-index"
-    [class.is-visible]="visible()"
-    [attr.inert]="visible() ? null : ''"
-    [attr.aria-label]="language() === 'de' ? 'Inhaltsverzeichnis' : 'On-page navigation'"
-  >
-    <ul class="section-index-list" role="list">
-      @for (item of items(); track item.href) {
-        <li>
-          <a
-            class="section-index-link"
-            [class.is-active]="activeHref() === item.href"
-            [attr.aria-current]="activeHref() === item.href ? 'location' : null"
-            [href]="pagePath() + item.href"
-          >
-            <span class="section-index-line" aria-hidden="true"></span>
-            <span class="section-index-label">{{ item.label }}</span>
-          </a>
-        </li>
-      }
-    </ul>
-  </nav>
-
-  <label class="section-jump" [class.is-visible]="visible()" [attr.inert]="visible() ? null : ''">
-    <span>{{ language() === 'de' ? 'Abschnitt' : 'Section' }}</span>
-    <select
-      [value]="activeHref()"
-      [attr.aria-label]="language() === 'de' ? 'Zu einem Abschnitt springen' : 'Jump to a section'"
-      (change)="jumpToSection($event)"
-    >
-      @for (item of items(); track item.href) {
-        <option [value]="item.href">{{ item.label }}</option>
-      }
-    </select>
-  </label>
+  <details #disclosure (keydown.escape)="disclosure.open = false; trigger.focus()">
+    <summary #trigger>{{ language() === 'de' ? 'Inhalt' : 'Contents' }}</summary>
+    <nav class="section-index" [attr.aria-label]="language() === 'de' ? 'Inhaltsverzeichnis' : 'On-page navigation'">
+      <ul class="section-index-list" role="list">
+        @for (item of items(); track item.href) {
+          <li>
+            <a [href]="pagePath() + item.href"
+               [attr.aria-current]="activeHref() === item.href ? 'location' : null"
+               (click)="jumpToSection($event, item.href)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </details>
 }

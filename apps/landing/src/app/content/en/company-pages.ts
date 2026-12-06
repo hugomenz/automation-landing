@@ -19,16 +19,14 @@ export const ABOUT_HUGO_MARTIN_EN = {
     { label: 'About Hugo Martin', path: '/en/about/' },
   ],
   hero: {
-    kicker: 'Hugo Martin · Stuttgart',
-    h1: 'Technical work with the whole workflow in mind',
-    lead: 'My background is in mechanical engineering, and I now work in software development. I combine application development with AI agents, MCP connections and automation of recurring tasks.',
+    h1: 'About Hugo Martin',
+    lead: 'As a UX Engineer at EPLAN, I build Angular components and tools for developers. Alongside that role, I build web apps and automate tasks for businesses.',
     primaryCta: contactAction('en'),
     secondaryCta: {
       label: 'My LinkedIn profile',
       href: 'https://www.linkedin.com/in/hugomartin-menz/',
       external: true,
     },
-    trustLine: 'Direct contact · alongside my main role · German, English and Spanish',
     portrait: {
       src: '/hugo.jfif',
       alt: 'Portrait of Hugo Martin',
@@ -39,7 +37,7 @@ export const ABOUT_HUGO_MARTIN_EN = {
   sections: [
     {
       id: 'background',
-      heading: 'From mechanical engineering to applications and development workflows',
+      heading: 'From mechanical engineering to software',
       paragraphs: [
         'My career started in mechanical engineering, mechanical design and technical project work. It taught me to clarify requirements, understand dependencies and explain technical decisions.',
         'Today, I work at EPLAN as a UX Engineer. My work includes Angular, shared component libraries, internal tools and development workflows. I also work with GitHub Copilot, custom skills, agents and automation, and explore MCP connections and coordinated agent workflows.',
@@ -107,11 +105,9 @@ export const CONTACT_EN = {
     { label: 'Contact', path: '/en/contact/' },
   ],
   hero: {
-    kicker: 'Contact · Project enquiry',
-    h1: 'What technical task do you need help with?',
+    h1: 'Get in touch',
     lead: 'Whether it involves AI agents, MCP integration, process automation or a web application, describe the task, your existing tools and the result you need.',
     primaryCta: contactAction('en', 'general', 'Send an enquiry'),
-    trustLine: 'Direct contact with Hugo Martin · Stuttgart and remote',
   },
   sections: [
     {

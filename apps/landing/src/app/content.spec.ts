@@ -279,14 +279,17 @@ describe('invoice handoff pilot', () => {
     expect(pilot.finalCta.action.handoffPackage).toBeUndefined();
   });
 
-  it('makes all three net prices and the synthetic recovery example explicit', () => {
+  it('shows net prices and identifies the recovery scenario as an example', () => {
     const content = indexableText(pilot);
     for (const price of ['390 € netto', '790 € netto', '1.490 € netto']) {
       expect(content).toContain(price);
     }
-    expect(content).toMatch(/Testdaten|synthetisch/i);
+    const example = pilot.sections.find(section => section.id === 'testbeispiel');
+    expect(example?.heading).toMatch(/Beispiel/);
+    expect(example?.receipt?.steps).toHaveLength(3);
+    expect(content).not.toMatch(/Synthetische Testdaten/);
     expect(content).toMatch(/503/);
-    expect(content).toMatch(/(?:ein(?:en)?|1)\s+(?:Eintrag|Datensatz|Beleg)|kein(?:e|en)?\s+(?:Dublett|Duplikat)/i);
+    expect(content).toMatch(/(?:ein(?:en|em)?|1)\s+(?:Eintrag|Datensatz|Beleg)|kein(?:e|en)?\s+(?:Dublett|Duplikat)/i);
     expect(content).toMatch(/(?:dieselbe|gleiche|ursprüngliche)\s+(?:Empfangs)?[Bb]estätigung|(?:denselben|gleichen|ursprünglichen)\s+Beleg/i);
   });
 });

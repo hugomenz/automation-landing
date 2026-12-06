@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, receiptExample } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
 export const HOME_DE = {
@@ -16,68 +16,35 @@ export const HOME_DE = {
   header: pageHeader('de', '/en/'),
   breadcrumbs: [{ label: 'Startseite', path: '/' }],
   hero: {
-    h1: 'Ist der Beleg angekommen?',
-    lead: 'Ich verbinde die Tools kleiner Unternehmen. Wenn ein Beleg zwischen Postfach und Buchhaltung hängen bleibt, sieht Ihr Team, was schon gespeichert ist.',
-    primaryCta: { label: 'Pakete zur Belegübergabe', href: '/leistungen/beleguebergabe-automatisieren/' },
-    secondaryCta: { label: 'Alle Leistungen', href: '/leistungen/' },
-    receipt: receiptExample('de'),
+    h1: 'Automatisierung und Webentwicklung',
+    lead: 'Ich bin Hugo Martin, Softwareentwickler in Stuttgart. Ich entwickle interne Webanwendungen und verbinde die Tools, mit denen Ihr Team arbeitet.',
+    primaryCta: contactAction('de', 'general', 'Projekt anfragen'),
+    secondaryCta: { label: 'Belegübergabe ansehen', href: '/#einstieg' },
   },
   sections: [
     {
       id: 'leistungen',
-      heading: 'Technische Umsetzung für Ihre Arbeitsabläufe',
-      intro: 'Wir starten bei der Aufgabe: Welche Informationen werden gebraucht, welche Systeme sind beteiligt und welcher Schritt soll einfacher werden?',
+      heading: 'Leistungen',
+      layout: 'directory',
       items: [
-        {
-          label: '01',
-          title: 'KI-Agenten und MCP-Integration',
-          body: 'Agenten für konkrete Aufgaben einrichten und über MCP oder APIs mit vorhandenen Tools und Daten verbinden. Aufgaben, Zugriffe und Prüfschritte werden klar beschrieben.',
-          link: { label: 'KI-Agenten und MCP ansehen', href: '/leistungen/github-copilot/' },
-        },
-        {
-          label: '02',
-          title: 'Prozessautomatisierung und API-Integration',
-          body: 'Formulare, E-Mail, CRM und andere Systeme verbinden. Wiederkehrende Abläufe mit n8n, Make oder Power Automate umsetzen und unnötige manuelle Übergaben vereinfachen.',
-          link: { label: 'Prozessautomatisierung ansehen', href: '/leistungen/prozessautomatisierung/' },
-        },
-        {
-          label: '03',
-          title: 'Individuelle Web-Anwendungen',
-          body: 'Web-Apps und interne Tools mit Angular entwickeln, bestehende Anwendungen erweitern und vorhandene Designsysteme technisch als Komponentenbibliothek umsetzen.',
-          link: { label: 'Web-Anwendungen ansehen', href: '/leistungen/angular-entwicklung/' },
-        },
-        {
-          label: '04',
-          title: 'KI-gestützte Entwicklungsabläufe',
-          body: 'GitHub Copilot mit Projektwissen, eigenen Skills und Agenten auf Ihr Repository abstimmen. Aufgaben koordinieren und wiederkehrende Entwicklungsarbeit automatisieren.',
-          link: { label: 'Entwicklungsabläufe ansehen', href: '/leistungen/github-copilot/#entwicklung' },
-        },
+        { link: { label: 'Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' }, body: 'Daten zwischen Postfach, Formularen und CRM übertragen.' },
+        { link: { label: 'Webentwicklung mit Angular', href: '/leistungen/angular-entwicklung/' }, body: 'Interne Anwendungen, Formulare und Komponenten entwickeln.' },
+        { link: { label: 'KI-Agenten und MCP', href: '/leistungen/github-copilot/' }, body: 'Agenten mit Ihren Daten und Werkzeugen verbinden.' },
+        { link: { label: 'GitHub Copilot', href: '/leistungen/github-copilot/#entwicklung' }, body: 'Wiederkehrende Entwicklungsaufgaben im Repository hinterlegen.' },
       ],
-      layout: 'list',
     },
     {
       id: 'einstieg',
-      heading: 'Ein guter Einstieg ist eine überschaubare Aufgabe',
-      intro: 'Diese Beispiele zeigen mögliche Projektumfänge. Gemeinsam wählen wir den Teil, den Sie konkret brauchen.',
-      items: [
-        {
-          title: 'Ein Agent mit Zugriff auf ein vorhandenes Tool',
-          body: 'Eine konkrete Aufgabe festlegen, den passenden MCP-Server oder die API anbinden und den Ablauf an vereinbarten Beispielen prüfen.',
-        },
-        {
-          title: 'Ein internes Tool mit Datenanbindung',
-          body: 'Ein Team erfasst oder prüft Daten in einer Angular-Anwendung. Formulare, Validierung und API-Anbindung werden für den vereinbarten Arbeitsablauf umgesetzt.',
-        },
-        {
-          title: 'Ein Ablauf zwischen zwei bestehenden Tools',
-          body: 'Zum Beispiel Formulardaten übernehmen, einen Datensatz aktualisieren und die zuständige Person informieren. Fehlerfälle werden mitgedacht.',
-        },
+      heading: 'Vom Postfach in die Belegablage',
+      paragraphs: [
+        'Wenn Rechnungen per E-Mail kommen, muss oft jemand den Anhang von Hand ablegen. Ich verbinde das Postfach mit Ihrer Ablage und richte auf Wunsch eine Empfangsprüfung ein.',
       ],
-      layout: 'list',
+      links: [{ label: 'Belegübergabe und Preise', href: '/leistungen/beleguebergabe-automatisieren/' }],
+      layout: 'text',
     },
     {
       id: 'zusammenarbeit',
-      heading: 'Klarer Umfang, direkte Zusammenarbeit',
+      heading: 'Zusammenarbeit',
       paragraphs: [
         'Sie beschreiben die Aufgabe, die beteiligten Tools und das gewünschte Ergebnis. Ich kläre mit Ihnen, was sich sinnvoll abgrenzen lässt und welche Informationen für die Umsetzung fehlen.',
         'Vor dem Start vereinbaren wir Umfang, Kosten und Zeitrahmen. Anschließend entwickeln und prüfen wir einen konkreten Baustein. Zur Übergabe gehören die vereinbarten Dateien oder Workflows und eine verständliche Dokumentation.',
@@ -87,7 +54,7 @@ export const HOME_DE = {
     },
     {
       id: 'ueber-mich',
-      heading: 'Hugo Martin. Technischer Hintergrund, praktische Umsetzung.',
+      heading: 'Über mich',
       paragraphs: [
         'Mein Weg führte vom Maschinenbau in die Softwareentwicklung. Heute arbeite ich als UX Engineer bei EPLAN an einer gemeinsamen Angular-Komponentenbibliothek und an Werkzeugen für Entwickler.',
         'Ein Schwerpunkt sind KI-gestützte Entwicklungsabläufe mit GitHub Copilot: eigene Skills und Agenten, MCP-Anbindungen und die Koordination wiederkehrender Aufgaben. Diese technische Erfahrung prägt auch meine selbstständige Arbeit.',
@@ -121,7 +88,6 @@ export const HOME_DE = {
     heading: 'Welche Aufgabe möchten Sie angehen?',
     body: 'Beschreiben Sie kurz den aktuellen Ablauf, die verwendeten Tools und das gewünschte Ergebnis. Dann klären wir den nächsten sinnvollen Schritt.',
     action: contactAction('de'),
-    note: 'Für den ersten Kontakt genügt eine kurze Beschreibung.',
   },
   footer: pageFooter('de'),
   schemaKinds: ['Person', 'Organization', 'WebSite', 'FAQPage'],

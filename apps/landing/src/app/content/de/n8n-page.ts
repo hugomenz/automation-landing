@@ -18,12 +18,10 @@ export const N8N_CONSULTING_STUTTGART = {
     { label: 'n8n-Beratung Stuttgart', path: '/n8n-beratung-stuttgart/' },
   ],
   hero: {
-    kicker: 'n8n · Schnittstellen · Stuttgart',
-    h1: 'n8n-Beratung für einen konkreten Arbeitsablauf',
+    h1: 'n8n-Beratung in Stuttgart',
     lead: 'Ich helfe Ihnen, wiederkehrende Aufgaben mit n8n zu verbinden: Daten aus Formularen übernehmen, Systeme über APIs anbinden oder einen bestehenden Workflow weiterentwickeln.',
     primaryCta: contactAction('de', 'process-automation'),
     secondaryCta: { label: 'Mögliche Aufgaben ansehen', href: '#aufgaben' },
-    trustLine: 'Persönlich aus Stuttgart · nebenberuflich · Zusammenarbeit auch remote',
   },
   sections: [
     {

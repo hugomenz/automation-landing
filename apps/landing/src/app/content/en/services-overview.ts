@@ -19,8 +19,8 @@ export const SERVICES_OVERVIEW_EN = {
     { label: 'Services', path: '/en/services/' },
   ],
   hero: {
-    h1: 'Where does work get stuck?',
-    lead: 'Filing invoices, copying data or maintaining internal tools takes time. Choose the task you want help with.',
+    h1: 'IT services',
+    lead: 'I automate office tasks and build web apps for teams that want to keep using their existing systems.',
     primaryCta: contactAction('en', 'general', 'Discuss your task'),
   },
   sections: [

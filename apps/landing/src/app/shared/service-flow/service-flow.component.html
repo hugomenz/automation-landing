@@ -1,29 +1,8 @@
-<figure class="handoff">
-  <figcaption>
-    <strong>{{ receipt().caption }}</strong>
-    <mz-badge>{{ receipt().sampleLabel }}</mz-badge>
-  </figcaption>
-  <div class="handoff-record">
-    <div class="attachment">
-      <div class="document">
-        <span>{{ receipt().documentLabel }}</span>
-        <strong>{{ receipt().filename }}</strong>
-        <dl>
-          <dt>{{ receipt().referenceLabel }}</dt>
-          <dd>{{ receipt().reference }}</dd>
-        </dl>
-      </div>
-    </div>
-    <ol class="events" role="list">
-      @for (event of receipt().events; track event.time) {
-        <li [attr.data-tone]="event.tone">
-          <span class="event-time">{{ event.time }}</span>
-          <div>
-            <strong>{{ event.title }}</strong>
-            <p>{{ event.detail }}</p>
-          </div>
-        </li>
-      }
-    </ol>
-  </div>
-</figure>
+<details>
+  <summary>{{ receipt().summary }}</summary>
+  <ol>
+    @for (step of receipt().steps; track step) {
+      <li>{{ step }}</li>
+    }
+  </ol>
+</details>

@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, receiptExample } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
 export const HOME_EN = {
@@ -16,68 +16,35 @@ export const HOME_EN = {
   header: pageHeader('en', '/'),
   breadcrumbs: [{ label: 'Home', path: '/en/' }],
   hero: {
-    h1: 'Did the invoice arrive?',
-    lead: 'I connect the tools small teams use. When an invoice gets stuck between the inbox and accounting, your team can see what has already been saved.',
-    primaryCta: { label: 'Invoice handoff packages (German)', href: '/leistungen/beleguebergabe-automatisieren/' },
-    secondaryCta: { label: 'All services', href: '/en/services/' },
-    receipt: receiptExample('en'),
+    h1: 'Automation and web development',
+    lead: 'I’m Hugo Martin, a software developer in Stuttgart. I build internal web apps and connect the tools your team uses every day.',
+    primaryCta: contactAction('en'),
+    secondaryCta: { label: 'Invoice handoff example', href: '/en/#starting-point' },
   },
   sections: [
     {
       id: 'services',
-      heading: 'Technical implementation for your workflows',
-      intro: 'We start with the task: which information is needed, which systems are involved and which step should become easier?',
+      heading: 'Services',
+      layout: 'directory',
       items: [
-        {
-          label: '01',
-          title: 'AI agents and MCP integration',
-          body: 'Set up agents for specific tasks and connect them to existing tools and data through MCP or APIs. Define their tasks, access and review steps.',
-          link: { label: 'Explore AI agents and MCP', href: '/en/github-copilot/' },
-        },
-        {
-          label: '02',
-          title: 'Process automation and API integration',
-          body: 'Connect forms, email, CRM and other systems. Build recurring workflows with n8n, Make or Power Automate and simplify manual handovers.',
-          link: { label: 'Explore process automation', href: '/en/process-automation/' },
-        },
-        {
-          label: '03',
-          title: 'Custom web applications',
-          body: 'Build web apps and internal tools with Angular, extend existing applications and implement existing design systems as component libraries.',
-          link: { label: 'Explore web applications', href: '/en/angular-development/' },
-        },
-        {
-          label: '04',
-          title: 'AI-assisted development workflows',
-          body: 'Adapt GitHub Copilot to your repository with project knowledge, custom skills and agents. Coordinate tasks and automate recurring development work.',
-          link: { label: 'Explore development workflows', href: '/en/github-copilot/#development' },
-        },
+        { link: { label: 'Process automation', href: '/en/process-automation/' }, body: 'Move data between your inbox, forms and CRM.' },
+        { link: { label: 'Angular development', href: '/en/angular-development/' }, body: 'Build internal apps, forms and reusable components.' },
+        { link: { label: 'AI agents and MCP', href: '/en/github-copilot/' }, body: 'Connect agents to your data and tools.' },
+        { link: { label: 'GitHub Copilot', href: '/en/github-copilot/#development' }, body: 'Set up repeatable development tasks in your repository.' },
       ],
-      layout: 'list',
     },
     {
       id: 'starting-point',
-      heading: 'A small, clear task is a useful starting point',
-      intro: 'These examples show possible project scopes. Together, we choose the part you need.',
-      items: [
-        {
-          title: 'An agent connected to an existing tool',
-          body: 'Define a specific task, connect the suitable MCP server or API and check the workflow with agreed examples.',
-        },
-        {
-          title: 'An internal tool connected to data',
-          body: 'A team enters or reviews data in an Angular application. Forms, validation and API connections are built for the agreed workflow.',
-        },
-        {
-          title: 'A workflow between two existing tools',
-          body: 'For example, read form data, update a record and notify the right person. The workflow also covers errors and exceptions.',
-        },
+      heading: 'From inbox to invoice archive',
+      paragraphs: [
+        'When invoices arrive by email, someone often has to file each attachment by hand. I can connect your inbox to your archive and add a check that confirms each invoice arrived.',
       ],
-      layout: 'list',
+      links: [{ label: 'Invoice handoff and prices (in German)', href: '/leistungen/beleguebergabe-automatisieren/' }],
+      layout: 'text',
     },
     {
       id: 'working-together',
-      heading: 'Clear scope and direct collaboration',
+      heading: 'Working together',
       paragraphs: [
         'You describe the task, the tools involved and the result you want. We identify a practical scope and any information needed before development.',
         'Before starting, we agree on scope, cost and timing. We then build and review one specific part. The handover includes the agreed files or workflows and clear documentation.',
@@ -87,7 +54,7 @@ export const HOME_EN = {
     },
     {
       id: 'about-me',
-      heading: 'Hugo Martin. Technical background, practical development.',
+      heading: 'About me',
       paragraphs: [
         'I moved from mechanical engineering into software development. Today, I work as a UX Engineer at EPLAN on a shared Angular component library and tools for developers.',
         'A main focus is AI-assisted development with GitHub Copilot: custom skills and agents, MCP connections and coordination of recurring tasks. This technical experience also shapes my independent work.',
@@ -118,7 +85,6 @@ export const HOME_EN = {
     heading: 'Which task would you like to work on?',
     body: 'Briefly describe your current workflow, the tools you use and the result you want. We can then discuss a practical next step.',
     action: contactAction('en'),
-    note: 'A short description is enough for the first contact.',
   },
   footer: pageFooter('en'),
   schemaKinds: ['Person', 'Organization', 'WebSite', 'FAQPage'],

@@ -85,18 +85,8 @@ export interface BreadcrumbItem {
 }
 
 export interface ReceiptExample {
-  readonly caption: string;
-  readonly sampleLabel: string;
-  readonly documentLabel: string;
-  readonly filename: string;
-  readonly referenceLabel: string;
-  readonly reference: string;
-  readonly events: readonly {
-    readonly time: string;
-    readonly title: string;
-    readonly detail: string;
-    readonly tone?: 'warning' | 'accent';
-  }[];
+  readonly summary: string;
+  readonly steps: readonly string[];
 }
 
 export interface PagePortrait {
@@ -107,13 +97,10 @@ export interface PagePortrait {
 }
 
 export interface PageHero {
-  readonly kicker?: string;
   readonly h1: string;
   readonly lead?: string;
   readonly primaryCta?: ContentLink;
   readonly secondaryCta?: ContentLink;
-  readonly trustLine?: string;
-  readonly receipt?: ReceiptExample;
   readonly portrait?: PagePortrait;
 }
 

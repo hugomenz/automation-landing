@@ -19,12 +19,10 @@ export const ANGULAR_DEVELOPMENT_DE = {
     { label: 'Angular-Entwicklung', path: '/leistungen/angular-entwicklung/' },
   ],
   hero: {
-    kicker: 'Angular · TypeScript · Komponentenbibliotheken',
-    h1: 'Individuelle Web-Anwendungen und interne Tools mit Angular',
+    h1: 'Webentwicklung mit Angular',
     lead: 'Ich entwickle Angular-Anwendungen, interne Tools und wiederverwendbare Komponenten. Bestehende Gestaltungsvorgaben und Designsysteme setze ich technisch in Angular um.',
     primaryCta: contactAction('de', 'angular'),
     secondaryCta: { label: 'Mögliche Aufgaben', href: '#aufgaben' },
-    trustLine: 'Technische Umsetzung · bestehende Systeme erweitern · klarer Umfang',
   },
   sections: [
     {
@@ -133,12 +131,10 @@ export const GITHUB_COPILOT_DE = {
     { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/' },
   ],
   hero: {
-    kicker: 'KI-Agenten · MCP-Integration · GitHub Copilot',
-    h1: 'KI-Agenten, MCP und GitHub Copilot für Ihre Arbeitsabläufe',
+    h1: 'KI-Agenten, MCP und GitHub Copilot',
     lead: 'Ich richte Agenten für konkrete Aufgaben ein und verbinde sie mit den benötigten Tools und Daten. Dazu gehören MCP- und API-Anbindungen, eigene Skills sowie koordinierte Entwicklungsabläufe mit GitHub Copilot.',
     primaryCta: contactAction('de', 'copilot'),
     secondaryCta: { label: 'Leistungsumfang ansehen', href: '#umfang' },
-    trustLine: 'Konkrete Aufgaben · passende Tool-Anbindung · prüfbare Ergebnisse',
   },
   sections: [
     {
@@ -263,12 +259,10 @@ export const PROCESS_AUTOMATION_DE = {
     { label: 'Prozessautomatisierung', path: '/leistungen/prozessautomatisierung/' },
   ],
   hero: {
-    kicker: 'n8n · Make · Power Automate · APIs',
-    h1: 'Wiederkehrende Abläufe zwischen Ihren Tools automatisieren',
+    h1: 'Prozessautomatisierung',
     lead: 'Ich verbinde bestehende Systeme über APIs und setze klar beschriebene Geschäftsabläufe um. Der Einstieg ist ein konkreter Ablauf mit definierten Eingaben, Aktionen und Fehlerfällen.',
     primaryCta: contactAction('de', 'process-automation'),
     secondaryCta: { label: 'Mögliche Abläufe ansehen', href: '#ablaeufe' },
-    trustLine: 'Vorhandene Tools verbinden · Ausnahmen klären · nachvollziehbar übergeben',
   },
   sections: [
     {

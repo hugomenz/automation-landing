@@ -2,12 +2,15 @@ import { DOCUMENT } from '@angular/common';
 import {
   AfterViewInit,
   DestroyRef,
+  ElementRef,
+  HostListener,
   ChangeDetectionStrategy,
   Component,
   inject,
   input,
   OnDestroy,
   signal,
+  viewChild,
 } from '@angular/core';
 import type { PageLanguage, PagePath } from '../../content/page.types';
 
@@ -31,15 +34,8 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
   readonly language = input.required<PageLanguage>();
   readonly pagePath = input.required<PagePath>();
   readonly activeHref = signal<`#${string}`>('#contact');
-  readonly visible = signal(false);
+  private readonly disclosure = viewChild<ElementRef<HTMLDetailsElement>>('disclosure');
   private observer: IntersectionObserver | null = null;
-  private readonly updateVisibility = () => {
-    const view = this.document.defaultView;
-    if (view) {
-      this.visible.set(view.scrollY > 220);
-    }
-  };
-
   ngAfterViewInit(): void {
     const view = this.document.defaultView;
     if (!view) {
@@ -49,8 +45,6 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
     const requestedSection = this.items().find((item) => item.href === view.location.hash);
     this.activeHref.set(requestedSection?.href ?? this.items()[0]?.href ?? '#contact');
 
-    this.updateVisibility();
-    view.addEventListener('scroll', this.updateVisibility, { passive: true });
     const onHashChange = (): void => {
       const current = this.items().find((item) => item.href === view.location.hash);
       if (current) this.activeHref.set(current.href);
@@ -91,23 +85,29 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.document.defaultView?.removeEventListener('scroll', this.updateVisibility);
     this.observer?.disconnect();
   }
 
-  jumpToSection(event: Event): void {
-    const href = (event.target as HTMLSelectElement).value as `#${string}`;
-    const section = this.document.querySelector<HTMLElement>(href);
-    if (!section) {
-      return;
-    }
+  @HostListener('document:pointerdown', ['$event.target'])
+  @HostListener('focusout', ['$event.relatedTarget'])
+  closeIfOutside(next: EventTarget | null): void {
+    const menu = this.disclosure()?.nativeElement;
+    if (menu?.open && next instanceof Node && !menu.contains(next)) menu.open = false;
+  }
 
-    this.activeHref.set(href);
-    section.scrollIntoView();
+  jumpToSection(event: MouseEvent, href: `#${string}`): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = this.document.getElementById(href.slice(1));
     const view = this.document.defaultView;
-    if (view) {
-      // Preserve the Router's history state and any inbound query parameters.
-      view.history.replaceState(view.history.state, '', `${this.pagePath()}${view.location.search}${href}`);
-    }
+    if (!target || !view) return;
+
+    event.preventDefault();
+    const menu = this.disclosure()?.nativeElement;
+    if (menu) menu.open = false;
+    this.activeHref.set(href);
+    view.history.replaceState(view.history.state, '', `${this.pagePath()}${view.location.search}${href}`);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
   }
 }

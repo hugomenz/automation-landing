@@ -2,45 +2,21 @@
 
 ## Position and visual idea
 
-The site presents Hugo Martin's independent IT services. A document handoff introduces automation, with direct routes to MCP/API integration, custom web applications and AI-assisted development. The service pages explain practical work, scope and collaboration. The site must not present a packaged RFQ product or imply that visual UX/UI design is offered.
-
-MCP is explained through its use: connecting AI applications with tools and context. Agent work covers defined tasks, relevant integrations, reusable skills and coordinated steps. Angular work covers web applications, internal tools, component libraries and the technical implementation of existing design systems. GitHub Copilot is a concrete development specialty within this wider offer. Claims must remain grounded in Hugo's actual experience.
-
-The website opens with one traceable invoice handoff. The linked service directory also covers AI agents, automation, Angular and developer workflows. The original M mark and the separate social artwork carry the brand.
+The website presents Hugo Martin’s independent work in Stuttgart. Visitors can choose process automation, Angular development, AI agents with MCP, or GitHub Copilot directly from the German and English home pages. A separate service page explains invoice handoff and its prices.
 
 ## Colour tokens
 
-Page surfaces, rules and states inherit the stock Menz light tokens. Existing site variable names map to them on the themed body in `apps/landing/src/styles.css`. The paper attachment uses the ink and paper tokens. The missing reply uses the warning colour and the confirmed receipt uses the accent. Both states carry explicit text. Actions use the stock Menz background, hover and keyboard focus.
+Use the original M as the colour reference. The header uses its navy `#07111f` and near-white `#f7fbff`. Its cyan `#43d9f5` marks navigation states on navy. Content uses white surfaces, navy text and a darker blue for readable links and focus on white. Keep error text distinct. Scope the public palette to the prerendered themed body in `apps/landing/src/styles.css`. Components inherit those tokens on the first paint.
 
-## Typography
+## Typography and layout
 
-- IBM Plex Sans is the reading and interface face.
-- IBM Plex Mono is for short process labels, navigation metadata and technical terms.
-- Headings use weight 700 and restrained negative tracking.
-- Body copy is 16px on desktop and at least 15.5px on narrow screens, with a line height around 1.6.
-- Long prose is limited to approximately 65 to 75 characters per line.
-- Avoid a second display face, giant full-sentence headlines, clipping and forced single-line headings.
-
-## Layout and spacing
-
-The content width is 1160px, including responsive inline padding. Base spacing values are 4, 8, 12, 16, 20, 24, 32, 40, 52, 64, 80 and 112px.
-
-Use one H1 and a clear lead. A hero can contain a process diagram or the existing portrait. Keep no more than two hero actions. Service descriptions should use ruled rows with a short title, explanation and a relevant link. Sequential work uses numbered ledger rows.
-
-Comparisons can use two adjacent columns separated by a rule. Do not turn every section into a repeated card grid. Alternate white and off-white surfaces to separate longer sections.
-
-Default radius is 10px and control radius is 8px. Prefer borders and spacing over elevation. Reserve the soft shadow for navigation overlays or a genuinely elevated surface.
+Use IBM Plex Sans for headings and body text. Reserve mono for short technical values. Page titles range from 1.65rem to 2.25rem and describe the page in a few words. Keep body text at 1rem or larger. The home pairs a short introduction with direct links to four services. On small screens the introduction comes first. The profile photo sits next to the heading at 3.5rem on phones and 4.5rem on larger screens.
 
 ## Identity and navigation
 
-- Visible name: Hugo Martin.
-- Header subtitle: KI-Agenten · Automatisierung · Web-Apps, or the English equivalent.
-- Use the original M mark at `/hugo-martin-m.svg`: a white rounded M on navy with a cyan dot. Preserve this original mark. The former asset URLs remain aliases for compatibility.
-- Header navigation covers the services directory, AI agents/MCP, automation, web apps, about and contact. Existing detailed service routes remain stable.
-- The service overview at `/leistungen/` and `/en/services/` provides a concise introduction and a current destination for profile media.
-- The primary header action starts a general project conversation.
-- Language links use the current page's registered alternate. If a German-only page links to the English home, its accessible label must say so.
-- No RFQ demo CTA or old product slogan in shared navigation.
+- Use the original M mark at `/hugo-martin-m.svg` and the visible name Hugo Martin. The earlier asset URLs remain available.
+- The header links to services, AI agents, automation, web apps, the profile and contact. The primary action opens a general inquiry. Language links lead to the registered alternate or explicitly identify the English home on German-only pages.
+- Preserve the services directories at `/leistungen/` and `/en/services/`, detailed URLs, keyboard navigation and deep links.
 
 ## LinkedIn banners
 
@@ -52,21 +28,12 @@ Both banners use `KI-Agenten & Prozessautomatisierung` as the service line and `
 
 The current website social preview uses the native vector source `og-services.svg`, exported as `og-ai-services.png`. Keep the light website treatment, the original M and the same service hierarchy. `og-services.png` remains a compatibility copy. Raster LinkedIn banners are managed separately and must not be silently overwritten by social-preview exports.
 
-## Components
+## Components and accessibility
 
-- The invoice handoff figure reads the labelled sample and its events from the localised page content.
-- Process ledgers use numbered rows and remain readable on mobile.
-- General callouts use the warning token. Pricing notes use plain text below the options.
-- FAQ sections use native details and summary with visible keyboard focus.
-- The profile section uses the existing photo and factual biography.
-- Buttons use Menz UI defaults, with clear labels and a 44px minimum touch height.
-- Section navigation is unavailable to keyboard and assistive technology while visually hidden.
-
-## Accessibility and motion
-
-Normal text must meet WCAG AA contrast against its intended background. State labels are explicit. Menz buttons use the stock purple outline and native links use the page accent. All navigation is available by keyboard, and closing the mobile menu with Escape returns focus to its trigger.
-
-Controls may use 140 to 220ms colour or state transitions. Content remains visible without scroll animation. Respect prefers-reduced-motion. No pulsing dots, marquees, parallax, bounce effects or image zoom on hover.
+- The service directory uses a linked title and one sentence per service. Use numbers only for an ordered sequence.
+- The German invoice page shows three net prices and scopes. Its example uses ordinary prose, with a native disclosure for the technical details. Keep customer examples identifiable in their text.
+- The existing Menz buttons retain native semantics and a minimum 44px touch height. Keyboard focus is visible on light and dark surfaces. Escape returns focus to the control that opened a menu or dialog.
+- FAQ items use native details and summary. The section index opens on request next to the breadcrumbs or home service list. Respect reduced motion and font scaling.
 
 ## Content boundaries
 
@@ -74,10 +41,6 @@ Do not invent customer results, savings, testimonials, certifications or product
 
 Avoid exposing internal implementation states, archived research, old RFQ terminology or debugging labels in the customer journey.
 
-## Receipt handoff and package inquiries
+## Package inquiries
 
-The home page shows a PDF, its stable identifier, the missing reply after a save, and receipt confirmation from the destination. The times, file and states are synthetic. The service directory lists the work a buyer recognises. The German invoice service leads with the three net prices and scopes. Implementation details and exclusions remain available beneath the comparison.
-
-The comparison uses semantic list items with stock Menz actions. The receipt uses an ordered list, a document description and a stock Menz badge for its sample label. The pinned Foundations release provides a button and badge. The local layout supplies the document, event record, directory and comparison.
-
-The selected package appears in the shared contact dialog. Its name is included in the existing message field, with the original 1,000-character payload limit. Generic inquiries start with a clean message. Use intercepted responses to review the flow. The [design review and first-paint evidence](.unslop-anything/visits/2026-12-06-receipt-handoff.md) records the alternatives, measurements and checks.
+The selected package appears in the shared contact dialog and its existing message field. The payload limit is 1,000 characters. Generic inquiries start with a clean message. Use intercepted responses when testing the contact flow.

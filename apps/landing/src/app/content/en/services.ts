@@ -19,12 +19,10 @@ export const ANGULAR_DEVELOPMENT_EN = {
     { label: 'Angular development', path: '/en/angular-development/' },
   ],
   hero: {
-    kicker: 'Angular · TypeScript · Component libraries',
-    h1: 'Custom web applications and internal tools with Angular',
+    h1: 'Angular web development',
     lead: 'I develop Angular applications, internal tools and reusable components. I implement existing design guidelines and design systems in Angular.',
     primaryCta: contactAction('en', 'angular'),
     secondaryCta: { label: 'Explore possible tasks', href: '#tasks' },
-    trustLine: 'Technical implementation · extend existing systems · clear scope',
   },
   sections: [
     {
@@ -133,12 +131,10 @@ export const GITHUB_COPILOT_EN = {
     { label: 'AI agents & MCP', path: '/en/github-copilot/' },
   ],
   hero: {
-    kicker: 'AI agents · MCP integration · GitHub Copilot',
-    h1: 'AI agents, MCP and GitHub Copilot for your workflows',
+    h1: 'AI agents, MCP and GitHub Copilot',
     lead: 'I set up agents for specific tasks and connect them to the tools and data they need. This includes MCP and API connections, custom skills and coordinated development workflows with GitHub Copilot.',
     primaryCta: contactAction('en', 'copilot'),
     secondaryCta: { label: 'Explore the service', href: '#scope' },
-    trustLine: 'Specific tasks · suitable tool connections · results you can check',
   },
   sections: [
     {
@@ -263,12 +259,10 @@ export const PROCESS_AUTOMATION_EN = {
     { label: 'Process automation', path: '/en/process-automation/' },
   ],
   hero: {
-    kicker: 'n8n · Make · Power Automate · APIs',
-    h1: 'Automate recurring work between the tools you already use',
+    h1: 'Process automation',
     lead: 'I connect existing systems through APIs and build clearly described business workflows. We start with one specific process, defined inputs, actions and error cases.',
     primaryCta: contactAction('en', 'process-automation'),
     secondaryCta: { label: 'Explore possible workflows', href: '#workflows' },
-    trustLine: 'Connect existing tools · define exceptions · document the handover',
   },
   sections: [
     {

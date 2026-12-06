@@ -67,7 +67,6 @@ export class HeaderComponent {
   readonly copy = computed(() =>
     this.language() === 'de'
       ? {
-          subtitle: 'KI-Agenten · Automatisierung · Web-Apps',
           brandLabel: 'Hugo Martin: Startseite',
           navigationLabel: 'Hauptnavigation',
           menuLabel: this.menuOpen() ? 'Menü schließen' : 'Menü öffnen',
@@ -80,7 +79,6 @@ export class HeaderComponent {
           cta: 'Projekt besprechen',
         }
       : {
-          subtitle: 'AI agents · Automation · Web apps',
           brandLabel: 'Hugo Martin: English home',
           navigationLabel: 'Primary navigation',
           menuLabel: this.menuOpen() ? 'Close menu' : 'Open menu',

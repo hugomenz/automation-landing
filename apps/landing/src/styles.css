@@ -2,7 +2,7 @@
 @import './app/shared/menz-ui/tokens.css';
 
 :root {
-  --header-offset: 88px;
+  --header-offset: 74px;
 
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -14,8 +14,26 @@
   --shadow-soft: 0 6px 18px rgba(29, 43, 54, 0.06);
 }
 
-/* Page surfaces inherit the same light Menz theme as buttons and badges. */
-body {
+/* Brand colours are scoped to the prerendered body so they also apply before hydration. */
+body[data-theme='light'] {
+  --brand-ink: #07111f;
+  --brand-white: #f7fbff;
+  --brand-dot: #43d9f5;
+  --brand-link: #125991;
+  --mz-bg: #fff;
+  --mz-panel: #fff;
+  --mz-raised: #f2f5f8;
+  --mz-text: var(--brand-ink);
+  --mz-muted: #414e5c;
+  --mz-line: #cdd5dc;
+  --mz-accent: var(--brand-ink);
+  --mz-on-accent: var(--brand-white);
+  --mz-secondary: var(--brand-link);
+  --mz-warning: #4a5866;
+  --mz-danger: #a12539;
+  --mz-radius: 12px;
+  --mz-font: var(--sans);
+
   --bg: var(--mz-bg);
   --surface: var(--mz-panel);
   --surface-2: var(--mz-raised);
@@ -25,12 +43,12 @@ body {
   --text: var(--mz-text);
   --text-secondary: var(--mz-muted);
   --text-muted: var(--mz-muted);
-  --accent: var(--mz-accent);
-  --accent-bright: var(--mz-accent);
+  --accent: var(--brand-link);
+  --accent-bright: var(--brand-link);
   --accent-action: var(--mz-text);
   --accent-soft: var(--mz-raised);
   --accent-border: var(--mz-line);
-  --accent-ring: color-mix(in srgb, var(--mz-accent) 20%, var(--mz-panel));
+  --accent-ring: color-mix(in srgb, var(--brand-dot) 35%, var(--mz-panel));
   --accent-warm: var(--mz-warning);
   --accent-warm-soft: color-mix(in srgb, var(--mz-warning) 8%, var(--mz-panel));
   --success-action: var(--mz-accent);
@@ -113,26 +131,26 @@ h1,
 h2,
 h3 {
   font-family: var(--sans);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5.2vw, 3.7rem);
-  line-height: 1.1;
+  font-size: clamp(1.65rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1.18;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-size: clamp(1.3rem, 1.15rem + .65vw, 1.65rem);
   line-height: 1.14;
 }
 
 h3 {
-  font-size: 1.12rem;
+  font-size: 1.0625rem;
   line-height: 1.35;
 }
 
@@ -152,26 +170,21 @@ svg {
 }
 
 .section {
-  padding-block: clamp(52px, 7vw, 84px);
-  scroll-margin-top: var(--header-offset);
+  padding-block: clamp(32px, 4vw, 56px);
   border-top: 1px solid var(--border-muted);
   position: relative;
 }
 
 .section-head {
   max-width: 44rem;
-  margin-bottom: clamp(24px, 3.5vw, 40px);
-}
-
-.section-head h2 {
-  margin-top: 14px;
+  margin-bottom: clamp(16px, 2vw, 24px);
 }
 
 .section-intro {
   color: var(--text-secondary);
   font-size: 1.06rem;
   line-height: 1.7;
-  margin-top: 16px;
+  margin-top: 10px;
   max-width: 40rem;
 }
 
@@ -225,12 +238,9 @@ svg {
 
 @media (max-width: 680px) {
   :root {
-    --header-offset: 74px;
+    --header-offset: 66px;
   }
 
-  body {
-    font-size: 15.5px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

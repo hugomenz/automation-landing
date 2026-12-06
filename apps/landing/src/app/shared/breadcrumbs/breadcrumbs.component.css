@@ -9,6 +9,9 @@
   font-size: 0.76rem;
 }
 
+.breadcrumb-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.breadcrumb-row nav { min-width: 0; }
+
 ol {
   display: flex;
   flex-wrap: wrap;
