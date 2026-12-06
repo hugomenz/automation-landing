@@ -33,7 +33,7 @@ export const BELEGUEBERGABE_DE = {
     h1: 'Rechnungsbelege zuverlässig übergeben, ohne Systemwechsel',
     lead: 'Eine Rechnung taucht doppelt auf oder nach einem Fehler lässt sich nicht erkennen, ob sie angekommen ist. Ich prüfe den Übergang zwischen zwei vorhandenen Tools und behebe einen konkreten, nachstellbaren Fehler.',
     primaryCta: CTA,
-    secondaryCta: { label: 'Beispiel mit Testdaten ansehen', href: '#testbeispiel' },
+    secondaryCta: { label: 'Beispiel mit Testdaten ansehen', href: `${PATH}#testbeispiel` },
     trustLine: 'Ein Fehlerbild · zwei vorhandene Tools · 590 € netto bei passendem Umfang',
   },
   sections: [

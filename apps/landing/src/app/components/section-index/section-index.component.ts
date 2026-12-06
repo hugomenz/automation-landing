@@ -9,7 +9,7 @@ import {
   OnDestroy,
   signal,
 } from '@angular/core';
-import type { PageLanguage } from '../../content/page.types';
+import type { PageLanguage, PagePath } from '../../content/page.types';
 
 export interface SectionNavigationItem {
   readonly href: `#${string}`;
@@ -28,6 +28,7 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
 
   readonly items = input.required<readonly SectionNavigationItem[]>();
   readonly language = input.required<PageLanguage>();
+  readonly pagePath = input.required<PagePath>();
   readonly activeHref = signal<`#${string}`>('#contact');
   readonly visible = signal(false);
   readonly activeLabel = computed(
@@ -103,6 +104,6 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
 
     this.activeHref.set(href);
     section.scrollIntoView();
-    this.document.defaultView?.history.replaceState(null, '', href);
+    this.document.defaultView?.history.replaceState(null, '', `${this.pagePath()}${href}`);
   }
 }

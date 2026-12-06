@@ -255,6 +255,10 @@ describe('invoice handoff pilot', () => {
     }
   });
 
+  it('keeps the test example link on this service page with the root base href', () => {
+    expect(pilot.hero.secondaryCta.href).toBe(`${pilot.path}#testbeispiel`);
+  });
+
   it('makes the fixed net price and the synthetic recovery example explicit', () => {
     const content = indexableText(pilot);
     expect(content).toMatch(/(?<![\d.,])590\s*€\s+netto\b/i);

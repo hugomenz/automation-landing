@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <app-section-index [items]="sectionNavigation" [language]="page.lang" />
+  <app-section-index [items]="sectionNavigation" [language]="page.lang" [pagePath]="page.path" />
 
   @for (section of page.sections; track section.id; let sectionIndex = $index) {
     <section
