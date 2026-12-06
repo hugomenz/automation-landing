@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unslop Anything · Visual and copy"
+  short_description: "Remove AI slop from UI, design and writing"
+  default_prompt: "Use $unslop-anything-visual to unslop this."
