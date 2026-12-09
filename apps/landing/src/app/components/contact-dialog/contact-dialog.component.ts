@@ -350,6 +350,7 @@ export class ContactDialogComponent implements OnDestroy {
       contact_context: this.contactDialog.context(),
     };
 
+    this.status.set('idle');
     this.isSending.set(true);
 
     try {
@@ -368,7 +369,6 @@ export class ContactDialogComponent implements OnDestroy {
       this.form.reset();
       setTimeout(() => this.close(), 300);
     } catch {
-      this.snackbarService.show('error', this.copy().error);
       this.status.set('error');
     } finally {
       this.isSending.set(false);

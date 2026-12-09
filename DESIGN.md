@@ -14,7 +14,7 @@ Someone with a failing n8n workflow starts at the homepage or the Stuttgart n8n 
 
 Put the repair offer and the contact button first on the German and English homepages. Reuse the service flow figure to show the three HTTP attempts after the fix, with a synthetic-data label and the recorded delivery count. The figure's ordered rows give the sequence meaning without colour or animation. The secondary link leads to the full before-and-after on the existing German n8n page or the English process automation page. Keep the general services and contact routes available through the existing navigation and service list.
 
-Use the existing IBM Plex Sans and Mono, colour tokens, focus treatment and compact rows. Stack the hero from heading to action to evidence on narrow screens. Reuse the shared contact dialog with the process automation context, including its validation, sending, retry and confirmation states. The proof is static so it is available with the first HTML. It shows synthetic data from one test. Quote the work after reviewing scope and availability.
+Use the existing IBM Plex Sans and Mono, colour tokens, focus treatment and compact rows. Stack the hero from heading to action to evidence on narrow screens. Reuse the shared contact dialog with the process automation context. After a send failure, keep the error and retry button together in the form. The proof is static so it is available with the first HTML. It shows synthetic data from one test. Quote the work after reviewing scope and availability.
 
 The design record follows the hierarchy, state and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md). The existing site supplies the components and visual identity.
 
