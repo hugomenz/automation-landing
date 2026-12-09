@@ -1,7 +1,6 @@
 import type {
   ContactContext,
   ContentLink,
-  HeroDiagram,
   HreflangAlternate,
   PageFooterCopy,
   PageHeaderCopy,
@@ -124,30 +123,4 @@ export function pageFooter(lang: PageLanguage): PageFooterCopy {
         ? { label: 'Alle Leistungen', href: '/leistungen/' }
         : { label: 'All services', href: '/en/services/' },
   };
-}
-
-export function projectDiagram(lang: PageLanguage): HeroDiagram {
-  return lang === 'de'
-    ? {
-        fileLabel: 'Ihr Projekt, Schritt für Schritt',
-        nodes: [
-          { stage: 'Aufgabe', label: 'Problem und Arbeitsablauf verstehen' },
-          { stage: 'Umfang', label: 'Ergebnis und Grenzen vereinbaren' },
-          { stage: 'Umsetzen', label: 'Einen konkreten Baustein entwickeln' },
-          { stage: 'Prüfen', label: 'Am vereinbarten Beispiel testen' },
-          { stage: 'Übergeben', label: 'Dokumentieren und erklären' },
-        ],
-        footer: 'Ein konkretes Problem. Ein nachvollziehbares Ergebnis.',
-      }
-    : {
-        fileLabel: 'Your project, step by step',
-        nodes: [
-          { stage: 'Task', label: 'Understand the problem and workflow' },
-          { stage: 'Scope', label: 'Agree on the result and boundaries' },
-          { stage: 'Build', label: 'Develop one specific part' },
-          { stage: 'Review', label: 'Test it against the agreed example' },
-          { stage: 'Handover', label: 'Document and explain the solution' },
-        ],
-        footer: 'One specific problem. A result you can review.',
-      };
 }

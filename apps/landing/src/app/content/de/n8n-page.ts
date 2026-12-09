@@ -9,8 +9,8 @@ export const N8N_CONSULTING_STUTTGART = {
   seo: pageSeo(
     'de',
     '/n8n-beratung-stuttgart/',
-    'n8n-Beratung Stuttgart | Workflows & APIs | Hugo Martin',
-    'Persönliche Unterstützung mit n8n in Stuttgart: Workflows aufbauen, APIs verbinden und bestehende Abläufe prüfen. Mit Dokumentation und klarer Übergabe.',
+    'n8n-Beratung und Reparatur in Stuttgart | Hugo Martin',
+    'Bestehende n8n-Workflows prüfen und reparieren. Hilfe bei Webhook-Fehlern und doppelten Einträgen mit Test, Dokumentation und Übergabe. Remote aus Stuttgart.',
   ),
   header: pageHeader('de', '/en/', 'process-automation'),
   breadcrumbs: [
@@ -18,19 +18,41 @@ export const N8N_CONSULTING_STUTTGART = {
     { label: 'n8n-Beratung Stuttgart', path: '/n8n-beratung-stuttgart/' },
   ],
   hero: {
-    kicker: 'n8n · Schnittstellen · Stuttgart',
-    h1: 'n8n-Beratung für einen konkreten Arbeitsablauf',
-    lead: 'Ich helfe Ihnen, wiederkehrende Aufgaben mit n8n zu verbinden: Daten aus Formularen übernehmen, Systeme über APIs anbinden oder einen bestehenden Workflow weiterentwickeln.',
-    primaryCta: contactAction('de', 'process-automation'),
-    secondaryCta: { label: 'Mögliche Aufgaben ansehen', href: '#aufgaben' },
-    trustLine: 'Persönlich aus Stuttgart · nebenberuflich · Zusammenarbeit auch remote',
+    kicker: 'n8n-Beratung aus Stuttgart',
+    h1: 'Fehler in bestehenden n8n-Workflows beheben',
+    lead: 'Ich untersuche Abbrüche, doppelte Einträge und fehlgeschlagene Übertragungen. Wir grenzen einen Workflow ein und prüfen die Korrektur in einer Testumgebung.',
+    primaryCta: contactAction('de', 'process-automation', 'Fehler beschreiben'),
+    secondaryCta: { label: 'Testablauf ansehen', href: '#n8n-reparatur-test' },
   },
   sections: [
     {
+      id: 'n8n-reparatur-test',
+      heading: 'Drei Versuche, ein Eintrag im Zielsystem',
+      intro: 'Eigener Test mit synthetischen Daten. Pro Variante lief dasselbe Ereignis zweimal durch n8n 2.50.7. Das Ziel war ein lokaler SQLite-Empfänger.',
+      items: [
+        {
+          title: 'Vor der Korrektur',
+          body: 'Der Empfänger speicherte den ersten Eintrag und antwortete danach mit HTTP 503. Ein automatischer Neuversuch und eine zweite Ausführung legten weitere Einträge an. Die Antworten 503, 201 und 201 führten so zu drei Einträgen, davon zwei Duplikate.',
+        },
+        {
+          title: 'Nach der Korrektur',
+          body: 'n8n übermittelte eine feste Kennung für dasselbe Ereignis. Der Empfänger erkannte Wiederholungen und gab den gespeicherten Eintrag zurück. Drei HTTP-Versuche (503 → 200 → 200) ergaben einen Eintrag und null Duplikate.',
+        },
+        {
+          title: 'Rückkehr zur vorherigen Version',
+          body: 'Die ursprüngliche Workflow-Konfiguration wurde in der Testumgebung wiederhergestellt. Das Protokoll mit den drei Versuchen und dem gespeicherten Eintrag blieb erhalten.',
+        },
+      ],
+      layout: 'list',
+    },
+    {
       id: 'aufgaben',
       heading: 'Mit einem überschaubaren Ablauf beginnen',
-      intro: 'Mögliche Aufgaben für ein erstes Projekt:',
       items: [
+        {
+          title: 'Einen bestehenden Workflow reparieren',
+          body: 'Einen konkreten Fehler nachstellen, die Ursache eingrenzen und die Korrektur am gleichen Beispiel prüfen.',
+        },
         {
           title: 'Formulare und CRM verbinden',
           body: 'Eingaben prüfen, Daten zuordnen und im vereinbarten Zielsystem anlegen oder aktualisieren. Rückmeldungen und relevante Fehlerfälle gehören zum Ablauf.',
@@ -38,10 +60,6 @@ export const N8N_CONSULTING_STUTTGART = {
         {
           title: 'Daten über APIs austauschen',
           body: 'Informationen aus einem bestehenden System abrufen, umwandeln und an ein anderes System übergeben. Wir klären die vorhandenen Schnittstellen und Zugänge.',
-        },
-        {
-          title: 'Einen bestehenden Workflow prüfen',
-          body: 'Den aktuellen Ablauf nachvollziehen, einen konkreten Fehler untersuchen oder einen zusätzlichen Schritt einbauen und dokumentieren.',
         },
       ],
       layout: 'list',
@@ -52,18 +70,18 @@ export const N8N_CONSULTING_STUTTGART = {
       items: [
         {
           label: '01',
-          title: 'Aufgabe und Systeme verstehen',
-          body: 'Wir gehen den aktuellen Ablauf durch und bestimmen Auslöser, Eingaben und gewünschtes Ergebnis. Auch Ausnahmen und die spätere Betreuung werden besprochen.',
+          title: 'Einen testbaren Fall eingrenzen',
+          body: 'Wir klären Auslöser, beteiligte Systeme und das gewünschte Ergebnis. Bei einem Fehler halten wir fest, wie er sich mit Testdaten nachstellen lässt.',
         },
         {
           label: '02',
           title: 'Workflow umsetzen und gemeinsam prüfen',
-          body: 'Ich baue oder erweitere den vereinbarten Workflow. An passenden Beispielen prüfen wir die Datenübertragung und die zuvor festgelegten Fehlerfälle.',
+          body: 'Ich arbeite an der vereinbarten Testfassung. Wir prüfen, was im Zielsystem ankommt und was bei einem erneuten Versuch passiert.',
         },
         {
           label: '03',
           title: 'Dokumentieren und übergeben',
-          body: 'Sie erhalten den Workflow und eine Erklärung seiner Schritte, Voraussetzungen und Grenzen. Wir halten fest, wie er betrieben und bei Bedarf angepasst wird.',
+          body: 'Sie erhalten die vereinbarte Änderung mit Testergebnis und Schritten zur Rückkehr auf die vorherige Fassung. Sie entscheiden über die Übernahme in Ihr System.',
         },
       ],
       ordered: true,
@@ -83,7 +101,7 @@ export const N8N_CONSULTING_STUTTGART = {
       id: 'zusammenarbeit',
       heading: 'Direkte Zusammenarbeit mit Hugo Martin',
       paragraphs: [
-        'Ich bin in Stuttgart und biete technische Dienstleistungen nebenberuflich an. Unsere Zusammenarbeit kann remote erfolgen, mit abgestimmten Terminen und einem gemeinsamen Review.',
+        'Ich arbeite remote aus Stuttgart und biete technische Dienstleistungen nebenberuflich an. Wir stimmen Termine für die Prüfung und die Übergabe ab.',
         'Vor dem Start vereinbaren wir Umfang, Kosten, Verfügbarkeit und Übergabe. Wenn Sie nach dem Projekt weitere Unterstützung brauchen, besprechen wir diese gesondert.',
       ],
       links: [
@@ -112,9 +130,9 @@ export const N8N_CONSULTING_STUTTGART = {
     ],
   },
   finalCta: {
-    heading: 'Welchen Ablauf möchten Sie mit n8n verbinden?',
-    body: 'Nennen Sie die beteiligten Tools, den heutigen Ablauf und das gewünschte Ergebnis. Wir prüfen gemeinsam einen sinnvollen ersten Schritt.',
-    action: contactAction('de', 'process-automation'),
+    heading: 'Wo tritt der Fehler in Ihrem Workflow auf?',
+    body: 'Nennen Sie die beteiligten Tools, das erwartete Ergebnis und was stattdessen passiert. Für den ersten Kontakt genügt eine kurze Beschreibung.',
+    action: contactAction('de', 'process-automation', 'Fehler beschreiben'),
   },
   footer: pageFooter('de'),
   schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],

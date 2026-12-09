@@ -254,7 +254,7 @@ export const PROCESS_AUTOMATION_EN = {
     'en',
     '/en/process-automation/',
     'Process Automation with n8n, Make & APIs | Hugo Martin',
-    'Automate business processes and connect systems through APIs. Workflows with n8n, Make or Power Automate. Personal support from Hugo Martin in Stuttgart.',
+    'Build workflows and API connections with n8n, Make or Power Automate. Get help tracing n8n failures and verifying a repair in a test environment.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('en', PAGE_PAIRS.automation[0], 'process-automation'),
@@ -271,6 +271,27 @@ export const PROCESS_AUTOMATION_EN = {
     trustLine: 'Connect existing tools · define exceptions · document the handover',
   },
   sections: [
+    {
+      id: 'n8n-repair-test',
+      heading: 'Three attempts, one record in the n8n repair test',
+      intro: 'I ran the same synthetic event twice per variant with n8n 2.50.7 and a local SQLite receiver.',
+      items: [
+        {
+          title: 'Before the fix',
+          body: 'The receiver saved the first record and then returned HTTP 503. The automatic retry and the second run created new records. The three attempts (503 → 201 → 201) left three records, two of them duplicates.',
+        },
+        {
+          title: 'After the fix',
+          body: 'n8n sent the same key each time for that event. The receiver recognised repeats and returned the original record. Three HTTP attempts (503 → 200 → 200) left one stored record and zero duplicates.',
+        },
+        {
+          title: 'Rollback',
+          body: 'I restored the original workflow configuration in the test environment. The log still showed the three attempts and the single stored record.',
+        },
+      ],
+      callout: 'For a repair, we agree on one workflow and a test case. You receive the results and rollback steps so you can decide when to apply the change.',
+      layout: 'list',
+    },
     {
       id: 'workflows',
       heading: 'Possible tasks for a first automation project',

@@ -86,9 +86,9 @@ export interface HeroDiagramNode {
 }
 
 export interface HeroDiagram {
-  readonly fileLabel: string;
+  readonly caption: string;
+  readonly result: string;
   readonly nodes: readonly HeroDiagramNode[];
-  readonly footer: string;
 }
 
 export interface PagePortrait {
