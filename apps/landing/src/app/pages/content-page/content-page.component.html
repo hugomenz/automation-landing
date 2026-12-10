@@ -1,6 +1,7 @@
 <article
   class="page"
   [class.page-home]="isHome"
+  [class.page-mcp]="isMcp"
   [class.page-cases]="page.key === 'cases-de' || page.key === 'cases-en'"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
@@ -17,6 +18,13 @@
         <h1>{{ page.hero.h1 }}</h1>
         @if (page.hero.lead) {
           <p class="hero-lead">{{ page.hero.lead }}</p>
+        }
+        @if (isMcp) {
+          <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'MCP-Projekte' : 'MCP projects'">
+            @for (section of page.sections; track section.id) {
+              <a [href]="page.path + '#' + section.id">{{ section.navigationLabel }}</a>
+            }
+          </nav>
         }
         @if (page.hero.primaryCta || page.hero.secondaryCta) {
           <div class="hero-actions">
@@ -50,7 +58,9 @@
     </div>
   </header>
 
-  <app-section-index [items]="sectionNavigation" [language]="page.lang" />
+  @if (!isMcp) {
+    <app-section-index [items]="sectionNavigation" [language]="page.lang" />
+  }
 
   @for (section of page.sections; track section.id; let sectionIndex = $index) {
     <section
@@ -190,6 +200,13 @@
               />
               <figcaption>{{ evidence.caption }}</figcaption>
             </figure>
+          }
+
+          @if (section.codeExample; as example) {
+            <details class="section-code">
+              <summary>{{ example.label }}</summary>
+              <pre><code lang="en">{{ example.code }}</code></pre>
+            </details>
           }
 
           @if (section.callout) {

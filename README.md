@@ -17,6 +17,7 @@ Projects start with a specific problem and an agreed scope. The website presents
 |---|---|
 | `apps/landing/` | Angular 21 website, prerendered and deployed to GitHub Pages |
 | `DESIGN.md` | Current visual identity and UI rules |
+| `examples/mcp/` | Three local MCP servers with synthetic datasets and stdio integration tests |
 | `brain/` | Historical research and business validation |
 | `docs/` | Technical notes and historical reference material |
 

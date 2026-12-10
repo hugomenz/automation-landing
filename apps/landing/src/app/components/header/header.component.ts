@@ -58,7 +58,9 @@ export class HeaderComponent {
   readonly pageKey = this.pageLocale.pageKey;
   readonly sectionKey = computed(() => {
     const key = this.pageKey();
-    return key === 'e-invoice-de' ? 'cases-de' : key === 'e-invoice-en' ? 'cases-en' : key;
+    if (key === 'e-invoice-de' || key === 'mcp-projects-de') return 'cases-de';
+    if (key === 'e-invoice-en' || key === 'mcp-projects-en') return 'cases-en';
+    return key;
   });
   readonly navigation = computed(() => NAVIGATION[this.language()]);
   readonly copy = computed(() =>

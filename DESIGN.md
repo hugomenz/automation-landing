@@ -40,6 +40,16 @@ The shared navigation keeps Cases as a catalogue people can browse by problem. E
 
 The two flyer photographs support the document and intake themes. Crop them for a compact landscape cover, and keep an opaque field behind the large heading. The original flyers supply the palette and imagery. The Cases grid supplies the breakpoints, card links and visible focus.
 
+## MCP projects
+
+Visitors start on AI agents & MCP or Cases and look for a concrete task they recognise. The examples answer three questions: what the server receives, what it returns and where a person stays in control. A technical reviewer can open the captured request and result, follow a direct link to the project and run it with sample data.
+
+The service page keeps its explanation and gains one link next to it. Cases adds a link near its introduction. The two new locale pages use the existing breadcrumbs and section layout. After checking the mobile build, use three direct links below the introduction in place of the floating index on these pages. An open transcript needs the full screen width and height for reading. Three individual pages per language would make comparison slower. Putting the full walkthrough on the service page would bury the three examples in service copy. The shared page gives each project its own shareable anchor.
+
+Use the existing IBM Plex Sans and Mono, page surfaces, focus outline and spacing. Give each task a short heading and one confirmed result from a synthetic run. Show the protocol excerpt in a native disclosure with a wrapping code block. It is secondary to reading the result and following the code. No new motion or UI dependency is needed. The pages display static, explicitly labelled test evidence. The code and the recorded failure paths explain how to recover from rejected inputs and duplicate requests.
+
+Check both languages from the service and case links, keyboard navigation through the three project links, direct anchor loads, Back, keyboard disclosure and repeat opening, dark preference, reduced motion and narrow reflow. Verify the source links and the code excerpt against the same tested examples.
+
 ## Colour tokens
 
 Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.

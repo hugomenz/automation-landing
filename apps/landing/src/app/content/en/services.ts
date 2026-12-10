@@ -152,6 +152,7 @@ export const GITHUB_COPILOT_EN = {
         {
           title: 'MCP and API integration',
           body: 'MCP stands for Model Context Protocol. It lets AI applications use tools and context from connected systems. I configure suitable MCP connections and integrate existing APIs into the agreed workflow.',
+          link: { label: 'See three MCP projects', href: PAGE_PAIRS.mcpProjects[1] },
         },
         {
           title: 'Skills and agent orchestration',

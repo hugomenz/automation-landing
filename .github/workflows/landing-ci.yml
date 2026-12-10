@@ -63,3 +63,34 @@ jobs:
           path: apps/landing/dist/landing/browser
           if-no-files-found: error
           retention-days: 1
+
+  mcp-examples:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/mcp
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/mcp/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Test the three MCP servers
+        run: npm test
+
+      - name: Reproduce the portfolio evidence
+        run: |
+          node dist/demo.js > "$RUNNER_TEMP/menz-mcp-proof.json"
+          diff -u ../../apps/landing/src/app/content/mcp-proof.fixture.json "$RUNNER_TEMP/menz-mcp-proof.json"

@@ -23,6 +23,7 @@ const REQUIRED_PATHS = [
   '/n8n-beratung-stuttgart/',
   '/faelle/',
   '/faelle/e-rechnung/',
+  '/faelle/mcp/',
   '/en/',
   '/en/services/',
   '/en/angular-development/',
@@ -32,6 +33,7 @@ const REQUIRED_PATHS = [
   '/en/contact/',
   '/en/cases/',
   '/en/cases/e-invoicing/',
+  '/en/cases/mcp/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -141,9 +143,9 @@ describe('public service page registry', () => {
 });
 
 describe('bilingual pages', () => {
-  it('publishes nine reciprocal language pairs, with German as x-default', () => {
+  it('publishes ten reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(18);
+    expect(translated).toHaveLength(20);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -201,6 +203,24 @@ describe('cases and the e-invoice sample', () => {
       expect(sample).toContain(`<cbc:ID>${items[0].body}</cbc:ID>`);
       expect(sample).toContain(`<cbc:DocumentCurrencyCode>${items[1].body}</cbc:DocumentCurrencyCode>`);
       expect(sample).toContain(`<cbc:TaxInclusiveAmount currencyID="${items[1].body}">${items[2].body?.replace(',', '.')}</cbc:TaxInclusiveAmount>`);
+    }
+  });
+});
+
+describe('MCP projects', () => {
+  it('links from the service and cases to all three documented proofs in each language', () => {
+    for (const language of ['de', 'en'] as const) {
+      const page = getPageByKey(`mcp-projects-${language}`);
+      expect(page.sections.map(({ id }) => id)).toEqual([
+        'runbook-search', 'csv-reconcile', 'action-review',
+      ]);
+      for (const section of page.sections) {
+        expect(section.codeExample?.code).toContain('"result"');
+        expect(section.links?.[0].href).toMatch(new RegExp(`#${section.id}$`));
+      }
+      for (const entry of [`cases-${language}`, `github-copilot-${language}`] as const) {
+        expect(getPageLinks(getPageByKey(entry)).some(({ href }) => href === page.path)).toBe(true);
+      }
     }
   });
 });
