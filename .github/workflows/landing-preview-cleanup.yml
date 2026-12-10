@@ -1,0 +1,19 @@
+name: Landing PR preview cleanup
+
+on:
+  pull_request:
+    branches: [main]
+    types: [unlabeled, closed]
+
+permissions: {}
+
+jobs:
+  signal:
+    name: Cleanup preview for PR ${{ github.event.number }}
+    if: >-
+      (github.event.action == 'unlabeled' && github.event.label.name == 'deploy-preview') ||
+      (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'deploy-preview'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Preview cleanup requested.'

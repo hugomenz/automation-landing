@@ -2,24 +2,25 @@ name: Landing PR previews
 
 on:
   workflow_run:
-    workflows: [Landing CI]
+    workflows: [Landing CI, Landing PR preview cleanup]
     types: [completed]
-  pull_request_target:
-    branches: [main]
-    types: [unlabeled, closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: PR number to reconcile for preview cleanup
+        required: true
+        type: number
 
 permissions: {}
 
 jobs:
   resolve:
     if: >-
-      (github.event_name == 'workflow_run' &&
-       github.event.workflow_run.event == 'pull_request' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.event == 'pull_request' &&
        github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.path == '.github/workflows/landing-ci.yml') ||
-      (github.event_name == 'pull_request_target' &&
-       ((github.event.action == 'unlabeled' && github.event.label.name == 'deploy-preview') ||
-        (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'deploy-preview'))))
+       (github.event.workflow_run.path == '.github/workflows/landing-ci.yml' ||
+        github.event.workflow_run.path == '.github/workflows/landing-preview-cleanup.yml'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -33,12 +34,28 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
-            if (context.eventName === 'pull_request_target') {
-              core.setOutput('pr', context.payload.pull_request.number);
+            if (context.eventName === 'workflow_dispatch') {
+              const number = Number(context.payload.inputs.pr_number);
+              if (Number.isSafeInteger(number) && number > 0) core.setOutput('pr', number);
               return;
             }
 
             const run = context.payload.workflow_run;
+            if (run.path === '.github/workflows/landing-preview-cleanup.yml') {
+              // The signal supplies only a PR number. The publish job checks live state before cleanup.
+              const { data } = await github.rest.actions.listJobsForWorkflowRunAttempt({
+                ...context.repo, run_id: run.id, attempt_number: run.run_attempt,
+              });
+              for (const job of data.jobs) {
+                const number = Number(/^Cleanup preview for PR ([1-9]\d*)$/.exec(job.name)?.[1]);
+                if (job.conclusion === 'success' && Number.isSafeInteger(number)) {
+                  core.setOutput('pr', number);
+                  break;
+                }
+              }
+              return;
+            }
+
             const { data: artifacts } = await github.rest.actions.listWorkflowRunArtifacts({
               ...context.repo,
               run_id: run.id,
@@ -94,6 +111,7 @@ jobs:
             const { data: pr } = await github.rest.pulls.get({
               ...context.repo, pull_number: Number(process.env.PR_NUMBER),
             });
+            if (pr.base.ref !== 'main') return;
             // Reconcile against live state after waiting for this PR's deployment slot.
             if (pr.state !== 'open' || !pr.labels.some(label => label.name === 'deploy-preview')) {
               core.setOutput('operation', 'remove');
