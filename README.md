@@ -68,6 +68,8 @@ Add the `deploy-preview` label to an open PR targeting `main`. Landing CI builds
 
 The publisher starts once its workflow is on `main`. For the first check, label a test PR, open the link in the PR comment, push a commit and verify the same link and comment update. Remove the label and check that the preview is gone. GitHub's existing approval settings apply to builds from forks. The publisher uses the prerendered artifact as static files and runs with credentials scoped to the `preview-hosting` environment.
 
+If GitHub skips a cleanup event, run **Landing PR previews** from `main` with the PR number. It checks the current state and removes a preview only after the PR closes or loses its `deploy-preview` label.
+
 Preview URLs are public and carry a `noindex` response header. Live contact delivery is disabled on these URLs. Production continues to use the GitHub Pages workflow.
 
 ## Service overview and social previews

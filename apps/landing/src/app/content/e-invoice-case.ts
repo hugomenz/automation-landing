@@ -34,7 +34,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: home },
-      { label: german ? 'Getestete Workflows' : 'Tested workflows', path: casesPath },
+      { label: german ? 'Praxisbeispiele' : 'Workflow examples', path: casesPath },
       { label: caseLabel, path },
     ],
     hero: {

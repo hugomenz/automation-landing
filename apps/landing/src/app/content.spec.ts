@@ -213,7 +213,7 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('MCP projects', () => {
-  it('links from the service and cases to all three documented proofs in each language', () => {
+  it('links from the agent service to all three documented proofs in each language', () => {
     for (const language of ['de', 'en'] as const) {
       const page = getPageByKey(`mcp-projects-${language}`);
       expect(page.sections.map(({ id }) => id)).toEqual([
@@ -223,9 +223,12 @@ describe('MCP projects', () => {
         expect(section.codeExample?.code).toContain('"result"');
         expect(section.links?.[0].href).toMatch(new RegExp(`#${section.id}$`));
       }
-      for (const entry of [`cases-${language}`, `github-copilot-${language}`] as const) {
-        expect(getPageLinks(getPageByKey(entry)).some(({ href }) => href === page.path)).toBe(true);
-      }
+      const service = getPageByKey(`github-copilot-${language}`);
+      const gallery = getPageByKey(`cases-${language}`);
+      expect(getPageLinks(service).some(({ href }) => href === page.path)).toBe(true);
+      expect(page.breadcrumbs.at(-2)?.path).toBe(service.path);
+      expect(gallery.hero.secondaryCta).toBeUndefined();
+      expect(gallery.sections[0].layout).toBe('cards');
     }
   });
 });
@@ -254,11 +257,13 @@ describe('service positioning and contact intent', () => {
       expect(preview.items).toHaveLength(3);
       expect(preview.items?.map((item) => item.link?.href)).toEqual([
         getPageByKey(`e-invoice-${lang}`).path,
-        `${cases.path}#invoice-intake`,
+        `${cases.path}#invoice-mail`,
         `${cases.path}#receipt-journal`,
       ]);
       expect(preview.links?.map(({ href }) => href)).toContain(cases.path);
       const gallery = cases.sections.find(({ layout }) => layout === 'cards');
+      expect(gallery?.items?.[1].link?.href).toBe(`${cases.path}#invoice-mail`);
+      expect(gallery?.items?.[2].link?.href).toBe(`${cases.path}#invoice-intake`);
       for (const item of preview.items ?? []) {
         expect(gallery?.items).toContainEqual(item);
       }

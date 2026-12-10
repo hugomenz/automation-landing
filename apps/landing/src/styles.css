@@ -58,7 +58,7 @@
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: var(--header-offset);
   -webkit-text-size-adjust: 100%;
 }
@@ -283,20 +283,12 @@ svg {
 }
 
 @media (max-width: 680px) {
-  :root {
-    --header-offset: 74px;
-  }
-
   body {
     font-size: 15.5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .reveal-block {
     opacity: 1;
     transform: none;

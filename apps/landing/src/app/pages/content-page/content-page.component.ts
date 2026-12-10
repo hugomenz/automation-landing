@@ -31,6 +31,7 @@ export class ContentPageComponent {
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
+  readonly isCases = this.page.key === 'cases-de' || this.page.key === 'cases-en';
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
   readonly portrait = siteConfig.founder;
   readonly sectionNavigation: readonly SectionNavigationItem[] = [

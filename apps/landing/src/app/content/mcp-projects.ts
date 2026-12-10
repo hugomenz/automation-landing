@@ -87,7 +87,7 @@ function projectsPage(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'copilot'),
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
-      { label: de ? 'Fälle' : 'Cases', path: PAGE_PAIRS.cases[index] },
+      { label: de ? 'KI-Agenten & MCP' : 'AI agents & MCP', path: PAGE_PAIRS.copilot[index] },
       { label: de ? 'MCP-Projekte' : 'MCP projects', path },
     ],
     hero: {

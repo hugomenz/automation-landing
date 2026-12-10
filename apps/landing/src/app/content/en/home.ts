@@ -11,7 +11,7 @@ export const HOME_EN = {
     'en',
     '/en/',
     'Workflow Automation for E-invoices and Receipts | Hugo Martin',
-    'Read e-invoices, spot duplicate invoices and prepare receipt photos for review. See tested workflows and get n8n support from Stuttgart.',
+    'Read e-invoices, check a test inbox for invoice mail and capture receipt photos. See tested workflows with sample data. Based in Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('en', '/'),

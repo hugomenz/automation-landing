@@ -45,6 +45,30 @@ const workflows: readonly WorkflowCase[] = [
     },
   },
   {
+    id: 'invoice-mail',
+    status: 'Test-account integration',
+    coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
+    image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
+    de: {
+      title: 'Rechnungseingang im Postfach prüfen',
+      cover: ['Rechnung', 'im Postfach.'],
+      result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
+      action: 'Postfachtest ansehen',
+      alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
+      detail: 'Der Gmail-Knoten sucht nach einem exakt vereinbarten Testbetreff. In diesem Lauf findet er genau eine Testmail und gibt TESTMAIL_GEFUNDEN aus. Damit ist der Lesezugriff für den Test bestätigt. Die Zuordnung von Rechnungsanhängen ist ein eigener Arbeitsschritt.',
+      caption: 'Der Gmail-Workflow in der Ordneransicht des Buchhaltungslabors.',
+    },
+    en: {
+      title: 'Find a test email for invoice intake',
+      cover: ['Invoice intake', 'in the test inbox.'],
+      result: 'n8n finds a test email by subject in a connected Gmail inbox.',
+      action: 'See the inbox test',
+      alt: 'Gmail test intake workflow in the n8n folder view.',
+      detail: 'The Gmail node searches for an exact test subject. In this run it finds one test email and reports TESTMAIL_GEFUNDEN. This confirms read access for the test. Routing invoice attachments is a separate step.',
+      caption: 'The Gmail workflow in the accounting lab folder.',
+    },
+  },
+  {
     id: 'invoice-intake',
     status: 'Built and testable',
     coverImage: { src: '/case-evidence/cover-duplicate-invoices.webp', width: 540, height: 720 },
@@ -90,30 +114,6 @@ const workflows: readonly WorkflowCase[] = [
       alt: 'n8n shows a clarification draft for sample invoice case F-04.',
       detail: 'One workflow compares invoices, orders and delivery records. Amount or currency mismatches and missing evidence go to review. In a separate workflow, standard nodes calculate the difference for F-04 before GPT-6 Luna drafts a clarification. A subworkflow records incidents and the next step.',
       caption: 'The draft asks about the difference calculated by the workflow.',
-    },
-  },
-  {
-    id: 'invoice-mail',
-    status: 'Test-account integration',
-    coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
-    de: {
-      title: 'Rechnungseingang im Postfach prüfen',
-      cover: ['Rechnung', 'im Postfach.'],
-      result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
-      action: 'Postfachtest ansehen',
-      alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
-      detail: 'Der Gmail-Knoten sucht nach einem exakt vereinbarten Testbetreff. In diesem Lauf findet er genau eine Testmail und gibt TESTMAIL_GEFUNDEN aus. Damit ist der Lesezugriff für den Test bestätigt. Die Zuordnung von Rechnungsanhängen ist ein eigener Arbeitsschritt.',
-      caption: 'Der Gmail-Workflow in der Ordneransicht des Buchhaltungslabors.',
-    },
-    en: {
-      title: 'Find a test email for invoice intake',
-      cover: ['Invoice intake', 'in the test inbox.'],
-      result: 'n8n finds a test email by subject in a connected Gmail inbox.',
-      action: 'See the inbox test',
-      alt: 'Gmail test intake workflow in the n8n folder view.',
-      detail: 'The Gmail node searches for an exact test subject. In this run it finds one test email and reports TESTMAIL_GEFUNDEN. This confirms read access for the test. Routing invoice attachments is a separate step.',
-      caption: 'The Gmail workflow in the accounting lab folder.',
     },
   },
   {
@@ -227,7 +227,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
 }
 
 const featuredWorkflows = workflows.filter(({ id }) =>
-  ['e-invoice', 'invoice-intake', 'receipt-journal'].includes(id),
+  ['e-invoice', 'invoice-mail', 'receipt-journal'].includes(id),
 );
 
 export function featuredWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
@@ -239,6 +239,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
   const languageIndex = german ? 0 : 1;
   const path = PAGE_PAIRS.cases[languageIndex];
   const alternate = PAGE_PAIRS.cases[german ? 1 : 0];
+  const title = german ? 'Praxisbeispiele' : 'Workflow examples';
   const entries = workflows.map((workflow) => ({
     ...workflow[lang],
     id: workflow.id,
@@ -262,7 +263,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
     seo: pageSeo(
       lang,
       path,
-      german ? 'Automatisierung im Test | n8n-Praxisfälle' : 'Automation in practice | n8n workflow cases',
+      german ? 'Praxisbeispiele für Automatisierung | Hugo Martin' : 'Workflow Examples | Hugo Martin',
       german
         ? 'Praxisfälle zu E-Rechnung, Buchhaltung, Belegfotos, Webhooks und CRM. Mit Testdaten, Ergebnissen und Screenshots.'
         : 'Workflow tests for e-invoicing, accounting, receipt photos, webhooks and CRM. See sample data, results and screenshots.',
@@ -271,24 +272,16 @@ function casesPage(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[languageIndex] },
-      { label: german ? 'Automatisierung' : 'Automation', path: PAGE_PAIRS.automation[languageIndex] },
-      { label: german ? 'Getestete Workflows' : 'Tested workflows', path },
+      { label: title, path },
     ],
     hero: {
-      h1: german ? 'Automatisierung im Test' : 'Automation in practice',
-      lead: german
-        ? 'E-Rechnungen lesen, Belege zur Prüfung vorlegen und doppelte Einträge erkennen. Die Fälle zeigen den getesteten Ablauf, die Ausgabe und den nächsten Prüfschritt.'
-        : 'Read e-invoices, prepare documents for review and catch duplicate records. The cases show what went into each test, what came out and where someone needs to review it.',
-      secondaryCta: {
-        label: german ? 'Drei MCP-Projekte ansehen' : 'See three MCP projects',
-        href: PAGE_PAIRS.mcpProjects[languageIndex],
-      },
+      h1: title,
+      lead: german ? 'Getestete Abläufe mit Beispieldaten.' : 'Workflows tested with sample data.',
     },
     sections: [
       {
         id: 'cases',
-        navigationLabel: german ? 'Workflow-Übersicht' : 'Workflow gallery',
-        heading: german ? 'Buchhaltung, Zustellung und CRM' : 'Accounting, delivery and CRM',
+        heading: german ? 'Workflow-Übersicht' : 'Workflow gallery',
         items: workflows.map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
       },

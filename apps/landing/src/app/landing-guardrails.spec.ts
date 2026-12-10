@@ -173,8 +173,9 @@ describe('interaction and accessibility guardrails', () => {
     expect(packageJson.scripts.start).not.toContain('127.0.0.1');
   });
 
-  it('keeps a shared header offset for anchor navigation', () => {
+  it('jumps to anchors directly and keeps them clear of the header', () => {
     expect(globalStyles).toMatch(/--header-offset:\s*\d+px;/);
+    expect(globalStyles).toMatch(/html\s*\{[^}]*scroll-behavior:\s*auto;/);
     expect(globalStyles).toContain('scroll-padding-top: var(--header-offset);');
     expect(globalStyles).toContain('scroll-margin-top: var(--header-offset);');
   });
