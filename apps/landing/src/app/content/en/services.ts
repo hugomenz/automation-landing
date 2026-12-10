@@ -293,6 +293,13 @@ export const PROCESS_AUTOMATION_EN = {
           body: 'I restored the original workflow configuration in the test environment. The log still showed the three attempts and the single stored record.',
         },
       ],
+      evidence: {
+        src: '/case-evidence/retry-repair.webp',
+        width: 426,
+        height: 298,
+        alt: 'Test summary showing one HTTP 503 response and two successful responses.',
+        caption: 'Summary of the three attempts using synthetic data.',
+      },
       links: [{
         label: 'Automatic retries in the n8n documentation',
         href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
