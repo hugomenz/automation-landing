@@ -1,6 +1,7 @@
 <article
   class="page"
   [class.page-home]="isHome"
+  [class.page-cases]="page.key === 'cases-de' || page.key === 'cases-en'"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
   @if (!isHome) {
@@ -139,9 +140,19 @@
                 }
               </ol>
             } @else {
-              <div class="item-grid" [class.list-layout]="section.layout === 'list'">
+              <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
                 @for (item of section.items; track $index) {
                   <article class="item-card">
+                    @if (item.image) {
+                      <img
+                        [src]="item.image.src"
+                        [alt]="item.image.alt"
+                        [width]="item.image.width"
+                        [height]="item.image.height"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    }
                     @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
                     @if (item.title) { <h3>{{ item.title }}</h3> }
                     @if (item.body) { <p>{{ item.body }}</p> }
@@ -155,6 +166,20 @@
                 }
               </div>
             }
+          }
+
+          @if (section.evidence; as evidence) {
+            <figure class="section-evidence">
+              <img
+                [src]="evidence.src"
+                [alt]="evidence.alt"
+                [width]="evidence.width"
+                [height]="evidence.height"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{{ evidence.caption }}</figcaption>
+            </figure>
           }
 
           @if (section.callout) {

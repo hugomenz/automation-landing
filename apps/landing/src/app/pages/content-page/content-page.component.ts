@@ -23,7 +23,7 @@ import { siteConfig } from '../../site.config';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrl: './content-page.component.css',
+  styleUrls: ['./content-page.component.css', './case-evidence.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
@@ -35,7 +35,7 @@ export class ContentPageComponent {
   readonly sectionNavigation: readonly SectionNavigationItem[] = [
     ...this.page.sections.map((section) => ({
       href: `#${section.id}` as const,
-      label: section.eyebrow ?? section.heading,
+      label: section.navigationLabel ?? section.eyebrow ?? section.heading,
     })),
     ...(this.page.faq
       ? [

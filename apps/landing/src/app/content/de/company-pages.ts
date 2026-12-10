@@ -86,7 +86,7 @@ export const ABOUT_HUGO_MARTIN_DE = {
     action: contactAction('de'),
   },
   footer: pageFooter('de'),
-  schemaKinds: ['Person', 'BreadcrumbList'],
+  schemaKinds: ['ProfilePage', 'BreadcrumbList'],
 } as const satisfies PageDefinition;
 
 export const CONTACT_DE = {

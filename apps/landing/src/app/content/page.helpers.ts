@@ -1,7 +1,6 @@
 import type {
   ContactContext,
   ContentLink,
-  HeroDiagram,
   HreflangAlternate,
   PageFooterCopy,
   PageHeaderCopy,
@@ -18,6 +17,8 @@ export const PAGE_PAIRS = {
   automation: ['/leistungen/prozessautomatisierung/', '/en/process-automation/'],
   about: ['/ueber-hugo-martin/', '/en/about/'],
   contact: ['/kontakt/', '/en/contact/'],
+  cases: ['/faelle/', '/en/cases/'],
+  eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
 
 export function translatedAlternates(
@@ -93,6 +94,7 @@ export function pageHeader(
           { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
           { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
           { label: 'Web-Apps', href: PAGE_PAIRS.angular[0] },
+          { label: 'Fälle', href: PAGE_PAIRS.cases[0] },
           { label: 'Über mich', href: PAGE_PAIRS.about[0] },
           { label: 'EN', href: alternatePath, lang: 'en' },
         ],
@@ -105,6 +107,7 @@ export function pageHeader(
           { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
           { label: 'Automation', href: PAGE_PAIRS.automation[1] },
           { label: 'Web apps', href: PAGE_PAIRS.angular[1] },
+          { label: 'Cases', href: PAGE_PAIRS.cases[1] },
           { label: 'About me', href: PAGE_PAIRS.about[1] },
           { label: 'DE', href: alternatePath, lang: 'de' },
         ],
@@ -124,30 +127,4 @@ export function pageFooter(lang: PageLanguage): PageFooterCopy {
         ? { label: 'Alle Leistungen', href: '/leistungen/' }
         : { label: 'All services', href: '/en/services/' },
   };
-}
-
-export function projectDiagram(lang: PageLanguage): HeroDiagram {
-  return lang === 'de'
-    ? {
-        fileLabel: 'Ihr Projekt, Schritt für Schritt',
-        nodes: [
-          { stage: 'Aufgabe', label: 'Problem und Arbeitsablauf verstehen' },
-          { stage: 'Umfang', label: 'Ergebnis und Grenzen vereinbaren' },
-          { stage: 'Umsetzen', label: 'Einen konkreten Baustein entwickeln' },
-          { stage: 'Prüfen', label: 'Am vereinbarten Beispiel testen' },
-          { stage: 'Übergeben', label: 'Dokumentieren und erklären' },
-        ],
-        footer: 'Ein konkretes Problem. Ein nachvollziehbares Ergebnis.',
-      }
-    : {
-        fileLabel: 'Your project, step by step',
-        nodes: [
-          { stage: 'Task', label: 'Understand the problem and workflow' },
-          { stage: 'Scope', label: 'Agree on the result and boundaries' },
-          { stage: 'Build', label: 'Develop one specific part' },
-          { stage: 'Review', label: 'Test it against the agreed example' },
-          { stage: 'Handover', label: 'Document and explain the solution' },
-        ],
-        footer: 'One specific problem. A result you can review.',
-      };
 }

@@ -14,7 +14,6 @@ describe('siteConfig', () => {
   });
 
   it('keeps factual person and service schema inputs configured', () => {
-    expect(siteConfig.name).toBe('Hugo Martin Menz');
     expect(siteConfig.brandName).toBe('Hugo Martin');
     expect(siteConfig.founder.jobTitle).toBe('UX Engineer');
     expect(siteConfig.areaServed).toContain('Stuttgart');

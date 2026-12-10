@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, projectDiagram } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
 export const HOME_EN = {
@@ -9,20 +9,27 @@ export const HOME_EN = {
   seo: pageSeo(
     'en',
     '/en/',
-    'AI Agents & Process Automation | Hugo Martin',
-    'AI agents, MCP and API integration, process automation and custom web applications. IT services from Hugo Martin in Stuttgart and remotely.',
+    'Repair and Stabilise n8n Workflows | Hugo Martin',
+    'Remote help from Stuttgart with n8n workflow failures, duplicate records and broken data transfers. Diagnose and verify the fix in a test environment.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('en', '/'),
   breadcrumbs: [{ label: 'Home', path: '/en/' }],
   hero: {
-    kicker: 'IT services · Stuttgart',
-    h1: 'Integrate AI agents. Automate processes. Build applications.',
-    lead: 'I am Hugo Martin. I support small businesses and development teams with AI agents, connected workflows and custom web applications. I connect existing tools and data through MCP and APIs.',
-    primaryCta: contactAction('en'),
-    secondaryCta: { label: 'Explore services', href: '/en/services/' },
-    trustLine: 'One point of contact · specific tasks · documented handover',
-    diagram: projectDiagram('en'),
+    kicker: 'Stuttgart · Remote',
+    h1: 'Repair and stabilise n8n workflows',
+    lead: 'Is a workflow failing, creating duplicate records or losing data along the way? I trace the issue and check the fix against a test case.',
+    primaryCta: contactAction('en', 'process-automation', 'Describe the issue'),
+    secondaryCta: { label: 'See the test', href: '/en/process-automation/#n8n-repair-test' },
+    diagram: {
+      caption: 'Test with synthetic data after the fix',
+      result: '3 attempts, 1 record, 0 duplicates',
+      nodes: [
+        { stage: 'Attempt 1', label: 'Record saved, then HTTP 503' },
+        { stage: 'Attempt 2', label: 'Automatic retry, HTTP 200' },
+        { stage: 'Attempt 3', label: 'Second run, HTTP 200' },
+      ],
+    },
   },
   sections: [
     {
@@ -55,6 +62,7 @@ export const HOME_EN = {
           link: { label: 'Explore development workflows', href: '/en/github-copilot/#development' },
         },
       ],
+      links: [{ label: 'Explore all services', href: '/en/services/' }],
       layout: 'list',
     },
     {

@@ -313,16 +313,36 @@ function validatePage(page) {
         }
       }
 
-      const expectedPrimaryType =
-        page.path === '/ueber-hugo-martin/' || page.path === '/en/about/'
-          ? 'Person'
-          : page.path === '/kontakt/' || page.path === '/en/contact/'
-            ? 'ContactPage'
-            : page.path === '/' || page.path === '/en/'
-              ? 'Organization'
-              : 'Service';
+      const expectedPrimaryType = {
+        '/': 'Organization',
+        '/en/': 'Organization',
+        '/ueber-hugo-martin/': 'ProfilePage',
+        '/en/about/': 'ProfilePage',
+        '/kontakt/': 'ContactPage',
+        '/en/contact/': 'ContactPage',
+        '/faelle/': 'CollectionPage',
+        '/en/cases/': 'CollectionPage',
+        '/faelle/e-rechnung/': 'WebPage',
+        '/en/cases/e-invoicing/': 'WebPage',
+      }[page.path] ?? 'Service';
       if (!types.has(expectedPrimaryType)) {
         errors.push('JSON-LD is missing ' + expectedPrimaryType);
+      }
+
+      const byId = new Map(graph.filter((entry) => entry?.['@id']).map((entry) => [entry['@id'], entry]));
+      for (const [type, property, expectedType] of [
+        ['Organization', 'founder', 'Person'],
+        ['WebSite', 'publisher', 'Organization'],
+        ['Service', 'provider', 'Organization'],
+        ['ContactPage', 'about', 'Person'],
+        ['ProfilePage', 'mainEntity', 'Person'],
+        ['CollectionPage', 'author', 'Person'],
+        ['WebPage', 'author', 'Person'],
+      ]) {
+        const node = graph.find((entry) => entry?.['@type'] === type);
+        if (node && byId.get(node[property]?.['@id'])?.['@type'] !== expectedType) {
+          errors.push(`JSON-LD ${type}.${property} must reference a ${expectedType} in the page graph`);
+        }
       }
 
       const forbiddenTypes = [

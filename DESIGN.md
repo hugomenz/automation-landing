@@ -8,6 +8,32 @@ MCP is explained through its use: connecting AI applications with tools and cont
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
+## First-screen focus for n8n repair
+
+Someone with a failing n8n workflow starts at the homepage or the Stuttgart n8n service page. They need to identify the symptoms Hugo can investigate, see how he checks a fix and describe one failure. Success means they can open a language-matched explanation of the test or reach the contact form and know what to write.
+
+Put the repair offer and the contact button first on the German and English homepages. Reuse the service flow figure to show the three HTTP attempts after the fix, with a synthetic-data label and the recorded delivery count. The figure's ordered rows give the sequence meaning without colour or animation. The secondary link leads to the full before-and-after on the existing German n8n page or the English process automation page. Keep the general services and contact routes available through the existing navigation and service list.
+
+Use the existing IBM Plex Sans and Mono, colour tokens, focus treatment and compact rows. Stack the hero from heading to action to evidence on narrow screens. Reuse the shared contact dialog with the process automation context. After a send failure, keep the error and retry button together in the form. The proof is static so it is available with the first HTML. It shows synthetic data from one test. Quote the work after reviewing scope and availability.
+
+The design record follows the hierarchy, state and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md). The existing site supplies the components and visual identity.
+
+## Search and repair test
+
+A visitor arriving at the n8n test from search or the homepage wants to understand why a retry can create a duplicate and what information Hugo needs to investigate. Keep the existing German and English destinations. Put the cause and the role of the event key immediately under the test heading. Follow it with who ran the synthetic test, its setup, and the before, after and rollback rows. Keep the guidance for a first enquiry in the existing keyboard-accessible questions.
+
+Use the short test name in the section picker so people can recognise the destination on narrow screens.
+
+Reuse the current text sections, question controls, type, colours and touch targets. The page has a plain link to the n8n document that explains automatic retries. Add the page's profile and service relationships in the prerendered metadata. Check direct loads, evidence links, repeated keyboard expansion, reflow and the contact retry with synthetic inputs.
+
+## Workflow cases and E-Rechnung
+
+Someone assessing an automation can open Cases from the existing navigation, find a workflow resembling their own and see the input, result and human decision. The gallery uses a simple grid of screenshot previews with a short result and a clear detail link. The E-Rechnung case gets a direct German and English page with the UBL sample, the values read by n8n and the KoSIT check. The other cases use anchored sections or existing proof routes. This keeps small related tests together and lets people link to a specific result.
+
+Reuse the current header, breadcrumbs, buttons, section picker, IBM Plex type, surface colours and focus outline. Use up to three columns and let the grid reflow to one column on narrow screens. Keep the previews and captions tied to actual test evidence. Present the values as HTML next to the screenshots. The cases show what execution and review look like for synthetic data. Use the existing process-automation contact option for a project enquiry.
+
+Test direct locale URLs, gallery navigation, browser Back, keyboard operation and the recoverable contact error. Verify the XML, its recorded result and the rendering of each published capture.
+
 ## Colour tokens
 
 Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.

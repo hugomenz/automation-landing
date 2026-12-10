@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import type { PageLanguage } from '../../content/page.types';
+import { PageLocaleService } from '../../core/page-locale.service';
 
 export interface SectionNavigationItem {
   readonly href: `#${string}`;
@@ -25,6 +26,7 @@ export interface SectionNavigationItem {
 })
 export class SectionIndexComponent implements AfterViewInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
+  readonly pagePath = inject(PageLocaleService).pagePath;
 
   readonly items = input.required<readonly SectionNavigationItem[]>();
   readonly language = input.required<PageLanguage>();
@@ -103,6 +105,7 @@ export class SectionIndexComponent implements AfterViewInit, OnDestroy {
 
     this.activeHref.set(href);
     section.scrollIntoView();
-    this.document.defaultView?.history.replaceState(null, '', href);
+    const view = this.document.defaultView;
+    view?.history.replaceState(view.history.state, '', view.location.pathname + view.location.search + href);
   }
 }

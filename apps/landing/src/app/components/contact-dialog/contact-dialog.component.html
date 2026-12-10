@@ -93,6 +93,10 @@
           </div>
         }
 
+        @if (status() === 'error') {
+          <p class="contact-errors contact-field-full" role="alert">{{ copy().error }}</p>
+        }
+
         <div class="contact-actions contact-field-full">
           <button type="submit" class="btn btn-primary" [disabled]="isSending()">
             {{ isSending() ? copy().sending : copy().submit }}

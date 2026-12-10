@@ -36,18 +36,22 @@ describe('sitemap and robots', () => {
     }
   });
 
-  it('records the known full-site revision date once on each page', () => {
+  it('records one valid lastmod date per page', () => {
     for (const block of urlBlocks) {
+      const location = sitemapLocations(block)[0];
       const lastmods = [...block.matchAll(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/g)]
         .map((match) => match[1]);
-      expect(lastmods, sitemapLocations(block)[0]).toEqual(['2026-11-24']);
+      expect(lastmods, location).toHaveLength(1);
+      const [date] = lastmods;
+      expect(date, location).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Date(date).toISOString().slice(0, 10), location).toBe(date);
     }
     expect(sitemap).not.toMatch(/<(?:changefreq|priority)>/i);
   });
 
-  it('matches reciprocal registry alternates for the seven translated pairs', () => {
+  it('matches reciprocal registry alternates for the nine translated pairs', () => {
     const byLocation = new Map(urlBlocks.map((block) => [sitemapLocations(block)[0], block]));
-    expect(urlBlocks.filter((block) => alternateLinks(block).length)).toHaveLength(14);
+    expect(urlBlocks.filter((block) => alternateLinks(block).length)).toHaveLength(18);
     for (const page of PAGE_REGISTRY) {
       const block = byLocation.get(getCanonicalUrl(page));
       expect(block, page.key).toBeDefined();

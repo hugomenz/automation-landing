@@ -173,23 +173,23 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
   de: {
     ...GENERAL_CONTACT_COPY.de,
     eyebrow: 'Prozessautomatisierung',
-    title: 'Welchen Ablauf möchten Sie vereinfachen?',
+    title: 'Bei welchem Ablauf brauchen Sie Hilfe?',
     body:
-      'Beschreiben Sie den heutigen Ablauf, die beteiligten Systeme und wiederkehrende Arbeit. So können wir den Bedarf und einen passenden Projektumfang klären.',
+      'Nennen Sie die beteiligten Tools, das gewünschte Ergebnis und was derzeit passiert.',
     message: 'Ablauf und gewünschtes Ergebnis',
     messagePlaceholder:
-      'Was erledigen Sie heute manuell? Welche Tools nutzen Sie, und was soll sich ändern?',
+      'Was soll der Ablauf tun? Was schlägt fehl oder soll sich ändern?',
     messageRequired: 'Bitte beschreiben Sie kurz den Ablauf.',
   },
   en: {
     ...GENERAL_CONTACT_COPY.en,
     eyebrow: 'Process automation',
-    title: 'Which workflow would you like to simplify?',
+    title: 'Which workflow do you need help with?',
     body:
-      'Briefly describe the current process, tools and repetitive work. This helps us understand the need and define a suitable project scope.',
+      'Tell me which tools you use, what you expect to happen and what happens today.',
     message: 'Workflow and intended outcome',
     messagePlaceholder:
-      'What do you do manually today? Which tools do you use, and what would you like to change?',
+      'What should the workflow do? What is failing or needs to change?',
     messageRequired: 'Please briefly describe the workflow.',
   },
 } as const;
@@ -350,6 +350,7 @@ export class ContactDialogComponent implements OnDestroy {
       contact_context: this.contactDialog.context(),
     };
 
+    this.status.set('idle');
     this.isSending.set(true);
 
     try {
@@ -368,7 +369,6 @@ export class ContactDialogComponent implements OnDestroy {
       this.form.reset();
       setTimeout(() => this.close(), 300);
     } catch {
-      this.snackbarService.show('error', this.copy().error);
       this.status.set('error');
     } finally {
       this.isSending.set(false);

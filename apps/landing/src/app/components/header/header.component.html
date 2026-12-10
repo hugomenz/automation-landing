@@ -1,4 +1,4 @@
-<a class="skip-link" href="#content">
+<a class="skip-link" [href]="pagePath() + '#content'">
   {{ language() === 'de' ? 'Zum Inhalt springen' : 'Skip to content' }}
 </a>
 
@@ -30,7 +30,7 @@
         @for (item of navigation(); track item.pageKey) {
           <a
             [href]="item.path"
-            [class.is-active]="pageKey() === item.pageKey"
+            [class.is-active]="sectionKey() === item.pageKey"
             [attr.aria-current]="pageKey() === item.pageKey ? 'page' : null"
             (click)="closeMenu()"
           >{{ item.label }}</a>

@@ -1,4 +1,4 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS, projectDiagram } from '../page.helpers';
+import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
 export const HOME_DE = {
@@ -9,20 +9,27 @@ export const HOME_DE = {
   seo: pageSeo(
     'de',
     '/',
-    'KI-Agenten & Prozessautomatisierung | Hugo Martin',
-    'KI-Agenten, MCP- und API-Integration, Prozessautomatisierung und individuelle Web-Anwendungen. IT-Dienstleistungen von Hugo Martin in Stuttgart und remote.',
+    'n8n-Workflows reparieren und stabilisieren | Hugo Martin',
+    'Hilfe bei n8n-Fehlern, doppelten Einträgen und fehlgeschlagenen Datenübertragungen. Diagnose und Korrektur im Test. Remote aus Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('de', '/en/'),
   breadcrumbs: [{ label: 'Startseite', path: '/' }],
   hero: {
-    kicker: 'IT-Dienstleistungen · Stuttgart',
-    h1: 'KI-Agenten integrieren. Prozesse automatisieren. Anwendungen entwickeln.',
-    lead: 'Ich bin Hugo Martin. Ich unterstütze kleine Unternehmen und Entwicklungsteams mit KI-Agenten, vernetzten Arbeitsabläufen und individuellen Web-Anwendungen. Dazu verbinde ich vorhandene Tools und Daten über MCP und APIs.',
-    primaryCta: contactAction('de'),
-    secondaryCta: { label: 'Leistungen ansehen', href: '/leistungen/' },
-    trustLine: 'Ein Ansprechpartner · konkrete Aufgaben · dokumentierte Übergabe',
-    diagram: projectDiagram('de'),
+    kicker: 'Stuttgart · Remote',
+    h1: 'n8n-Workflows reparieren und stabilisieren',
+    lead: 'Bricht ein Workflow ab, legt er doppelte Einträge an oder kommen Daten nicht an? Ich grenze den Fehler ein und prüfe die Korrektur mit einem Testfall.',
+    primaryCta: contactAction('de', 'process-automation', 'Fehler beschreiben'),
+    secondaryCta: { label: 'Testablauf ansehen', href: '/n8n-beratung-stuttgart/#n8n-reparatur-test' },
+    diagram: {
+      caption: 'Test mit synthetischen Daten nach der Korrektur',
+      result: '3 Versuche, 1 Eintrag, 0 Duplikate',
+      nodes: [
+        { stage: 'Versuch 1', label: 'Gespeichert, dann HTTP 503' },
+        { stage: 'Versuch 2', label: 'Automatisch wiederholt, HTTP 200' },
+        { stage: 'Versuch 3', label: 'Zweite Ausführung, HTTP 200' },
+      ],
+    },
   },
   sections: [
     {
@@ -55,6 +62,7 @@ export const HOME_DE = {
           link: { label: 'Entwicklungsabläufe ansehen', href: '/leistungen/github-copilot/#entwicklung' },
         },
       ],
+      links: [{ label: 'Alle Leistungen ansehen', href: '/leistungen/' }],
       layout: 'list',
     },
     {
