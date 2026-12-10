@@ -313,14 +313,18 @@ function validatePage(page) {
         }
       }
 
-      const expectedPrimaryType =
-        page.path === '/ueber-hugo-martin/' || page.path === '/en/about/'
-          ? 'ProfilePage'
-          : page.path === '/kontakt/' || page.path === '/en/contact/'
-            ? 'ContactPage'
-            : page.path === '/' || page.path === '/en/'
-              ? 'Organization'
-              : 'Service';
+      const expectedPrimaryType = {
+        '/': 'Organization',
+        '/en/': 'Organization',
+        '/ueber-hugo-martin/': 'ProfilePage',
+        '/en/about/': 'ProfilePage',
+        '/kontakt/': 'ContactPage',
+        '/en/contact/': 'ContactPage',
+        '/faelle/': 'CollectionPage',
+        '/en/cases/': 'CollectionPage',
+        '/faelle/e-rechnung/': 'WebPage',
+        '/en/cases/e-invoicing/': 'WebPage',
+      }[page.path] ?? 'Service';
       if (!types.has(expectedPrimaryType)) {
         errors.push('JSON-LD is missing ' + expectedPrimaryType);
       }
@@ -332,6 +336,8 @@ function validatePage(page) {
         ['Service', 'provider', 'Organization'],
         ['ContactPage', 'about', 'Person'],
         ['ProfilePage', 'mainEntity', 'Person'],
+        ['CollectionPage', 'author', 'Person'],
+        ['WebPage', 'author', 'Person'],
       ]) {
         const node = graph.find((entry) => entry?.['@type'] === type);
         if (node && byId.get(node[property]?.['@id'])?.['@type'] !== expectedType) {

@@ -25,7 +25,7 @@ export class SeoService {
       page.seo.alternates?.find((alternate) => alternate.hreflang === oppositeHreflang)?.path ??
       (page.lang === 'de' ? '/en/' : '/');
 
-    this.pageLocale.setLanguage(page.lang, languagePath, page.key);
+    this.pageLocale.setLanguage(page.lang, languagePath, page.key, page.path);
     this.document.documentElement.lang = page.lang;
     this.title.setTitle(page.seo.title);
 
@@ -99,7 +99,8 @@ export class SeoService {
   private buildGraph(page: PageDefinition, canonical: string): JsonLd[] {
     const kinds = new Set<SchemaKind>(page.schemaKinds);
     const hasOrganization = kinds.has('Organization') || kinds.has('Service') || kinds.has('WebSite');
-    const hasPerson = hasOrganization || kinds.has('Person') || kinds.has('ContactPage') || kinds.has('ProfilePage');
+    const hasPerson = hasOrganization || kinds.has('Person') || kinds.has('ContactPage') ||
+      kinds.has('ProfilePage') || kinds.has('CollectionPage') || kinds.has('WebPage');
     const graph: JsonLd[] = [];
 
     if (kinds.has('BreadcrumbList')) graph.push(this.breadcrumbSchema(page, canonical));
@@ -109,6 +110,8 @@ export class SeoService {
     if (kinds.has('Service')) graph.push(this.serviceSchema(page, canonical));
     if (kinds.has('ContactPage')) graph.push(this.contactPageSchema(page, canonical));
     if (kinds.has('ProfilePage')) graph.push(this.profilePageSchema(page, canonical));
+    if (kinds.has('CollectionPage')) graph.push(this.evidencePageSchema(page, canonical, 'CollectionPage'));
+    if (kinds.has('WebPage')) graph.push(this.evidencePageSchema(page, canonical, 'WebPage'));
     if (kinds.has('FAQPage') && page.faq) graph.push(this.faqSchema(page, canonical));
 
     return graph;
@@ -202,6 +205,22 @@ export class SeoService {
       url: canonical,
       inLanguage: page.lang,
       mainEntity: { '@id': PERSON_ID },
+    };
+  }
+
+  private evidencePageSchema(
+    page: PageDefinition,
+    canonical: string,
+    type: 'CollectionPage' | 'WebPage',
+  ): JsonLd {
+    return {
+      '@type': type,
+      '@id': `${canonical}#page`,
+      name: page.hero.h1,
+      description: page.seo.description,
+      url: canonical,
+      inLanguage: page.lang,
+      author: { '@id': PERSON_ID },
     };
   }
 

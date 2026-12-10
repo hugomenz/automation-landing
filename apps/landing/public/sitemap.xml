@@ -106,4 +106,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/services/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/e-rechnung/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/e-rechnung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/e-invoicing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/e-rechnung/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/e-invoicing/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/e-rechnung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/e-invoicing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/e-rechnung/" />
+  </url>
 </urlset>

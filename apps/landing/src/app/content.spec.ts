@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   getAbsoluteHreflangAlternates,
@@ -21,6 +21,8 @@ const REQUIRED_PATHS = [
   '/kontakt/',
   '/standorte/stuttgart/',
   '/n8n-beratung-stuttgart/',
+  '/faelle/',
+  '/faelle/e-rechnung/',
   '/en/',
   '/en/services/',
   '/en/angular-development/',
@@ -28,6 +30,8 @@ const REQUIRED_PATHS = [
   '/en/process-automation/',
   '/en/about/',
   '/en/contact/',
+  '/en/cases/',
+  '/en/cases/e-invoicing/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -52,7 +56,7 @@ function sortedAlternates(page: PageDefinition): readonly string[] {
 }
 
 describe('public service page registry', () => {
-  it('publishes the 16 agreed routes and passes registry validation', () => {
+  it('publishes the agreed routes and passes registry validation', () => {
     expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length);
     expect(new Set(PUBLIC_PAGE_PATHS)).toEqual(new Set(REQUIRED_PATHS));
     expect(validatePageRegistry()).toEqual([]);
@@ -102,6 +106,10 @@ describe('public service page registry', () => {
         expect(link.label.trim(), `${page.key} link label`).not.toBe('');
         const destination = new URL(link.href, getCanonicalUrl(page));
         if (destination.origin !== 'https://www.hugomenz.de') continue;
+        if (link.download) {
+          expect(existsSync(new URL(`../../public${destination.pathname}`, import.meta.url)), link.href).toBe(true);
+          continue;
+        }
         const target = pageByPath.get(destination.pathname as PagePath);
         expect(target, `${page.key}: ${link.href}`).toBeDefined();
         if (target && destination.hash) {
@@ -133,9 +141,9 @@ describe('public service page registry', () => {
 });
 
 describe('bilingual pages', () => {
-  it('publishes seven reciprocal language pairs, with German as x-default', () => {
+  it('publishes nine reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(14);
+    expect(translated).toHaveLength(18);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -165,6 +173,31 @@ describe('bilingual pages', () => {
       const page = getPageByKey(key);
       expect(page.lang).toBe('de');
       expect(page.seo.alternates).toBeUndefined();
+    }
+  });
+});
+
+describe('cases and the e-invoice sample', () => {
+  it('makes all eight case previews available in both languages', () => {
+    for (const key of ['cases-de', 'cases-en'] as const) {
+      const gallery = getPageByKey(key).sections.find(({ layout }) => layout === 'cards');
+      expect(gallery?.items).toHaveLength(8);
+      for (const item of gallery?.items ?? []) {
+        expect(item.link?.href, item.title).toBeTruthy();
+        expect(item.image?.alt, item.title).toBeTruthy();
+        expect(existsSync(new URL(`../../public${item.image?.src}`, import.meta.url)), item.title).toBe(true);
+      }
+    }
+  });
+
+  it('publishes the tested XML with the number, currency and gross amount displayed on the detail page', () => {
+    const sample = readFileSync(new URL('../../public/case-evidence/demo-av-104-ubl.xml', import.meta.url), 'utf8');
+    for (const key of ['e-invoice-de', 'e-invoice-en'] as const) {
+      const items = getPageByKey(key).sections.find(({ id }) => id === 'result')?.items ?? [];
+      expect(items).toHaveLength(3);
+      expect(sample).toContain(`<cbc:ID>${items[0].body}</cbc:ID>`);
+      expect(sample).toContain(`<cbc:DocumentCurrencyCode>${items[1].body}</cbc:DocumentCurrencyCode>`);
+      expect(sample).toContain(`<cbc:TaxInclusiveAmount currencyID="${items[1].body}">${items[2].body?.replace(',', '.')}</cbc:TaxInclusiveAmount>`);
     }
   });
 });

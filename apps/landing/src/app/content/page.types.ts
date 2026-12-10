@@ -14,24 +14,30 @@ export type PageKey =
   | 'contact-de'
   | 'stuttgart'
   | 'n8n-consulting-stuttgart'
+  | 'cases-de'
+  | 'e-invoice-de'
   | 'home-en'
   | 'services-overview-en'
   | 'angular-development-en'
   | 'github-copilot-en'
   | 'process-automation-en'
   | 'about-hugo-martin-en'
-  | 'contact-en';
+  | 'contact-en'
+  | 'cases-en'
+  | 'e-invoice-en';
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
 
 export type SchemaKind =
   | 'BreadcrumbList'
+  | 'CollectionPage'
   | 'ContactPage'
   | 'FAQPage'
   | 'Organization'
   | 'Person'
   | 'ProfilePage'
   | 'Service'
+  | 'WebPage'
   | 'WebSite';
 
 export interface HreflangAlternate {
@@ -74,6 +80,7 @@ export interface ContentLink {
   readonly dataCta?: string;
   readonly contactContext?: ContactContext;
   readonly external?: boolean;
+  readonly download?: boolean;
 }
 
 export interface BreadcrumbItem {
@@ -92,7 +99,7 @@ export interface HeroDiagram {
   readonly nodes: readonly HeroDiagramNode[];
 }
 
-export interface PagePortrait {
+export interface PageImage {
   readonly src: `/${string}`;
   readonly alt: string;
   readonly width: number;
@@ -107,7 +114,7 @@ export interface PageHero {
   readonly secondaryCta?: ContentLink;
   readonly trustLine?: string;
   readonly diagram?: HeroDiagram;
-  readonly portrait?: PagePortrait;
+  readonly portrait?: PageImage;
 }
 
 export interface SectionItem {
@@ -116,6 +123,7 @@ export interface SectionItem {
   readonly points?: readonly string[];
   readonly link?: ContentLink;
   readonly label?: string;
+  readonly image?: PageImage;
 }
 
 export interface SectionColumn {
@@ -139,6 +147,7 @@ export interface PageSection {
   readonly eyebrow?: string;
   readonly heading: string;
   readonly navigationLabel?: string;
+  readonly evidence?: PageImage & { readonly caption: string };
   readonly intro?: string;
   readonly paragraphs?: readonly string[];
   readonly points?: readonly string[];

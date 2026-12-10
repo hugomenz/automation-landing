@@ -1,0 +1,39 @@
+.page-cases .page-hero { padding-block: clamp(32px, 5vw, 56px); }
+.page-cases #cases { padding-top: clamp(32px, 5vw, 56px); }
+
+.item-grid.card-layout {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 20px;
+  border-top: 0;
+}
+
+.item-grid.card-layout .item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card-layout .item-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.card-layout .item-card p { color: var(--text-secondary); }
+.card-layout .item-card app-content-link { margin-top: auto; }
+.section-evidence { max-width: 46rem; margin-top: 28px; }
+.section-evidence img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.section-evidence figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 0.875rem; }

@@ -10,11 +10,12 @@
 } @else {
   <a
     [class]="className()"
-    [href]="link().href"
+    [href]="href()"
     [attr.lang]="link().lang ?? null"
     [attr.hreflang]="link().lang ?? null"
     [attr.data-cta]="link().dataCta ?? null"
     [attr.target]="link().external ? '_blank' : null"
+    [attr.download]="link().download ? '' : null"
     [attr.rel]="link().external ? 'noreferrer' : null"
   >
     {{ link().label }}

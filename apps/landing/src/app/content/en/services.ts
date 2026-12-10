@@ -328,7 +328,10 @@ export const PROCESS_AUTOMATION_EN = {
         'Depending on the task, I work with n8n, Make or Power Automate. APIs and webhooks connect the systems involved. We also consider who will run and maintain the workflow.',
         'Before development, we clarify the available interfaces, required data and error handling. Your existing systems are the starting point.',
       ],
-      links: [{ label: 'n8n support in Stuttgart (German)', href: '/n8n-beratung-stuttgart/', lang: 'de' }],
+      links: [
+        { label: 'n8n support in Stuttgart (German)', href: '/n8n-beratung-stuttgart/', lang: 'de' },
+        { label: 'Read an e-invoice with n8n', href: PAGE_PAIRS.eInvoice[1] },
+      ],
       layout: 'text',
     },
     {

@@ -1,3 +1,4 @@
+import { CASES_DE, CASES_EN } from './case-gallery';
 import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE, STUTTGART } from './de/company-pages';
 import { HOME_DE } from './de/home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
@@ -9,6 +10,7 @@ import {
 } from './de/services';
 import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { HOME_EN } from './en/home';
+import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
 import { SERVICES_OVERVIEW_EN } from './en/services-overview';
 import {
   ANGULAR_DEVELOPMENT_EN,
@@ -40,6 +42,10 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'about-hugo-martin-en',
   'contact-de',
   'contact-en',
+  'cases-de',
+  'cases-en',
+  'e-invoice-de',
+  'e-invoice-en',
 ];
 
 export const PAGE_REGISTRY: readonly PageDefinition[] = [
@@ -52,6 +58,8 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   CONTACT_DE,
   STUTTGART,
   N8N_CONSULTING_STUTTGART,
+  CASES_DE,
+  E_INVOICE_DE,
   HOME_EN,
   SERVICES_OVERVIEW_EN,
   ANGULAR_DEVELOPMENT_EN,
@@ -59,6 +67,8 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   PROCESS_AUTOMATION_EN,
   ABOUT_HUGO_MARTIN_EN,
   CONTACT_EN,
+  CASES_EN,
+  E_INVOICE_EN,
 ];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(

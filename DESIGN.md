@@ -26,6 +26,14 @@ Use the short test name in the section picker so people can recognise the destin
 
 Reuse the current text sections, question controls, type, colours and touch targets. The page has a plain link to the n8n document that explains automatic retries. Add the page's profile and service relationships in the prerendered metadata. Check direct loads, evidence links, repeated keyboard expansion, reflow and the contact retry with synthetic inputs.
 
+## Workflow cases and E-Rechnung
+
+Someone assessing an automation can open Cases from the existing navigation, find a workflow resembling their own and see the input, result and human decision. The gallery uses a simple grid of screenshot previews with a short result and a clear detail link. The E-Rechnung case gets a direct German and English page with the UBL sample, the values read by n8n and the KoSIT check. The other cases use anchored sections or existing proof routes. This keeps small related tests together and lets people link to a specific result.
+
+Reuse the current header, breadcrumbs, buttons, section picker, IBM Plex type, surface colours and focus outline. Use up to three columns and let the grid reflow to one column on narrow screens. Keep the previews and captions tied to actual test evidence. Present the values as HTML next to the screenshots. The cases show what execution and review look like for synthetic data. Use the existing process-automation contact option for a project enquiry.
+
+Test direct locale URLs, gallery navigation, browser Back, keyboard operation and the recoverable contact error. Verify the XML, its recorded result and the rendering of each published capture.
+
 ## Colour tokens
 
 Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.
