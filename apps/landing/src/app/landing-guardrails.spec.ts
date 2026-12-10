@@ -196,11 +196,8 @@ describe('interaction and accessibility guardrails', () => {
   });
 
   it('keeps service navigation and the mobile menu keyboard accessible', () => {
-    for (const path of [
-      '/leistungen/angular-entwicklung/', '/leistungen/github-copilot/',
-      '/leistungen/prozessautomatisierung/', '/en/angular-development/',
-      '/en/github-copilot/', '/en/process-automation/',
-    ]) expect(headerSource).toContain(path);
+    expect(headerSource).toContain('PRIMARY_NAVIGATION[this.language()]');
+    expect(headerTemplate).toContain('[href]="item.href"');
     expect(headerSource).not.toMatch(/RFQ|rfq-fit-check|ki-sichtbarkeit/);
     expect(headerTemplate).toContain('[attr.aria-expanded]');
     expect(headerTemplate).toContain('aria-controls="primary-nav"');

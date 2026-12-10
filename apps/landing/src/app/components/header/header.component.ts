@@ -9,34 +9,16 @@ import {
   viewChild,
 } from '@angular/core';
 import { ContactDialogService } from '../../contact-dialog.service';
-import { PAGE_PAIRS } from '../../content/page.helpers';
-import type { PageKey, PageLanguage, PagePath } from '../../content/page.types';
+import { PRIMARY_NAVIGATION, SITE_SUBTITLE } from '../../content/page.helpers';
+import type { PageKey } from '../../content/page.types';
 import { PageLocaleService } from '../../core/page-locale.service';
 
-interface NavigationItem {
-  readonly label: string;
-  readonly path: PagePath;
-  readonly pageKey: PageKey;
-}
-
-const NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
-  de: [
-    { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/', pageKey: 'github-copilot-de' },
-    { label: 'Automatisierung', path: '/leistungen/prozessautomatisierung/', pageKey: 'process-automation-de' },
-    { label: 'Web-Apps', path: '/leistungen/angular-entwicklung/', pageKey: 'angular-development-de' },
-    { label: 'Fälle', path: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
-    { label: 'Über mich', path: '/ueber-hugo-martin/', pageKey: 'about-hugo-martin-de' },
-    { label: 'Kontakt', path: '/kontakt/', pageKey: 'contact-de' },
-  ],
-  en: [
-    { label: 'AI agents & MCP', path: '/en/github-copilot/', pageKey: 'github-copilot-en' },
-    { label: 'Automation', path: '/en/process-automation/', pageKey: 'process-automation-en' },
-    { label: 'Web apps', path: '/en/angular-development/', pageKey: 'angular-development-en' },
-    { label: 'Cases', path: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
-    { label: 'About', path: '/en/about/', pageKey: 'about-hugo-martin-en' },
-    { label: 'Contact', path: '/en/contact/', pageKey: 'contact-en' },
-  ],
-};
+const AUTOMATION_PAGES = new Set<PageKey>([
+  'github-copilot-de', 'github-copilot-en',
+  'cases-de', 'cases-en',
+  'e-invoice-de', 'e-invoice-en',
+  'n8n-consulting-stuttgart',
+]);
 
 @Component({
   selector: 'app-header',
@@ -58,13 +40,13 @@ export class HeaderComponent {
   readonly pageKey = this.pageLocale.pageKey;
   readonly sectionKey = computed(() => {
     const key = this.pageKey();
-    return key === 'e-invoice-de' ? 'cases-de' : key === 'e-invoice-en' ? 'cases-en' : key;
+    return key && AUTOMATION_PAGES.has(key) ? `process-automation-${this.language()}` : key;
   });
-  readonly navigation = computed(() => NAVIGATION[this.language()]);
+  readonly navigation = computed(() => PRIMARY_NAVIGATION[this.language()]);
+  readonly subtitle = computed(() => SITE_SUBTITLE[this.language()]);
   readonly copy = computed(() =>
     this.language() === 'de'
       ? {
-          subtitle: 'KI-Agenten · Automatisierung · Web-Apps',
           brandLabel: 'Hugo Martin: Startseite',
           navigationLabel: 'Hauptnavigation',
           menuLabel: this.menuOpen() ? 'Menü schließen' : 'Menü öffnen',
@@ -77,7 +59,6 @@ export class HeaderComponent {
           cta: 'Projekt besprechen',
         }
       : {
-          subtitle: 'AI agents · Automation · Web apps',
           brandLabel: 'Hugo Martin: English home',
           navigationLabel: 'Primary navigation',
           menuLabel: this.menuOpen() ? 'Close menu' : 'Open menu',

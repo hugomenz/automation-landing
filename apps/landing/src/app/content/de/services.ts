@@ -9,8 +9,8 @@ export const ANGULAR_DEVELOPMENT_DE = {
   seo: pageSeo(
     'de',
     '/leistungen/angular-entwicklung/',
-    'Individuelle Web-Anwendungen mit Angular | Hugo Martin',
-    'Technische Unterstützung für Angular-Anwendungen, interne Tools und die Umsetzung bestehender Designsysteme als Komponentenbibliothek. Hugo Martin, Stuttgart.',
+    'Angular-Architektur und Komponentenbibliotheken | Hugo Martin',
+    'Hugo Martin entwickelt Angular-Komponenten und erweitert bestehende Anwendungen. Menz UI ausprobieren und die Weiterbildungen bei Angular Architects ansehen.',
     PAGE_PAIRS.angular,
   ),
   header: pageHeader('de', PAGE_PAIRS.angular[1], 'angular'),
@@ -19,47 +19,68 @@ export const ANGULAR_DEVELOPMENT_DE = {
     { label: 'Angular-Entwicklung', path: '/leistungen/angular-entwicklung/' },
   ],
   hero: {
-    kicker: 'Angular · TypeScript · Komponentenbibliotheken',
-    h1: 'Individuelle Web-Anwendungen und interne Tools mit Angular',
-    lead: 'Ich entwickle Angular-Anwendungen, interne Tools und wiederverwendbare Komponenten. Bestehende Gestaltungsvorgaben und Designsysteme setze ich technisch in Angular um.',
-    primaryCta: contactAction('de', 'angular'),
-    secondaryCta: { label: 'Mögliche Aufgaben', href: '#aufgaben' },
-    trustLine: 'Technische Umsetzung · bestehende Systeme erweitern · klarer Umfang',
+    h1: 'Angular-Architektur für Ihr Team',
+    lead: 'Als UX Engineer bei EPLAN arbeite ich an einer gemeinsam genutzten Angular-Komponentenbibliothek. Ich unterstütze Teams dabei, bestehende Angular-Anwendungen zu erweitern und Designsysteme in wiederverwendbare Komponenten zu übersetzen.',
+    primaryCta: contactAction('de', 'angular', 'Angular-Aufgabe besprechen'),
+    secondaryCta: { label: 'Menz UI ansehen', href: '#designsysteme' },
   },
   sections: [
     {
-      id: 'aufgaben',
-      heading: 'Unterstützung an einer konkreten Stelle Ihrer Anwendung',
+      id: 'designsysteme',
+      navigationLabel: 'Menz UI',
+      heading: 'Menz UI zum Ausprobieren',
+      intro: 'In meinem unabhängigen Open-Source-Projekt zeige ich Komponenten für Chat, Freigaben und Fehlerzustände. Die Demos verwenden Beispieldaten.',
+      paragraphs: [
+        'In der Dokumentation sehen Sie die TypeScript-Schnittstellen und Anwendungsbeispiele. Im Storybook können Sie Komponentenzustände einzeln prüfen.',
+      ],
+      links: [
+        { label: 'Menz UI ausprobieren', href: 'https://hugomenz.github.io/menz-design-system/de/', external: true },
+        { label: 'Quellcode auf GitHub ansehen', href: 'https://github.com/hugomenz/menz-design-system', external: true },
+      ],
+      layout: 'text',
+    },
+    {
+      id: 'weiterbildung',
+      navigationLabel: 'Weiterbildung',
+      heading: 'Weiterbildung bei Angular Architects',
+      intro: 'Zwei Teilnahmebescheinigungen für Workshops mit Manfred Steyer.',
       items: [
         {
-          title: 'Anwendungen und interne Tools',
-          body: 'Formulare, Datenansichten und interne Arbeitsabläufe mit Angular umsetzen. Dazu gehören Zustände, Validierung und die Anbindung vorhandener APIs.',
+          title: 'Angular Advanced Workshop: Enterprise Architectures',
+          body: '18.–19. Juni 2024',
         },
         {
-          title: 'Komponentenbibliotheken',
-          body: 'Wiederverwendbare Angular-Komponenten entwickeln oder erweitern. Eingaben, Ereignisse, Zustände und Anwendungsbeispiele werden nachvollziehbar dokumentiert.',
+          title: 'Angular Architektur Review mit Fokus auf Module Federation',
+          body: '24.–25. September 2024',
         },
+      ],
+      links: [
         {
-          title: 'Bestehende Anwendungen weiterentwickeln',
-          body: 'Ein abgegrenztes Feature ergänzen, eine Komponente überarbeiten oder technische Aufgaben im vorhandenen Repository bearbeiten.',
+          label: 'Teilnahmebescheinigungen auf LinkedIn ansehen',
+          href: 'https://www.linkedin.com/in/hugomartin-menz/details/certifications/',
+          external: true,
         },
       ],
       layout: 'list',
     },
     {
-      id: 'designsysteme',
-      heading: 'Ein bestehendes Designsystem in Angular nutzbar machen',
-      paragraphs: [
-        'Ihr Designsystem oder Ihre vorhandene Komponentenbibliothek liefert die Gestaltungsvorgaben. Mein Beitrag ist die technische Umsetzung: Komponentenstruktur, TypeScript-Schnittstellen, Zustände und Verhalten in Angular.',
-        'Dabei geht es auch darum, wie andere Entwickler die Komponenten einsetzen. Verständliche Beispiele, dokumentierte Eigenschaften und ein konsistentes Verhalten gehören zur vereinbarten Umsetzung.',
+      id: 'aufgaben',
+      heading: 'Wobei ich Angular-Teams unterstütze',
+      items: [
+        {
+          title: 'Formulare und Datenansichten',
+          body: 'Validierung, Lade- und Fehlerzustände und vorhandene APIs in ein konkretes Feature integrieren.',
+        },
+        {
+          title: 'Komponentenbibliotheken',
+          body: 'Wiederverwendbare Angular-Komponenten entwickeln oder erweitern und ihre Eingaben, Ereignisse und Zustände dokumentieren.',
+        },
+        {
+          title: 'Architektur eines Features',
+          body: 'Komponenten und Datenzugriff im vorhandenen Repository so aufteilen, dass das Team das Feature testen und weiterentwickeln kann.',
+        },
       ],
-      points: [
-        'Vorhandene Vorgaben und Anwendungsfälle gemeinsam klären.',
-        'Komponenten mit klaren Eingaben und Ereignissen umsetzen.',
-        'Relevante Zustände und vereinbarte Prüffälle abdecken.',
-        'Verwendung und technische Entscheidungen dokumentieren.',
-      ],
-      layout: 'text',
+      layout: 'list',
     },
     {
       id: 'ergebnis',
@@ -129,7 +150,7 @@ export const GITHUB_COPILOT_DE = {
   header: pageHeader('de', PAGE_PAIRS.copilot[1], 'copilot'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
-    { label: 'Leistungen', path: '/leistungen/' },
+    { label: 'Automatisierung', path: PAGE_PAIRS.automation[0] },
     { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/' },
   ],
   hero: {
@@ -253,8 +274,8 @@ export const PROCESS_AUTOMATION_DE = {
   seo: pageSeo(
     'de',
     '/leistungen/prozessautomatisierung/',
-    'Prozessautomatisierung mit n8n, Make & APIs | Hugo Martin',
-    'Geschäftsabläufe automatisieren und Systeme über APIs verbinden. Workflows mit n8n, Make oder Power Automate. Persönliche Unterstützung von Hugo Martin.',
+    'Automatisierung mit n8n, APIs und KI-Agenten | Hugo Martin',
+    'Hugo Martin verbindet Systeme mit n8n, APIs und KI-Agenten. Getestete Workflows für E-Rechnung, Belege und CRM mit Beispieldaten und Screenshots.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('de', PAGE_PAIRS.automation[1], 'process-automation'),
@@ -265,12 +286,29 @@ export const PROCESS_AUTOMATION_DE = {
   hero: {
     kicker: 'n8n · Make · Power Automate · APIs',
     h1: 'Wiederkehrende Abläufe zwischen Ihren Tools automatisieren',
-    lead: 'Ich verbinde bestehende Systeme über APIs und setze klar beschriebene Geschäftsabläufe um. Der Einstieg ist ein konkreter Ablauf mit definierten Eingaben, Aktionen und Fehlerfällen.',
+    lead: 'Ich verbinde Ihre Systeme über APIs und setze wiederkehrende Abläufe mit n8n, Make oder Power Automate um. KI-Agenten können dabei Daten auslesen oder Rückfragen für die Prüfung vorbereiten.',
     primaryCta: contactAction('de', 'process-automation'),
-    secondaryCta: { label: 'Mögliche Abläufe ansehen', href: '#ablaeufe' },
+    secondaryCta: { label: 'Getestete Workflows ansehen', href: PAGE_PAIRS.cases[0] },
     trustLine: 'Vorhandene Tools verbinden · Ausnahmen klären · nachvollziehbar übergeben',
   },
   sections: [
+    {
+      id: 'praxis',
+      heading: 'Workflows im Test und KI-Agenten',
+      items: [
+        {
+          title: 'E-Rechnung, Belege und CRM',
+          body: 'Sehen Sie, wie n8n eine XRechnung ausliest, doppelte Einträge bei einem Neuversuch vermeidet oder eine CRM-Aufgabe zur Prüfung vorbereitet. Die Beispiele enthalten die Ausgabe der Tests.',
+          link: { label: 'Zur Workflow-Galerie', href: PAGE_PAIRS.cases[0] },
+        },
+        {
+          title: 'KI-Agenten mit Tools verbinden',
+          body: 'Über MCP oder APIs greifen Agenten auf vereinbarte Daten und Werkzeuge zu. Für die Entwicklungsarbeit lassen sich solche Abläufe mit GitHub Copilot einrichten.',
+          link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
+        },
+      ],
+      layout: 'list',
+    },
     {
       id: 'ablaeufe',
       heading: 'Mögliche Aufgaben für eine erste Automatisierung',

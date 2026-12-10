@@ -125,7 +125,7 @@ export interface SectionItem {
   readonly label?: string;
   readonly cover?: {
     readonly title: readonly [string, string];
-    readonly artwork: 'document' | 'filing';
+    readonly image: Omit<PageImage, 'alt'>;
   };
 }
 
