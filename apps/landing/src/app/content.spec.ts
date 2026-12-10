@@ -178,14 +178,17 @@ describe('bilingual pages', () => {
 });
 
 describe('cases and the e-invoice sample', () => {
-  it('makes all eight case previews available in both languages', () => {
+  it('makes all eight case covers available in both languages', () => {
     for (const key of ['cases-de', 'cases-en'] as const) {
       const gallery = getPageByKey(key).sections.find(({ layout }) => layout === 'cards');
       expect(gallery?.items).toHaveLength(8);
       for (const item of gallery?.items ?? []) {
         expect(item.link?.href, item.title).toBeTruthy();
-        expect(item.image?.alt, item.title).toBeTruthy();
-        expect(existsSync(new URL(`../../public${item.image?.src}`, import.meta.url)), item.title).toBe(true);
+        expect(item.cover?.title.every((line) => line.trim().length > 0), item.title).toBe(true);
+        expect(
+          existsSync(new URL(`../../public/case-evidence/cover-${item.cover?.artwork}.webp`, import.meta.url)),
+          item.title,
+        ).toBe(true);
       }
     }
   });

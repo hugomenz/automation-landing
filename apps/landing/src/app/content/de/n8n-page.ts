@@ -47,6 +47,13 @@ export const N8N_CONSULTING_STUTTGART = {
           body: 'Die ursprüngliche Workflow-Konfiguration wurde in der Testumgebung wiederhergestellt. Das Protokoll mit den drei Versuchen und dem gespeicherten Eintrag blieb erhalten.',
         },
       ],
+      evidence: {
+        src: '/case-evidence/retry-repair.webp',
+        width: 426,
+        height: 298,
+        alt: 'Darstellung des Tests mit einem HTTP 503 und zwei erfolgreichen Antworten.',
+        caption: 'Zusammenfassung der drei Versuche mit synthetischen Daten.',
+      },
       links: [{
         label: 'Automatische Neuversuche in der n8n-Dokumentation (Englisch)',
         href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',

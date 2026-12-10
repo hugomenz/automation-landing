@@ -123,7 +123,10 @@ export interface SectionItem {
   readonly points?: readonly string[];
   readonly link?: ContentLink;
   readonly label?: string;
-  readonly image?: PageImage;
+  readonly cover?: {
+    readonly title: readonly [string, string];
+    readonly artwork: 'document' | 'filing';
+  };
 }
 
 export interface SectionColumn {

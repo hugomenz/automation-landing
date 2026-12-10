@@ -34,6 +34,12 @@ Reuse the current header, breadcrumbs, buttons, section picker, IBM Plex type, s
 
 Test direct locale URLs, gallery navigation, browser Back, keyboard operation and the recoverable contact error. Verify the XML, its recorded result and the rendering of each published capture.
 
+### Gallery covers from the A5 flyers
+
+The shared navigation keeps Cases as a catalogue people can browse by problem. Each case opens from a single cover link and has an address for sharing its explanation. The cover borrows the flyer’s navy field, cyan second line, gold action panel, M mark and original paper or filing tray photograph. Use live text and the site’s IBM Plex type so titles wrap and remain selectable. The cover tells people where the link leads. The linked route or section carries the test input, screenshots and result.
+
+The two flyer photographs support the document and intake themes. Crop them for a compact landscape cover, and keep an opaque field behind the large heading. The original flyers supply the palette and imagery. The Cases grid supplies the breakpoints, card links and visible focus.
+
 ## Colour tokens
 
 Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.

@@ -143,25 +143,35 @@
               <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
                 @for (item of section.items; track $index) {
                   <article class="item-card">
-                    @if (item.image) {
-                      <img
-                        [src]="item.image.src"
-                        [alt]="item.image.alt"
-                        [width]="item.image.width"
-                        [height]="item.image.height"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                    @if (item.cover && item.link) {
+                      <a
+                        class="case-cover"
+                        [class.case-cover-filing]="item.cover.artwork === 'filing'"
+                        [href]="item.link.href"
+                        [attr.aria-label]="item.link.label"
+                      >
+                        <span class="case-cover-brand">
+                          <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
+                          Hugo Martin
+                        </span>
+                        <h3>{{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span></h3>
+                        <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
+                      </a>
+                      <div class="case-cover-summary">
+                        <p>{{ item.body }}</p>
+                        <span class="item-label mono">{{ item.label }}</span>
+                      </div>
+                    } @else {
+                      @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
+                      @if (item.title) { <h3>{{ item.title }}</h3> }
+                      @if (item.body) { <p>{{ item.body }}</p> }
+                      @if (item.points) {
+                        <ul>
+                          @for (point of item.points; track point) { <li>{{ point }}</li> }
+                        </ul>
+                      }
+                      @if (item.link) { <app-content-link [link]="item.link" /> }
                     }
-                    @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
-                    @if (item.title) { <h3>{{ item.title }}</h3> }
-                    @if (item.body) { <p>{{ item.body }}</p> }
-                    @if (item.points) {
-                      <ul>
-                        @for (point of item.points; track point) { <li>{{ point }}</li> }
-                      </ul>
-                    }
-                    @if (item.link) { <app-content-link [link]="item.link" /> }
                   </article>
                 }
               </div>

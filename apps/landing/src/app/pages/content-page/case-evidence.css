@@ -10,25 +10,76 @@
 .item-grid.card-layout .item-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: clamp(14px, 2vw, 22px);
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.card-layout .item-card img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
+.case-cover {
+  --cover-padding: clamp(15px, 2.2vw, 22px);
+  --cover-photo: url('/case-evidence/cover-document.webp');
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+  min-height: 232px;
+  padding: var(--cover-padding);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: #07111f;
+  color: #f7fbff;
+  text-decoration: none;
 }
 
-.card-layout .item-card p { color: var(--text-secondary); }
-.card-layout .item-card app-content-link { margin-top: auto; }
+.case-cover::before {
+  position: absolute;
+  z-index: -1;
+  inset: 35px 0 0 46%;
+  background:
+    linear-gradient(90deg, #07111f 0%, #07111f 14%, #07111fb8 46%, transparent 100%),
+    var(--cover-photo) right 54% / cover no-repeat;
+  border-bottom-right-radius: inherit;
+  content: '';
+}
+
+.case-cover-filing::before {
+  --cover-photo: url('/case-evidence/cover-filing.webp');
+}
+
+.case-cover-brand { display: flex; align-items: center; gap: 8px; font-size: 0.79rem; font-weight: 600; }
+.case-cover-brand img { width: 24px; height: 24px; }
+.case-cover h3 {
+  width: min(100%, 14.5rem);
+  padding-block: 4px;
+  color: inherit;
+  font-size: clamp(1.37rem, 2.1vw, 1.83rem);
+  line-height: 1.07;
+}
+.case-cover h3 span { display: block; color: #43d9f5; }
+.case-cover-action {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-right: 4px solid #43d9f5;
+  background: var(--accent-warm);
+  color: #101d2a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.case-cover:hover .case-cover-action { text-decoration: underline; }
+.case-cover:focus-visible { z-index: 1; }
+.case-cover-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+  flex: 1;
+  padding: clamp(15px, 2.2vw, 22px);
+  color: var(--text-secondary);
+}
 .section-evidence { max-width: 46rem; margin-top: 28px; }
 .section-evidence img {
   max-width: 100%;
