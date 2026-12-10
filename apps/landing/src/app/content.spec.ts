@@ -231,22 +231,41 @@ describe('MCP projects', () => {
 });
 
 describe('service positioning and contact intent', () => {
-  it('makes Automation and Angular the primary service links and keeps agent and workflow links reachable', () => {
+  it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Automatisierung', 'Angular', 'Über mich', 'Kontakt']],
-      ['en', ['Automation', 'Angular', 'About', 'Contact']],
+      ['de', ['Automatisierung', 'Praxisbeispiele', 'Über mich', 'Kontakt']],
+      ['en', ['Automation', 'Workflow examples', 'About', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
+      const cases = getPageByKey(`cases-${lang}`);
+      const about = getPageByKey(`about-hugo-martin-${lang}`);
       const navigation = home.header?.navigation.filter((link) => !link.lang);
       expect(navigation?.map((link) => link.label)).toEqual(labels);
       expect(navigation?.slice(0, 2).map((link) => link.href)).toEqual([
         automation.path,
-        getPageByKey(`angular-development-${lang}`).path,
+        cases.path,
       ]);
+      expect(getPageLinks(about).map(({ href }) => href)).toContain(getPageByKey(`angular-development-${lang}`).path);
+
+      const [preview] = home.sections;
+      expect(home.hero.secondaryCta?.href).toBe(`#${preview.id}`);
+      expect(preview.layout).toBe('cards');
+      expect(preview.items).toHaveLength(3);
+      expect(preview.items?.map((item) => item.link?.href)).toEqual([
+        getPageByKey(`e-invoice-${lang}`).path,
+        `${cases.path}#invoice-intake`,
+        `${cases.path}#receipt-journal`,
+      ]);
+      expect(preview.links?.map(({ href }) => href)).toContain(cases.path);
+      const gallery = cases.sections.find(({ layout }) => layout === 'cards');
+      for (const item of preview.items ?? []) {
+        expect(gallery?.items).toContainEqual(item);
+      }
+
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));
-        expect(destinations.has(getPageByKey(`cases-${lang}`).path), parent.key).toBe(true);
+        expect(destinations.has(cases.path), parent.key).toBe(true);
         expect(destinations.has(getPageByKey(`github-copilot-${lang}`).path), parent.key).toBe(true);
       }
     }

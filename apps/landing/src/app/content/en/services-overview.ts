@@ -9,8 +9,8 @@ export const SERVICES_OVERVIEW_EN = {
   seo: pageSeo(
     'en',
     '/en/services/',
-    'Automation and Angular Development Services | Hugo Martin',
-    'n8n workflows, AI agents and MCP, plus Angular architecture and component libraries. See workflow tests and public source code.',
+    'Workflow Automation Services | Hugo Martin',
+    'Automate manual steps, investigate n8n failures and connect AI agents to the tools you use. Explore workflows tested with sample data.',
     PAGE_PAIRS.services,
   ),
   header: pageHeader('en', PAGE_PAIRS.services[0]),
@@ -20,9 +20,10 @@ export const SERVICES_OVERVIEW_EN = {
   ],
   hero: {
     kicker: 'IT services · Hugo Martin',
-    h1: 'Automation and Angular development for your team',
-    lead: 'I automate recurring work between your tools and help development teams extend their Angular applications and component libraries.',
-    primaryCta: contactAction('en'),
+    h1: 'Automation for the workflows you already use',
+    lead: 'I connect your existing tools and use a specific test case to check that the handover works as agreed.',
+    primaryCta: contactAction('en', 'process-automation', 'Discuss a workflow'),
+    secondaryCta: { label: 'See workflow examples', href: PAGE_PAIRS.cases[1] },
     trustLine: 'Stuttgart and remote · direct contact · clear project scope',
   },
   sections: [
@@ -36,14 +37,15 @@ export const SERVICES_OVERVIEW_EN = {
           link: { label: 'Automation', href: PAGE_PAIRS.automation[1] },
         },
         {
-          title: 'Angular architecture and component libraries',
-          body: 'Extend existing Angular applications, define component APIs and implement design systems with tests and documentation.',
-          link: { label: 'Angular projects and training', href: PAGE_PAIRS.angular[1] },
+          title: 'Repair an existing n8n workflow',
+          body: 'Find out why records are missing or duplicated and check the fix with a test case.',
+          link: { label: 'See the n8n repair test', href: '/en/process-automation/#n8n-repair-test' },
         },
-      ],
-      links: [
-        { label: 'See tested workflows', href: PAGE_PAIRS.cases[1] },
-        { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
+        {
+          title: 'Connect AI agents to tools',
+          body: 'Give an agent the data and interfaces it needs for a specific task and decide where a person reviews its output.',
+          link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
+        },
       ],
       layout: 'list',
     },

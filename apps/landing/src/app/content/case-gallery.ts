@@ -1,6 +1,6 @@
 import { UBL_RESULT_IMAGE } from './e-invoice-case';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
-import type { PageDefinition, PageImage, PageLanguage, PageSection } from './page.types';
+import type { PageDefinition, PageImage, PageLanguage, PageSection, SectionItem } from './page.types';
 
 interface CaseCopy {
   readonly title: string;
@@ -122,18 +122,18 @@ const workflows: readonly WorkflowCase[] = [
     coverImage: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/receipt-journal.webp', width: 834, height: 187 },
     de: {
-      title: 'Belegfotos im Journal erfassen',
-      cover: ['Belegfoto', 'ins Journal.'],
-      result: 'Ein Test-Bot nimmt Belegfotos an. n8n und GPT-6 Luna stellen ausgelesene Werte im Belegjournal zur Prüfung bereit.',
+      title: 'Belegfotos aus Telegram im Journal erfassen',
+      cover: ['Belegfoto aus Telegram', 'ins Journal.'],
+      result: 'Ein Telegram-Testbot nimmt Belegfotos entgegen. Die ausgelesenen Werte stehen im Belegjournal zur Prüfung bereit.',
       action: 'Belegjournal ansehen',
       alt: 'Belegjournal mit dem ausgelesenen Musterbeleg DEMO-AV-105.',
       detail: 'Ein Foto einer Musterrechnung und ein Lieferschein wurden über den privaten Testchat in das Journal übernommen. Die Beispieldaten zeigen Rechnungsnummer, Betrag und Verarbeitungsstatus. Beim Lieferschein blieb der Betrag leer, weil der Beleg keinen Preis enthielt.',
       caption: 'Ausgelesene Musterrechnung im Belegjournal.',
     },
     en: {
-      title: 'Read receipt photos into a journal',
-      cover: ['Receipt photo', 'into the journal.'],
-      result: 'A test bot receives receipt photos. n8n and GPT-6 Luna put the extracted values into a journal for review.',
+      title: 'Read receipt photos from Telegram into a journal',
+      cover: ['Telegram receipt photo', 'into the journal.'],
+      result: 'A Telegram test bot receives receipt photos. The extracted fields appear in the receipt journal for review.',
       action: 'See the receipt journal',
       alt: 'Receipt journal showing the extracted sample invoice DEMO-AV-105.',
       detail: 'A sample invoice photo and a delivery note were received in the journal through a private test chat. The sample data shows the invoice number, amount and processing status. The delivery note amount stayed blank because the document contained no price.',
@@ -211,6 +211,29 @@ const workflows: readonly WorkflowCase[] = [
   },
 ];
 
+function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
+  const index = lang === 'de' ? 0 : 1;
+  const copy = workflow[lang];
+  return {
+    label: workflow.status,
+    title: copy.title,
+    body: copy.result,
+    cover: { title: copy.cover, image: workflow.coverImage },
+    link: {
+      label: copy.action,
+      href: workflow.href?.[index] ?? `${PAGE_PAIRS.cases[index]}#${workflow.id}`,
+    },
+  };
+}
+
+const featuredWorkflows = workflows.filter(({ id }) =>
+  ['e-invoice', 'invoice-intake', 'receipt-journal'].includes(id),
+);
+
+export function featuredWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
+  return featuredWorkflows.map((workflow) => workflowCard(workflow, lang));
+}
+
 function casesPage(lang: PageLanguage): PageDefinition {
   const german = lang === 'de';
   const languageIndex = german ? 0 : 1;
@@ -219,9 +242,6 @@ function casesPage(lang: PageLanguage): PageDefinition {
   const entries = workflows.map((workflow) => ({
     ...workflow[lang],
     id: workflow.id,
-    status: workflow.status,
-    href: workflow.href?.[languageIndex] ?? `${path}#${workflow.id}`,
-    coverImage: workflow.coverImage,
     image: { ...workflow.image, alt: workflow[lang].alt },
   }));
   const detailSections: PageSection[] = entries.flatMap((entry) => entry.detail && entry.caption ? [{
@@ -269,13 +289,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: 'cases',
         navigationLabel: german ? 'Workflow-Übersicht' : 'Workflow gallery',
         heading: german ? 'Buchhaltung, Zustellung und CRM' : 'Accounting, delivery and CRM',
-        items: entries.map((entry) => ({
-          label: entry.status,
-          title: entry.title,
-          body: entry.result,
-          cover: { title: entry.cover, image: entry.coverImage },
-          link: { label: entry.action, href: entry.href },
-        })),
+        items: workflows.map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
       },
       ...detailSections,

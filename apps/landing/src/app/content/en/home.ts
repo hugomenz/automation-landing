@@ -1,3 +1,4 @@
+import { featuredWorkflowCards } from '../case-gallery';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
@@ -9,75 +10,64 @@ export const HOME_EN = {
   seo: pageSeo(
     'en',
     '/en/',
-    'Repair and Stabilise n8n Workflows | Hugo Martin',
-    'Remote help from Stuttgart with n8n workflow failures, duplicate records and broken data transfers. Diagnose and verify the fix in a test environment.',
+    'Workflow Automation for E-invoices and Receipts | Hugo Martin',
+    'Read e-invoices, spot duplicate invoices and prepare receipt photos for review. See tested workflows and get n8n support from Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('en', '/'),
   breadcrumbs: [{ label: 'Home', path: '/en/' }],
   hero: {
     kicker: 'Stuttgart · Remote',
-    h1: 'Repair and stabilise n8n workflows',
-    lead: 'Is a workflow failing, creating duplicate records or losing data along the way? I trace the issue and check the fix against a test case.',
-    primaryCta: contactAction('en', 'process-automation', 'Describe the issue'),
-    secondaryCta: { label: 'See the test', href: '/en/process-automation/#n8n-repair-test' },
-    diagram: {
-      caption: 'Test with synthetic data after the fix',
-      result: '3 attempts, 1 record, 0 duplicates',
-      nodes: [
-        { stage: 'Attempt 1', label: 'Record saved, then HTTP 503' },
-        { stage: 'Attempt 2', label: 'Automatic retry, HTTP 200' },
-        { stage: 'Attempt 3', label: 'Second run, HTTP 200' },
-      ],
-    },
+    h1: 'Capture e-invoices and receipts',
+    lead: 'I prepare invoice data and receipt photos for review. A test run shows which fields arrive and which items need someone to check them.',
+    primaryCta: contactAction('en', 'process-automation', 'Discuss a workflow'),
+    secondaryCta: { label: 'See examples', href: '#examples' },
   },
   sections: [
     {
+      id: 'examples',
+      heading: 'Tested workflows',
+      intro: 'Results from tests with sample data.',
+      items: featuredWorkflowCards('en'),
+      links: [{ label: 'All workflow examples', href: PAGE_PAIRS.cases[1] }],
+      layout: 'cards',
+    },
+    {
       id: 'services',
-      heading: 'Automation and Angular',
+      heading: 'Where I can help',
       items: [
         {
-          title: 'Automate work between existing tools',
-          body: 'Process invoices, forms and CRM data with n8n and APIs. AI agents can prepare clarification requests and document checks for human review.',
+          title: 'Move data between existing tools',
+          body: 'Prepare invoice data for review or pass an enquiry from a form to your CRM.',
           link: { label: 'Explore automation', href: PAGE_PAIRS.automation[1] },
         },
         {
-          title: 'Angular architecture and component libraries',
-          body: 'Extend existing Angular applications and build, document and test reusable design system components. Try working examples in Menz UI.',
-          link: { label: 'Angular projects and training', href: PAGE_PAIRS.angular[1] },
+          title: 'Repair a failing n8n workflow',
+          body: 'Trace failures, missing handovers or duplicate records. Check the fix with a test case.',
+          link: { label: 'See the n8n repair test', href: '/en/process-automation/#n8n-repair-test' },
         },
-      ],
-      links: [
-        { label: 'See tested workflows', href: PAGE_PAIRS.cases[1] },
-        { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
+        {
+          title: 'Prepare replies to incoming messages',
+          body: 'An AI agent can sort chat enquiries by topic and prepare replies for someone to approve. It uses the tools and data sources you agree on.',
+          link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
+        },
       ],
       layout: 'list',
     },
     {
       id: 'starting-point',
-      heading: 'A small, clear task is a useful starting point',
-      intro: 'These examples show possible project scopes. Together, we choose the part you need.',
-      items: [
-        {
-          title: 'An agent connected to an existing tool',
-          body: 'Define a specific task, connect the suitable MCP server or API and check the workflow with agreed examples.',
-        },
-        {
-          title: 'An internal tool connected to data',
-          body: 'A team enters or reviews data in an Angular application. Forms, validation and API connections are built for the agreed workflow.',
-        },
-        {
-          title: 'A workflow between two existing tools',
-          body: 'For example, read form data, update a record and notify the right person. The workflow also covers errors and exceptions.',
-        },
+      heading: 'What helps in the first conversation',
+      points: [
+        'Which step keeps repeating or getting stuck?',
+        'Where does the workflow start and where does the result need to go?',
+        'How does the team know the handover worked?',
       ],
-      layout: 'list',
+      layout: 'text',
     },
     {
       id: 'working-together',
       heading: 'Clear scope and direct collaboration',
       paragraphs: [
-        'You describe the task, the tools involved and the result you want. We identify a practical scope and any information needed before development.',
         'Before starting, we agree on scope, cost and timing. We then build and review one specific part. The handover includes the agreed files or workflows and clear documentation.',
         'I work independently and offer these services alongside my main job. We agree on availability and any further support for each project.',
       ],
@@ -104,7 +94,7 @@ export const HOME_EN = {
       },
       {
         question: 'Can you help with an existing system?',
-        answer: 'Yes. An MCP or API connection, an agent workflow, a feature or an Angular component can be a useful starting point.',
+        answer: 'Yes. We can check how to connect the tools you use or where a current workflow is getting stuck.',
       },
       {
         question: 'How do we agree on price and availability?',

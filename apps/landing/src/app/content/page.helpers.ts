@@ -30,20 +30,20 @@ interface NavigationItem {
 }
 
 export const SITE_SUBTITLE: Record<PageLanguage, string> = {
-  de: 'Automatisierung · Angular',
-  en: 'Automation · Angular',
+  de: 'Prozessautomatisierung',
+  en: 'Workflow automation',
 };
 
 export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
   de: [
     { label: 'Automatisierung', href: PAGE_PAIRS.automation[0], pageKey: 'process-automation-de' },
-    { label: 'Angular', href: PAGE_PAIRS.angular[0], pageKey: 'angular-development-de' },
+    { label: 'Praxisbeispiele', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
     { label: 'Über mich', href: PAGE_PAIRS.about[0], pageKey: 'about-hugo-martin-de' },
     { label: 'Kontakt', href: PAGE_PAIRS.contact[0], pageKey: 'contact-de' },
   ],
   en: [
     { label: 'Automation', href: PAGE_PAIRS.automation[1], pageKey: 'process-automation-en' },
-    { label: 'Angular', href: PAGE_PAIRS.angular[1], pageKey: 'angular-development-en' },
+    { label: 'Workflow examples', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
     { label: 'About', href: PAGE_PAIRS.about[1], pageKey: 'about-hugo-martin-en' },
     { label: 'Contact', href: PAGE_PAIRS.contact[1], pageKey: 'contact-en' },
   ],

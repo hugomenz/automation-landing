@@ -1,3 +1,4 @@
+import { featuredWorkflowCards } from '../case-gallery';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
@@ -9,75 +10,64 @@ export const HOME_DE = {
   seo: pageSeo(
     'de',
     '/',
-    'n8n-Workflows reparieren und stabilisieren | Hugo Martin',
-    'Hilfe bei n8n-Fehlern, doppelten Einträgen und fehlgeschlagenen Datenübertragungen. Diagnose und Korrektur im Test. Remote aus Stuttgart.',
+    'Prozessautomatisierung für E-Rechnung und Belege | Hugo Martin',
+    'E-Rechnungen auslesen, doppelte Rechnungen erkennen und Belegfotos zur Prüfung bereitstellen. Testbeispiele und n8n-Hilfe aus Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('de', '/en/'),
   breadcrumbs: [{ label: 'Startseite', path: '/' }],
   hero: {
     kicker: 'Stuttgart · Remote',
-    h1: 'n8n-Workflows reparieren und stabilisieren',
-    lead: 'Bricht ein Workflow ab, legt er doppelte Einträge an oder kommen Daten nicht an? Ich grenze den Fehler ein und prüfe die Korrektur mit einem Testfall.',
-    primaryCta: contactAction('de', 'process-automation', 'Fehler beschreiben'),
-    secondaryCta: { label: 'Testablauf ansehen', href: '/n8n-beratung-stuttgart/#n8n-reparatur-test' },
-    diagram: {
-      caption: 'Test mit synthetischen Daten nach der Korrektur',
-      result: '3 Versuche, 1 Eintrag, 0 Duplikate',
-      nodes: [
-        { stage: 'Versuch 1', label: 'Gespeichert, dann HTTP 503' },
-        { stage: 'Versuch 2', label: 'Automatisch wiederholt, HTTP 200' },
-        { stage: 'Versuch 3', label: 'Zweite Ausführung, HTTP 200' },
-      ],
-    },
+    h1: 'E-Rechnungen und Belege erfassen',
+    lead: 'Ich bereite Rechnungsdaten und Belegfotos zur Prüfung vor. Im Test sehen Sie, welche Daten ankommen und wo Ihr Team nachsehen muss.',
+    primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
+    secondaryCta: { label: 'Beispiele ansehen', href: '#examples' },
   },
   sections: [
     {
+      id: 'examples',
+      heading: 'Getestete Abläufe',
+      intro: 'Ergebnisse mit Beispieldaten.',
+      items: featuredWorkflowCards('de'),
+      links: [{ label: 'Alle Praxisbeispiele', href: PAGE_PAIRS.cases[0] }],
+      layout: 'cards',
+    },
+    {
       id: 'leistungen',
-      heading: 'Automatisierung und Angular',
+      heading: 'Wobei ich Sie unterstütze',
       items: [
         {
-          title: 'Abläufe zwischen bestehenden Tools automatisieren',
-          body: 'Rechnungen, Formulare und CRM-Daten mit n8n und APIs verarbeiten. Bei Aufgaben wie Rückfragen oder der Dokumentenprüfung können KI-Agenten vorbereiten, was ein Mensch prüft.',
+          title: 'Daten zwischen Tools übergeben',
+          body: 'Rechnungsdaten zur Prüfung bereitstellen oder Anfragen aus einem Formular an das CRM weitergeben.',
           link: { label: 'Automatisierung ansehen', href: PAGE_PAIRS.automation[0] },
         },
         {
-          title: 'Angular-Architektur und Komponentenbibliotheken',
-          body: 'Bestehende Angular-Anwendungen erweitern und Designsysteme als wiederverwendbare Komponenten dokumentieren und testen. Menz UI zeigt Beispiele zum Ausprobieren.',
-          link: { label: 'Angular-Projekte und Weiterbildung', href: PAGE_PAIRS.angular[0] },
+          title: 'Fehler in n8n-Workflows beheben',
+          body: 'Abbrüche, verlorene Übergaben oder doppelte Einträge untersuchen. Die Korrektur wird mit einem Testfall geprüft.',
+          link: { label: 'n8n-Beratung und Reparatur', href: '/n8n-beratung-stuttgart/' },
         },
-      ],
-      links: [
-        { label: 'Getestete Workflows ansehen', href: PAGE_PAIRS.cases[0] },
-        { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
+        {
+          title: 'Antworten auf Nachrichten vorbereiten',
+          body: 'Ein KI-Agent kann Chat-Anfragen nach Thema sortieren und Antwortentwürfe zur Freigabe vorbereiten. Dafür greift er auf vereinbarte Werkzeuge und Datenquellen zu.',
+          link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
+        },
       ],
       layout: 'list',
     },
     {
       id: 'einstieg',
-      heading: 'Ein guter Einstieg ist eine überschaubare Aufgabe',
-      intro: 'Diese Beispiele zeigen mögliche Projektumfänge. Gemeinsam wählen wir den Teil, den Sie konkret brauchen.',
-      items: [
-        {
-          title: 'Ein Agent mit Zugriff auf ein vorhandenes Tool',
-          body: 'Eine konkrete Aufgabe festlegen, den passenden MCP-Server oder die API anbinden und den Ablauf an vereinbarten Beispielen prüfen.',
-        },
-        {
-          title: 'Ein internes Tool mit Datenanbindung',
-          body: 'Ein Team erfasst oder prüft Daten in einer Angular-Anwendung. Formulare, Validierung und API-Anbindung werden für den vereinbarten Arbeitsablauf umgesetzt.',
-        },
-        {
-          title: 'Ein Ablauf zwischen zwei bestehenden Tools',
-          body: 'Zum Beispiel Formulardaten übernehmen, einen Datensatz aktualisieren und die zuständige Person informieren. Fehlerfälle werden mitgedacht.',
-        },
+      heading: 'Was für das erste Gespräch hilft',
+      points: [
+        'Welcher Schritt wiederholt sich oder bleibt hängen?',
+        'In welchem Tool beginnt der Ablauf und wo soll das Ergebnis ankommen?',
+        'Woran erkennt Ihr Team, dass die Übergabe geklappt hat?',
       ],
-      layout: 'list',
+      layout: 'text',
     },
     {
       id: 'zusammenarbeit',
       heading: 'Klarer Umfang, direkte Zusammenarbeit',
       paragraphs: [
-        'Sie beschreiben die Aufgabe, die beteiligten Tools und das gewünschte Ergebnis. Ich kläre mit Ihnen, was sich sinnvoll abgrenzen lässt und welche Informationen für die Umsetzung fehlen.',
         'Vor dem Start vereinbaren wir Umfang, Kosten und Zeitrahmen. Anschließend entwickeln und prüfen wir einen konkreten Baustein. Zur Übergabe gehören die vereinbarten Dateien oder Workflows und eine verständliche Dokumentation.',
         'Ich arbeite allein und biete diese Leistungen nebenberuflich an. Verfügbarkeit und weitere Betreuung stimmen wir deshalb ausdrücklich für das jeweilige Projekt ab.',
       ],
@@ -107,7 +97,7 @@ export const HOME_DE = {
       },
       {
         question: 'Kann ich Unterstützung für ein bestehendes System anfragen?',
-        answer: 'Ja. Eine MCP- oder API-Anbindung, ein Agenten-Workflow, ein Feature oder eine Angular-Komponente kann ein sinnvoller Einstieg sein.',
+        answer: 'Ja. Wir prüfen, wie sich Ihre vorhandenen Tools verbinden lassen oder an welcher Stelle der bestehende Workflow stockt.',
       },
       {
         question: 'Wie werden Preis und Verfügbarkeit vereinbart?',
