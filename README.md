@@ -2,10 +2,7 @@
 
 Source for [hugomenz.de](https://www.hugomenz.de/), the personal services website of Hugo Martin.
 
-The site presents two areas of work.
-
-- **Automation.** Tested workflows, AI agents, MCP and API integration, and development workflows with GitHub Copilot.
-- **Angular.** Architecture work, component libraries, public examples in Menz UI and workshop records.
+The site presents workflow automation, n8n repair and AI agent integration. Visitors can open the tested examples directly from the navigation. The About section links to Hugo's Angular work, Menz UI and workshop records.
 
 Projects start with a specific problem and an agreed scope. The website presents an individual, part-time service offering and factual professional experience.
 

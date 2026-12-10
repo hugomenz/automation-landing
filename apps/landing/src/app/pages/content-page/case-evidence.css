@@ -1,5 +1,11 @@
+.page-home > .page-hero { padding-block: clamp(32px, 4vw, 56px); }
+.page-home .hero-copy h1 { max-width: 24ch; overflow-wrap: anywhere; }
+.page-home .hero-lead { margin-top: 18px; }
+.page-home .hero-actions { margin-top: 24px; }
 .page-cases .page-hero { padding-block: clamp(32px, 5vw, 56px); }
 .page-cases #cases { padding-top: clamp(32px, 5vw, 56px); }
+.page-home #examples { padding-block: clamp(28px, 3vw, 40px) clamp(40px, 5vw, 64px); }
+.page-home #examples .section-head { margin-bottom: 24px; }
 
 .item-grid.card-layout {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));

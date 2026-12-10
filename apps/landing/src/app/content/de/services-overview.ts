@@ -9,8 +9,8 @@ export const SERVICES_OVERVIEW_DE = {
   seo: pageSeo(
     'de',
     '/leistungen/',
-    'IT-Dienstleistungen für Automatisierung und Angular | Hugo Martin',
-    'Workflows mit n8n, KI-Agenten und MCP sowie Angular-Architektur und Komponentenbibliotheken. Mit Testfällen und öffentlichem Quellcode.',
+    'Leistungen für Prozessautomatisierung | Hugo Martin',
+    'Wiederkehrende Abläufe automatisieren, Fehler in n8n untersuchen und KI-Agenten mit vorhandenen Tools verbinden. Mit getesteten Beispielen.',
     PAGE_PAIRS.services,
   ),
   header: pageHeader('de', PAGE_PAIRS.services[1]),
@@ -20,9 +20,10 @@ export const SERVICES_OVERVIEW_DE = {
   ],
   hero: {
     kicker: 'IT-Dienstleistungen · Hugo Martin',
-    h1: 'Automatisierung und Angular-Entwicklung für Ihr Team',
-    lead: 'Ich setze wiederkehrende Abläufe zwischen Ihren Tools um und unterstütze Entwicklungsteams beim Ausbau ihrer Angular-Anwendungen und Komponentenbibliotheken.',
-    primaryCta: contactAction('de'),
+    h1: 'Automatisierung für Ihre bestehenden Abläufe',
+    lead: 'Ich verbinde vorhandene Tools und prüfe an einem konkreten Testfall, ob die Übergabe wie vereinbart funktioniert.',
+    primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
+    secondaryCta: { label: 'Praxisbeispiele ansehen', href: PAGE_PAIRS.cases[0] },
     trustLine: 'Stuttgart und remote · direkter Kontakt · klarer Projektumfang',
   },
   sections: [
@@ -36,14 +37,15 @@ export const SERVICES_OVERVIEW_DE = {
           link: { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
         },
         {
-          title: 'Angular-Architektur und Komponentenbibliotheken',
-          body: 'Bestehende Angular-Anwendungen erweitern, Komponenten-APIs festlegen und Designsysteme mit Tests und Dokumentation umsetzen.',
-          link: { label: 'Angular-Projekte und Weiterbildung', href: PAGE_PAIRS.angular[0] },
+          title: 'Vorhandene n8n-Workflows reparieren',
+          body: 'Untersuchen, warum Daten fehlen oder doppelt ankommen, und die Korrektur an einem Testfall überprüfen.',
+          link: { label: 'n8n-Beratung und Reparatur', href: '/n8n-beratung-stuttgart/' },
         },
-      ],
-      links: [
-        { label: 'Getestete Workflows ansehen', href: PAGE_PAIRS.cases[0] },
-        { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
+        {
+          title: 'KI-Agenten mit Werkzeugen verbinden',
+          body: 'Einem Agenten die Daten und Schnittstellen für eine konkrete Aufgabe geben und festlegen, wo ein Mensch das Ergebnis prüft.',
+          link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
+        },
       ],
       layout: 'list',
     },

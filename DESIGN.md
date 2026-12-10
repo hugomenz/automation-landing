@@ -2,21 +2,19 @@
 
 ## Position and visual idea
 
-The site presents Hugo Martin's independent IT services with AI agents and process automation first, followed by MCP/API integration, custom web applications and AI-assisted development workflows. The service pages explain practical work, scope and collaboration. The site must not present a packaged RFQ product or imply that visual UX/UI design is offered.
+The site presents Hugo Martin's independent work in process automation. The offer centres on recurring steps between existing tools, troubleshooting n8n workflows and connecting agents for defined tasks. The service pages explain practical work, scope and collaboration.
 
 MCP is explained through its use: connecting AI applications with tools and context. Agent work covers defined tasks, relevant integrations, reusable skills and coordinated steps. Angular work covers web applications, internal tools, component libraries and the technical implementation of existing design systems. GitHub Copilot is a concrete development specialty within this wider offer. Claims must remain grounded in Hugo's actual experience.
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
-## First-screen focus for n8n repair
+## First-screen focus for automation
 
-Someone with a failing n8n workflow starts at the homepage or the Stuttgart n8n service page. They need to identify the symptoms Hugo can investigate, see how he checks a fix and describe one failure. Success means they can open a language-matched explanation of the test or reach the contact form and know what to write.
+Someone responsible for a recurring document intake needs to see which work Hugo can automate and whether there is an example close to their own. The first screen names e-invoices and receipts, explains the review boundary and offers a conversation or a jump to tested examples. A visitor with a broken n8n workflow can use the repair entry below the examples to reach the original before-and-after test.
 
-Put the repair offer and the contact button first on the German and English homepages. Reuse the service flow figure to show the three HTTP attempts after the fix, with a synthetic-data label and the recorded delivery count. The figure's ordered rows give the sequence meaning without colour or animation. The secondary link leads to the full before-and-after on the existing German n8n page or the English process automation page. Keep the general services and contact routes available through the existing navigation and service list.
+Use a compact introduction followed by three covers from the existing gallery. Start with e-invoice extraction, duplicate-invoice review and receipt photos from a Telegram test bot. The full gallery carries the other tests. On desktop the covers start within the first viewport. On mobile the reading order is title, short explanation, actions and one card per row. Each cover retains its own title, result, test status and detail destination in the initial HTML.
 
-Use the existing IBM Plex Sans and Mono, colour tokens, focus treatment and compact rows. Stack the hero from heading to action to evidence on narrow screens. Reuse the shared contact dialog with the process automation context. After a send failure, keep the error and retry button together in the form. The proof is static so it is available with the first HTML. It shows synthetic data from one test. Quote the work after reviewing scope and availability.
-
-The design record follows the hierarchy, state and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md). The existing site supplies the components and visual identity.
+Reuse the shared contact dialog with the process automation context, including its confirmation and local retry behaviour. Check both locales, direct anchors, contact focus restoration, mobile reflow and a repeat of the key actions. The design record uses the hierarchy and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md).
 
 ## Search and repair test
 
@@ -38,11 +36,11 @@ Test direct locale URLs, gallery navigation, browser Back, keyboard operation an
 
 Each workflow opens from a single cover link and has an address for sharing its explanation. Keep the flyer’s navy field, cyan second line, gold action and original M mark. Put a distinct image related to each workflow at the right of the cover. The IBM Plex headline remains live text on a dark field. The linked route or section carries the test input, screenshots and result. Use plain German about detecting duplicate invoices and entries.
 
-### Automation and Angular browsing
+### Navigation to services and examples
 
-The main navigation offers Automation and Angular as the two routes to the work. Someone looking to automate a process can find the workflow cases and the agent and MCP material from Automation and the homepage. Someone evaluating Angular work lands on the architecture and component-library page with links to public code, demos and checked training records. Keep the existing paths, language pairs, focus behavior and direct links so earlier referrals still land on the corresponding material.
+The main navigation provides direct access to Automatisierung, Praxisbeispiele, About and Contact. The workflow examples link goes to the full gallery. Its detail pages highlight the same section. Angular evidence and checked training records are linked from About on their existing dedicated route. Keep the existing paths, language pairs, focus behaviour and direct links.
 
-Reuse the current type, grid and section controls. Verify the header and the new path from Automation into the cases with keyboard and touch, check the eight covers at desktop and mobile widths, and open the Angular proof links directly.
+Verify direct access from the home and service pages, then check the covers in the gallery and the Angular link from About with keyboard and touch.
 
 ## MCP projects
 
@@ -91,9 +89,9 @@ Default radius is 10px and control radius is 8px. Prefer borders and spacing ove
 ## Identity and navigation
 
 - Visible name: Hugo Martin.
-- Header subtitle: Automatisierung · Angular, or the English equivalent.
+- Header subtitle: Prozessautomatisierung, or the English equivalent.
 - Use the original M mark at `/hugo-martin-m.svg`: a white rounded M on navy with a cyan dot. Preserve this original mark. The former asset URLs remain aliases for compatibility.
-- Header navigation covers Automation, Angular, About and Contact. The automation page links to tested workflows and AI agents/MCP. Existing detailed service routes remain stable.
+- Header navigation covers Automation, Workflow examples, About and Contact. The automation page links to tested workflows and AI agents/MCP.
 - The service overview at `/leistungen/` and `/en/services/` provides a concise introduction and a current destination for profile media.
 - The primary header action starts a general project conversation.
 - Language links use the current page's registered alternate. If a German-only page links to the English home, its accessible label must say so.

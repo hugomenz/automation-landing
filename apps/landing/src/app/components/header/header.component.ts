@@ -13,13 +13,17 @@ import { PRIMARY_NAVIGATION, SITE_SUBTITLE } from '../../content/page.helpers';
 import type { PageKey } from '../../content/page.types';
 import { PageLocaleService } from '../../core/page-locale.service';
 
-const AUTOMATION_PAGES = new Set<PageKey>([
-  'github-copilot-de', 'github-copilot-en',
-  'cases-de', 'cases-en',
-  'e-invoice-de', 'e-invoice-en',
-  'mcp-projects-de', 'mcp-projects-en',
-  'n8n-consulting-stuttgart',
-]);
+const PARENT_SECTION: Partial<Record<PageKey, PageKey>> = {
+  'github-copilot-de': 'process-automation-de',
+  'github-copilot-en': 'process-automation-en',
+  'n8n-consulting-stuttgart': 'process-automation-de',
+  'e-invoice-de': 'cases-de',
+  'e-invoice-en': 'cases-en',
+  'mcp-projects-de': 'cases-de',
+  'mcp-projects-en': 'cases-en',
+  'angular-development-de': 'about-hugo-martin-de',
+  'angular-development-en': 'about-hugo-martin-en',
+};
 
 @Component({
   selector: 'app-header',
@@ -41,7 +45,7 @@ export class HeaderComponent {
   readonly pageKey = this.pageLocale.pageKey;
   readonly sectionKey = computed(() => {
     const key = this.pageKey();
-    return key && AUTOMATION_PAGES.has(key) ? `process-automation-${this.language()}` : key;
+    return key ? PARENT_SECTION[key] ?? key : null;
   });
   readonly navigation = computed(() => PRIMARY_NAVIGATION[this.language()]);
   readonly subtitle = computed(() => SITE_SUBTITLE[this.language()]);
