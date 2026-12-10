@@ -239,6 +239,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
   const languageIndex = german ? 0 : 1;
   const path = PAGE_PAIRS.cases[languageIndex];
   const alternate = PAGE_PAIRS.cases[german ? 1 : 0];
+  const title = german ? 'Praxisbeispiele' : 'Workflow examples';
   const entries = workflows.map((workflow) => ({
     ...workflow[lang],
     id: workflow.id,
@@ -262,7 +263,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
     seo: pageSeo(
       lang,
       path,
-      german ? 'Automatisierung im Test | n8n-Praxisfälle' : 'Automation in practice | n8n workflow cases',
+      german ? 'Praxisbeispiele für Automatisierung | Hugo Martin' : 'Workflow Examples | Hugo Martin',
       german
         ? 'Praxisfälle zu E-Rechnung, Buchhaltung, Belegfotos, Webhooks und CRM. Mit Testdaten, Ergebnissen und Screenshots.'
         : 'Workflow tests for e-invoicing, accounting, receipt photos, webhooks and CRM. See sample data, results and screenshots.',
@@ -271,24 +272,16 @@ function casesPage(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[languageIndex] },
-      { label: german ? 'Automatisierung' : 'Automation', path: PAGE_PAIRS.automation[languageIndex] },
-      { label: german ? 'Getestete Workflows' : 'Tested workflows', path },
+      { label: title, path },
     ],
     hero: {
-      h1: german ? 'Automatisierung im Test' : 'Automation in practice',
-      lead: german
-        ? 'E-Rechnungen lesen, Belege zur Prüfung vorlegen und doppelte Einträge erkennen. Die Fälle zeigen den getesteten Ablauf, die Ausgabe und den nächsten Prüfschritt.'
-        : 'Read e-invoices, prepare documents for review and catch duplicate records. The cases show what went into each test, what came out and where someone needs to review it.',
-      secondaryCta: {
-        label: german ? 'Drei MCP-Projekte ansehen' : 'See three MCP projects',
-        href: PAGE_PAIRS.mcpProjects[languageIndex],
-      },
+      h1: title,
+      lead: german ? 'Getestete Abläufe mit Beispieldaten.' : 'Workflows tested with sample data.',
     },
     sections: [
       {
         id: 'cases',
-        navigationLabel: german ? 'Workflow-Übersicht' : 'Workflow gallery',
-        heading: german ? 'Buchhaltung, Zustellung und CRM' : 'Accounting, delivery and CRM',
+        heading: german ? 'Workflow-Übersicht' : 'Workflow gallery',
         items: workflows.map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
       },

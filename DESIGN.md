@@ -28,9 +28,13 @@ Reuse the current text sections, question controls, type, colours and touch targ
 
 Someone assessing an automation can open Cases from the existing navigation, find a workflow resembling their own and see the input, result and human decision. The gallery uses a simple grid of screenshot previews with a short result and a clear detail link. The E-Rechnung case gets a direct German and English page with the UBL sample, the values read by n8n and the KoSIT check. The other cases use anchored sections or existing proof routes. This keeps small related tests together and lets people link to a specific result.
 
+Open the gallery with the navigation label as the page title and a short note that the tests use sample data. The covers follow immediately. Keep the gallery heading in the reading outline. The AI agents service introduces the MCP projects in context. Keep the existing direct MCP URLs and their language pairs.
+
 Reuse the current header, breadcrumbs, buttons, section picker, IBM Plex type, surface colours and focus outline. Use up to three columns and let the grid reflow to one column on narrow screens. Keep the previews and captions tied to actual test evidence. Present the values as HTML next to the screenshots. The cases show what execution and review look like for synthetic data. Use the existing process-automation contact option for a project enquiry.
 
 Test direct locale URLs, gallery navigation, browser Back, keyboard operation and the recoverable contact error. Verify the XML, its recorded result and the rendering of each published capture.
+
+Case links, section navigation and direct fragment URLs scroll to their destinations immediately. Angular's trailing-slash strategy keeps native section links on the current document. The browser handles the anchor and history with a consistent header clearance. Keep the URL fragment so a reader can share the section. Test normal and reduced motion on direct entry and when moving between sections.
 
 ### Gallery covers from the A5 flyers
 
@@ -44,13 +48,13 @@ Verify direct access from the home and service pages, then check the covers in t
 
 ## MCP projects
 
-Visitors start on AI agents & MCP or Cases and look for a concrete task they recognise. The examples answer three questions: what the server receives, what it returns and where a person stays in control. A technical reviewer can open the captured request and result, follow a direct link to the project and run it with sample data.
+Visitors start on AI agents & MCP and look for a concrete task they recognise. The examples show what the server receives, what it returns and where a person stays in control. A technical reviewer can open the captured request and result, follow a direct link to the project and run it with sample data.
 
-The service page keeps its explanation and gains one link next to it. Cases adds a link near its introduction. The two new locale pages use the existing breadcrumbs and section layout. After checking the mobile build, use three direct links below the introduction in place of the floating index on these pages. An open transcript needs the full screen width and height for reading. Three individual pages per language would make comparison slower. Putting the full walkthrough on the service page would bury the three examples in service copy. The shared page gives each project its own shareable anchor.
+The service page links to the three projects next to the integration explanation. The two locale pages use the service breadcrumb and the existing section layout. After checking the mobile build, use three direct links below the introduction in place of the floating index on these pages. An open transcript needs the full screen width and height for reading. The shared page gives each project its own shareable anchor.
 
 Use the existing IBM Plex Sans and Mono, page surfaces, focus outline and spacing. Give each task a short heading and one confirmed result from a synthetic run. Show the protocol excerpt in a native disclosure with a wrapping code block. It is secondary to reading the result and following the code. No new motion or UI dependency is needed. The pages display static, explicitly labelled test evidence. The code and the recorded failure paths explain how to recover from rejected inputs and duplicate requests.
 
-Check both languages from the service and case links, keyboard navigation through the three project links, direct anchor loads, Back, keyboard disclosure and repeat opening, dark preference, reduced motion and narrow reflow. Verify the source links and the code excerpt against the same tested examples.
+Check both languages from the service, keyboard navigation through the three project links, direct anchor loads, Back, keyboard disclosure and repeat opening, dark preference, reduced motion and narrow reflow. Verify the source links and the code excerpt against the same tested examples.
 
 ## Colour tokens
 

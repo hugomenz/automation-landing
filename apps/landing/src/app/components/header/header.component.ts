@@ -19,8 +19,8 @@ const PARENT_SECTION: Partial<Record<PageKey, PageKey>> = {
   'n8n-consulting-stuttgart': 'process-automation-de',
   'e-invoice-de': 'cases-de',
   'e-invoice-en': 'cases-en',
-  'mcp-projects-de': 'cases-de',
-  'mcp-projects-en': 'cases-en',
+  'mcp-projects-de': 'process-automation-de',
+  'mcp-projects-en': 'process-automation-en',
   'angular-development-de': 'about-hugo-martin-de',
   'angular-development-en': 'about-hugo-martin-en',
 };

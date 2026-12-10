@@ -2,8 +2,10 @@
 .page-home .hero-copy h1 { max-width: 24ch; overflow-wrap: anywhere; }
 .page-home .hero-lead { margin-top: 18px; }
 .page-home .hero-actions { margin-top: 24px; }
-.page-cases .page-hero { padding-block: clamp(32px, 5vw, 56px); }
-.page-cases #cases { padding-top: clamp(32px, 5vw, 56px); }
+.page-cases .page-hero { padding-block: clamp(24px, 4vw, 44px) 24px; }
+.page-cases .hero-copy h1 { margin-top: 0; }
+.page-cases .hero-lead { margin-top: 10px; }
+.page-cases #cases { padding-top: 0; border-top: 0; }
 .page-home #examples { padding-block: clamp(28px, 3vw, 40px) clamp(40px, 5vw, 64px); }
 .page-home #examples .section-head { margin-bottom: 24px; }
 

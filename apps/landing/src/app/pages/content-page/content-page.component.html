@@ -2,7 +2,7 @@
   class="page"
   [class.page-home]="isHome"
   [class.page-mcp]="isMcp"
-  [class.page-cases]="page.key === 'cases-de' || page.key === 'cases-en'"
+  [class.page-cases]="isCases"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
   @if (!isHome) {
@@ -72,7 +72,7 @@
     >
       <div class="container section-layout">
         <div class="section-content">
-          <div class="section-head">
+          <div class="section-head" [class.visually-hidden]="isCases && section.id === 'cases'">
             @if (section.eyebrow) {
               <p class="eyebrow">{{ section.eyebrow }}</p>
             }
