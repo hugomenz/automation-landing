@@ -17,6 +17,7 @@ const AUTOMATION_PAGES = new Set<PageKey>([
   'github-copilot-de', 'github-copilot-en',
   'cases-de', 'cases-en',
   'e-invoice-de', 'e-invoice-en',
+  'mcp-projects-de', 'mcp-projects-en',
   'n8n-consulting-stuttgart',
 ]);
 

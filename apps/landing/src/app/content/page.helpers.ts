@@ -20,6 +20,7 @@ export const PAGE_PAIRS = {
   contact: ['/kontakt/', '/en/contact/'],
   cases: ['/faelle/', '/en/cases/'],
   eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],
+  mcpProjects: ['/faelle/mcp/', '/en/cases/mcp/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
 
 interface NavigationItem {

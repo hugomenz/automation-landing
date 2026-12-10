@@ -173,6 +173,7 @@ export const GITHUB_COPILOT_DE = {
         {
           title: 'MCP- und API-Integration',
           body: 'MCP steht für Model Context Protocol. Darüber können KI-Anwendungen Werkzeuge und Kontext aus angebundenen Systemen nutzen. Ich richte passende MCP-Verbindungen ein und binde vorhandene APIs in den vereinbarten Ablauf ein.',
+          link: { label: 'Drei MCP-Projekte ansehen', href: PAGE_PAIRS.mcpProjects[0] },
         },
         {
           title: 'Skills und Agenten-Orchestrierung',
