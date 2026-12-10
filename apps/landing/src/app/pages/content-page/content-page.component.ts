@@ -35,7 +35,7 @@ export class ContentPageComponent {
   readonly sectionNavigation: readonly SectionNavigationItem[] = [
     ...this.page.sections.map((section) => ({
       href: `#${section.id}` as const,
-      label: section.eyebrow ?? section.heading,
+      label: section.navigationLabel ?? section.eyebrow ?? section.heading,
     })),
     ...(this.page.faq
       ? [

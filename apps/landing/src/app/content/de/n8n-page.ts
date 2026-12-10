@@ -27,8 +27,12 @@ export const N8N_CONSULTING_STUTTGART = {
   sections: [
     {
       id: 'n8n-reparatur-test',
-      heading: 'Drei Versuche, ein Eintrag im Zielsystem',
-      intro: 'Eigener Test mit synthetischen Daten. Pro Variante lief dasselbe Ereignis zweimal durch n8n 2.50.7. Das Ziel war ein lokaler SQLite-Empfänger.',
+      heading: 'Warum entstehen bei einem n8n-Retry doppelte Einträge?',
+      navigationLabel: 'n8n-Reparaturtest',
+      intro: 'Wenn das Zielsystem einen Datensatz speichert und danach HTTP 503 meldet, kann der nächste Versuch denselben Datensatz erneut anlegen. Im Test erkannte der Empfänger die Wiederholung an einer festen Ereigniskennung und gab den bereits gespeicherten Eintrag zurück.',
+      paragraphs: [
+        'Test von Hugo Martin mit synthetischen Daten. Pro Variante lief dasselbe Ereignis zweimal durch n8n 2.50.7. Das Ziel war ein lokaler SQLite-Empfänger.',
+      ],
       items: [
         {
           title: 'Vor der Korrektur',
@@ -43,6 +47,12 @@ export const N8N_CONSULTING_STUTTGART = {
           body: 'Die ursprüngliche Workflow-Konfiguration wurde in der Testumgebung wiederhergestellt. Das Protokoll mit den drei Versuchen und dem gespeicherten Eintrag blieb erhalten.',
         },
       ],
+      links: [{
+        label: 'Automatische Neuversuche in der n8n-Dokumentation (Englisch)',
+        href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
+        external: true,
+        lang: 'en',
+      }],
       layout: 'list',
     },
     {
@@ -120,8 +130,8 @@ export const N8N_CONSULTING_STUTTGART = {
         answer: 'Ich kann einen bestehenden Ablauf prüfen und eine klar beschriebene Erweiterung oder Fehlerbehebung übernehmen. Zuerst klären wir den Aufbau, die verbundenen Systeme und den gewünschten Umfang.',
       },
       {
-        question: 'Können auch eigene APIs angebunden werden?',
-        answer: 'Wir prüfen gemeinsam die vorhandene Schnittstelle, ihre Dokumentation und die benötigten Daten. Daraus ergibt sich, wie die Verbindung umgesetzt und geprüft werden kann.',
+        question: 'Was brauchen Sie für eine erste Einschätzung?',
+        answer: 'Nennen Sie den fehlerhaften Knoten, die Fehlermeldung und das erwartete Ergebnis. Ein Beispiel mit Testdaten hilft mir, den Fehler nachzustellen.',
       },
       {
         question: 'Wer betreut den Workflow nach der Übergabe?',

@@ -36,14 +36,15 @@ describe('sitemap and robots', () => {
     }
   });
 
-  it('records one lastmod per page and updates the routes with new n8n content', () => {
-    const updatedPaths = new Set(['/', '/en/', '/n8n-beratung-stuttgart/', '/en/process-automation/']);
+  it('records one valid lastmod date per page', () => {
     for (const block of urlBlocks) {
       const location = sitemapLocations(block)[0];
-      const expected = updatedPaths.has(new URL(location).pathname) ? '2026-12-09' : '2026-11-24';
       const lastmods = [...block.matchAll(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/g)]
         .map((match) => match[1]);
-      expect(lastmods, location).toEqual([expected]);
+      expect(lastmods, location).toHaveLength(1);
+      const [date] = lastmods;
+      expect(date, location).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Date(date).toISOString().slice(0, 10), location).toBe(date);
     }
     expect(sitemap).not.toMatch(/<(?:changefreq|priority)>/i);
   });

@@ -7,6 +7,9 @@ import { PageLocaleService } from './page-locale.service';
 
 type JsonLd = Record<string, unknown>;
 
+const PERSON_ID = `${siteConfig.baseUrl}#person`;
+const ORGANIZATION_ID = `${siteConfig.baseUrl}#organization`;
+
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly document = inject(DOCUMENT);
@@ -28,7 +31,7 @@ export class SeoService {
 
     this.updateName('description', page.seo.description);
     this.updateName('robots', page.seo.robots);
-    this.updateName('author', siteConfig.name);
+    this.updateName('author', siteConfig.brandName);
     this.updateProperty('og:type', page.seo.openGraph.type);
     this.updateProperty('og:title', page.seo.openGraph.title);
     this.updateProperty('og:description', page.seo.openGraph.description);
@@ -95,14 +98,17 @@ export class SeoService {
 
   private buildGraph(page: PageDefinition, canonical: string): JsonLd[] {
     const kinds = new Set<SchemaKind>(page.schemaKinds);
+    const hasOrganization = kinds.has('Organization') || kinds.has('Service') || kinds.has('WebSite');
+    const hasPerson = hasOrganization || kinds.has('Person') || kinds.has('ContactPage') || kinds.has('ProfilePage');
     const graph: JsonLd[] = [];
 
     if (kinds.has('BreadcrumbList')) graph.push(this.breadcrumbSchema(page, canonical));
-    if (kinds.has('Person')) graph.push(this.personSchema());
-    if (kinds.has('Organization')) graph.push(this.organizationSchema(page));
-    if (kinds.has('WebSite')) graph.push(this.websiteSchema(page));
+    if (hasPerson) graph.push(this.personSchema());
+    if (hasOrganization) graph.push(this.organizationSchema(page));
+    if (kinds.has('WebSite')) graph.push(this.websiteSchema());
     if (kinds.has('Service')) graph.push(this.serviceSchema(page, canonical));
     if (kinds.has('ContactPage')) graph.push(this.contactPageSchema(page, canonical));
+    if (kinds.has('ProfilePage')) graph.push(this.profilePageSchema(page, canonical));
     if (kinds.has('FAQPage') && page.faq) graph.push(this.faqSchema(page, canonical));
 
     return graph;
@@ -128,8 +134,8 @@ export class SeoService {
   private personSchema(): JsonLd {
     return {
       '@type': 'Person',
-      '@id': `${siteConfig.baseUrl}#person`,
-      name: siteConfig.name,
+      '@id': PERSON_ID,
+      name: siteConfig.brandName,
       url: resolveAbsoluteUrl('/ueber-hugo-martin/'),
       image: resolveAbsoluteUrl(siteConfig.founder.portraitSrc),
       jobTitle: siteConfig.founder.jobTitle,
@@ -141,24 +147,25 @@ export class SeoService {
   private organizationSchema(page: PageDefinition): JsonLd {
     return {
       '@type': 'Organization',
-      '@id': `${siteConfig.baseUrl}#organization`,
+      '@id': ORGANIZATION_ID,
       name: siteConfig.brandName,
       url: siteConfig.baseUrl,
       description: page.lang === 'de'
         ? 'IT-Dienstleistungen für KI-Agenten, MCP- und API-Integration, Prozessautomatisierung und individuelle Web-Anwendungen.'
         : 'IT services for AI agents, MCP and API integration, process automation and custom web applications.',
       image: resolveAbsoluteUrl(siteConfig.socialImage.src),
-      founder: { '@id': `${siteConfig.baseUrl}#person` },
+      founder: { '@id': PERSON_ID },
     };
   }
 
-  private websiteSchema(page: PageDefinition): JsonLd {
+  private websiteSchema(): JsonLd {
     return {
       '@type': 'WebSite',
       '@id': `${siteConfig.baseUrl}#website`,
       name: siteConfig.brandName,
       url: siteConfig.baseUrl,
-      inLanguage: page.lang,
+      inLanguage: Object.keys(siteConfig.locales),
+      publisher: { '@id': ORGANIZATION_ID },
     };
   }
 
@@ -169,9 +176,8 @@ export class SeoService {
       name: page.hero.h1,
       description: page.seo.description,
       url: canonical,
-      inLanguage: page.lang,
       areaServed: siteConfig.areaServed,
-      provider: { '@id': `${siteConfig.baseUrl}#organization` },
+      provider: { '@id': ORGANIZATION_ID },
     };
   }
 
@@ -183,7 +189,19 @@ export class SeoService {
       description: page.seo.description,
       url: canonical,
       inLanguage: page.lang,
-      about: { '@id': `${siteConfig.baseUrl}#person` },
+      about: { '@id': PERSON_ID },
+    };
+  }
+
+  private profilePageSchema(page: PageDefinition, canonical: string): JsonLd {
+    return {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#profile`,
+      name: page.seo.title,
+      description: page.seo.description,
+      url: canonical,
+      inLanguage: page.lang,
+      mainEntity: { '@id': PERSON_ID },
     };
   }
 

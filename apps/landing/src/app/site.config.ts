@@ -1,7 +1,6 @@
 export type SupportedLanguage = 'de' | 'en';
 
 export const siteConfig = {
-  name: 'Hugo Martin Menz',
   brandName: 'Hugo Martin',
   baseUrl: 'https://www.hugomenz.de/',
   social: {

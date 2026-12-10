@@ -30,6 +30,7 @@ export type SchemaKind =
   | 'FAQPage'
   | 'Organization'
   | 'Person'
+  | 'ProfilePage'
   | 'Service'
   | 'WebSite';
 
@@ -137,6 +138,7 @@ export interface PageSection {
   readonly id: string;
   readonly eyebrow?: string;
   readonly heading: string;
+  readonly navigationLabel?: string;
   readonly intro?: string;
   readonly paragraphs?: readonly string[];
   readonly points?: readonly string[];

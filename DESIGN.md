@@ -18,6 +18,14 @@ Use the existing IBM Plex Sans and Mono, colour tokens, focus treatment and comp
 
 The design record follows the hierarchy, state and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md). The existing site supplies the components and visual identity.
 
+## Search and repair test
+
+A visitor arriving at the n8n test from search or the homepage wants to understand why a retry can create a duplicate and what information Hugo needs to investigate. Keep the existing German and English destinations. Put the cause and the role of the event key immediately under the test heading. Follow it with who ran the synthetic test, its setup, and the before, after and rollback rows. Keep the guidance for a first enquiry in the existing keyboard-accessible questions.
+
+Use the short test name in the section picker so people can recognise the destination on narrow screens.
+
+Reuse the current text sections, question controls, type, colours and touch targets. The page has a plain link to the n8n document that explains automatic retries. Add the page's profile and service relationships in the prerendered metadata. Check direct loads, evidence links, repeated keyboard expansion, reflow and the contact retry with synthetic inputs.
+
 ## Colour tokens
 
 Use the shared tokens in `apps/landing/src/styles.css`, not one-off component colours.
