@@ -5,6 +5,7 @@ import type {
   PageFooterCopy,
   PageHeaderCopy,
   PageLanguage,
+  PageKey,
   PagePath,
   PageSeo,
 } from './page.types';
@@ -21,6 +22,32 @@ export const PAGE_PAIRS = {
   eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],
   mcpProjects: ['/faelle/mcp/', '/en/cases/mcp/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
+
+interface NavigationItem {
+  readonly label: string;
+  readonly href: PagePath;
+  readonly pageKey: PageKey;
+}
+
+export const SITE_SUBTITLE: Record<PageLanguage, string> = {
+  de: 'Automatisierung · Angular',
+  en: 'Automation · Angular',
+};
+
+export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
+  de: [
+    { label: 'Automatisierung', href: PAGE_PAIRS.automation[0], pageKey: 'process-automation-de' },
+    { label: 'Angular', href: PAGE_PAIRS.angular[0], pageKey: 'angular-development-de' },
+    { label: 'Über mich', href: PAGE_PAIRS.about[0], pageKey: 'about-hugo-martin-de' },
+    { label: 'Kontakt', href: PAGE_PAIRS.contact[0], pageKey: 'contact-de' },
+  ],
+  en: [
+    { label: 'Automation', href: PAGE_PAIRS.automation[1], pageKey: 'process-automation-en' },
+    { label: 'Angular', href: PAGE_PAIRS.angular[1], pageKey: 'angular-development-en' },
+    { label: 'About', href: PAGE_PAIRS.about[1], pageKey: 'about-hugo-martin-en' },
+    { label: 'Contact', href: PAGE_PAIRS.contact[1], pageKey: 'contact-en' },
+  ],
+};
 
 export function translatedAlternates(
   pair: readonly [PagePath, PagePath],
@@ -87,33 +114,16 @@ export function pageHeader(
   alternatePath: PagePath,
   context: ContactContext = 'general',
 ): PageHeaderCopy {
-  return lang === 'de'
-    ? {
-        brand: 'Hugo Martin',
-        subtitle: 'KI-Agenten · Automatisierung · Web-Apps',
-        navigation: [
-          { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
-          { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
-          { label: 'Web-Apps', href: PAGE_PAIRS.angular[0] },
-          { label: 'Fälle', href: PAGE_PAIRS.cases[0] },
-          { label: 'Über mich', href: PAGE_PAIRS.about[0] },
-          { label: 'EN', href: alternatePath, lang: 'en' },
-        ],
-        cta: contactAction(lang, context),
-      }
-    : {
-        brand: 'Hugo Martin',
-        subtitle: 'AI agents · Automation · Web apps',
-        navigation: [
-          { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
-          { label: 'Automation', href: PAGE_PAIRS.automation[1] },
-          { label: 'Web apps', href: PAGE_PAIRS.angular[1] },
-          { label: 'Cases', href: PAGE_PAIRS.cases[1] },
-          { label: 'About me', href: PAGE_PAIRS.about[1] },
-          { label: 'DE', href: alternatePath, lang: 'de' },
-        ],
-        cta: contactAction(lang, context),
-      };
+  const alternateLanguage = lang === 'de' ? 'en' : 'de';
+  return {
+    brand: 'Hugo Martin',
+    subtitle: SITE_SUBTITLE[lang],
+    navigation: [
+      ...PRIMARY_NAVIGATION[lang],
+      { label: alternateLanguage.toUpperCase(), href: alternatePath, lang: alternateLanguage },
+    ],
+    cta: contactAction(lang, context),
+  };
 }
 
 export function pageFooter(lang: PageLanguage): PageFooterCopy {

@@ -180,18 +180,23 @@ describe('bilingual pages', () => {
 });
 
 describe('cases and the e-invoice sample', () => {
-  it('makes all eight case covers available in both languages', () => {
+  it('makes eight distinct case photos available in both languages', () => {
     for (const key of ['cases-de', 'cases-en'] as const) {
       const gallery = getPageByKey(key).sections.find(({ layout }) => layout === 'cards');
       expect(gallery?.items).toHaveLength(8);
+      const coverPaths = new Set<string>();
       for (const item of gallery?.items ?? []) {
         expect(item.link?.href, item.title).toBeTruthy();
         expect(item.cover?.title.every((line) => line.trim().length > 0), item.title).toBe(true);
+        const imagePath = item.cover?.image.src;
+        expect(imagePath, item.title).toMatch(/^\/case-evidence\/cover-.+\.webp$/);
+        coverPaths.add(imagePath!);
         expect(
-          existsSync(new URL(`../../public/case-evidence/cover-${item.cover?.artwork}.webp`, import.meta.url)),
+          existsSync(new URL(`../../public${imagePath}`, import.meta.url)),
           item.title,
         ).toBe(true);
       }
+      expect(coverPaths.size, key).toBe(8);
     }
   });
 
@@ -226,13 +231,24 @@ describe('MCP projects', () => {
 });
 
 describe('service positioning and contact intent', () => {
-  it('makes each of the three service areas reachable from both homepages', () => {
-    for (const [key, paths] of [
-      ['home-de', ['/leistungen/angular-entwicklung/', '/leistungen/github-copilot/', '/leistungen/prozessautomatisierung/']],
-      ['home-en', ['/en/angular-development/', '/en/github-copilot/', '/en/process-automation/']],
+  it('makes Automation and Angular the primary service links and keeps agent and workflow links reachable', () => {
+    for (const [lang, labels] of [
+      ['de', ['Automatisierung', 'Angular', 'Über mich', 'Kontakt']],
+      ['en', ['Automation', 'Angular', 'About', 'Contact']],
     ] as const) {
-      const destinations = new Set(getPageLinks(getPageByKey(key)).map((link) => link.href));
-      for (const path of paths) expect(destinations.has(path), `${key}: ${path}`).toBe(true);
+      const home = getPageByKey(`home-${lang}`);
+      const automation = getPageByKey(`process-automation-${lang}`);
+      const navigation = home.header?.navigation.filter((link) => !link.lang);
+      expect(navigation?.map((link) => link.label)).toEqual(labels);
+      expect(navigation?.slice(0, 2).map((link) => link.href)).toEqual([
+        automation.path,
+        getPageByKey(`angular-development-${lang}`).path,
+      ]);
+      for (const parent of [home, automation]) {
+        const destinations = new Set(getPageLinks(parent).map((link) => link.href));
+        expect(destinations.has(getPageByKey(`cases-${lang}`).path), parent.key).toBe(true);
+        expect(destinations.has(getPageByKey(`github-copilot-${lang}`).path), parent.key).toBe(true);
+      }
     }
   });
 

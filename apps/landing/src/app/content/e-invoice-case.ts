@@ -34,7 +34,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: home },
-      { label: german ? 'Fälle' : 'Cases', path: casesPath },
+      { label: german ? 'Getestete Workflows' : 'Tested workflows', path: casesPath },
       { label: caseLabel, path },
     ],
     hero: {
@@ -104,7 +104,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
           caption: german ? 'Ausgabe beim Test mit fehlerhaftem XML.' : 'Output from the malformed XML test.',
         },
         links: [
-          { label: german ? 'Fristen und Dubletten prüfen' : 'See due-date and duplicate checks', href: casesPath + '#invoice-intake' },
+          { label: german ? 'Doppelte Rechnungen und Fälligkeiten prüfen' : 'See duplicate and due-date checks', href: casesPath + '#invoice-intake' },
           { label: german ? 'Abweichungen in Rechnungen prüfen' : 'See invoice discrepancy review', href: casesPath + '#invoice-review' },
         ],
         layout: 'text',

@@ -156,10 +156,18 @@
                     @if (item.cover && item.link) {
                       <a
                         class="case-cover"
-                        [class.case-cover-filing]="item.cover.artwork === 'filing'"
                         [href]="item.link.href"
                         [attr.aria-label]="item.link.label"
                       >
+                        <img
+                          class="case-cover-photo"
+                          [src]="item.cover.image.src"
+                          alt=""
+                          [width]="item.cover.image.width"
+                          [height]="item.cover.image.height"
+                          loading="lazy"
+                          decoding="async"
+                        />
                         <span class="case-cover-brand">
                           <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
                           Hugo Martin

@@ -61,8 +61,8 @@ export const ABOUT_HUGO_MARTIN_EN = {
           link: { label: 'Process automation', href: '/en/process-automation/' },
         },
         {
-          title: 'Custom web applications',
-          body: 'Develop applications, internal tools and component libraries. I implement existing design systems in Angular.',
+          title: 'Angular architecture and component libraries',
+          body: 'Extend existing Angular applications and turn design systems into tested component libraries.',
           link: { label: 'Angular development', href: '/en/angular-development/' },
         },
       ],
@@ -98,7 +98,7 @@ export const CONTACT_EN = {
     'en',
     '/en/contact/',
     'Contact Hugo Martin | Discuss Your Technical Project',
-    'Discuss your AI agent, MCP integration, process automation or custom web application. Contact Hugo Martin directly in Stuttgart.',
+    'Discuss automation, AI agents with MCP or your Angular application. Contact Hugo Martin directly in Stuttgart.',
     PAGE_PAIRS.contact,
   ),
   header: pageHeader('en', PAGE_PAIRS.contact[0]),
@@ -109,7 +109,7 @@ export const CONTACT_EN = {
   hero: {
     kicker: 'Contact · Project enquiry',
     h1: 'What technical task do you need help with?',
-    lead: 'Whether it involves AI agents, MCP integration, process automation or a web application, describe the task, your existing tools and the result you need.',
+    lead: 'Describe the workflow, agent task or Angular feature you want to implement. Share which tools you already use and the result you need.',
     primaryCta: contactAction('en', 'general', 'Send an enquiry'),
     trustLine: 'Direct contact with Hugo Martin · Stuttgart and remote',
   },
@@ -141,7 +141,7 @@ export const CONTACT_EN = {
           link: contactAction('en', 'process-automation', 'Discuss a workflow'),
         },
         {
-          title: 'Web applications with Angular',
+          title: 'Angular development',
           body: 'Applications, component libraries, internal tools and API connections.',
           link: contactAction('en', 'angular', 'Discuss an Angular task'),
         },

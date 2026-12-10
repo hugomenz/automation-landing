@@ -36,9 +36,13 @@ Test direct locale URLs, gallery navigation, browser Back, keyboard operation an
 
 ### Gallery covers from the A5 flyers
 
-The shared navigation keeps Cases as a catalogue people can browse by problem. Each case opens from a single cover link and has an address for sharing its explanation. The cover borrows the flyer’s navy field, cyan second line, gold action panel, M mark and original paper or filing tray photograph. Use live text and the site’s IBM Plex type so titles wrap and remain selectable. The cover tells people where the link leads. The linked route or section carries the test input, screenshots and result.
+Each workflow opens from a single cover link and has an address for sharing its explanation. Keep the flyer’s navy field, cyan second line, gold action and original M mark. Put a distinct image related to each workflow at the right of the cover. The IBM Plex headline remains live text on a dark field. The linked route or section carries the test input, screenshots and result. Use plain German about detecting duplicate invoices and entries.
 
-The two flyer photographs support the document and intake themes. Crop them for a compact landscape cover, and keep an opaque field behind the large heading. The original flyers supply the palette and imagery. The Cases grid supplies the breakpoints, card links and visible focus.
+### Automation and Angular browsing
+
+The main navigation offers Automation and Angular as the two routes to the work. Someone looking to automate a process can find the workflow cases and the agent and MCP material from Automation and the homepage. Someone evaluating Angular work lands on the architecture and component-library page with links to public code, demos and checked training records. Keep the existing paths, language pairs, focus behavior and direct links so earlier referrals still land on the corresponding material.
+
+Reuse the current type, grid and section controls. Verify the header and the new path from Automation into the cases with keyboard and touch, check the eight covers at desktop and mobile widths, and open the Angular proof links directly.
 
 ## MCP projects
 
@@ -87,9 +91,9 @@ Default radius is 10px and control radius is 8px. Prefer borders and spacing ove
 ## Identity and navigation
 
 - Visible name: Hugo Martin.
-- Header subtitle: KI-Agenten · Automatisierung · Web-Apps, or the English equivalent.
+- Header subtitle: Automatisierung · Angular, or the English equivalent.
 - Use the original M mark at `/hugo-martin-m.svg`: a white rounded M on navy with a cyan dot. Preserve this original mark. The former asset URLs remain aliases for compatibility.
-- Header navigation covers AI agents/MCP, automation, web apps, about and contact. Existing detailed service routes remain stable.
+- Header navigation covers Automation, Angular, About and Contact. The automation page links to tested workflows and AI agents/MCP. Existing detailed service routes remain stable.
 - The service overview at `/leistungen/` and `/en/services/` provides a concise introduction and a current destination for profile media.
 - The primary header action starts a general project conversation.
 - Language links use the current page's registered alternate. If a German-only page links to the English home, its accessible label must say so.
