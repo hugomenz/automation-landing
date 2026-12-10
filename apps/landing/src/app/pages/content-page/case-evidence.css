@@ -18,6 +18,7 @@
 
 .case-cover {
   --cover-padding: clamp(15px, 2.2vw, 22px);
+  --cover-photo: url('/case-evidence/cover-document.webp');
   position: relative;
   isolation: isolate;
   display: grid;
@@ -34,22 +35,23 @@
 .case-cover::before {
   position: absolute;
   z-index: -1;
-  inset: 36px 0 0 58%;
-  background: url('/case-evidence/cover-document.webp') right center / cover no-repeat;
+  inset: 35px 0 0 46%;
+  background:
+    linear-gradient(90deg, #07111f 0%, #07111f 14%, #07111fb8 46%, transparent 100%),
+    var(--cover-photo) right 54% / cover no-repeat;
+  border-bottom-right-radius: inherit;
   content: '';
 }
 
 .case-cover-filing::before {
-  background-image: url('/case-evidence/cover-filing.webp');
+  --cover-photo: url('/case-evidence/cover-filing.webp');
 }
 
 .case-cover-brand { display: flex; align-items: center; gap: 8px; font-size: 0.79rem; font-weight: 600; }
 .case-cover-brand img { width: 24px; height: 24px; }
 .case-cover h3 {
-  max-width: 20ch;
-  width: min(100%, 15.5rem);
-  padding: 4px 9px 5px 0;
-  background: #07111f;
+  width: min(100%, 14.5rem);
+  padding-block: 4px;
   color: inherit;
   font-size: clamp(1.37rem, 2.1vw, 1.83rem);
   line-height: 1.07;
@@ -70,9 +72,10 @@
 .case-cover:hover .case-cover-action { text-decoration: underline; }
 .case-cover:focus-visible { z-index: 1; }
 .case-cover-summary {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  align-content: space-between;
+  justify-content: space-between;
   flex: 1;
   padding: clamp(15px, 2.2vw, 22px);
   color: var(--text-secondary);
