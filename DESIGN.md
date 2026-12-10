@@ -125,6 +125,10 @@ Normal text must meet WCAG AA contrast against its intended background. A decora
 
 Controls may use 140 to 220ms colour or state transitions. Content remains visible without scroll animation. Respect prefers-reduced-motion. No pulsing dots, marquees, parallax, bounce effects or image zoom on hover.
 
+### Recover from a broken link
+
+Visitors who follow a missing page can return to home, services or contact in either language. The static 404 uses the light site colours, system type and visible link focus. It presents both languages without JavaScript and fits a narrow screen.
+
 ## Content boundaries
 
 Do not invent customer results, savings, testimonials, certifications or production claims. Preserve official employment titles while keeping the freelance offer precise. A component library or implementation of an existing design system does not imply an offer of visual design.

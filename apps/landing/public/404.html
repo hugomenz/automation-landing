@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Seite nicht gefunden / Page not found | Hugo Martin</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f6f5f0;
+        color: #152a3a;
+        font: 1.125rem/1.6 system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 46rem;
+        margin-inline: auto;
+        padding: clamp(2rem, 8vw, 6rem) 1.25rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.875rem, 5vw, 3rem);
+        line-height: 1.15;
+      }
+
+      section {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #bfc6cc;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.25rem;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: #125b87;
+        text-underline-offset: 0.2em;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #125b87;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Hugo Martin</p>
+      <h1>Seite nicht gefunden</h1>
+      <p>Die Adresse hat sich möglicherweise geändert. Hier finden Sie die aktuellen Seiten.</p>
+      <nav aria-label="Weiter zur Website">
+        <a href="/">Startseite</a>
+        <a href="/leistungen/">Leistungen</a>
+        <a href="/kontakt/">Kontakt</a>
+      </nav>
+      <section lang="en" aria-labelledby="en-title">
+        <h2 id="en-title">Page not found</h2>
+        <p>This address may have changed. Explore the current site or get in touch.</p>
+        <nav aria-label="Continue to the website">
+          <a href="/en/">English home</a>
+          <a href="/en/services/">Services</a>
+          <a href="/en/contact/">Contact</a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>
