@@ -134,4 +134,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/e-invoicing/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/e-rechnung/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mcp/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mcp/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mcp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mcp/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mcp/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mcp/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mcp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mcp/" />
+  </url>
 </urlset>

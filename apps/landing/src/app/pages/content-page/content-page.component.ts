@@ -23,7 +23,7 @@ import { siteConfig } from '../../site.config';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
@@ -31,6 +31,7 @@ export class ContentPageComponent {
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
+  readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
   readonly portrait = siteConfig.founder;
   readonly sectionNavigation: readonly SectionNavigationItem[] = [
     ...this.page.sections.map((section) => ({

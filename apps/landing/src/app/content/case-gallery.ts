@@ -259,6 +259,10 @@ function casesPage(lang: PageLanguage): PageDefinition {
       lead: german
         ? 'E-Rechnungen lesen, Belege zur Prüfung vorlegen und doppelte Einträge erkennen. Die Fälle zeigen den getesteten Ablauf, die Ausgabe und den nächsten Prüfschritt.'
         : 'Read e-invoices, prepare documents for review and catch duplicate records. The cases show what went into each test, what came out and where someone needs to review it.',
+      secondaryCta: {
+        label: german ? 'Drei MCP-Projekte ansehen' : 'See three MCP projects',
+        href: PAGE_PAIRS.mcpProjects[languageIndex],
+      },
     },
     sections: [
       {

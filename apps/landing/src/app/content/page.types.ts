@@ -16,6 +16,7 @@ export type PageKey =
   | 'n8n-consulting-stuttgart'
   | 'cases-de'
   | 'e-invoice-de'
+  | 'mcp-projects-de'
   | 'home-en'
   | 'services-overview-en'
   | 'angular-development-en'
@@ -24,7 +25,8 @@ export type PageKey =
   | 'about-hugo-martin-en'
   | 'contact-en'
   | 'cases-en'
-  | 'e-invoice-en';
+  | 'e-invoice-en'
+  | 'mcp-projects-en';
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
 
@@ -151,6 +153,7 @@ export interface PageSection {
   readonly heading: string;
   readonly navigationLabel?: string;
   readonly evidence?: PageImage & { readonly caption: string };
+  readonly codeExample?: { readonly label: string; readonly code: string };
   readonly intro?: string;
   readonly paragraphs?: readonly string[];
   readonly points?: readonly string[];

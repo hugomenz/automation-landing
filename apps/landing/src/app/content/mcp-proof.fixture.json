@@ -1,0 +1,81 @@
+{
+  "runbooks": {
+    "tool": "search_runbooks",
+    "request": {
+      "query": "damaged parcel"
+    },
+    "result": {
+      "uri": "runbook:///returns.md",
+      "startLine": 4,
+      "endLine": 6,
+      "quote": "\n## Damaged parcel\nAsk the customer for a photograph of the parcel and its contents."
+    },
+    "resourceRead": "runbook:///returns.md",
+    "noMatchCount": 0
+  },
+  "csv": {
+    "tool": "compare_csv",
+    "request": {
+      "keyColumn": "sku",
+      "compareColumns": [
+        "quantity",
+        "location"
+      ]
+    },
+    "result": {
+      "summary": {
+        "unchanged": 1,
+        "changed": 1,
+        "left_only": 1,
+        "right_only": 1,
+        "duplicate_key": 1
+      },
+      "change": {
+        "kind": "changed",
+        "key": "001",
+        "leftRecord": 2,
+        "rightRecord": 2,
+        "fields": [
+          {
+            "column": "quantity",
+            "left": "12",
+            "right": "10",
+            "truncated": false
+          }
+        ]
+      },
+      "duplicate": {
+        "kind": "duplicate_key",
+        "key": "003",
+        "leftCount": 2,
+        "rightCount": 1
+      }
+    },
+    "rejectedInput": "INVALID_CSV: Left CSV could not be parsed. Check the delimiter, quotes and column counts."
+  },
+  "review": {
+    "tool": "request_action_review",
+    "request": {
+      "idempotencyKey": "demo-handoff-01",
+      "title": "Review a sample notice",
+      "proposedAction": "Ask the training group to review the new handoff checklist."
+    },
+    "result": {
+      "submittedStatus": "pending",
+      "retryReused": true,
+      "sameRequestId": true,
+      "operatorDecision": "approved",
+      "history": [
+        {
+          "event": "submitted",
+          "actor": "mcp-client"
+        },
+        {
+          "event": "approved",
+          "actor": "Demo Reviewer"
+        }
+      ]
+    },
+    "rejectedInput": "REQUEST_CONFLICT: This key already refers to a different proposal. Use its original content or choose a new key."
+  }
+}

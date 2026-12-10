@@ -322,6 +322,8 @@ function validatePage(page) {
         '/en/contact/': 'ContactPage',
         '/faelle/': 'CollectionPage',
         '/en/cases/': 'CollectionPage',
+        '/faelle/mcp/': 'CollectionPage',
+        '/en/cases/mcp/': 'CollectionPage',
         '/faelle/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
       }[page.path] ?? 'Service';
