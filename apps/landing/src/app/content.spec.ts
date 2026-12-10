@@ -254,11 +254,13 @@ describe('service positioning and contact intent', () => {
       expect(preview.items).toHaveLength(3);
       expect(preview.items?.map((item) => item.link?.href)).toEqual([
         getPageByKey(`e-invoice-${lang}`).path,
-        `${cases.path}#invoice-intake`,
+        `${cases.path}#invoice-mail`,
         `${cases.path}#receipt-journal`,
       ]);
       expect(preview.links?.map(({ href }) => href)).toContain(cases.path);
       const gallery = cases.sections.find(({ layout }) => layout === 'cards');
+      expect(gallery?.items?.[1].link?.href).toBe(`${cases.path}#invoice-mail`);
+      expect(gallery?.items?.[2].link?.href).toBe(`${cases.path}#invoice-intake`);
       for (const item of preview.items ?? []) {
         expect(gallery?.items).toContainEqual(item);
       }

@@ -11,7 +11,7 @@ export const HOME_DE = {
     'de',
     '/',
     'Prozessautomatisierung für E-Rechnung und Belege | Hugo Martin',
-    'E-Rechnungen auslesen, doppelte Rechnungen erkennen und Belegfotos zur Prüfung bereitstellen. Testbeispiele und n8n-Hilfe aus Stuttgart.',
+    'E-Rechnungen auslesen, den Rechnungseingang im Testpostfach prüfen und Belegfotos erfassen. Beispiele mit Testdaten. Unterstützung aus Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('de', '/en/'),

@@ -45,6 +45,30 @@ const workflows: readonly WorkflowCase[] = [
     },
   },
   {
+    id: 'invoice-mail',
+    status: 'Test-account integration',
+    coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
+    image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
+    de: {
+      title: 'Rechnungseingang im Postfach prüfen',
+      cover: ['Rechnung', 'im Postfach.'],
+      result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
+      action: 'Postfachtest ansehen',
+      alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
+      detail: 'Der Gmail-Knoten sucht nach einem exakt vereinbarten Testbetreff. In diesem Lauf findet er genau eine Testmail und gibt TESTMAIL_GEFUNDEN aus. Damit ist der Lesezugriff für den Test bestätigt. Die Zuordnung von Rechnungsanhängen ist ein eigener Arbeitsschritt.',
+      caption: 'Der Gmail-Workflow in der Ordneransicht des Buchhaltungslabors.',
+    },
+    en: {
+      title: 'Find a test email for invoice intake',
+      cover: ['Invoice intake', 'in the test inbox.'],
+      result: 'n8n finds a test email by subject in a connected Gmail inbox.',
+      action: 'See the inbox test',
+      alt: 'Gmail test intake workflow in the n8n folder view.',
+      detail: 'The Gmail node searches for an exact test subject. In this run it finds one test email and reports TESTMAIL_GEFUNDEN. This confirms read access for the test. Routing invoice attachments is a separate step.',
+      caption: 'The Gmail workflow in the accounting lab folder.',
+    },
+  },
+  {
     id: 'invoice-intake',
     status: 'Built and testable',
     coverImage: { src: '/case-evidence/cover-duplicate-invoices.webp', width: 540, height: 720 },
@@ -90,30 +114,6 @@ const workflows: readonly WorkflowCase[] = [
       alt: 'n8n shows a clarification draft for sample invoice case F-04.',
       detail: 'One workflow compares invoices, orders and delivery records. Amount or currency mismatches and missing evidence go to review. In a separate workflow, standard nodes calculate the difference for F-04 before GPT-6 Luna drafts a clarification. A subworkflow records incidents and the next step.',
       caption: 'The draft asks about the difference calculated by the workflow.',
-    },
-  },
-  {
-    id: 'invoice-mail',
-    status: 'Test-account integration',
-    coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
-    de: {
-      title: 'Rechnungseingang im Postfach prüfen',
-      cover: ['Rechnung', 'im Postfach.'],
-      result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
-      action: 'Postfachtest ansehen',
-      alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
-      detail: 'Der Gmail-Knoten sucht nach einem exakt vereinbarten Testbetreff. In diesem Lauf findet er genau eine Testmail und gibt TESTMAIL_GEFUNDEN aus. Damit ist der Lesezugriff für den Test bestätigt. Die Zuordnung von Rechnungsanhängen ist ein eigener Arbeitsschritt.',
-      caption: 'Der Gmail-Workflow in der Ordneransicht des Buchhaltungslabors.',
-    },
-    en: {
-      title: 'Find a test email for invoice intake',
-      cover: ['Invoice intake', 'in the test inbox.'],
-      result: 'n8n finds a test email by subject in a connected Gmail inbox.',
-      action: 'See the inbox test',
-      alt: 'Gmail test intake workflow in the n8n folder view.',
-      detail: 'The Gmail node searches for an exact test subject. In this run it finds one test email and reports TESTMAIL_GEFUNDEN. This confirms read access for the test. Routing invoice attachments is a separate step.',
-      caption: 'The Gmail workflow in the accounting lab folder.',
     },
   },
   {
@@ -227,7 +227,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
 }
 
 const featuredWorkflows = workflows.filter(({ id }) =>
-  ['e-invoice', 'invoice-intake', 'receipt-journal'].includes(id),
+  ['e-invoice', 'invoice-mail', 'receipt-journal'].includes(id),
 );
 
 export function featuredWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
