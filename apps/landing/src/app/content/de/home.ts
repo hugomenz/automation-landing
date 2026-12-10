@@ -34,35 +34,23 @@ export const HOME_DE = {
   sections: [
     {
       id: 'leistungen',
-      heading: 'Technische Umsetzung für Ihre Arbeitsabläufe',
-      intro: 'Wir starten bei der Aufgabe: Welche Informationen werden gebraucht, welche Systeme sind beteiligt und welcher Schritt soll einfacher werden?',
+      heading: 'Automatisierung und Angular',
       items: [
         {
-          label: '01',
-          title: 'KI-Agenten und MCP-Integration',
-          body: 'Agenten für konkrete Aufgaben einrichten und über MCP oder APIs mit vorhandenen Tools und Daten verbinden. Aufgaben, Zugriffe und Prüfschritte werden klar beschrieben.',
-          link: { label: 'KI-Agenten und MCP ansehen', href: '/leistungen/github-copilot/' },
+          title: 'Abläufe zwischen bestehenden Tools automatisieren',
+          body: 'Rechnungen, Formulare und CRM-Daten mit n8n und APIs verarbeiten. Bei Aufgaben wie Rückfragen oder der Dokumentenprüfung können KI-Agenten vorbereiten, was ein Mensch prüft.',
+          link: { label: 'Automatisierung ansehen', href: PAGE_PAIRS.automation[0] },
         },
         {
-          label: '02',
-          title: 'Prozessautomatisierung und API-Integration',
-          body: 'Formulare, E-Mail, CRM und andere Systeme verbinden. Wiederkehrende Abläufe mit n8n, Make oder Power Automate umsetzen und unnötige manuelle Übergaben vereinfachen.',
-          link: { label: 'Prozessautomatisierung ansehen', href: '/leistungen/prozessautomatisierung/' },
-        },
-        {
-          label: '03',
-          title: 'Individuelle Web-Anwendungen',
-          body: 'Web-Apps und interne Tools mit Angular entwickeln, bestehende Anwendungen erweitern und vorhandene Designsysteme technisch als Komponentenbibliothek umsetzen.',
-          link: { label: 'Web-Anwendungen ansehen', href: '/leistungen/angular-entwicklung/' },
-        },
-        {
-          label: '04',
-          title: 'KI-gestützte Entwicklungsabläufe',
-          body: 'GitHub Copilot mit Projektwissen, eigenen Skills und Agenten auf Ihr Repository abstimmen. Aufgaben koordinieren und wiederkehrende Entwicklungsarbeit automatisieren.',
-          link: { label: 'Entwicklungsabläufe ansehen', href: '/leistungen/github-copilot/#entwicklung' },
+          title: 'Angular-Architektur und Komponentenbibliotheken',
+          body: 'Bestehende Angular-Anwendungen erweitern und Designsysteme als wiederverwendbare Komponenten dokumentieren und testen. Menz UI zeigt Beispiele zum Ausprobieren.',
+          link: { label: 'Angular-Projekte und Weiterbildung', href: PAGE_PAIRS.angular[0] },
         },
       ],
-      links: [{ label: 'Alle Leistungen ansehen', href: '/leistungen/' }],
+      links: [
+        { label: 'Getestete Workflows ansehen', href: PAGE_PAIRS.cases[0] },
+        { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
+      ],
       layout: 'list',
     },
     {

@@ -15,7 +15,7 @@ interface CaseCopy {
 interface WorkflowCase {
   readonly id: string;
   readonly status: 'Built and testable' | 'Test-account integration';
-  readonly artwork: 'document' | 'filing';
+  readonly coverImage: Omit<PageImage, 'alt'>;
   readonly image: Omit<PageImage, 'alt'>;
   readonly href?: readonly [string, string];
   readonly de: CaseCopy;
@@ -26,7 +26,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'e-invoice',
     status: 'Built and testable',
-    artwork: 'document',
+    coverImage: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 },
     image: UBL_RESULT_IMAGE,
     href: PAGE_PAIRS.eInvoice,
     de: {
@@ -47,22 +47,22 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'invoice-intake',
     status: 'Built and testable',
-    artwork: 'filing',
+    coverImage: { src: '/case-evidence/cover-duplicate-invoices.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/invoice-intake.webp', width: 515, height: 308 },
     de: {
-      title: 'Fälligkeiten und Dubletten prüfen',
-      cover: ['Fristen', 'und Dubletten.'],
-      result: 'Der Workflow ordnet offene Rechnungen nach Fälligkeit. Ein möglicher Doppelbeleg geht zur Prüfung.',
-      action: 'Fristenprüfung ansehen',
-      alt: 'Auszug aus n8n mit DUBLETTENVERDACHT und dem nächsten Prüfschritt.',
+      title: 'Doppelte Rechnungen und Fälligkeiten prüfen',
+      cover: ['Doppelte Rechnungen', 'erkennen.'],
+      result: 'Der Workflow ordnet offene Rechnungen nach Fälligkeit. Ist eine Rechnung schon erfasst, meldet er sie zur Prüfung.',
+      action: 'Rechnungscheck ansehen',
+      alt: 'Auszug aus n8n mit einem Hinweis auf eine möglicherweise doppelt erfasste Rechnung.',
       detail: 'Neun vorbereitete Datensätze durchliefen den Fristen-Workflow. R-01 landete im Ausgabefach für die nächsten sieben Tage. Bei R-02 findet der Ablauf die passende Referenz im Beispielregister und fordert einen Abgleich mit dem Original. Das Register enthält Übungsdaten.',
-      caption: 'Der Dublettentest verweist auf den vorhandenen Registereintrag.',
+      caption: 'Die Testausgabe verweist auf die bereits erfasste Rechnung.',
     },
     en: {
       title: 'Check due dates and duplicates',
-      cover: ['Due dates', 'and duplicates.'],
+      cover: ['Spot duplicate', 'invoices.'],
       result: 'The workflow groups outstanding invoices by due date and sends a possible duplicate for review.',
-      action: 'See the due-date checks',
+      action: 'See the invoice checks',
       alt: 'n8n output excerpt showing a suspected duplicate and the next review step.',
       detail: 'Nine prepared records went through the due-date workflow. R-01 reached the bucket for the next seven days. For R-02, the workflow finds a matching reference in the sample register and asks for a check against the original. The register uses fictitious data.',
       caption: 'The duplicate test points to an existing register entry.',
@@ -71,7 +71,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'invoice-review',
     status: 'Built and testable',
-    artwork: 'document',
+    coverImage: { src: '/case-evidence/cover-invoice-reconciliation.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/invoice-review.webp', width: 716, height: 180 },
     de: {
       title: 'Rechnung und Leistung abgleichen',
@@ -84,7 +84,7 @@ const workflows: readonly WorkflowCase[] = [
     },
     en: {
       title: 'Match invoices to work delivered',
-      cover: ['Invoice and order', 'check the match.'],
+      cover: ['Match invoices', 'to orders.'],
       result: 'Rules compare the amounts. When they differ, GPT-6 Luna drafts a question for the reviewer.',
       action: 'See the invoice review',
       alt: 'n8n shows a clarification draft for sample invoice case F-04.',
@@ -95,11 +95,11 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'invoice-mail',
     status: 'Test-account integration',
-    artwork: 'filing',
+    coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
     de: {
       title: 'Rechnungseingang im Postfach prüfen',
-      cover: ['Rechnungseingang', 'im Testpostfach.'],
+      cover: ['Rechnung', 'im Postfach.'],
       result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
       action: 'Postfachtest ansehen',
       alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
@@ -119,7 +119,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'receipt-journal',
     status: 'Test-account integration',
-    artwork: 'document',
+    coverImage: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/receipt-journal.webp', width: 834, height: 187 },
     de: {
       title: 'Belegfotos im Journal erfassen',
@@ -143,12 +143,12 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'retry-repair',
     status: 'Built and testable',
-    artwork: 'filing',
+    coverImage: { src: '/case-evidence/cover-workflow-retry.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/retry-repair.webp', width: 426, height: 298 },
     href: ['/n8n-beratung-stuttgart/#n8n-reparatur-test', '/en/process-automation/#n8n-repair-test'],
     de: {
       title: 'Doppelte Einträge bei Neuversuchen beheben',
-      cover: ['n8n-Retry', 'ohne Duplikate.'],
+      cover: ['n8n wiederholt.', 'Ein Eintrag.'],
       result: 'Nach der Korrektur ergeben drei HTTP-Versuche einen gespeicherten Eintrag.',
       action: 'Reparaturtest ansehen',
       alt: 'Prüfprotokoll der drei Versuche mit einem Eintrag nach der Korrektur.',
@@ -164,11 +164,11 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'webhook-replay',
     status: 'Built and testable',
-    artwork: 'filing',
+    coverImage: { src: '/case-evidence/cover-order-replay.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/replay-receipt.webp', width: 773, height: 182 },
     de: {
       title: 'Wiederholung und Fehlerprotokoll prüfen',
-      cover: ['Testbestellung', 'erneut zustellen.'],
+      cover: ['Bestellung', 'erneut zustellen.'],
       result: 'Zwei nacheinander gestartete Läufe derselben Testbestellung behalten einen Eintrag und denselben Beleg.',
       action: 'Tests zur Zuverlässigkeit ansehen',
       alt: 'n8n Data Table mit einem Eintrag und einem Beleg für die Testbestellung.',
@@ -188,7 +188,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'hubspot',
     status: 'Test-account integration',
-    artwork: 'document',
+    coverImage: { src: '/case-evidence/cover-crm-task.webp', width: 540, height: 810 },
     image: { src: '/case-evidence/hubspot-review.webp', width: 383, height: 140 },
     de: {
       title: 'HubSpot-Aufgabe vor der Ausführung prüfen',
@@ -221,7 +221,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
     id: workflow.id,
     status: workflow.status,
     href: workflow.href?.[languageIndex] ?? `${path}#${workflow.id}`,
-    artwork: workflow.artwork,
+    coverImage: workflow.coverImage,
     image: { ...workflow.image, alt: workflow[lang].alt },
   }));
   const detailSections: PageSection[] = entries.flatMap((entry) => entry.detail && entry.caption ? [{
@@ -230,7 +230,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
     navigationLabel: entry.action,
     paragraphs: [entry.detail],
     evidence: { ...entry.image, caption: entry.caption },
-    links: [{ label: german ? 'Zur Fallübersicht' : 'Back to cases', href: '#cases' }],
+    links: [{ label: german ? 'Zur Workflow-Übersicht' : 'Back to the workflow gallery', href: '#cases' }],
     layout: 'text',
   }] : []);
 
@@ -251,7 +251,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[languageIndex] },
-      { label: german ? 'Fälle' : 'Cases', path },
+      { label: german ? 'Automatisierung' : 'Automation', path: PAGE_PAIRS.automation[languageIndex] },
+      { label: german ? 'Getestete Workflows' : 'Tested workflows', path },
     ],
     hero: {
       h1: german ? 'Automatisierung im Test' : 'Automation in practice',
@@ -262,13 +263,13 @@ function casesPage(lang: PageLanguage): PageDefinition {
     sections: [
       {
         id: 'cases',
-        navigationLabel: german ? 'Fallübersicht' : 'Case gallery',
+        navigationLabel: german ? 'Workflow-Übersicht' : 'Workflow gallery',
         heading: german ? 'Buchhaltung, Zustellung und CRM' : 'Accounting, delivery and CRM',
         items: entries.map((entry) => ({
           label: entry.status,
           title: entry.title,
           body: entry.result,
-          cover: { title: entry.cover, artwork: entry.artwork },
+          cover: { title: entry.cover, image: entry.coverImage },
           link: { label: entry.action, href: entry.href },
         })),
         layout: 'cards',

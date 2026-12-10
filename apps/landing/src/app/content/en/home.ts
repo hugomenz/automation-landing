@@ -34,35 +34,23 @@ export const HOME_EN = {
   sections: [
     {
       id: 'services',
-      heading: 'Technical implementation for your workflows',
-      intro: 'We start with the task: which information is needed, which systems are involved and which step should become easier?',
+      heading: 'Automation and Angular',
       items: [
         {
-          label: '01',
-          title: 'AI agents and MCP integration',
-          body: 'Set up agents for specific tasks and connect them to existing tools and data through MCP or APIs. Define their tasks, access and review steps.',
-          link: { label: 'Explore AI agents and MCP', href: '/en/github-copilot/' },
+          title: 'Automate work between existing tools',
+          body: 'Process invoices, forms and CRM data with n8n and APIs. AI agents can prepare clarification requests and document checks for human review.',
+          link: { label: 'Explore automation', href: PAGE_PAIRS.automation[1] },
         },
         {
-          label: '02',
-          title: 'Process automation and API integration',
-          body: 'Connect forms, email, CRM and other systems. Build recurring workflows with n8n, Make or Power Automate and simplify manual handovers.',
-          link: { label: 'Explore process automation', href: '/en/process-automation/' },
-        },
-        {
-          label: '03',
-          title: 'Custom web applications',
-          body: 'Build web apps and internal tools with Angular, extend existing applications and implement existing design systems as component libraries.',
-          link: { label: 'Explore web applications', href: '/en/angular-development/' },
-        },
-        {
-          label: '04',
-          title: 'AI-assisted development workflows',
-          body: 'Adapt GitHub Copilot to your repository with project knowledge, custom skills and agents. Coordinate tasks and automate recurring development work.',
-          link: { label: 'Explore development workflows', href: '/en/github-copilot/#development' },
+          title: 'Angular architecture and component libraries',
+          body: 'Extend existing Angular applications and build, document and test reusable design system components. Try working examples in Menz UI.',
+          link: { label: 'Angular projects and training', href: PAGE_PAIRS.angular[1] },
         },
       ],
-      links: [{ label: 'Explore all services', href: '/en/services/' }],
+      links: [
+        { label: 'See tested workflows', href: PAGE_PAIRS.cases[1] },
+        { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
+      ],
       layout: 'list',
     },
     {

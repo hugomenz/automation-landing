@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { PAGE_PAIRS } from '../../content/page.helpers';
 import type { PageLanguage } from '../../content/page.types';
 import { PageLocaleService } from '../../core/page-locale.service';
 import { siteConfig } from '../../site.config';
@@ -18,10 +19,10 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
     {
       label: 'Leistungen',
       links: [
-        { label: 'KI-Agenten & MCP', href: '/leistungen/github-copilot/' },
-        { label: 'Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' },
-        { label: 'Individuelle Web-Anwendungen', href: '/leistungen/angular-entwicklung/' },
-        { label: 'Alle Leistungen', href: '/leistungen/' },
+        { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
+        { label: 'Getestete Workflows', href: PAGE_PAIRS.cases[0] },
+        { label: 'Angular', href: PAGE_PAIRS.angular[0] },
+        { label: 'Alle Leistungen', href: PAGE_PAIRS.services[0] },
       ],
     },
     {
@@ -37,10 +38,10 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
     {
       label: 'Services',
       links: [
-        { label: 'AI agents & MCP', href: '/en/github-copilot/' },
-        { label: 'Process automation', href: '/en/process-automation/' },
-        { label: 'Custom web applications', href: '/en/angular-development/' },
-        { label: 'All services', href: '/en/services/' },
+        { label: 'Automation', href: PAGE_PAIRS.automation[1] },
+        { label: 'Tested workflows', href: PAGE_PAIRS.cases[1] },
+        { label: 'Angular', href: PAGE_PAIRS.angular[1] },
+        { label: 'All services', href: PAGE_PAIRS.services[1] },
       ],
     },
     {
@@ -69,14 +70,14 @@ export class SiteFooterComponent {
   readonly copy = computed(() =>
     this.language() === 'de'
       ? {
-          description: 'KI-Agenten, MCP- und API-Integration, Prozessautomatisierung und individuelle Web-Anwendungen für Unternehmen und Entwicklungsteams.',
+          description: 'Automatisierung mit n8n und KI-Agenten. Angular-Architektur und Komponentenbibliotheken.',
           groups: FOOTER_GROUPS.de,
           languageLabel: this.languagePath() === '/en/' && this.pageLocale.pageKey() !== 'home-de'
             ? 'English home'
             : 'English',
         }
       : {
-          description: 'AI agents, MCP and API integration, process automation and custom web applications for businesses and development teams.',
+          description: 'Automation with n8n and AI agents. Angular architecture and component libraries.',
           groups: FOOTER_GROUPS.en,
           languageLabel: 'Deutsch',
         },

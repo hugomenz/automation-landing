@@ -61,8 +61,8 @@ export const ABOUT_HUGO_MARTIN_DE = {
           link: { label: 'Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' },
         },
         {
-          title: 'Individuelle Web-Anwendungen',
-          body: 'Anwendungen, interne Tools und Komponentenbibliotheken entwickeln. Bestehende Designsysteme setze ich technisch in Angular um.',
+          title: 'Angular-Architektur und Komponentenbibliotheken',
+          body: 'Bestehende Angular-Anwendungen erweitern und Designsysteme als getestete Komponentenbibliotheken umsetzen.',
           link: { label: 'Angular-Entwicklung', href: '/leistungen/angular-entwicklung/' },
         },
       ],
@@ -98,7 +98,7 @@ export const CONTACT_DE = {
     'de',
     '/kontakt/',
     'Kontakt zu Hugo Martin | Ihr technisches Projekt besprechen',
-    'Sprechen wir über KI-Agenten, MCP-Integration, Prozessautomatisierung oder eine individuelle Web-Anwendung. Persönlicher Kontakt zu Hugo Martin in Stuttgart.',
+    'Sprechen wir über Automatisierung, KI-Agenten mit MCP oder Ihre Angular-Anwendung. Persönlicher Kontakt zu Hugo Martin in Stuttgart.',
     PAGE_PAIRS.contact,
   ),
   header: pageHeader('de', PAGE_PAIRS.contact[1]),
@@ -109,7 +109,7 @@ export const CONTACT_DE = {
   hero: {
     kicker: 'Kontakt · Projektanfrage',
     h1: 'Wobei kann ich Sie technisch unterstützen?',
-    lead: 'Ob KI-Agenten, MCP-Integration, Prozessautomatisierung oder eine Web-Anwendung: Beschreiben Sie die Aufgabe, Ihre vorhandenen Tools und das gewünschte Ergebnis.',
+    lead: 'Beschreiben Sie Ihren Workflow, Ihre Agenten-Aufgabe oder das Angular-Feature, das Sie umsetzen möchten. Vorhandene Tools und das gewünschte Ergebnis helfen beim Einstieg.',
     primaryCta: contactAction('de', 'general', 'Anfrage schreiben'),
     trustLine: 'Direkter Kontakt mit Hugo Martin · Stuttgart und remote',
   },
@@ -141,8 +141,8 @@ export const CONTACT_DE = {
           link: contactAction('de', 'process-automation', 'Ablauf besprechen'),
         },
         {
-          title: 'Web-Anwendungen mit Angular',
-          body: 'Anwendungen, Komponentenbibliotheken, interne Tools und API-Anbindungen.',
+          title: 'Angular-Entwicklung',
+          body: 'Architektur, Komponentenbibliotheken, Formulare und API-Anbindungen.',
           link: contactAction('de', 'angular', 'Angular-Aufgabe besprechen'),
         },
       ],
@@ -184,7 +184,7 @@ export const STUTTGART = {
     'de',
     '/standorte/stuttgart/',
     'IT-Dienstleistungen in Stuttgart | Hugo Martin',
-    'Hugo Martin in Stuttgart: KI-Agenten, MCP- und API-Integration, Prozessautomatisierung und individuelle Web-Anwendungen. Direkte Zusammenarbeit, auch remote.',
+    'Hugo Martin in Stuttgart bietet Prozessautomatisierung mit n8n und KI-Agenten sowie Angular-Entwicklung an. Direkte Zusammenarbeit, auch remote.',
   ),
   header: pageHeader('de', '/en/'),
   breadcrumbs: [
@@ -215,7 +215,7 @@ export const STUTTGART = {
           link: { label: 'Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' },
         },
         {
-          title: 'Web-Anwendungen und Angular-Komponenten',
+          title: 'Angular-Architektur und Komponentenbibliotheken',
           body: 'Eine Anwendung erweitern, ein internes Tool entwickeln oder ein bestehendes Designsystem in einer Angular-Komponentenbibliothek umsetzen.',
           link: { label: 'Angular-Entwicklung', href: '/leistungen/angular-entwicklung/' },
         },

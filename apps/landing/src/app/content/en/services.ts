@@ -9,8 +9,8 @@ export const ANGULAR_DEVELOPMENT_EN = {
   seo: pageSeo(
     'en',
     '/en/angular-development/',
-    'Custom Web Applications with Angular | Hugo Martin',
-    'Technical support for Angular applications, internal tools and implementing existing design systems as component libraries. Hugo Martin, based in Stuttgart.',
+    'Angular Architecture and Component Libraries | Hugo Martin',
+    'Hugo Martin builds Angular components and extends existing applications. Try Menz UI and see his Angular Architects workshop credentials.',
     PAGE_PAIRS.angular,
   ),
   header: pageHeader('en', PAGE_PAIRS.angular[0], 'angular'),
@@ -19,47 +19,68 @@ export const ANGULAR_DEVELOPMENT_EN = {
     { label: 'Angular development', path: '/en/angular-development/' },
   ],
   hero: {
-    kicker: 'Angular · TypeScript · Component libraries',
-    h1: 'Custom web applications and internal tools with Angular',
-    lead: 'I develop Angular applications, internal tools and reusable components. I implement existing design guidelines and design systems in Angular.',
-    primaryCta: contactAction('en', 'angular'),
-    secondaryCta: { label: 'Explore possible tasks', href: '#tasks' },
-    trustLine: 'Technical implementation · extend existing systems · clear scope',
+    h1: 'Angular architecture for your team',
+    lead: 'As a UX Engineer at EPLAN, I work on a shared Angular component library. I help teams extend existing Angular applications and turn design systems into reusable components.',
+    primaryCta: contactAction('en', 'angular', 'Discuss your Angular project'),
+    secondaryCta: { label: 'Explore Menz UI', href: '#design-systems' },
   },
   sections: [
     {
-      id: 'tasks',
-      heading: 'Support for a specific part of your application',
+      id: 'design-systems',
+      navigationLabel: 'Menz UI',
+      heading: 'Try the components in Menz UI',
+      intro: 'My independent open-source project includes components for chat, approvals and error states. The demos use sample data.',
+      paragraphs: [
+        'The documentation covers the TypeScript APIs and usage examples. In Storybook, you can inspect individual component states.',
+      ],
+      links: [
+        { label: 'Try Menz UI', href: 'https://hugomenz.github.io/menz-design-system/', external: true },
+        { label: 'View source on GitHub', href: 'https://github.com/hugomenz/menz-design-system', external: true },
+      ],
+      layout: 'text',
+    },
+    {
+      id: 'training',
+      navigationLabel: 'Training',
+      heading: 'Training with Angular Architects',
+      intro: 'Two certificates of attendance for workshops with Manfred Steyer.',
       items: [
         {
-          title: 'Applications and internal tools',
-          body: 'Build forms, data views and internal workflows with Angular. This includes states, validation and connections to existing APIs.',
+          title: 'Angular Advanced Workshop: Enterprise Architectures',
+          body: '18–19 June 2024',
         },
         {
-          title: 'Component libraries',
-          body: 'Develop or extend reusable Angular components. Inputs, events, states and usage examples are clearly documented.',
+          title: 'Angular Architecture Review with a focus on Module Federation',
+          body: '24–25 September 2024',
         },
+      ],
+      links: [
         {
-          title: 'Extend existing applications',
-          body: 'Add a focused feature, improve a component or complete a technical task in your existing repository.',
+          label: 'View workshop certificates on LinkedIn',
+          href: 'https://www.linkedin.com/in/hugomartin-menz/details/certifications/',
+          external: true,
         },
       ],
       layout: 'list',
     },
     {
-      id: 'design-systems',
-      heading: 'Make an existing design system usable in Angular',
-      paragraphs: [
-        'Your design system or existing component library provides the design guidelines. My work is the technical implementation: component structure, TypeScript interfaces, states and behaviour in Angular.',
-        'This also includes how other developers use the components. Clear examples, documented properties and consistent behaviour are part of the agreed implementation.',
+      id: 'tasks',
+      heading: 'How I help Angular teams',
+      items: [
+        {
+          title: 'Forms and data views',
+          body: 'Build validation, loading and error states, and existing API connections into a focused feature.',
+        },
+        {
+          title: 'Component libraries',
+          body: 'Build or extend reusable Angular components and document their inputs, events and states.',
+        },
+        {
+          title: 'Feature architecture',
+          body: 'Organise components and data access in your repository so the team can test and extend the feature.',
+        },
       ],
-      points: [
-        'Understand the existing guidelines and use cases together.',
-        'Build components with clear inputs and events.',
-        'Cover relevant states and agreed test cases.',
-        'Document usage and technical decisions.',
-      ],
-      layout: 'text',
+      layout: 'list',
     },
     {
       id: 'deliverables',
@@ -129,7 +150,7 @@ export const GITHUB_COPILOT_EN = {
   header: pageHeader('en', PAGE_PAIRS.copilot[0], 'copilot'),
   breadcrumbs: [
     { label: 'Home', path: '/en/' },
-    { label: 'Services', path: '/en/services/' },
+    { label: 'Automation', path: PAGE_PAIRS.automation[1] },
     { label: 'AI agents & MCP', path: '/en/github-copilot/' },
   ],
   hero: {
@@ -253,8 +274,8 @@ export const PROCESS_AUTOMATION_EN = {
   seo: pageSeo(
     'en',
     '/en/process-automation/',
-    'Process Automation with n8n, Make & APIs | Hugo Martin',
-    'Build workflows and API connections with n8n, Make or Power Automate. Get help tracing n8n failures and verifying a repair in a test environment.',
+    'Automation with n8n, APIs and AI Agents | Hugo Martin',
+    'Hugo Martin connects systems with n8n, APIs and AI agents. See tested e-invoicing, receipt and CRM workflows with sample data and screenshots.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('en', PAGE_PAIRS.automation[0], 'process-automation'),
@@ -265,12 +286,29 @@ export const PROCESS_AUTOMATION_EN = {
   hero: {
     kicker: 'n8n · Make · Power Automate · APIs',
     h1: 'Automate recurring work between the tools you already use',
-    lead: 'I connect existing systems through APIs and build clearly described business workflows. We start with one specific process, defined inputs, actions and error cases.',
+    lead: 'I connect your systems through APIs and build recurring workflows with n8n, Make or Power Automate. AI agents can help read data or draft clarification requests for review.',
     primaryCta: contactAction('en', 'process-automation'),
-    secondaryCta: { label: 'Explore possible workflows', href: '#workflows' },
+    secondaryCta: { label: 'See tested workflows', href: PAGE_PAIRS.cases[1] },
     trustLine: 'Connect existing tools · define exceptions · document the handover',
   },
   sections: [
+    {
+      id: 'examples',
+      heading: 'Tested workflows and AI agents',
+      items: [
+        {
+          title: 'E-invoicing, receipts and CRM',
+          body: 'See how n8n reads an XRechnung, prevents duplicates on retry or previews a CRM task for review. Each example includes the test output.',
+          link: { label: 'Open the workflow gallery', href: PAGE_PAIRS.cases[1] },
+        },
+        {
+          title: 'Connect AI agents to tools',
+          body: 'Agents use agreed tools and data through MCP or APIs. GitHub Copilot can support this approach in development workflows.',
+          link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
+        },
+      ],
+      layout: 'list',
+    },
     {
       id: 'n8n-repair-test',
       heading: 'Why can an n8n retry create duplicate records?',
