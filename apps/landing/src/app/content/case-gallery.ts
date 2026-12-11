@@ -15,6 +15,7 @@ interface CaseCopy {
 interface WorkflowCase {
   readonly id: string;
   readonly status: 'Built and testable' | 'Test-account integration';
+  readonly platform?: 'n8n';
   readonly coverImage: Omit<PageImage, 'alt'>;
   readonly image: Omit<PageImage, 'alt'>;
   readonly href?: readonly [string, string];
@@ -26,6 +27,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'e-invoice',
     status: 'Built and testable',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 },
     image: UBL_RESULT_IMAGE,
     href: PAGE_PAIRS.eInvoice,
@@ -47,6 +49,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'invoice-mail',
     status: 'Test-account integration',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
     de: {
@@ -71,6 +74,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'invoice-intake',
     status: 'Built and testable',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-duplicate-invoices.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/invoice-intake.webp', width: 515, height: 308 },
     de: {
@@ -95,6 +99,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'invoice-review',
     status: 'Built and testable',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-invoice-reconciliation.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/invoice-review.webp', width: 716, height: 180 },
     de: {
@@ -119,6 +124,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'receipt-journal',
     status: 'Test-account integration',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/receipt-journal.webp', width: 834, height: 187 },
     de: {
@@ -143,6 +149,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'retry-repair',
     status: 'Built and testable',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-workflow-retry.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/retry-repair.webp', width: 426, height: 298 },
     href: ['/n8n-beratung-stuttgart/#n8n-reparatur-test', '/en/process-automation/#n8n-repair-test'],
@@ -164,6 +171,7 @@ const workflows: readonly WorkflowCase[] = [
   {
     id: 'webhook-replay',
     status: 'Built and testable',
+    platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-order-replay.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/replay-receipt.webp', width: 773, height: 182 },
     de: {
@@ -218,7 +226,11 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
     label: workflow.status,
     title: copy.title,
     body: copy.result,
-    cover: { title: copy.cover, image: workflow.coverImage },
+    cover: {
+      title: copy.cover,
+      image: workflow.coverImage,
+      ...(workflow.platform && { platform: { name: workflow.platform, src: '/workflow-logos/n8n.svg', width: 240, height: 96 } }),
+    },
     link: {
       label: copy.action,
       href: workflow.href?.[index] ?? `${PAGE_PAIRS.cases[index]}#${workflow.id}`,
@@ -265,8 +277,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       path,
       german ? 'Praxisbeispiele für Automatisierung | Hugo Martin' : 'Workflow Examples | Hugo Martin',
       german
-        ? 'Praxisfälle zu E-Rechnung, Buchhaltung, Belegfotos, Webhooks und CRM. Mit Testdaten, Ergebnissen und Screenshots.'
-        : 'Workflow tests for e-invoicing, accounting, receipt photos, webhooks and CRM. See sample data, results and screenshots.',
+        ? 'Praxisbeispiele für Automatisierung mit n8n und Mistral AI. Tests zu E-Rechnung, Buchhaltung, Dokumenten, KI-Agenten und Freigaben.'
+        : 'Workflow examples for n8n and Mistral AI. Explore tests for e-invoicing, document processing, AI agents and human approvals.',
       PAGE_PAIRS.cases,
     ),
     header: pageHeader(lang, alternate, 'process-automation'),
@@ -277,6 +289,10 @@ function casesPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: title,
       lead: german ? 'Getestete Abläufe mit Beispieldaten.' : 'Workflows tested with sample data.',
+      secondaryCta: {
+        label: german ? 'Acht Mistral-Beispiele ansehen' : 'See eight Mistral examples',
+        href: PAGE_PAIRS.mistralCases[languageIndex],
+      },
     },
     sections: [
       {

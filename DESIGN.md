@@ -46,6 +46,16 @@ The main navigation provides direct access to Automatisierung, Praxisbeispiele, 
 
 Verify direct access from the home and service pages, then check the covers in the gallery and the Angular link from About with keyboard and touch.
 
+### Mistral workflow examples
+
+A visitor starts in Praxisbeispiele or on AI agents & MCP and wants to find a task they recognise, open its result and see what they could run. The published gallery already exposes n8n cases, then the evidence sections. Keep that reading order and add one links row at the gallery introduction for the Mistral collection. Give the collection paired German and English URLs, with the eight covers above their individual shareable sections. Link to it from the agent service in both languages.
+
+Use the existing gallery grid, IBM Plex type, spacing and focus behaviour. New photography follows the flyer’s navy field, cobalt props, hard sidelight and warm paper accents. Put the current official Mistral and n8n marks on the appropriate covers as platform identifiers, beside the existing MENZ signature. Keep the labels and actions in the HTML. The HubSpot cover represents a preview in the CRM test account.
+
+Put the platform feature and local test status beside each example. Details show the input, bounded output and review step, with repeatable evidence in a native disclosure. Keep the data synthetic. The answer section explains the distinction between Vibe, the API, agents and managed Workflows with links to the platform documentation. Preserve direct anchors, native history, reduced motion and keyboard operation. Reuse the contact dialog for project enquiries and test its recovery with a local response.
+
+The eight covers serve as the Mistral page’s index. Each detail has a link back to the covers. This keeps the floating index off the images at narrow and desktop widths.
+
 ## MCP projects
 
 Visitors start on AI agents & MCP and look for a concrete task they recognise. The examples show what the server receives, what it returns and where a person stays in control. A technical reviewer can open the captured request and result, follow a direct link to the project and run it with sample data.

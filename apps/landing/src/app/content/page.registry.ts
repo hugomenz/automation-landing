@@ -12,6 +12,7 @@ import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { HOME_EN } from './en/home';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
 import { MCP_PROJECTS_DE, MCP_PROJECTS_EN } from './mcp-projects';
+import { MISTRAL_CASES_DE, MISTRAL_CASES_EN } from './mistral-cases';
 import { SERVICES_OVERVIEW_EN } from './en/services-overview';
 import {
   ANGULAR_DEVELOPMENT_EN,
@@ -49,6 +50,8 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'e-invoice-en',
   'mcp-projects-de',
   'mcp-projects-en',
+  'mistral-cases-de',
+  'mistral-cases-en',
 ];
 
 export const PAGE_REGISTRY: readonly PageDefinition[] = [
@@ -64,6 +67,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   CASES_DE,
   E_INVOICE_DE,
   MCP_PROJECTS_DE,
+  MISTRAL_CASES_DE,
   HOME_EN,
   SERVICES_OVERVIEW_EN,
   ANGULAR_DEVELOPMENT_EN,
@@ -74,6 +78,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   CASES_EN,
   E_INVOICE_EN,
   MCP_PROJECTS_EN,
+  MISTRAL_CASES_EN,
 ];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(

@@ -24,6 +24,7 @@ const REQUIRED_PATHS = [
   '/faelle/',
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
+  '/faelle/mistral/',
   '/en/',
   '/en/services/',
   '/en/angular-development/',
@@ -34,6 +35,7 @@ const REQUIRED_PATHS = [
   '/en/cases/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
+  '/en/cases/mistral/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -143,9 +145,9 @@ describe('public service page registry', () => {
 });
 
 describe('bilingual pages', () => {
-  it('publishes ten reciprocal language pairs, with German as x-default', () => {
+  it('publishes eleven reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(20);
+    expect(translated).toHaveLength(22);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -228,6 +230,28 @@ describe('cases and the e-invoice sample', () => {
   });
 });
 
+describe('Mistral examples', () => {
+  it('makes all eight proofs and their test status discoverable in both languages', () => {
+    for (const language of ['de', 'en'] as const) {
+      const page = getPageByKey(`mistral-cases-${language}`);
+      const [gallery, ...details] = page.sections;
+      const items = gallery.items ?? [];
+      expect(items).toHaveLength(8);
+      expect(new Set(items.map(({ cover }) => cover?.image.src)).size).toBe(8);
+      for (const [index, item] of items.entries()) {
+        expect(item.cover?.platform?.name).toBe('Mistral AI');
+        expect(existsSync(new URL(`../../public${item.cover?.image.src}`, import.meta.url))).toBe(true);
+        expect(item.link?.href).toBe(`${page.path}#${details[index].id}`);
+        const status = JSON.parse(details[index].codeExample!.code).status;
+        expect(item.label).toContain(status);
+      }
+      expect(items.filter(({ label }) => label?.endsWith('Mocked adapter'))).toHaveLength(7);
+      expect(getPageLinks(getPageByKey(`cases-${language}`)).some(({ href }) => href === page.path)).toBe(true);
+      expect(getPageLinks(getPageByKey(`github-copilot-${language}`)).some(({ href }) => href === page.path)).toBe(true);
+    }
+  });
+});
+
 describe('MCP projects', () => {
   it('links from the agent service to all three documented proofs in each language', () => {
     for (const language of ['de', 'en'] as const) {
@@ -243,7 +267,7 @@ describe('MCP projects', () => {
       const gallery = getPageByKey(`cases-${language}`);
       expect(getPageLinks(service).some(({ href }) => href === page.path)).toBe(true);
       expect(page.breadcrumbs.at(-2)?.path).toBe(service.path);
-      expect(gallery.hero.secondaryCta).toBeUndefined();
+      expect(gallery.hero.secondaryCta?.href).not.toBe(page.path);
       expect(gallery.sections[0].layout).toBe('cards');
     }
   });

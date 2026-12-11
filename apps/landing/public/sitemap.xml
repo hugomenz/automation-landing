@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/leistungen/github-copilot/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/leistungen/github-copilot/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/github-copilot/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/github-copilot/" />
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/github-copilot/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/leistungen/github-copilot/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/github-copilot/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/github-copilot/" />
@@ -108,14 +108,14 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/cases/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
@@ -147,5 +147,19 @@
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mcp/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mcp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mcp/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/" />
   </url>
 </urlset>

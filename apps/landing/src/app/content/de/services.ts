@@ -169,6 +169,7 @@ export const GITHUB_COPILOT_DE = {
         {
           title: 'KI-Agenten für klar definierte Aufgaben',
           body: 'Aufgabe, benötigten Kontext und erwartetes Ergebnis festlegen. Anweisungen und Tools so einrichten, dass sich der Ablauf anhand konkreter Beispiele prüfen lässt.',
+          link: { label: 'Mistral AI im Workflow-Labor', href: PAGE_PAIRS.mistralCases[0] },
         },
         {
           title: 'MCP- und API-Integration',
