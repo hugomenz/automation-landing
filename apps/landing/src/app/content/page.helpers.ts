@@ -39,13 +39,13 @@ export const SITE_SUBTITLE: Record<PageLanguage, string> = {
 export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
   de: [
     { label: 'Automatisierung', href: PAGE_PAIRS.automation[0], pageKey: 'process-automation-de' },
-    { label: 'Praxisbeispiele', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
+    { label: 'Workflows', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
     { label: 'Über mich', href: PAGE_PAIRS.about[0], pageKey: 'about-hugo-martin-de' },
     { label: 'Kontakt', href: PAGE_PAIRS.contact[0], pageKey: 'contact-de' },
   ],
   en: [
     { label: 'Automation', href: PAGE_PAIRS.automation[1], pageKey: 'process-automation-en' },
-    { label: 'Workflow examples', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
+    { label: 'Workflows', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
     { label: 'About', href: PAGE_PAIRS.about[1], pageKey: 'about-hugo-martin-en' },
     { label: 'Contact', href: PAGE_PAIRS.contact[1], pageKey: 'contact-en' },
   ],

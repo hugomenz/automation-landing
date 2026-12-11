@@ -47,6 +47,7 @@ export class HeaderComponent {
   readonly pageKey = this.pageLocale.pageKey;
   readonly sectionKey = computed(() => {
     const key = this.pageKey();
+    if (key?.startsWith('workflow-')) return `cases-${this.language()}`;
     return key ? PARENT_SECTION[key] ?? key : null;
   });
   readonly navigation = computed(() => PRIMARY_NAVIGATION[this.language()]);

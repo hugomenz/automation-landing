@@ -23,7 +23,7 @@ import { siteConfig } from '../../site.config';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);

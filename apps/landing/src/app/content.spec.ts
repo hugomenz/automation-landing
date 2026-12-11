@@ -61,8 +61,8 @@ function sortedAlternates(page: PageDefinition): readonly string[] {
 
 describe('public service page registry', () => {
   it('publishes the agreed routes and passes registry validation', () => {
-    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length);
-    expect(new Set(PUBLIC_PAGE_PATHS)).toEqual(new Set(REQUIRED_PATHS));
+    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 30);
+    expect(PUBLIC_PAGE_PATHS).toEqual(expect.arrayContaining(REQUIRED_PATHS));
     expect(validatePageRegistry()).toEqual([]);
   });
 
@@ -120,6 +120,8 @@ describe('public service page registry', () => {
           const anchors = new Set([
             'contact-form', 'content', 'contact', 'main-content', 'top',
             ...target.sections.map((section) => section.id),
+            ...target.sections.flatMap((section) => (section.items ?? []).map((item) => item.id)),
+            ...(target.workflowOverview ? ['workflow'] : []),
             ...(target.faq ? [target.faq.id] : []),
           ]);
           expect(anchors.has(destination.hash.slice(1)), `${page.key}: ${link.href}`).toBe(true);
@@ -145,9 +147,9 @@ describe('public service page registry', () => {
 });
 
 describe('bilingual pages', () => {
-  it('publishes eleven reciprocal language pairs, with German as x-default', () => {
+  it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(22);
+    expect(translated).toHaveLength(52);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -200,10 +202,13 @@ describe('bilingual pages', () => {
 describe('cases and the e-invoice sample', () => {
   it('makes eight distinct case photos available in both languages', () => {
     for (const key of ['cases-de', 'cases-en'] as const) {
-      const gallery = getPageByKey(key).sections.find(({ layout }) => layout === 'cards');
-      expect(gallery?.items).toHaveLength(8);
+      const allSections = getPageByKey(key).sections;
+      const cards = allSections
+        .filter(({ id }) => id === 'cases' || id === 'crm-workflow')
+        .flatMap(({ items }) => items ?? []);
+      expect(cards).toHaveLength(8);
       const coverPaths = new Set<string>();
-      for (const item of gallery?.items ?? []) {
+      for (const item of cards) {
         expect(item.link?.href, item.title).toBeTruthy();
         expect(item.cover?.title.every((line) => line.trim().length > 0), item.title).toBe(true);
         const imagePath = item.cover?.image.src;
@@ -230,24 +235,52 @@ describe('cases and the e-invoice sample', () => {
   });
 });
 
-describe('Mistral examples', () => {
-  it('makes all eight proofs and their test status discoverable in both languages', () => {
+describe('workflow catalogue and evidence', () => {
+  it('gives every card a distinct detail route with an overview and a verified local result', () => {
     for (const language of ['de', 'en'] as const) {
-      const page = getPageByKey(`mistral-cases-${language}`);
-      const [gallery, ...details] = page.sections;
-      const items = gallery.items ?? [];
+      const catalogue = getPageByKey(`cases-${language}`);
+      const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
+      const destinations = cards.map(({ link }) => link?.href as PagePath);
+      expect(new Set(destinations).size).toBe(16);
+      expect(destinations.every((path) => !path.includes('#'))).toBe(true);
+      for (const path of destinations) {
+        const detail = pageByPath.get(path)!;
+        const overview = detail.workflowOverview!;
+        expect(detail.lang, path).toBe(language);
+        expect(overview.caption, path).toBeTruthy();
+        expect(detail.sections.some(({ id }) => id === 'result')).toBe(true);
+        if ('image' in overview) {
+          expect(existsSync(new URL(`../../public${overview.image.src}`, import.meta.url))).toBe(true);
+        } else {
+          expect(overview.stages.length).toBeGreaterThanOrEqual(4);
+        }
+      }
+    }
+  });
+
+  it('shows all eight Mistral examples in both collections with platform and evidence labels', () => {
+    for (const language of ['de', 'en'] as const) {
+      const collection = getPageByKey(`mistral-cases-${language}`);
+      const catalogue = getPageByKey(`cases-${language}`);
+      const items = collection.sections[0].items ?? [];
+      expect(items).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-workflows')?.items);
       expect(items).toHaveLength(8);
       expect(new Set(items.map(({ cover }) => cover?.image.src)).size).toBe(8);
-      for (const [index, item] of items.entries()) {
+      for (const item of items) {
+        const detail = pageByPath.get(item.link?.href as PagePath)!;
         expect(item.cover?.platform?.name).toBe('Mistral AI');
         expect(existsSync(new URL(`../../public${item.cover?.image.src}`, import.meta.url))).toBe(true);
-        expect(item.link?.href).toBe(`${page.path}#${details[index].id}`);
-        const status = JSON.parse(details[index].codeExample!.code).status;
-        expect(item.label).toContain(status);
+        expect(detail.sections[0].codeExample?.code).toContain('"result"');
+        const status = item.label?.split(' · ')[1];
+        expect(detail.hero.kicker).toContain(status);
+        if (status === 'Test-account integration') {
+          const image = detail.sections[0].evidence?.src;
+          expect(existsSync(new URL(`../../public${image}`, import.meta.url))).toBe(true);
+        }
       }
-      expect(items.filter(({ label }) => label?.endsWith('Mocked adapter'))).toHaveLength(7);
-      expect(getPageLinks(getPageByKey(`cases-${language}`)).some(({ href }) => href === page.path)).toBe(true);
-      expect(getPageLinks(getPageByKey(`github-copilot-${language}`)).some(({ href }) => href === page.path)).toBe(true);
+      expect(items.filter(({ label }) => label?.endsWith('Mocked adapter'))).toHaveLength(5);
+      expect(items.filter(({ label }) => label?.endsWith('Test-account integration'))).toHaveLength(2);
+      expect(getPageLinks(getPageByKey(`github-copilot-${language}`)).some(({ href }) => href === collection.path)).toBe(true);
     }
   });
 });
@@ -276,8 +309,8 @@ describe('MCP projects', () => {
 describe('service positioning and contact intent', () => {
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Automatisierung', 'Praxisbeispiele', 'Über mich', 'Kontakt']],
-      ['en', ['Automation', 'Workflow examples', 'About', 'Contact']],
+      ['de', ['Automatisierung', 'Workflows', 'Über mich', 'Kontakt']],
+      ['en', ['Automation', 'Workflows', 'About', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
@@ -291,22 +324,16 @@ describe('service positioning and contact intent', () => {
       ]);
       expect(getPageLinks(about).map(({ href }) => href)).toContain(getPageByKey(`angular-development-${lang}`).path);
 
-      const [preview] = home.sections;
-      expect(home.hero.secondaryCta?.href).toBe(`#${preview.id}`);
-      expect(preview.layout).toBe('cards');
-      expect(preview.items).toHaveLength(3);
-      expect(preview.items?.map((item) => item.link?.href)).toEqual([
-        getPageByKey(`e-invoice-${lang}`).path,
-        `${cases.path}#invoice-mail`,
-        `${cases.path}#receipt-journal`,
-      ]);
-      expect(preview.links?.map(({ href }) => href)).toContain(cases.path);
-      const gallery = cases.sections.find(({ layout }) => layout === 'cards');
-      expect(gallery?.items?.[1].link?.href).toBe(`${cases.path}#invoice-mail`);
-      expect(gallery?.items?.[2].link?.href).toBe(`${cases.path}#invoice-intake`);
-      for (const item of preview.items ?? []) {
-        expect(gallery?.items).toContainEqual(item);
+      const [n8n, mistral] = home.sections;
+      expect(home.hero.secondaryCta?.href).toBe('#examples');
+      expect([n8n.heading, mistral.heading]).toEqual(['n8n Workflows', 'Mistral Workflows']);
+      for (const [preview, gallery] of [[n8n, cases.sections[0]], [mistral, cases.sections[1]]]) {
+        expect(preview.items).toHaveLength(3);
+        for (const item of preview.items ?? []) {
+          expect(gallery.items).toContainEqual(item);
+        }
       }
+      expect(mistral.links?.map(({ href }) => href)).toContain(cases.path);
 
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));

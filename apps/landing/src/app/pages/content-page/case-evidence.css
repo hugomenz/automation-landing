@@ -6,8 +6,10 @@
 .page-cases .hero-copy h1 { margin-top: 0; }
 .page-cases .hero-lead { margin-top: 10px; }
 .page-cases #cases { padding-top: 0; border-top: 0; }
-.page-home #examples { padding-block: clamp(28px, 3vw, 40px) clamp(40px, 5vw, 64px); }
-.page-home #examples .section-head { margin-bottom: 24px; }
+.page-home #examples,
+.page-home #mistral-workflows { padding-block: clamp(28px, 3vw, 40px) clamp(40px, 5vw, 64px); }
+.page-home #examples .section-head,
+.page-home #mistral-workflows .section-head { margin-bottom: 24px; }
 
 .item-grid.card-layout {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
@@ -119,3 +121,5 @@
   border-radius: var(--radius-sm);
 }
 .section-evidence figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 0.875rem; }
+
+#crm-workflow .card-layout { max-width: 24rem; }
