@@ -17,7 +17,6 @@ export const HOME_EN = {
   header: pageHeader('en', '/'),
   breadcrumbs: [{ label: 'Home', path: '/en/' }],
   hero: {
-    kicker: 'Stuttgart · Remote',
     h1: 'Capture e-invoices and receipts',
     lead: 'I prepare invoice data and receipt photos for review. A test run shows which fields arrive and which items need someone to check them.',
     primaryCta: contactAction('en', 'process-automation', 'Discuss a workflow'),
