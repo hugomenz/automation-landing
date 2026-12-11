@@ -1,8 +1,9 @@
-import { UBL_RESULT_IMAGE } from './e-invoice-case';
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
+import { n8nCaptures } from './workflow-captures';
+import { WORKFLOW_USE } from './workflow-use';
 import { workflowChecks } from './workflow-walkthrough';
 import type { PageDefinition, PageImage, PageLanguage, SectionItem, WorkflowOverview } from './page.types';
 
@@ -11,8 +12,6 @@ interface CaseCopy {
   readonly cover: readonly [string, string];
   readonly result: string;
   readonly action: string;
-  readonly alt?: string;
-  readonly caption?: string;
 }
 
 type WorkflowId = keyof typeof N8N_WORKFLOW_PATHS;
@@ -22,7 +21,6 @@ interface WorkflowCase {
   readonly status: 'Built and testable' | 'Test-account integration';
   readonly platform?: 'n8n';
   readonly coverImage: Omit<PageImage, 'alt'>;
-  readonly image?: Omit<PageImage, 'alt'>;
   readonly de: CaseCopy;
   readonly en: CaseCopy;
 }
@@ -33,20 +31,17 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Built and testable',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 },
-    image: UBL_RESULT_IMAGE,
     de: {
       title: 'E-Rechnung auslesen',
       cover: ['E-Rechnung', 'auslesen.'],
       result: 'n8n liest Nummer, Währung und Bruttobetrag aus einem UBL-Beispiel, das die KoSIT-Prüfung bestanden hat.',
       action: 'XRechnung-Test ansehen',
-      alt: 'n8n-Ausgabe mit Nummer DEMO-AV-104, Währung EUR und Bruttobetrag 595.00.',
     },
     en: {
       title: 'Read an e-invoice',
       cover: ['E-invoice', 'fields from XML.'],
       result: 'n8n reads the invoice number, currency and gross amount from a UBL sample that passed KoSIT validation.',
       action: 'See the XRechnung test',
-      alt: 'n8n output with invoice number DEMO-AV-104, currency EUR and gross amount 595.00.',
     },
   },
   {
@@ -54,22 +49,17 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Test-account integration',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
-    image: { src: '/workflow-evidence/n8n-gmail-execution.webp', width: 708, height: 457 },
     de: {
       title: 'Rechnungseingang im Postfach prüfen',
       cover: ['Rechnung', 'im Postfach.'],
       result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
       action: 'Postfachtest ansehen',
-      alt: 'n8n Cloud zeigt Lauf 5 als erfolgreich. Ein Element folgt der grünen Verbindung zum Knoten Testmail gefunden.',
-      caption: 'Ausführung 5. Die grüne Verbindung zeigt den Weg des einen Treffers.',
     },
     en: {
       title: 'Find a test email for invoice intake',
       cover: ['Invoice intake', 'in the test inbox.'],
       result: 'n8n finds a test email by subject in a connected Gmail inbox.',
       action: 'See the inbox test',
-      alt: 'n8n Cloud shows run 5 as successful. One item follows the green connection to the test email found node.',
-      caption: 'Run 5. The green connection traces the one match.',
     },
   },
   {
@@ -77,22 +67,17 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Built and testable',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-duplicate-invoices.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/invoice-intake.webp', width: 515, height: 308 },
     de: {
       title: 'Doppelte Rechnungen und Fälligkeiten prüfen',
       cover: ['Doppelte Rechnungen', 'erkennen.'],
       result: 'Der Workflow ordnet offene Rechnungen nach Fälligkeit. Ist eine Rechnung schon erfasst, meldet er sie zur Prüfung.',
       action: 'Rechnungscheck ansehen',
-      alt: 'Auszug aus n8n mit einem Hinweis auf eine möglicherweise doppelt erfasste Rechnung.',
-      caption: 'Die Testausgabe verweist auf die bereits erfasste Rechnung.',
     },
     en: {
       title: 'Check due dates and duplicates',
       cover: ['Spot duplicate', 'invoices.'],
       result: 'The workflow groups outstanding invoices by due date and sends a possible duplicate for review.',
       action: 'See the invoice checks',
-      alt: 'n8n output excerpt showing a suspected duplicate and the next review step.',
-      caption: 'The duplicate test points to an existing register entry.',
     },
   },
   {
@@ -100,22 +85,17 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Built and testable',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-invoice-reconciliation.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/invoice-review.webp', width: 716, height: 180 },
     de: {
       title: 'Rechnung und Leistung abgleichen',
       cover: ['Rechnungen', 'abgleichen.'],
       result: 'Regeln vergleichen Beträge. Bei einer Abweichung formuliert GPT-6 Luna einen Entwurf für die Rückfrage.',
       action: 'Rechnungsprüfung ansehen',
-      alt: 'n8n zeigt einen Rückfrageentwurf für den fiktiven Rechnungsfall F-04.',
-      caption: 'Entwurf zur Klärung des im Workflow berechneten Unterschieds.',
     },
     en: {
       title: 'Match invoices to work delivered',
       cover: ['Match invoices', 'to orders.'],
       result: 'Rules compare the amounts. When they differ, GPT-6 Luna drafts a question for the reviewer.',
       action: 'See the invoice review',
-      alt: 'n8n shows a clarification draft for sample invoice case F-04.',
-      caption: 'The draft asks about the difference calculated by the workflow.',
     },
   },
   {
@@ -123,22 +103,17 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Test-account integration',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/receipt-journal.webp', width: 834, height: 187 },
     de: {
       title: 'Belegfotos aus Telegram im Journal erfassen',
       cover: ['Belegfoto aus Telegram', 'ins Journal.'],
       result: 'Ein Telegram-Testbot nimmt Belegfotos entgegen. Die ausgelesenen Werte stehen im Belegjournal zur Prüfung bereit.',
       action: 'Belegjournal ansehen',
-      alt: 'Belegjournal mit dem ausgelesenen Musterbeleg DEMO-AV-105.',
-      caption: 'Ausgelesene Musterrechnung im Belegjournal.',
     },
     en: {
       title: 'Read receipt photos from Telegram into a journal',
       cover: ['Telegram receipt photo', 'into the journal.'],
       result: 'A Telegram test bot receives receipt photos. The extracted fields appear in the receipt journal for review.',
       action: 'See the receipt journal',
-      alt: 'Receipt journal showing the extracted sample invoice DEMO-AV-105.',
-      caption: 'Sample invoice after extraction in the receipt journal.',
     },
   },
   {
@@ -146,22 +121,17 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Built and testable',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-workflow-retry.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/retry-repair.webp', width: 426, height: 298 },
     de: {
       title: 'Doppelte Einträge bei Neuversuchen beheben',
       cover: ['n8n wiederholt.', 'Ein Eintrag.'],
       result: 'Nach der Korrektur ergeben drei HTTP-Versuche einen gespeicherten Eintrag.',
       action: 'Reparaturtest ansehen',
-      alt: 'Prüfprotokoll der drei Versuche mit einem Eintrag nach der Korrektur.',
-      caption: 'Vergleich der gespeicherten Lieferungen vor und nach der Korrektur.',
     },
     en: {
       title: 'Prevent retries from creating duplicates',
       cover: ['n8n retry', 'one record.'],
       result: 'After the fix, three HTTP attempts leave one stored record.',
       action: 'See the repair test',
-      alt: 'Test summary showing three attempts and one record after the fix.',
-      caption: 'Stored deliveries before and after the fix.',
     },
   },
   {
@@ -169,44 +139,34 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Built and testable',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-order-replay.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/replay-receipt.webp', width: 773, height: 182 },
     de: {
       title: 'Testbestellung ohne doppelten Eintrag wiederholen',
       cover: ['Bestellung', 'erneut zustellen.'],
       result: 'Zwei nacheinander gestartete Läufe derselben Testbestellung behalten einen Eintrag und denselben Beleg.',
       action: 'Tests zur Zuverlässigkeit ansehen',
-      alt: 'n8n Data Table mit einem Eintrag und einem Beleg für die Testbestellung.',
-      caption: 'Die Tabelle enthält nach beiden Läufen einen Eintrag.',
     },
     en: {
       title: 'Replay a test order without duplication',
       cover: ['Replay an order', 'keep the receipt.'],
       result: 'Two sequential runs of the same sample order keep one record and the same receipt.',
       action: 'See the reliability tests',
-      alt: 'n8n Data Table with one record and one receipt for the sample order.',
-      caption: 'The table contains one record after both runs.',
     },
   },
   {
     id: 'hubspot',
     status: 'Test-account integration',
     coverImage: { src: '/case-evidence/cover-crm-task.webp', width: 540, height: 810 },
-    image: { src: '/case-evidence/hubspot-review.webp', width: 383, height: 140 },
     de: {
       title: 'HubSpot-Aufgabe vor der Ausführung prüfen',
       cover: ['HubSpot-Aufgabe', 'vorab prüfen.'],
       result: 'Die HubSpot-Testansicht zeigt, welche Aufgabe bei manueller Aufnahme eines fiktiven Leads entstehen würde.',
       action: 'CRM-Vorschau ansehen',
-      alt: 'HubSpot-Testergebnis mit der vorhergesagten Aufgabe für die manuelle Prüfung.',
-      caption: 'Die HubSpot-Testansicht zeigt die vorhergesagte Aufgabe.',
     },
     en: {
       title: 'Preview a HubSpot review task',
       cover: ['HubSpot task', 'preview the review.'],
       result: 'HubSpot’s test view shows which task manual enrolment of a fictitious lead would create.',
       action: 'See the CRM preview',
-      alt: 'HubSpot test result showing the suggested task for manual review.',
-      caption: 'The predicted task in the HubSpot test view.',
     },
   },
 ];
@@ -311,9 +271,10 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       status: workflow.status,
       overview: overviewFor(id, lang),
       steps: walkthrough.steps,
+      use: WORKFLOW_USE[id][lang],
       sections: [{
         ...workflowChecks(lang, walkthrough),
-        ...(workflow.image && copy.caption && copy.alt && { evidence: { ...workflow.image, alt: copy.alt, caption: copy.caption } }),
+        captures: n8nCaptures(id, lang),
         ...(id === 'retry-repair' && { links: [{
           label: de ? 'Zur n8n-Reparaturberatung' : 'About n8n repairs',
           href: de ? '/n8n-beratung-stuttgart/#n8n-reparatur-test' : '/en/process-automation/#n8n-repair-test',
@@ -375,12 +336,6 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: 'HubSpot Workflow',
         items: workflows.filter((workflow) => !workflow.platform).map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
-      },
-      {
-        id: 'lab',
-        heading: de ? 'Weitere Beispiele im Automation Lab' : 'More examples in the Automation Lab',
-        links: [{ label: de ? 'Automation Lab öffnen (Englisch)' : 'Open the Automation Lab', href: 'https://hugomenz.github.io/automation-portfolio/', external: true }],
-        layout: 'text',
       },
     ],
     finalCta: {

@@ -1,5 +1,5 @@
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
-import { workflowSteps, type WorkflowWalkthrough } from './workflow-walkthrough';
+import { workflowSteps, type WorkflowUse, type WorkflowWalkthrough } from './workflow-walkthrough';
 import type { ContentLink, PageDefinition, PageLanguage, PagePath, PageSection, WorkflowOverview } from './page.types';
 
 export const N8N_WORKFLOW_PATHS = {
@@ -21,6 +21,7 @@ export interface WorkflowDetail {
   readonly status: string;
   readonly overview: WorkflowOverview;
   readonly steps: WorkflowWalkthrough['steps'];
+  readonly use: WorkflowUse;
   readonly sections: readonly PageSection[];
   readonly feature?: string;
 }
@@ -66,16 +67,14 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     },
     workflowOverview: detail.overview,
     sections: [
-      workflowSteps(lang, detail.steps),
+      workflowSteps(lang, detail.steps, detail.use),
       ...detail.sections.map((section, index) => index === detail.sections.length - 1
         ? { ...section, links: [...(section.links ?? []), gallery] }
         : section),
     ],
     finalCta: {
       heading: de ? 'Workflow besprechen' : 'Discuss a workflow',
-      body: de
-        ? 'Welche Daten kommen an, und was soll Ihr Team danach prüfen?'
-        : 'Which data arrives, and what should your team check next?',
+      body: detail.use.integration,
       action: contactAction(lang, 'process-automation'),
     },
     footer: pageFooter(lang),

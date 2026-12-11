@@ -2,6 +2,8 @@ import proof from './mistral-proof.fixture.json';
 import { MISTRAL_TEST_LINES, MISTRAL_WALKTHROUGHS } from './mistral-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { allWorkflowsLink, workflowDetailPage } from './workflow-detail';
+import { mistralCaptures, mistralInvoiceCapture } from './workflow-captures';
+import { WORKFLOW_USE } from './workflow-use';
 import { workflowChecks } from './workflow-walkthrough';
 import type { PageDefinition, PageLanguage, PagePath, PageSection, SectionItem } from './page.types';
 
@@ -98,7 +100,7 @@ const examples: readonly MistralCase[] = [
     de: {
       headline: 'Servicehandbuch mit Mistral Embed durchsuchen',
       stages: [
-        ['Frage und Handbuchabschnitte'], ['Mistral Embed'], ['Ähnlichkeit berechnen'], ['Treffer gegen Schwelle prüfen'], ['Zitat und Fundstelle', 'Kein Treffer'],
+        ['Frage und Handbuch'], ['Mistral Embed'], ['Ähnlichkeit berechnen'], ['Treffer gegen Schwelle prüfen'], ['Zitat und Fundstelle', 'Kein Treffer'],
       ],
       title: ['Anleitungen', 'mit Fundstelle.'],
       outcome: 'Die Frage zum beschädigten Paket führt zu Abschnitt 4.2 des Servicehandbuchs.',
@@ -249,11 +251,7 @@ function studioOcrEvidence(lang: PageLanguage): readonly PageSection[] {
     intro: de
       ? 'Aus der Musterrechnung von Mistral las Studio zusätzlich die Rechnungsnummer INV-2026-0142 als JSON-Feld.'
       : 'Studio also returned the invoice number INV-2026-0142 as a JSON field from Mistral’s sample invoice.',
-    evidence: {
-      src: '/workflow-evidence/mistral-studio-invoice.webp', width: 1260, height: 545,
-      alt: de ? 'Mistral Studio zeigt Musterrechnung und JSON-Feld invoice_number mit INV-2026-0142.' : 'Mistral Studio shows the sample invoice and the invoice_number JSON field with INV-2026-0142.',
-      caption: de ? 'Document AI in Mistral Studio. Links die Musterrechnung, rechts die JSON-Ausgabe.' : 'Document AI in Mistral Studio. The sample invoice is on the left and JSON output is on the right.',
-    },
+    evidence: mistralInvoiceCapture(lang),
     layout: 'text',
   }];
 }
@@ -264,6 +262,7 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
   const walkthrough = MISTRAL_WALKTHROUGHS[entry.id][lang];
   const result: PageSection = {
     ...workflowChecks(lang, walkthrough),
+    captures: mistralCaptures(entry.id, lang),
     codeExample: {
       label: de ? 'Lokale Testausgabe' : 'Local test output',
       code: JSON.stringify(proof[entry.id], null, 2),
@@ -275,18 +274,13 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
         external: true,
       },
       { label: de ? 'Test lokal wiederholen' : 'Repeat the test locally', href: codeUrl, external: true },
+      {
+        label: de ? 'Prüfdaten der Aufnahmen' : 'Data behind the captures',
+        href: `${repository}/blob/main/examples/mistral/proof-captures.mjs`,
+        external: true,
+      },
       { label: entry.feature, href: entry.source, external: true },
     ],
-    ...(entry.id === 'delivery-note-ocr' && { evidence: {
-      src: '/workflow-evidence/mistral-studio-delivery.webp', width: 1250, height: 420,
-      alt: de ? 'Mistral Studio zeigt den Musterlieferschein links. Rechts stehen LS-017 und Kartons: 5 im OCR-Ergebnis.' : 'Mistral Studio shows the sample delivery note on the left. The OCR result on the right contains LS-017 and 5 boxes.',
-      caption: de ? 'Document AI in Mistral Studio mit dem Lieferschein aus dem Labor.' : 'Document AI in Mistral Studio using the delivery note from the lab.',
-    } }),
-    ...(entry.id === 'field-audio' && { evidence: {
-      src: '/workflow-evidence/mistral-studio-voxtral.webp', width: 1240, height: 380,
-      alt: de ? 'Speech to Text in Mistral Studio zeigt zwei transkribierte Sätze aus field-memo.wav.' : 'Speech to Text in Mistral Studio shows two transcribed sentences from field-memo.wav.',
-      caption: de ? 'Voxtral transkribierte die fünf Sekunden lange synthetische Aufnahme in Studio.' : 'Voxtral transcribed the five-second synthetic recording in Studio.',
-    } }),
   };
   return workflowDetailPage(lang, {
     id: entry.id,
@@ -297,6 +291,7 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
     status: mistralStatus(entry),
     feature: entry.feature,
     steps: walkthrough.steps,
+    use: WORKFLOW_USE[entry.id][lang],
     overview: {
       stages: copy.stages,
       caption: de ? 'Workflow vom Eingang bis zur Ausgabe · Diagramm zum lokalen Quellcode' : 'Workflow from input to output · Diagram of the local source code',

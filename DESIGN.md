@@ -173,3 +173,15 @@ A visitor opens a case to identify the input, follow the important nodes and che
 Use the existing ledger rows and IBM Plex type. Under the walkthrough, show the recorded input, observed output and exception or repeat check as readable rows. The test heading identifies its environment and run. Use the existing screenshots beside the related evidence, keep data synthetic and link each Mistral case to its exact test and repeat instructions. A short link from the canvas jumps to the evidence. Keep the existing paths, history, locale pairs, palette, proof files and native disclosure for raw outputs. The layout stacks at narrow widths and uses static HTML.
 
 Check a first visit from a workflow card, a direct link to the result, the return to the workflow and a language switch. Confirm the new steps and evidence are visible without JavaScript. Review the reading order, keyboard focus, 200% text, desktop and mobile layouts, and the existing XRechnung error and contact recovery.
+
+### Evidence for evaluating a workflow
+
+An operations lead arrives from a card or from a shared case URL. They need enough context to decide if the workflow fits their records and handoff, and enough proof to verify the result. The current pages have three short lines and, in six Mistral examples, no test picture. The cases stay on their current URLs and in the current bilingual catalogue.
+
+After the complete canvas, add a short use-case introduction and four or more substantive steps. Name the business object, the transformation, the branch condition, and the next person or system. Give each case a short integration note that states the input or system needed and the decision still owned by the team. The project discussion uses the existing contact flow with a prompt about that case.
+
+Under the results, show at least five distinct inspectable captures per workflow. Use image links for full resolution, captions that identify the observed run, and a single column on narrow screens. n8n and HubSpot use screened captures from their test records alongside views of their configuration or documented checks. Mistral captures use English interface labels and retain the original sample text. The local reports use a plain layout with their source, concrete responses and the exception or replay check. The captions and surrounding HTML carry the results for readers who zoom or use assistive technology.
+
+Use the existing IBM Plex, navy canvas, muted surfaces and visible focus. Keep animation static. Shorten labels that break across too many lines in narrow diagram columns. The catalogue finishes after the workflows and the project enquiry. Remove the external Automation Lab promotion and label the Mistral service link by its destination.
+
+Check every case in both languages for the full workflow, input, decision, output, team handoff and at least five distinct inspectable captures. Verify deep links, reading order, return from a full image, keyboard, mobile, 200% text and legacy URLs.

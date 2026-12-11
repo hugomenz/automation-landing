@@ -1,10 +1,11 @@
 import { XRECHNUNG_STEPS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
+import { n8nCaptures } from './workflow-captures';
+import { WORKFLOW_USE } from './workflow-use';
 import { workflowSteps } from './workflow-walkthrough';
 import type { PageDefinition, PageLanguage } from './page.types';
 
-export const UBL_RESULT_IMAGE = { src: '/case-evidence/xrechnung.webp', width: 403, height: 343 } as const;
 export const UBL_SAMPLE = '/case-evidence/demo-av-104-ubl.xml';
 
 const invoice = { number: 'DEMO-AV-104', currency: 'EUR', gross: 595 };
@@ -59,7 +60,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
       caption: german ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor',
     },
     sections: [
-      workflowSteps(lang, XRECHNUNG_STEPS[lang]),
+      workflowSteps(lang, XRECHNUNG_STEPS[lang], WORKFLOW_USE['e-invoice'][lang]),
       {
         id: 'result',
         navigationLabel: german ? 'Leseergebnis' : 'Test output',
@@ -72,19 +73,14 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
           { title: german ? 'Währung' : 'Currency', body: invoice.currency },
           { title: german ? 'Bruttobetrag' : 'Gross amount', body: money },
         ],
-        evidence: {
-          ...UBL_RESULT_IMAGE,
-          alt: german
-            ? 'n8n-Ausgabe mit Rechnungsnummer DEMO-AV-104, Währung EUR, Bruttobetrag 595.00 und Lesestatus.'
-            : 'n8n output showing invoice number DEMO-AV-104, currency EUR, gross amount 595.00 and read status.',
-          caption: german
-            ? 'n8n-Ausgabe beim ersten Test mit demselben XML am 6. Dezember 2026.'
-            : 'n8n output from the first test with the same XML on 6 December 2026.',
-        },
+        captures: n8nCaptures('e-invoice', lang),
         links: [{
           label: german ? 'Beispiel-XML herunterladen' : 'Download sample XML',
           href: UBL_SAMPLE,
           download: true,
+        }, {
+          label: german ? 'Zum XML-Fehlerfall' : 'See the XML failure path',
+          href: `${path}#read-error`,
         }, {
           label: german ? 'XRechnung bei KoSIT' : 'KoSIT’s XRechnung standard (German)',
           href: 'https://xeinkauf.de/xrechnung/',
@@ -99,13 +95,6 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
         paragraphs: [german
           ? 'Im Fehlertest gibt der Workflow DATEI_NICHT_LESBAR aus. Die Buchhaltung kann die Datei am Ursprung prüfen und eine lesbare Kopie bereitstellen. Andere XML-Profile gehen zur manuellen Prüfung.'
           : 'The error test returned DATEI_NICHT_LESBAR (file unreadable). Accounting can check the original and provide a readable copy. Other XML profiles go to manual review.'],
-        evidence: {
-          src: '/case-evidence/xrechnung-error.webp',
-          width: 404,
-          height: 291,
-          alt: german ? 'n8n-Ausgabe mit DATEI_NICHT_LESBAR und Hinweis auf eine lesbare Kopie.' : 'n8n output showing FILE UNREADABLE and asking for a readable copy.',
-          caption: german ? 'Ausgabe beim Test mit fehlerhaftem XML.' : 'Output from the malformed XML test.',
-        },
         links: [
           { label: german ? 'Doppelte Rechnungen und Fälligkeiten prüfen' : 'See duplicate and due-date checks', href: N8N_WORKFLOW_PATHS['invoice-intake'][index] },
           { label: german ? 'Abweichungen in Rechnungen prüfen' : 'See invoice discrepancy review', href: N8N_WORKFLOW_PATHS['invoice-review'][index] },
@@ -116,9 +105,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
     ],
     finalCta: {
       heading: german ? 'Wo stockt Ihre Rechnungsübergabe?' : 'Where does your invoice handover get stuck?',
-      body: german
-        ? 'Beschreiben Sie das Eingangsformat, den heutigen Prüfschritt und das Zielsystem. Für die erste Einschätzung genügt ein fiktives Beispiel.'
-        : 'Describe the input format, the current review step and the destination system. A sample with fictitious data is enough for the first discussion.',
+      body: WORKFLOW_USE['e-invoice'][lang].integration,
       action: contactAction(lang, 'process-automation', german ? 'Ablauf besprechen' : 'Discuss your workflow'),
     },
     footer: pageFooter(lang),
