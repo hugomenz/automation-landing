@@ -21,6 +21,7 @@ export const PAGE_PAIRS = {
   cases: ['/faelle/', '/en/cases/'],
   eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],
   mcpProjects: ['/faelle/mcp/', '/en/cases/mcp/'],
+  mistralCases: ['/faelle/mistral/', '/en/cases/mistral/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
 
 interface NavigationItem {

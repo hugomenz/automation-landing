@@ -17,6 +17,7 @@ export type PageKey =
   | 'cases-de'
   | 'e-invoice-de'
   | 'mcp-projects-de'
+  | 'mistral-cases-de'
   | 'home-en'
   | 'services-overview-en'
   | 'angular-development-en'
@@ -26,7 +27,8 @@ export type PageKey =
   | 'contact-en'
   | 'cases-en'
   | 'e-invoice-en'
-  | 'mcp-projects-en';
+  | 'mcp-projects-en'
+  | 'mistral-cases-en';
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
 
@@ -128,6 +130,7 @@ export interface SectionItem {
   readonly cover?: {
     readonly title: readonly [string, string];
     readonly image: Omit<PageImage, 'alt'>;
+    readonly platform?: Omit<PageImage, 'alt'> & { readonly name: string };
   };
 }
 

@@ -7,6 +7,7 @@ const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = '/og-ai-services.png';
+const MISTRAL_CASE_PATHS = new Set(['/faelle/mistral/', '/en/cases/mistral/']);
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(
@@ -28,7 +29,7 @@ const pages = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) =
     path: url.pathname,
     lang: url.pathname.startsWith('/en/') ? 'en' : 'de',
     canonical,
-    socialImage: SOCIAL_IMAGE_PATH,
+    socialImage: MISTRAL_CASE_PATHS.has(url.pathname) ? '/og-mistral.png' : SOCIAL_IMAGE_PATH,
     alternates,
   };
 });
@@ -324,6 +325,8 @@ function validatePage(page) {
         '/en/cases/': 'CollectionPage',
         '/faelle/mcp/': 'CollectionPage',
         '/en/cases/mcp/': 'CollectionPage',
+        '/faelle/mistral/': 'CollectionPage',
+        '/en/cases/mistral/': 'CollectionPage',
         '/faelle/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
       }[page.path] ?? 'Service';

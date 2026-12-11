@@ -94,3 +94,11 @@ jobs:
         run: |
           node dist/demo.js > "$RUNNER_TEMP/menz-mcp-proof.json"
           diff -u ../../apps/landing/src/app/content/mcp-proof.fixture.json "$RUNNER_TEMP/menz-mcp-proof.json"
+
+      - name: Test the Mistral examples locally
+        run: node --test ../mistral/lab.test.mjs
+
+      - name: Reproduce the Mistral portfolio evidence
+        run: |
+          node ../mistral/lab.mjs > "$RUNNER_TEMP/menz-mistral-proof.json"
+          diff -u ../../apps/landing/src/app/content/mistral-proof.fixture.json "$RUNNER_TEMP/menz-mistral-proof.json"

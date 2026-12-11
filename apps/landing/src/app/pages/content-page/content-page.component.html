@@ -58,7 +58,7 @@
     </div>
   </header>
 
-  @if (!isMcp) {
+  @if (!isMcp && !isMistralCases) {
     <app-section-index [items]="sectionNavigation" [language]="page.lang" />
   }
 
@@ -157,7 +157,7 @@
                       <a
                         class="case-cover"
                         [href]="item.link.href"
-                        [attr.aria-label]="item.link.label"
+                        [attr.aria-label]="item.cover.platform ? item.link.label + ' · ' + item.cover.platform.name : item.link.label"
                       >
                         <img
                           class="case-cover-photo"
@@ -168,10 +168,18 @@
                           loading="lazy"
                           decoding="async"
                         />
-                        <span class="case-cover-brand">
-                          <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
-                          Hugo Martin
-                        </span>
+                        <div class="case-cover-identity">
+                          <span class="case-cover-brand">
+                            <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
+                            Hugo Martin
+                          </span>
+                          @if (item.cover.platform; as platform) {
+                            <span class="case-cover-platform">
+                              <img [src]="platform.src" alt="" [width]="platform.width" [height]="platform.height" />
+                              {{ platform.name }}
+                            </span>
+                          }
+                        </div>
                         <h3>{{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span></h3>
                         <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
                       </a>

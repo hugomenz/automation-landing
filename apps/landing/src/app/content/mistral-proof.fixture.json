@@ -1,0 +1,93 @@
+{
+  "ticket-triage": {
+    "status": "Mocked adapter",
+    "result": {
+      "ticketId": "D-17",
+      "route": "delivery",
+      "nextStep": "Lieferschein prüfen.",
+      "reviewRequired": true
+    }
+  },
+  "delivery-note-ocr": {
+    "status": "Mocked adapter",
+    "result": {
+      "page": 1,
+      "deliveryNote": "LS-017",
+      "cartons": 5,
+      "reviewRequired": true
+    }
+  },
+  "field-audio": {
+    "status": "Mocked adapter",
+    "result": {
+      "transcript": "Am Tor drei fehlt das Etikett. Das Serviceteam soll ein neues Etikett anbringen.",
+      "reviewRequired": true
+    }
+  },
+  "knowledge-search": {
+    "status": "Mocked adapter",
+    "result": {
+      "question": "Was tun bei einem beschädigten Paket?",
+      "match": {
+        "file": "service-handbook.md",
+        "section": "4.2",
+        "quote": "Bei einem beschädigten Paket zuerst ein Foto für die Prüfung anfordern."
+      }
+    }
+  },
+  "order-tool": {
+    "status": "Mocked adapter",
+    "result": {
+      "tool": "lookup_demo_order",
+      "access": "read_only",
+      "order": {
+        "id": "SO-18",
+        "packed": 5,
+        "ordered": 8,
+        "state": "partial"
+      }
+    }
+  },
+  "batch-review": {
+    "status": "Mocked adapter",
+    "result": [
+      {
+        "ticketId": "D-17",
+        "status": "classified",
+        "route": "delivery"
+      },
+      {
+        "ticketId": "B-05",
+        "status": "missing"
+      },
+      {
+        "ticketId": "T-09",
+        "status": "failed"
+      }
+    ]
+  },
+  "support-agent": {
+    "status": "Mocked adapter",
+    "result": {
+      "route": "delivery",
+      "orderId": "SO-18",
+      "state": "needs_review",
+      "draft": "Zum Auftrag SO-18 sind 5 von 8 Kartons gepackt. Bitte prüfen Sie den Lieferschein.",
+      "sent": false
+    }
+  },
+  "approval-workflow": {
+    "status": "Built and testable",
+    "result": {
+      "key": "D-17:delivery-review:v1",
+      "start": "pending",
+      "sameRequestAfterRestart": true,
+      "end": "approved",
+      "duplicateDecisionIgnored": true,
+      "history": [
+        "submitted",
+        "approved"
+      ]
+    }
+  }
+}
