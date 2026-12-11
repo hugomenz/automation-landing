@@ -165,3 +165,11 @@ Each cover opens one bilingual case page with its own canonical URL. Start with 
 Show a full, enlarged n8n canvas where the original is available, then a short list of the verified results. Diagrams for the local Mistral implementations keep the actual stages and relevant branches in view. Give screen captures from Mistral Studio their own factual captions. A diagram carries its source and a screenshot carries its execution context. Treat node labels, proof status and key results as readable text. Let diagrams reflow on small screens. Link a canvas image to its original resolution for inspection. Keep motion static and use the existing contact and code-disclosure controls.
 
 Verify the six home cards, the platform links, every case from a direct URL in its initial locale, the matching alternate page, old fragments and Back. Check the first figure at 375 and 1280 pixels, enlarged text, keyboard focus, the local contact error and retry, and image clarity against the original capture.
+
+### Workflow walkthroughs and test evidence
+
+A visitor opens a case to identify the input, follow the important nodes and check what the run returned. The published Gmail and support pages put the result in a short paragraph, with the local transcript behind a disclosure on the support page. Add a compact, numbered walkthrough immediately after the canvas. Name the relevant nodes, show what they pass on and explain the branch or manual decision that matters.
+
+Use the existing ledger rows and IBM Plex type. Under the walkthrough, show the recorded input, observed output and exception or repeat check as readable rows. The test heading identifies its environment and run. Use the existing screenshots beside the related evidence, keep data synthetic and link each Mistral case to its exact test and repeat instructions. A short link from the canvas jumps to the evidence. Keep the existing paths, history, locale pairs, palette, proof files and native disclosure for raw outputs. The layout stacks at narrow widths and uses static HTML.
+
+Check a first visit from a workflow card, a direct link to the result, the return to the workflow and a language switch. Confirm the new steps and evidence are visible without JavaScript. Review the reading order, keyboard focus, 200% text, desktop and mobile layouts, and the existing XRechnung error and contact recovery.

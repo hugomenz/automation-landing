@@ -236,7 +236,7 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('gives every card a distinct detail route with an overview and a verified local result', () => {
+  it('gives each case an overview, three steps and visible test results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
@@ -248,13 +248,31 @@ describe('workflow catalogue and evidence', () => {
         const overview = detail.workflowOverview!;
         expect(detail.lang, path).toBe(language);
         expect(overview.caption, path).toBeTruthy();
-        expect(detail.sections.some(({ id }) => id === 'result')).toBe(true);
+        const [steps, results] = detail.sections;
+        expect(steps.id, path).toBe('steps');
+        expect(steps.ordered, path).toBe(true);
+        expect(steps.items, path).toHaveLength(3);
+        expect(steps.items?.every(({ title, body }) => title && body), path).toBe(true);
+        expect(results.id, path).toBe('result');
+        expect(results.intro, path).toBeTruthy();
+        expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
         if ('image' in overview) {
           expect(existsSync(new URL(`../../public${overview.image.src}`, import.meta.url))).toBe(true);
         } else {
           expect(overview.stages.length).toBeGreaterThanOrEqual(4);
         }
       }
+    }
+  });
+
+  it('shows the saved Gmail run next to the subject and observed output', () => {
+    for (const language of ['de', 'en'] as const) {
+      const page = getPageByKey(`workflow-invoice-mail-${language}`);
+      const results = page.sections.find(({ id }) => id === 'result');
+      expect(results?.intro).toMatch(/n8n Cloud.*5/);
+      expect(results?.items).toContainEqual(expect.objectContaining({ body: 'Buchhaltung n8n TEST BK-20261206-01' }));
+      expect(results?.items?.[1]?.body).toContain('TESTMAIL_GEFUNDEN');
+      expect(existsSync(new URL(`../../public${results?.evidence?.src}`, import.meta.url))).toBe(true);
     }
   });
 
@@ -270,11 +288,13 @@ describe('workflow catalogue and evidence', () => {
         const detail = pageByPath.get(item.link?.href as PagePath)!;
         expect(item.cover?.platform?.name).toBe('Mistral AI');
         expect(existsSync(new URL(`../../public${item.cover?.image.src}`, import.meta.url))).toBe(true);
-        expect(detail.sections[0].codeExample?.code).toContain('"result"');
+        const results = detail.sections.find(({ id }) => id === 'result');
+        expect(results?.codeExample?.code).toContain('"result"');
+        expect(results?.links?.some(({ href }) => /lab\.test\.mjs#L\d+-L\d+$/.test(href))).toBe(true);
         const status = item.label?.split(' · ')[1];
         expect(detail.hero.kicker).toContain(status);
         if (status === 'Test-account integration') {
-          const image = detail.sections[0].evidence?.src;
+          const image = results?.evidence?.src;
           expect(existsSync(new URL(`../../public${image}`, import.meta.url))).toBe(true);
         }
       }

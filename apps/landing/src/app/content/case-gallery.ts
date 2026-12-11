@@ -1,7 +1,9 @@
 import { UBL_RESULT_IMAGE } from './e-invoice-case';
 import { mistralWorkflowCards } from './mistral-cases';
+import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
+import { workflowChecks } from './workflow-walkthrough';
 import type { PageDefinition, PageImage, PageLanguage, SectionItem, WorkflowOverview } from './page.types';
 
 interface CaseCopy {
@@ -10,7 +12,6 @@ interface CaseCopy {
   readonly result: string;
   readonly action: string;
   readonly alt?: string;
-  readonly detail?: string;
   readonly caption?: string;
 }
 
@@ -53,21 +54,22 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Test-account integration',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
+    image: { src: '/workflow-evidence/n8n-gmail-execution.webp', width: 708, height: 457 },
     de: {
       title: 'Rechnungseingang im Postfach prüfen',
       cover: ['Rechnung', 'im Postfach.'],
       result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
       action: 'Postfachtest ansehen',
-      alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
-      detail: 'Lauf 5 findet genau eine E-Mail mit dem Betreff „Buchhaltung n8n TEST BK-20261206-01“. Die Ausgabe lautet TESTMAIL_GEFUNDEN. Anhänge bleiben im Testpostfach.',
+      alt: 'n8n Cloud zeigt Lauf 5 als erfolgreich. Ein Element folgt der grünen Verbindung zum Knoten Testmail gefunden.',
+      caption: 'Ausführung 5. Die grüne Verbindung zeigt den Weg des einen Treffers.',
     },
     en: {
       title: 'Find a test email for invoice intake',
       cover: ['Invoice intake', 'in the test inbox.'],
       result: 'n8n finds a test email by subject in a connected Gmail inbox.',
       action: 'See the inbox test',
-      alt: 'Gmail test intake workflow in the n8n folder view.',
-      detail: 'Run 5 finds exactly one email with the subject ‘Buchhaltung n8n TEST BK-20261206-01’ and returns TESTMAIL_GEFUNDEN. Attachments stay in the test inbox.',
+      alt: 'n8n Cloud shows run 5 as successful. One item follows the green connection to the test email found node.',
+      caption: 'Run 5. The green connection traces the one match.',
     },
   },
   {
@@ -82,7 +84,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Der Workflow ordnet offene Rechnungen nach Fälligkeit. Ist eine Rechnung schon erfasst, meldet er sie zur Prüfung.',
       action: 'Rechnungscheck ansehen',
       alt: 'Auszug aus n8n mit einem Hinweis auf eine möglicherweise doppelt erfasste Rechnung.',
-      detail: 'Neun vorbereitete Datensätze durchliefen den Fristen-Workflow. R-01 landete im Ausgabefach für die nächsten sieben Tage. Bei R-02 findet der Ablauf die passende Referenz im Beispielregister und fordert einen Abgleich mit dem Original. Das Register enthält Übungsdaten.',
       caption: 'Die Testausgabe verweist auf die bereits erfasste Rechnung.',
     },
     en: {
@@ -91,7 +92,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'The workflow groups outstanding invoices by due date and sends a possible duplicate for review.',
       action: 'See the invoice checks',
       alt: 'n8n output excerpt showing a suspected duplicate and the next review step.',
-      detail: 'Nine prepared records went through the due-date workflow. R-01 reached the bucket for the next seven days. For R-02, the workflow finds a matching reference in the sample register and asks for a check against the original. The register uses fictitious data.',
       caption: 'The duplicate test points to an existing register entry.',
     },
   },
@@ -107,7 +107,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Regeln vergleichen Beträge. Bei einer Abweichung formuliert GPT-6 Luna einen Entwurf für die Rückfrage.',
       action: 'Rechnungsprüfung ansehen',
       alt: 'n8n zeigt einen Rückfrageentwurf für den fiktiven Rechnungsfall F-04.',
-      detail: 'Für F-04 berechnen Standardknoten 1.500 Cent Differenz. GPT-6 Luna formuliert daraus eine Rückfrage für die Prüfung. Testfall F-07 behält nach einem simulierten 403 die Referenz und den nächsten Schritt im Vorfallprotokoll.',
       caption: 'Entwurf zur Klärung des im Workflow berechneten Unterschieds.',
     },
     en: {
@@ -116,7 +115,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Rules compare the amounts. When they differ, GPT-6 Luna drafts a question for the reviewer.',
       action: 'See the invoice review',
       alt: 'n8n shows a clarification draft for sample invoice case F-04.',
-      detail: 'Standard nodes calculate a 1,500-cent difference for F-04. GPT-6 Luna prepares a question for the reviewer. After a simulated 403, case F-07 keeps the reference and the next step in the incident log.',
       caption: 'The draft asks about the difference calculated by the workflow.',
     },
   },
@@ -132,7 +130,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Ein Telegram-Testbot nimmt Belegfotos entgegen. Die ausgelesenen Werte stehen im Belegjournal zur Prüfung bereit.',
       action: 'Belegjournal ansehen',
       alt: 'Belegjournal mit dem ausgelesenen Musterbeleg DEMO-AV-105.',
-      detail: 'Ein Foto einer Musterrechnung und ein Lieferschein wurden über den privaten Testchat in das Journal übernommen. Die Beispieldaten zeigen Rechnungsnummer, Betrag und Verarbeitungsstatus. Beim Lieferschein blieb der Betrag leer, weil der Beleg keinen Preis enthielt.',
       caption: 'Ausgelesene Musterrechnung im Belegjournal.',
     },
     en: {
@@ -141,7 +138,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'A Telegram test bot receives receipt photos. The extracted fields appear in the receipt journal for review.',
       action: 'See the receipt journal',
       alt: 'Receipt journal showing the extracted sample invoice DEMO-AV-105.',
-      detail: 'A sample invoice photo and a delivery note were received in the journal through a private test chat. The sample data shows the invoice number, amount and processing status. The delivery note amount stayed blank because the document contained no price.',
       caption: 'Sample invoice after extraction in the receipt journal.',
     },
   },
@@ -157,7 +153,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Nach der Korrektur ergeben drei HTTP-Versuche einen gespeicherten Eintrag.',
       action: 'Reparaturtest ansehen',
       alt: 'Prüfprotokoll der drei Versuche mit einem Eintrag nach der Korrektur.',
-      detail: 'Der Empfänger speichert den Testauftrag O-123, antwortet aber zunächst mit HTTP 503. Nach der Korrektur liefern 503, 200 und 200 zusammen einen Eintrag und null Duplikate. Die Rückkehr zur vorherigen Version wurde im Labor geprüft.',
       caption: 'Vergleich der gespeicherten Lieferungen vor und nach der Korrektur.',
     },
     en: {
@@ -166,7 +161,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'After the fix, three HTTP attempts leave one stored record.',
       action: 'See the repair test',
       alt: 'Test summary showing three attempts and one record after the fix.',
-      detail: 'The receiver stores sample order O-123 and initially returns HTTP 503. With the fix, responses 503, 200 and 200 leave one stored record and zero duplicates. The lab also verified rollback to the previous version.',
       caption: 'Stored deliveries before and after the fix.',
     },
   },
@@ -182,7 +176,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Zwei nacheinander gestartete Läufe derselben Testbestellung behalten einen Eintrag und denselben Beleg.',
       action: 'Tests zur Zuverlässigkeit ansehen',
       alt: 'n8n Data Table mit einem Eintrag und einem Beleg für die Testbestellung.',
-      detail: 'Die Läufe 41 und 42 speichern einen gültigen Musterauftrag und weisen zwei unvollständige Eingaben ab. Die Data Table enthält danach eine Zeile mit dem Beleg R-PED-017-CLOUD.',
       caption: 'Die Tabelle enthält nach beiden Läufen einen Eintrag.',
     },
     en: {
@@ -191,7 +184,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Two sequential runs of the same sample order keep one record and the same receipt.',
       action: 'See the reliability tests',
       alt: 'n8n Data Table with one record and one receipt for the sample order.',
-      detail: 'Runs 41 and 42 store one valid sample order and reject two incomplete inputs. The Data Table ends with one row and receipt R-PED-017-CLOUD.',
       caption: 'The table contains one record after both runs.',
     },
   },
@@ -206,7 +198,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Die HubSpot-Testansicht zeigt, welche Aufgabe bei manueller Aufnahme eines fiktiven Leads entstehen würde.',
       action: 'CRM-Vorschau ansehen',
       alt: 'HubSpot-Testergebnis mit der vorhergesagten Aufgabe für die manuelle Prüfung.',
-      detail: 'Die Vorschau im HubSpot-Testkonto prüft einen vorbereiteten Kontakt und zeigt die vorgesehene Aufgabe an. Für die Verarbeitung von Ereignissen lief eine separate lokale Prüfung mit simuliertem n8n-Adapter, Status Mocked adapter. Die gezeigte CRM-Aufgabe ist eine Vorschau.',
       caption: 'Die HubSpot-Testansicht zeigt die vorhergesagte Aufgabe.',
     },
     en: {
@@ -215,7 +206,6 @@ const workflows: readonly WorkflowCase[] = [
       result: 'HubSpot’s test view shows which task manual enrolment of a fictitious lead would create.',
       action: 'See the CRM preview',
       alt: 'HubSpot test result showing the suggested task for manual review.',
-      detail: 'The HubSpot test account checks a prepared contact and shows the intended task. A separate local event-handling test used a simulated n8n adapter, status Mocked adapter. The CRM task shown is a preview.',
       caption: 'The predicted task in the HubSpot test view.',
     },
   },
@@ -311,6 +301,7 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
   return (['de', 'en'] as const).map((lang) => {
     const de = lang === 'de';
     const copy = workflow[lang];
+    const walkthrough = N8N_WALKTHROUGHS[id][lang];
     return workflowDetailPage(lang, {
       id,
       platform: workflow.platform ?? 'HubSpot',
@@ -319,16 +310,14 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       summary: copy.result,
       status: workflow.status,
       overview: overviewFor(id, lang),
+      steps: walkthrough.steps,
       sections: [{
-        id: 'result',
-        heading: de ? 'Ergebnis und Checks' : 'Results and checks',
-        intro: copy.detail,
+        ...workflowChecks(lang, walkthrough),
         ...(workflow.image && copy.caption && copy.alt && { evidence: { ...workflow.image, alt: copy.alt, caption: copy.caption } }),
         ...(id === 'retry-repair' && { links: [{
           label: de ? 'Zur n8n-Reparaturberatung' : 'About n8n repairs',
           href: de ? '/n8n-beratung-stuttgart/#n8n-reparatur-test' : '/en/process-automation/#n8n-repair-test',
         }] }),
-        layout: 'text',
       }],
     });
   });
