@@ -93,6 +93,9 @@
         }
         <figcaption>
           <span>{{ overview.caption }}</span>
+          <a [href]="page.path + '#steps'">
+            {{ page.lang === 'de' ? 'Ablauf lesen' : 'Read the walkthrough' }} <span aria-hidden="true">↓</span>
+          </a>
           <a [href]="page.path + '#result'">
             {{ page.lang === 'de' ? 'Zum Testergebnis' : 'See the test results' }} <span aria-hidden="true">↓</span>
           </a>
@@ -247,20 +250,31 @@
             }
           }
 
-          @if (section.evidence; as evidence) {
-            <figure class="section-evidence">
-              <a [href]="evidence.src" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
-                <img
-                  [src]="evidence.src"
-                  [alt]="evidence.alt"
-                  [width]="evidence.width"
-                  [height]="evidence.height"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <figcaption>{{ evidence.caption }}</figcaption>
-            </figure>
+          @let captures = section.captures ?? (section.evidence ? [section.evidence] : []);
+          @if (captures.length) {
+            <div [class.workflow-captures]="captures.length > 1">
+              @for (evidence of captures; track evidence.src) {
+                <figure class="section-evidence">
+                  <a [href]="evidence.src" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
+                    <img
+                      [src]="evidence.src"
+                      [alt]="evidence.alt"
+                      [width]="evidence.width"
+                      [height]="evidence.height"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    @if (captures.length > 1) {
+                      <span class="capture-zoom" aria-hidden="true">{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} ↗</span>
+                    }
+                  </a>
+                  <figcaption>
+                    @if (evidence.title) { <strong>{{ evidence.title }}</strong> }
+                    {{ evidence.caption }}
+                  </figcaption>
+                </figure>
+              }
+            </div>
           }
 
           @if (section.codeExample; as example) {

@@ -7,7 +7,10 @@ npm --prefix examples/mcp ci --ignore-scripts
 npm --prefix examples/mcp run build
 node --test examples/mistral/lab.test.mjs
 node examples/mistral/lab.mjs all
+node examples/mistral/proof-captures.mjs
 ```
+
+The last command prints the observations shown in the portfolio's English local-run captures. It runs the same workflow functions with sample responses and inspects the actual outputs, rejected inputs and the SQLite approval history.
 
 | Level | Scenario | Input and output |
 |---|---|---|

@@ -169,7 +169,7 @@ export const GITHUB_COPILOT_EN = {
         {
           title: 'AI agents for clearly defined tasks',
           body: 'Define the task, required context and expected result. Set up instructions and tools so the workflow can be checked with specific examples.',
-          link: { label: 'Mistral AI in the workflow lab', href: PAGE_PAIRS.mistralCases[1] },
+          link: { label: 'Explore Mistral workflows', href: PAGE_PAIRS.mistralCases[1] },
         },
         {
           title: 'MCP and API integration',

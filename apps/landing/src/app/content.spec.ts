@@ -236,7 +236,7 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('gives each case an overview, three steps and visible test results', () => {
+  it('gives each case an overview, operating context and at least five distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
@@ -251,11 +251,20 @@ describe('workflow catalogue and evidence', () => {
         const [steps, results] = detail.sections;
         expect(steps.id, path).toBe('steps');
         expect(steps.ordered, path).toBe(true);
-        expect(steps.items, path).toHaveLength(3);
+        expect(steps.intro, path).toBeTruthy();
+        expect(steps.items?.length, path).toBeGreaterThanOrEqual(4);
         expect(steps.items?.every(({ title, body }) => title && body), path).toBe(true);
         expect(results.id, path).toBe('result');
         expect(results.intro, path).toBeTruthy();
         expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
+        const captures = results.captures ?? [];
+        expect(new Set(captures.map(({ src }) => src)).size, path).toBeGreaterThanOrEqual(5);
+        for (const { src, alt, caption, width, height } of captures) {
+          expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src).toBe(true);
+          expect([alt, caption].every((text) => text.trim()), src).toBe(true);
+          expect(width, src).toBeGreaterThan(0);
+          expect(height, src).toBeGreaterThan(0);
+        }
         if ('image' in overview) {
           expect(existsSync(new URL(`../../public${overview.image.src}`, import.meta.url))).toBe(true);
         } else {
@@ -272,7 +281,8 @@ describe('workflow catalogue and evidence', () => {
       expect(results?.intro).toMatch(/n8n Cloud.*5/);
       expect(results?.items).toContainEqual(expect.objectContaining({ body: 'Buchhaltung n8n TEST BK-20261206-01' }));
       expect(results?.items?.[1]?.body).toContain('TESTMAIL_GEFUNDEN');
-      expect(existsSync(new URL(`../../public${results?.evidence?.src}`, import.meta.url))).toBe(true);
+      expect(results?.captures?.map(({ src }) => src)).toContain('/workflow-evidence/n8n-gmail-execution.webp');
+      expect(results?.captures?.map(({ src }) => src)).toContain('/workflow-evidence/captures/gmail-json.webp');
     }
   });
 
@@ -294,8 +304,7 @@ describe('workflow catalogue and evidence', () => {
         const status = item.label?.split(' · ')[1];
         expect(detail.hero.kicker).toContain(status);
         if (status === 'Test-account integration') {
-          const image = results?.evidence?.src;
-          expect(existsSync(new URL(`../../public${image}`, import.meta.url))).toBe(true);
+          expect(results?.captures?.some(({ src }) => src.startsWith('/workflow-evidence/mistral-studio-'))).toBe(true);
         }
       }
       expect(items.filter(({ label }) => label?.endsWith('Mocked adapter'))).toHaveLength(5);
@@ -419,6 +428,7 @@ describe('content trust guardrails', () => {
   it('removes the previous product marketing from indexable pages', () => {
     expect(content).not.toMatch(/\bRFQ\b|RFQ-Fit-Check|Industrial AI Visibility|KI-Sichtbarkeit für Industrieunternehmen/i);
     expect(content).not.toMatch(/Future FrontEnd|UX\/UI.Design|UX.design services|UI.design services/i);
+    expect(content).not.toMatch(/Automation Lab|Industrial Lab|Workflow-Labor|automation-portfolio/i);
   });
 
   it('does not invent clients, guarantees, performance figures or prices', () => {

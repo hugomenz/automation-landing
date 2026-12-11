@@ -8,17 +8,28 @@ export interface WorkflowWalkthrough {
   readonly checks: readonly WalkthroughRow[];
 }
 
+export interface WorkflowUse {
+  readonly situation: string;
+  readonly finalStep: WalkthroughRow;
+  readonly integration: string;
+}
+
 function items(rows: readonly WalkthroughRow[]): readonly SectionItem[] {
   return rows.map(([title, body]) => ({ title, body }));
 }
 
-export function workflowSteps(lang: PageLanguage, steps: WorkflowWalkthrough['steps']): PageSection {
+export function workflowSteps(
+  lang: PageLanguage,
+  steps: WorkflowWalkthrough['steps'],
+  use: WorkflowUse,
+): PageSection {
   return {
     id: 'steps',
     heading: lang === 'de' ? 'So läuft der Workflow' : 'How the workflow runs',
+    intro: use.situation,
     layout: 'ledger',
     ordered: true,
-    items: items(steps),
+    items: items([...steps, use.finalStep]),
   };
 }
 

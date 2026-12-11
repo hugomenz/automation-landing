@@ -114,6 +114,11 @@ export interface PageImage {
   readonly height: number;
 }
 
+export interface PageEvidence extends PageImage {
+  readonly caption: string;
+  readonly title?: string;
+}
+
 export interface PageHero {
   readonly kicker?: string;
   readonly h1: string;
@@ -161,7 +166,8 @@ export interface PageSection {
   readonly eyebrow?: string;
   readonly heading: string;
   readonly navigationLabel?: string;
-  readonly evidence?: PageImage & { readonly caption: string };
+  readonly evidence?: PageEvidence;
+  readonly captures?: readonly PageEvidence[];
   readonly codeExample?: { readonly label: string; readonly code: string };
   readonly intro?: string;
   readonly paragraphs?: readonly string[];
