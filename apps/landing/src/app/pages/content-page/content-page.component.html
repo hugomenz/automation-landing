@@ -23,7 +23,7 @@
         @if (page.hero.sectionLinks; as links) {
           <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
             @for (link of links; track link.href) {
-              <a [href]="link.href">{{ link.label }}</a>
+              <a [href]="page.path + link.href">{{ link.label }}</a>
             }
           </nav>
         }
@@ -96,7 +96,7 @@
     </div>
   }
 
-  @if (!isMcp && !isCases && !page.workflowOverview) {
+  @if (!isHome && !isMcp && !isCases && !page.workflowOverview) {
     <app-section-index [items]="sectionNavigation" [language]="page.lang" />
   }
 

@@ -22,7 +22,10 @@ export const HOME_DE = {
     h1: 'E-Rechnungen und Belege erfassen',
     lead: 'Ich bereite Rechnungsdaten und Belegfotos zur Prüfung vor. Im Test sehen Sie, welche Daten ankommen und wo Ihr Team nachsehen muss.',
     primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
-    secondaryCta: { label: 'Workflows ansehen', href: '#examples' },
+    sectionLinks: [
+      { label: 'n8n Workflows', href: '#examples' },
+      { label: 'Mistral Workflows', href: '#mistral-workflows' },
+    ],
   },
   sections: [
     {

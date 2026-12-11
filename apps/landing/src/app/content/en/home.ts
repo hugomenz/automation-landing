@@ -22,7 +22,10 @@ export const HOME_EN = {
     h1: 'Capture e-invoices and receipts',
     lead: 'I prepare invoice data and receipt photos for review. A test run shows which fields arrive and which items need someone to check them.',
     primaryCta: contactAction('en', 'process-automation', 'Discuss a workflow'),
-    secondaryCta: { label: 'See workflows', href: '#examples' },
+    sectionLinks: [
+      { label: 'n8n Workflows', href: '#examples' },
+      { label: 'Mistral Workflows', href: '#mistral-workflows' },
+    ],
   },
   sections: [
     {

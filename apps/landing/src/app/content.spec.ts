@@ -325,7 +325,7 @@ describe('service positioning and contact intent', () => {
       expect(getPageLinks(about).map(({ href }) => href)).toContain(getPageByKey(`angular-development-${lang}`).path);
 
       const [n8n, mistral] = home.sections;
-      expect(home.hero.secondaryCta?.href).toBe('#examples');
+      expect(home.hero.sectionLinks?.map(({ href }) => href)).toEqual(['#examples', '#mistral-workflows']);
       expect([n8n.heading, mistral.heading]).toEqual(['n8n Workflows', 'Mistral Workflows']);
       for (const [preview, gallery] of [[n8n, cases.sections[0]], [mistral, cases.sections[1]]]) {
         expect(preview.items).toHaveLength(3);
