@@ -12,6 +12,8 @@ The visual language is a light technical workspace. Keep precise typography, thi
 
 Someone responsible for a recurring document intake needs to see which work Hugo can automate and whether there is an example close to their own. The first screen names e-invoices and receipts, explains the review boundary and offers a conversation or a jump to tested examples. A visitor with a broken n8n workflow can use the repair entry below the examples to reach the original before-and-after test.
 
+Start the German and English home introductions with the service heading. Keep the shared footer focused on navigation and copyright. Use the existing IBM Plex typography, spacing, colour tokens and controls. The examples jump and contact dialog retain their current focus, feedback and motion.
+
 Use a compact introduction followed by three covers from the existing gallery. Start with e-invoice extraction, finding a test invoice email in Gmail and receipt photos from a Telegram test bot. Someone whose invoices arrive by email can find the inbox test directly. Keep the duplicate check in the full gallery. On desktop the covers start within the first viewport. On mobile the reading order is title, short explanation, actions and one card per row. Each cover retains its own title, result, test status and detail destination in the initial HTML.
 
 Reuse the shared contact dialog with the process automation context, including its confirmation and local retry behaviour. Check both locales, direct anchors, contact focus restoration, mobile reflow and a repeat of the key actions. The design record uses the hierarchy and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md).
