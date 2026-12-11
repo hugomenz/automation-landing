@@ -1,6 +1,11 @@
 import { contactAction, pageFooter, pageHeader, pageSeo } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
+const REPAIR_CONTACT = {
+  ...contactAction('de', 'process-automation', 'Fehler beschreiben'),
+  contactFormVariant: 'n8n-repair',
+} as const;
+
 export const N8N_CONSULTING_STUTTGART = {
   key: 'n8n-consulting-stuttgart',
   path: '/n8n-beratung-stuttgart/',
@@ -12,7 +17,7 @@ export const N8N_CONSULTING_STUTTGART = {
     'n8n-Beratung und Reparatur in Stuttgart | Hugo Martin',
     'Bestehende n8n-Workflows prüfen und reparieren. Hilfe bei Webhook-Fehlern und doppelten Einträgen mit Test, Dokumentation und Übergabe. Remote aus Stuttgart.',
   ),
-  header: pageHeader('de', '/en/', 'process-automation'),
+  header: pageHeader('de', '/en/process-automation/#n8n-repair-test', 'process-automation'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
     { label: 'n8n-Beratung Stuttgart', path: '/n8n-beratung-stuttgart/' },
@@ -21,7 +26,7 @@ export const N8N_CONSULTING_STUTTGART = {
     kicker: 'n8n-Beratung aus Stuttgart',
     h1: 'Fehler in bestehenden n8n-Workflows beheben',
     lead: 'Ich untersuche Abbrüche, doppelte Einträge und fehlgeschlagene Übertragungen. Wir grenzen einen Workflow ein und prüfen die Korrektur in einer Testumgebung.',
-    primaryCta: contactAction('de', 'process-automation', 'Fehler beschreiben'),
+    primaryCta: REPAIR_CONTACT,
     secondaryCta: { label: 'Testablauf ansehen', href: '#n8n-reparatur-test' },
   },
   sections: [
@@ -149,7 +154,7 @@ export const N8N_CONSULTING_STUTTGART = {
   finalCta: {
     heading: 'Wo tritt der Fehler in Ihrem Workflow auf?',
     body: 'Nennen Sie die beteiligten Tools, das erwartete Ergebnis und was stattdessen passiert. Für den ersten Kontakt genügt eine kurze Beschreibung.',
-    action: contactAction('de', 'process-automation', 'Fehler beschreiben'),
+    action: REPAIR_CONTACT,
   },
   footer: pageFooter('de'),
   schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],

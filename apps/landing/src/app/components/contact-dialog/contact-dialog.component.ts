@@ -194,6 +194,29 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
   },
 } as const;
 
+const N8N_REPAIR_CONTACT_COPY = {
+  de: {
+    ...PROCESS_AUTOMATION_CONTACT_COPY.de,
+    eyebrow: 'n8n-Reparatur',
+    title: 'Wo tritt der Fehler im Workflow auf?',
+    body: 'Beschreiben Sie den betroffenen Schritt, das erwartete Ergebnis und was stattdessen passiert.',
+    message: 'Fehlerbeschreibung',
+    messagePlaceholder: 'Beispiel: Beim erneuten Versuch legt der Workflow den Eintrag doppelt an.',
+    messageRequired: 'Bitte beschreiben Sie den Fehler im Workflow.',
+    submit: 'Anfrage senden',
+  },
+  en: {
+    ...PROCESS_AUTOMATION_CONTACT_COPY.en,
+    eyebrow: 'n8n repair',
+    title: 'Where does the workflow fail?',
+    body: 'Describe the step that fails, what you expected and what happens instead.',
+    message: 'Workflow error',
+    messagePlaceholder: 'Example: On retry, the workflow creates a duplicate record.',
+    messageRequired: 'Please describe the workflow error.',
+    submit: 'Send enquiry',
+  },
+} as const;
+
 @Component({
   selector: 'app-contact-dialog',
   standalone: true,
@@ -213,6 +236,11 @@ export class ContactDialogComponent implements OnDestroy {
   private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
 
   readonly copy = computed(() => {
+    const language = this.pageLocale.language();
+    if (this.contactDialog.formVariant() === 'n8n-repair') {
+      return N8N_REPAIR_CONTACT_COPY[language];
+    }
+
     const copyByContext = {
       general: GENERAL_CONTACT_COPY,
       angular: ANGULAR_CONTACT_COPY,
@@ -220,7 +248,7 @@ export class ContactDialogComponent implements OnDestroy {
       'process-automation': PROCESS_AUTOMATION_CONTACT_COPY,
     } as const;
 
-    return copyByContext[this.contactDialog.context()][this.pageLocale.language()];
+    return copyByContext[this.contactDialog.context()][language];
   });
   readonly isSending = signal(false);
   readonly status = signal<ContactFormStatus>('idle');
