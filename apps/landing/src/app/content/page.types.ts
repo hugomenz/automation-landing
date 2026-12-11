@@ -29,7 +29,8 @@ export type PageKey =
   | 'cases-en'
   | 'e-invoice-en'
   | 'mcp-projects-en'
-  | 'mistral-cases-en';
+  | 'mistral-cases-en'
+  | `workflow-${string}-${PageLanguage}`;
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
 export type ContactFormVariant = 'n8n-repair';
@@ -120,11 +121,13 @@ export interface PageHero {
   readonly primaryCta?: ContentLink;
   readonly secondaryCta?: ContentLink;
   readonly trustLine?: string;
+  readonly sectionLinks?: readonly ContentLink[];
   readonly diagram?: HeroDiagram;
   readonly portrait?: PageImage;
 }
 
 export interface SectionItem {
+  readonly id?: string;
   readonly title?: string;
   readonly body?: string;
   readonly points?: readonly string[];
@@ -205,7 +208,13 @@ export interface PageFooterCopy {
   readonly secondaryLink?: ContentLink;
 }
 
+export type WorkflowOverview = { readonly caption: string } & (
+  | { readonly image: PageImage }
+  | { readonly stages: readonly (readonly string[])[] }
+);
+
 export interface PageDefinition {
+  readonly workflowOverview?: WorkflowOverview;
   readonly key: PageKey;
   readonly path: PagePath;
   readonly lang: PageLanguage;

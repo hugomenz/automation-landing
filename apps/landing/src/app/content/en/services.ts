@@ -290,7 +290,7 @@ export const PROCESS_AUTOMATION_EN = {
     h1: 'Automate recurring work between the tools you already use',
     lead: 'I connect your systems through APIs and build recurring workflows with n8n, Make or Power Automate. AI agents can help read data or draft clarification requests for review.',
     primaryCta: contactAction('en', 'process-automation'),
-    secondaryCta: { label: 'See tested workflows', href: PAGE_PAIRS.cases[1] },
+    secondaryCta: { label: 'See workflows', href: PAGE_PAIRS.cases[1] },
     trustLine: 'Connect existing tools · define exceptions · document the handover',
   },
   sections: [
@@ -301,7 +301,7 @@ export const PROCESS_AUTOMATION_EN = {
         {
           title: 'E-invoicing, receipts and CRM',
           body: 'See how n8n reads an XRechnung, prevents duplicates on retry or previews a CRM task for review. Each example includes the test output.',
-          link: { label: 'Open the workflow gallery', href: PAGE_PAIRS.cases[1] },
+          link: { label: 'All workflows', href: PAGE_PAIRS.cases[1] },
         },
         {
           title: 'Connect AI agents to tools',

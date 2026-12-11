@@ -23,7 +23,7 @@ export const SERVICES_OVERVIEW_DE = {
     h1: 'Automatisierung für Ihre bestehenden Abläufe',
     lead: 'Ich verbinde vorhandene Tools und prüfe an einem konkreten Testfall, ob die Übergabe wie vereinbart funktioniert.',
     primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
-    secondaryCta: { label: 'Praxisbeispiele ansehen', href: PAGE_PAIRS.cases[0] },
+    secondaryCta: { label: 'Workflows ansehen', href: PAGE_PAIRS.cases[0] },
     trustLine: 'Stuttgart und remote · direkter Kontakt · klarer Projektumfang',
   },
   sections: [

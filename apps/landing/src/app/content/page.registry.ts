@@ -1,4 +1,4 @@
-import { CASES_DE, CASES_EN } from './case-gallery';
+import { CASES_DE, CASES_EN, N8N_WORKFLOW_PAGES } from './case-gallery';
 import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE, STUTTGART } from './de/company-pages';
 import { HOME_DE } from './de/home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
@@ -12,7 +12,7 @@ import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { HOME_EN } from './en/home';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
 import { MCP_PROJECTS_DE, MCP_PROJECTS_EN } from './mcp-projects';
-import { MISTRAL_CASES_DE, MISTRAL_CASES_EN } from './mistral-cases';
+import { MISTRAL_CASES_DE, MISTRAL_CASES_EN, MISTRAL_WORKFLOW_PAGES } from './mistral-cases';
 import { SERVICES_OVERVIEW_EN } from './en/services-overview';
 import {
   ANGULAR_DEVELOPMENT_EN,
@@ -52,6 +52,8 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'mcp-projects-en',
   'mistral-cases-de',
   'mistral-cases-en',
+  ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
+  ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
 ];
 
 export const PAGE_REGISTRY: readonly PageDefinition[] = [
@@ -79,6 +81,8 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   E_INVOICE_EN,
   MCP_PROJECTS_EN,
   MISTRAL_CASES_EN,
+  ...N8N_WORKFLOW_PAGES,
+  ...MISTRAL_WORKFLOW_PAGES,
 ];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(
@@ -163,6 +167,7 @@ export function getPageLinks(page: PageDefinition): readonly ContentLink[] {
     links.push(page.hero.secondaryCta);
   }
 
+  links.push(...(page.hero.sectionLinks ?? []));
   for (const section of page.sections) {
     links.push(...(section.links ?? []));
 

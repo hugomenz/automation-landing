@@ -1,0 +1,87 @@
+.page-workflow .page-hero { padding-block: clamp(24px, 4vw, 48px) 20px; }
+.page-workflow .hero-copy h1 { max-width: 32ch; margin-top: 8px; }
+.page-workflow .hero-lead { margin-top: 10px; }
+.page-workflow #result { padding-block-start: clamp(28px, 4vw, 48px); }
+.page-workflow .section-evidence { max-width: 62rem; }
+
+.workflow-overview { margin: 0 0 28px; }
+.workflow-overview figcaption { margin-top: 10px; color: var(--text-secondary); font-size: 0.875rem; }
+.workflow-original { display: block; width: fit-content; max-width: 100%; text-decoration: none; }
+.workflow-original img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.workflow-original > span {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: #07111f;
+  color: #f7fbff;
+  font-size: 0.8rem;
+}
+.workflow-original:hover > span { text-decoration: underline; }
+
+.workflow-diagram {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: stretch;
+  margin: 0;
+  padding: clamp(16px, 3.5vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: radial-gradient(circle, #34465c 1px, transparent 1px) #0b1828;
+  background-size: 16px 16px;
+  list-style: none;
+}
+.workflow-diagram > li {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.workflow-diagram > li + li::before {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: clamp(20px, 3vw, 40px);
+  border-top: 1px solid #6ebace;
+  content: '';
+}
+.workflow-node {
+  display: grid;
+  align-content: center;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid #56748d;
+  border-left: 3px solid #43d9f5;
+  border-radius: var(--radius-sm);
+  background: #152840;
+  color: #f7fbff;
+  font-size: clamp(0.9rem, 1.5vw, 1.02rem);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.workflow-diagram > li:last-child .workflow-node { border-left-color: #dcc678; }
+.item-card[id] { scroll-margin-top: var(--header-offset); }
+.section-evidence a { display: inline-block; max-width: 100%; }
+
+@media (max-width: 660px) {
+  .workflow-diagram { display: grid; gap: 18px; }
+  .workflow-diagram > li + li::before {
+    right: auto;
+    top: auto;
+    bottom: 100%;
+    left: 18px;
+    width: 0;
+    height: 18px;
+    border-top: 0;
+    border-left: 1px solid #6ebace;
+  }
+  .workflow-node { min-height: 42px; }
+}

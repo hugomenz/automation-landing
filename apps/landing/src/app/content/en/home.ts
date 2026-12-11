@@ -1,4 +1,6 @@
 import { featuredWorkflowCards } from '../case-gallery';
+import { mistralWorkflowCards } from '../mistral-cases';
+import { allWorkflowsLink } from '../workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
@@ -11,7 +13,7 @@ export const HOME_EN = {
     'en',
     '/en/',
     'Workflow Automation for E-invoices and Receipts | Hugo Martin',
-    'Read e-invoices, check a test inbox for invoice mail and capture receipt photos. See tested workflows with sample data. Based in Stuttgart.',
+    'Explore n8n workflows for e-invoices and receipts and Mistral AI workflows for OCR, AI agents and approvals. Based in Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('en', '/'),
@@ -20,15 +22,23 @@ export const HOME_EN = {
     h1: 'Capture e-invoices and receipts',
     lead: 'I prepare invoice data and receipt photos for review. A test run shows which fields arrive and which items need someone to check them.',
     primaryCta: contactAction('en', 'process-automation', 'Discuss a workflow'),
-    secondaryCta: { label: 'See examples', href: '#examples' },
+    sectionLinks: [
+      { label: 'n8n Workflows', href: '#examples' },
+      { label: 'Mistral Workflows', href: '#mistral-workflows' },
+    ],
   },
   sections: [
     {
       id: 'examples',
-      heading: 'Tested workflows',
-      intro: 'Results from tests with sample data.',
+      heading: 'n8n Workflows',
       items: featuredWorkflowCards('en'),
-      links: [{ label: 'All workflow examples', href: PAGE_PAIRS.cases[1] }],
+      layout: 'cards',
+    },
+    {
+      id: 'mistral-workflows',
+      heading: 'Mistral Workflows',
+      items: mistralWorkflowCards('en', true),
+      links: [allWorkflowsLink('en')],
       layout: 'cards',
     },
     {

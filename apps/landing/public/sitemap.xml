@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.hugomenz.de/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/" />
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/leistungen/prozessautomatisierung/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/leistungen/prozessautomatisierung/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/process-automation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/prozessautomatisierung/" />
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/" />
@@ -73,7 +73,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/process-automation/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/leistungen/prozessautomatisierung/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/process-automation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/prozessautomatisierung/" />
@@ -94,14 +94,14 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/leistungen/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/leistungen/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/services/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/services/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/leistungen/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/services/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/leistungen/" />
@@ -122,14 +122,14 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/e-rechnung/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/e-rechnung/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/e-invoicing/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/e-rechnung/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/cases/e-invoicing/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/e-rechnung/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/e-invoicing/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/e-rechnung/" />
@@ -161,5 +161,215 @@
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/ticket-vorsortieren/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/ticket-vorsortieren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/ticket-triage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/ticket-vorsortieren/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/ticket-triage/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/ticket-vorsortieren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/ticket-triage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/ticket-vorsortieren/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/lieferschein-ocr/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/lieferschein-ocr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/delivery-note-ocr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/lieferschein-ocr/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/delivery-note-ocr/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/lieferschein-ocr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/delivery-note-ocr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/lieferschein-ocr/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/sprachnotiz-voxtral/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/sprachnotiz-voxtral/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/field-audio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/sprachnotiz-voxtral/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/field-audio/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/sprachnotiz-voxtral/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/field-audio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/sprachnotiz-voxtral/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/wissenssuche/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/wissenssuche/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/knowledge-search/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/wissenssuche/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/knowledge-search/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/wissenssuche/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/knowledge-search/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/wissenssuche/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/auftragsstatus/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/auftragsstatus/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/order-tool/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/auftragsstatus/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/order-tool/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/auftragsstatus/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/order-tool/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/auftragsstatus/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/ticket-stapel/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/ticket-stapel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/batch-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/ticket-stapel/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/batch-review/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/ticket-stapel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/batch-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/ticket-stapel/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/support-agent/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/support-agent/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/support-agent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/support-agent/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/support-agent/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/support-agent/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/support-agent/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/support-agent/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/mistral/freigabe/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/freigabe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/approval-workflow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/freigabe/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/mistral/approval-workflow/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/mistral/freigabe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/mistral/approval-workflow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/mistral/freigabe/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/rechnungspostfach/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/rechnungspostfach/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/invoice-mail/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/rechnungspostfach/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/invoice-mail/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/rechnungspostfach/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/invoice-mail/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/rechnungspostfach/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/rechnungsduplikate/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/rechnungsduplikate/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/duplicate-invoices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/rechnungsduplikate/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/duplicate-invoices/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/rechnungsduplikate/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/duplicate-invoices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/rechnungsduplikate/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/rechnungsabgleich/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/rechnungsabgleich/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/invoice-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/rechnungsabgleich/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/invoice-review/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/rechnungsabgleich/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/invoice-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/rechnungsabgleich/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/telegram-receipt-journal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/telegram-receipt-journal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/telegram-receipt-journal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/retry-reparatur/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/retry-repair/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/retry-repair/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/retry-repair/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/order-replay/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/order-replay/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/order-replay/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/hubspot/freigabeaufgabe/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/hubspot/freigabeaufgabe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/hubspot/review-task/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/hubspot/freigabeaufgabe/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/hubspot/review-task/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/hubspot/freigabeaufgabe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/hubspot/review-task/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/hubspot/freigabeaufgabe/" />
   </url>
 </urlset>

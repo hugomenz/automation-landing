@@ -1,4 +1,5 @@
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
+import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
 import type { PageDefinition, PageLanguage } from './page.types';
 
 export const UBL_RESULT_IMAGE = { src: '/case-evidence/xrechnung.webp', width: 403, height: 343 } as const;
@@ -8,6 +9,7 @@ const invoice = { number: 'DEMO-AV-104', currency: 'EUR', gross: 595 };
 
 function eInvoiceCase(lang: PageLanguage): PageDefinition {
   const german = lang === 'de';
+  const index = german ? 0 : 1;
   const [path, alternate, casesPath, home] = german
     ? [PAGE_PAIRS.eInvoice[0], PAGE_PAIRS.eInvoice[1], PAGE_PAIRS.cases[0], PAGE_PAIRS.home[0]]
     : [PAGE_PAIRS.eInvoice[1], PAGE_PAIRS.eInvoice[0], PAGE_PAIRS.cases[1], PAGE_PAIRS.home[1]];
@@ -34,16 +36,25 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: home },
-      { label: german ? 'Praxisbeispiele' : 'Workflow examples', path: casesPath },
+      { label: 'Workflows', path: casesPath },
       { label: caseLabel, path },
     ],
     hero: {
+      kicker: 'n8n · Built and testable',
       h1: german ? 'Eine XRechnung mit n8n auslesen' : 'Read an XRechnung e-invoice with n8n',
       lead: german
-        ? 'Der n8n-Workflow liest Rechnungsnummer, Währung und Bruttobetrag aus einer strukturierten UBL-Datei. Sie können das geprüfte Beispiel-XML herunterladen und die Werte mit der Ausgabe vergleichen.'
-        : 'The n8n workflow reads the invoice number, currency and gross amount from a structured UBL file. Download the validated sample XML and compare it with the workflow output.',
-      primaryCta: { label: german ? 'Beispiel-XML herunterladen' : 'Download sample XML', href: UBL_SAMPLE, download: true },
-      secondaryCta: { label: german ? 'Zum Leseergebnis' : 'See the extracted values', href: '#result' },
+        ? 'Der n8n-Workflow liest Rechnungsnummer, Währung und Bruttobetrag aus einer strukturierten UBL-Datei.'
+        : 'The n8n workflow reads the invoice number, currency and gross amount from a structured UBL file.',
+    },
+    workflowOverview: {
+      image: {
+        src: '/workflow-evidence/n8n-xrechnung.webp',
+        width: 776, height: 327,
+        alt: german
+          ? 'n8n-Editor mit Testformular, Dateiformat-Weiche und den vollständigen Zweigen für PDF, UBL-XML, OCR und Fehler.'
+          : 'n8n editor with the test form, file switch and the complete branches for PDF, UBL XML, OCR and errors.',
+      },
+      caption: german ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor',
     },
     sections: [
       {
@@ -68,26 +79,15 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
             : 'n8n output from the first test with the same XML on 6 December 2026.',
         },
         links: [{
+          label: german ? 'Beispiel-XML herunterladen' : 'Download sample XML',
+          href: UBL_SAMPLE,
+          download: true,
+        }, {
           label: german ? 'XRechnung bei KoSIT' : 'KoSIT’s XRechnung standard (German)',
           href: 'https://xeinkauf.de/xrechnung/',
           external: true,
         }],
         layout: 'list',
-      },
-      {
-        id: 'workflow',
-        heading: german ? 'Vom XML zur Buchhaltungsprüfung' : 'From XML to accounting review',
-        items: german ? [
-          { title: 'Datei entgegennehmen', body: 'Das Testformular nimmt eine Datei an. n8n erkennt das Format und verzweigt bei XML zur strukturierten Verarbeitung.' },
-          { title: 'UBL-Felder übernehmen', body: 'Der XML-Knoten wandelt den Inhalt in Daten um. Edit Fields liest Rechnungsnummer, Währung und Bruttobetrag. Der Workflow prüft, ob alle drei Felder vorliegen.' },
-          { title: 'Zur Prüfung vorlegen', body: 'Die Buchhaltung kann die Ausgabe mit dem Original vergleichen. Freigabe, Buchung und Zahlung bleiben bei den Verantwortlichen.' },
-        ] : [
-          { title: 'Receive the file', body: 'The test form accepts one file. n8n checks its format and routes XML to the structured-data branch.' },
-          { title: 'Extract the UBL fields', body: 'The XML node converts the document into data. Edit Fields reads the invoice number, currency and gross amount. The workflow checks that all three fields are present.' },
-          { title: 'Hand off for review', body: 'The accounting team can compare the output with the original. Authorised people retain control of approval, posting and payment.' },
-        ],
-        ordered: true,
-        layout: 'ledger',
       },
       {
         id: 'read-error',
@@ -104,8 +104,9 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
           caption: german ? 'Ausgabe beim Test mit fehlerhaftem XML.' : 'Output from the malformed XML test.',
         },
         links: [
-          { label: german ? 'Doppelte Rechnungen und Fälligkeiten prüfen' : 'See duplicate and due-date checks', href: casesPath + '#invoice-intake' },
-          { label: german ? 'Abweichungen in Rechnungen prüfen' : 'See invoice discrepancy review', href: casesPath + '#invoice-review' },
+          { label: german ? 'Doppelte Rechnungen und Fälligkeiten prüfen' : 'See duplicate and due-date checks', href: N8N_WORKFLOW_PATHS['invoice-intake'][index] },
+          { label: german ? 'Abweichungen in Rechnungen prüfen' : 'See invoice discrepancy review', href: N8N_WORKFLOW_PATHS['invoice-review'][index] },
+          allWorkflowsLink(lang),
         ],
         layout: 'text',
       },

@@ -277,7 +277,7 @@ export const PROCESS_AUTOMATION_DE = {
     'de',
     '/leistungen/prozessautomatisierung/',
     'Automatisierung mit n8n, APIs und KI-Agenten | Hugo Martin',
-    'Hugo Martin verbindet Systeme mit n8n, APIs und KI-Agenten. Getestete Workflows für E-Rechnung, Belege und CRM mit Beispieldaten und Screenshots.',
+    'Hugo Martin verbindet Systeme mit n8n, APIs und KI-Agenten. Workflows für E-Rechnung, Belege und CRM mit Beispieldaten und Screenshots.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('de', PAGE_PAIRS.automation[1], 'process-automation'),
@@ -290,7 +290,7 @@ export const PROCESS_AUTOMATION_DE = {
     h1: 'Wiederkehrende Abläufe zwischen Ihren Tools automatisieren',
     lead: 'Ich verbinde Ihre Systeme über APIs und setze wiederkehrende Abläufe mit n8n, Make oder Power Automate um. KI-Agenten können dabei Daten auslesen oder Rückfragen für die Prüfung vorbereiten.',
     primaryCta: contactAction('de', 'process-automation'),
-    secondaryCta: { label: 'Getestete Workflows ansehen', href: PAGE_PAIRS.cases[0] },
+    secondaryCta: { label: 'Workflows ansehen', href: PAGE_PAIRS.cases[0] },
     trustLine: 'Vorhandene Tools verbinden · Ausnahmen klären · nachvollziehbar übergeben',
   },
   sections: [
@@ -301,7 +301,7 @@ export const PROCESS_AUTOMATION_DE = {
         {
           title: 'E-Rechnung, Belege und CRM',
           body: 'Sehen Sie, wie n8n eine XRechnung ausliest, doppelte Einträge bei einem Neuversuch vermeidet oder eine CRM-Aufgabe zur Prüfung vorbereitet. Die Beispiele enthalten die Ausgabe der Tests.',
-          link: { label: 'Zur Workflow-Galerie', href: PAGE_PAIRS.cases[0] },
+          link: { label: 'Alle Workflows', href: PAGE_PAIRS.cases[0] },
         },
         {
           title: 'KI-Agenten mit Tools verbinden',

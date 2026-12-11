@@ -1,24 +1,27 @@
 import { UBL_RESULT_IMAGE } from './e-invoice-case';
+import { mistralWorkflowCards } from './mistral-cases';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
-import type { PageDefinition, PageImage, PageLanguage, PageSection, SectionItem } from './page.types';
+import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
+import type { PageDefinition, PageImage, PageLanguage, SectionItem, WorkflowOverview } from './page.types';
 
 interface CaseCopy {
   readonly title: string;
   readonly cover: readonly [string, string];
   readonly result: string;
   readonly action: string;
-  readonly alt: string;
+  readonly alt?: string;
   readonly detail?: string;
   readonly caption?: string;
 }
 
+type WorkflowId = keyof typeof N8N_WORKFLOW_PATHS;
+
 interface WorkflowCase {
-  readonly id: string;
+  readonly id: 'e-invoice' | WorkflowId;
   readonly status: 'Built and testable' | 'Test-account integration';
   readonly platform?: 'n8n';
   readonly coverImage: Omit<PageImage, 'alt'>;
-  readonly image: Omit<PageImage, 'alt'>;
-  readonly href?: readonly [string, string];
+  readonly image?: Omit<PageImage, 'alt'>;
   readonly de: CaseCopy;
   readonly en: CaseCopy;
 }
@@ -30,7 +33,6 @@ const workflows: readonly WorkflowCase[] = [
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 },
     image: UBL_RESULT_IMAGE,
-    href: PAGE_PAIRS.eInvoice,
     de: {
       title: 'E-Rechnung auslesen',
       cover: ['E-Rechnung', 'auslesen.'],
@@ -51,15 +53,13 @@ const workflows: readonly WorkflowCase[] = [
     status: 'Test-account integration',
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-invoice-inbox.webp', width: 540, height: 720 },
-    image: { src: '/case-evidence/invoice-mail.webp', width: 483, height: 69 },
     de: {
       title: 'Rechnungseingang im Postfach prüfen',
       cover: ['Rechnung', 'im Postfach.'],
       result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
       action: 'Postfachtest ansehen',
       alt: 'Workflow Gmail-Testeingang in der n8n-Ordneransicht.',
-      detail: 'Der Gmail-Knoten sucht nach einem exakt vereinbarten Testbetreff. In diesem Lauf findet er genau eine Testmail und gibt TESTMAIL_GEFUNDEN aus. Damit ist der Lesezugriff für den Test bestätigt. Die Zuordnung von Rechnungsanhängen ist ein eigener Arbeitsschritt.',
-      caption: 'Der Gmail-Workflow in der Ordneransicht des Buchhaltungslabors.',
+      detail: 'Lauf 5 findet genau eine E-Mail mit dem Betreff „Buchhaltung n8n TEST BK-20261206-01“. Die Ausgabe lautet TESTMAIL_GEFUNDEN. Anhänge bleiben im Testpostfach.',
     },
     en: {
       title: 'Find a test email for invoice intake',
@@ -67,8 +67,7 @@ const workflows: readonly WorkflowCase[] = [
       result: 'n8n finds a test email by subject in a connected Gmail inbox.',
       action: 'See the inbox test',
       alt: 'Gmail test intake workflow in the n8n folder view.',
-      detail: 'The Gmail node searches for an exact test subject. In this run it finds one test email and reports TESTMAIL_GEFUNDEN. This confirms read access for the test. Routing invoice attachments is a separate step.',
-      caption: 'The Gmail workflow in the accounting lab folder.',
+      detail: 'Run 5 finds exactly one email with the subject ‘Buchhaltung n8n TEST BK-20261206-01’ and returns TESTMAIL_GEFUNDEN. Attachments stay in the test inbox.',
     },
   },
   {
@@ -108,7 +107,7 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Regeln vergleichen Beträge. Bei einer Abweichung formuliert GPT-6 Luna einen Entwurf für die Rückfrage.',
       action: 'Rechnungsprüfung ansehen',
       alt: 'n8n zeigt einen Rückfrageentwurf für den fiktiven Rechnungsfall F-04.',
-      detail: 'Ein Workflow vergleicht Rechnungen, Aufträge und Leistungsnachweise. Fälle mit abweichenden Beträgen, Währungen oder fehlendem Nachweis gehen zur Klärung. In einem weiteren Workflow berechnen Standardknoten die Differenz für F-04, bevor GPT-6 Luna die Rückfrage entwirft. Ein eigener Teilworkflow hält Vorfälle und den nächsten Schritt fest.',
+      detail: 'Für F-04 berechnen Standardknoten 1.500 Cent Differenz. GPT-6 Luna formuliert daraus eine Rückfrage für die Prüfung. Testfall F-07 behält nach einem simulierten 403 die Referenz und den nächsten Schritt im Vorfallprotokoll.',
       caption: 'Entwurf zur Klärung des im Workflow berechneten Unterschieds.',
     },
     en: {
@@ -117,7 +116,7 @@ const workflows: readonly WorkflowCase[] = [
       result: 'Rules compare the amounts. When they differ, GPT-6 Luna drafts a question for the reviewer.',
       action: 'See the invoice review',
       alt: 'n8n shows a clarification draft for sample invoice case F-04.',
-      detail: 'One workflow compares invoices, orders and delivery records. Amount or currency mismatches and missing evidence go to review. In a separate workflow, standard nodes calculate the difference for F-04 before GPT-6 Luna drafts a clarification. A subworkflow records incidents and the next step.',
+      detail: 'Standard nodes calculate a 1,500-cent difference for F-04. GPT-6 Luna prepares a question for the reviewer. After a simulated 403, case F-07 keeps the reference and the next step in the incident log.',
       caption: 'The draft asks about the difference calculated by the workflow.',
     },
   },
@@ -152,13 +151,14 @@ const workflows: readonly WorkflowCase[] = [
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-workflow-retry.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/retry-repair.webp', width: 426, height: 298 },
-    href: ['/n8n-beratung-stuttgart/#n8n-reparatur-test', '/en/process-automation/#n8n-repair-test'],
     de: {
       title: 'Doppelte Einträge bei Neuversuchen beheben',
       cover: ['n8n wiederholt.', 'Ein Eintrag.'],
       result: 'Nach der Korrektur ergeben drei HTTP-Versuche einen gespeicherten Eintrag.',
       action: 'Reparaturtest ansehen',
       alt: 'Prüfprotokoll der drei Versuche mit einem Eintrag nach der Korrektur.',
+      detail: 'Der Empfänger speichert den Testauftrag O-123, antwortet aber zunächst mit HTTP 503. Nach der Korrektur liefern 503, 200 und 200 zusammen einen Eintrag und null Duplikate. Die Rückkehr zur vorherigen Version wurde im Labor geprüft.',
+      caption: 'Vergleich der gespeicherten Lieferungen vor und nach der Korrektur.',
     },
     en: {
       title: 'Prevent retries from creating duplicates',
@@ -166,6 +166,8 @@ const workflows: readonly WorkflowCase[] = [
       result: 'After the fix, three HTTP attempts leave one stored record.',
       action: 'See the repair test',
       alt: 'Test summary showing three attempts and one record after the fix.',
+      detail: 'The receiver stores sample order O-123 and initially returns HTTP 503. With the fix, responses 503, 200 and 200 leave one stored record and zero duplicates. The lab also verified rollback to the previous version.',
+      caption: 'Stored deliveries before and after the fix.',
     },
   },
   {
@@ -175,21 +177,21 @@ const workflows: readonly WorkflowCase[] = [
     coverImage: { src: '/case-evidence/cover-order-replay.webp', width: 540, height: 720 },
     image: { src: '/case-evidence/replay-receipt.webp', width: 773, height: 182 },
     de: {
-      title: 'Wiederholung und Fehlerprotokoll prüfen',
+      title: 'Testbestellung ohne doppelten Eintrag wiederholen',
       cover: ['Bestellung', 'erneut zustellen.'],
       result: 'Zwei nacheinander gestartete Läufe derselben Testbestellung behalten einen Eintrag und denselben Beleg.',
       action: 'Tests zur Zuverlässigkeit ansehen',
       alt: 'n8n Data Table mit einem Eintrag und einem Beleg für die Testbestellung.',
-      detail: 'Ein Versuch speichert eine Testbestellung in einer n8n Data Table. Der zweite Lauf erhält denselben Beleg. Weitere Läufe im Labor protokollieren einen Fehler über den Error Trigger, unterscheiden leere Ergebnisse von fehlenden Daten und erkennen doppelte Ausgaben selbst bei gleicher Gesamtzahl.',
+      detail: 'Die Läufe 41 und 42 speichern einen gültigen Musterauftrag und weisen zwei unvollständige Eingaben ab. Die Data Table enthält danach eine Zeile mit dem Beleg R-PED-017-CLOUD.',
       caption: 'Die Tabelle enthält nach beiden Läufen einen Eintrag.',
     },
     en: {
-      title: 'Check replay and error logging',
+      title: 'Replay a test order without duplication',
       cover: ['Replay an order', 'keep the receipt.'],
       result: 'Two sequential runs of the same sample order keep one record and the same receipt.',
       action: 'See the reliability tests',
       alt: 'n8n Data Table with one record and one receipt for the sample order.',
-      detail: 'One run stores a sample order in an n8n Data Table. The second run receives the same receipt. Separate lab runs log a failure with Error Trigger, distinguish empty results from missing data and detect duplicate outputs even when the overall count matches.',
+      detail: 'Runs 41 and 42 store one valid sample order and reject two incomplete inputs. The Data Table ends with one row and receipt R-PED-017-CLOUD.',
       caption: 'The table contains one record after both runs.',
     },
   },
@@ -222,7 +224,9 @@ const workflows: readonly WorkflowCase[] = [
 function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   const index = lang === 'de' ? 0 : 1;
   const copy = workflow[lang];
+  const paths = workflow.id === 'e-invoice' ? PAGE_PAIRS.eInvoice : N8N_WORKFLOW_PATHS[workflow.id];
   return {
+    id: workflow.id,
     label: workflow.status,
     title: copy.title,
     body: copy.result,
@@ -233,7 +237,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
     },
     link: {
       label: copy.action,
-      href: workflow.href?.[index] ?? `${PAGE_PAIRS.cases[index]}#${workflow.id}`,
+      href: paths[index],
     },
   };
 }
@@ -246,75 +250,153 @@ export function featuredWorkflowCards(lang: PageLanguage): readonly SectionItem[
   return featuredWorkflows.map((workflow) => workflowCard(workflow, lang));
 }
 
-function casesPage(lang: PageLanguage): PageDefinition {
-  const german = lang === 'de';
-  const languageIndex = german ? 0 : 1;
-  const path = PAGE_PAIRS.cases[languageIndex];
-  const alternate = PAGE_PAIRS.cases[german ? 1 : 0];
-  const title = german ? 'Praxisbeispiele' : 'Workflow examples';
-  const entries = workflows.map((workflow) => ({
-    ...workflow[lang],
-    id: workflow.id,
-    image: { ...workflow.image, alt: workflow[lang].alt },
-  }));
-  const detailSections: PageSection[] = entries.flatMap((entry) => entry.detail && entry.caption ? [{
-    id: entry.id,
-    heading: entry.title,
-    navigationLabel: entry.action,
-    paragraphs: [entry.detail],
-    evidence: { ...entry.image, caption: entry.caption },
-    links: [{ label: german ? 'Zur Workflow-Übersicht' : 'Back to the workflow gallery', href: '#cases' }],
-    layout: 'text',
-  }] : []);
+const canvasImages = {
+  'invoice-mail': { src: '/workflow-evidence/n8n-gmail.webp', width: 697, height: 264 },
+  'invoice-intake': { src: '/workflow-evidence/n8n-invoice-intake.webp', width: 1192, height: 676 },
+  'invoice-review': { src: '/workflow-evidence/n8n-invoice-review.webp', width: 1117, height: 763 },
+  'receipt-journal': { src: '/workflow-evidence/n8n-belegjournal.webp', width: 937, height: 249 },
+  'webhook-replay': { src: '/workflow-evidence/n8n-replay.webp', width: 700, height: 363 },
+  hubspot: { src: '/workflow-evidence/hubspot-review.webp', width: 735, height: 757 },
+} as const;
+const canvasLabels = {
+  'invoice-mail': {
+    de: 'Gmail-Workflow vom manuellen Start über die Suche bis zur Ausgabe für gefundene oder fehlende Testmails.',
+    en: 'Gmail workflow from manual trigger through search to the found or missing test email output.',
+  },
+  'invoice-intake': {
+    de: 'n8n-Workflow mit Testdaten, Registerabgleich und Zweigen für Duplikate, Fehler und Fälligkeiten.',
+    en: 'n8n workflow with sample data, register matching and branches for duplicates, errors and due dates.',
+  },
+  'invoice-review': {
+    de: 'n8n-Workflow mit Vergleich, Ausnahmezweigen, Vorfallprotokoll und KI-Rückfrage.',
+    en: 'n8n workflow with reconciliation, exception branches, an incident log and a draft AI question.',
+  },
+  'receipt-journal': {
+    de: 'n8n-Workflow vom Telegram-Eingang und Teststart über Dateiprüfung und Auslesen bis zum Belegjournal.',
+    en: 'n8n workflow from Telegram and manual test input through file checks and extraction to the receipt journal.',
+  },
+  'webhook-replay': {
+    de: 'n8n-Ausführung mit manueller Eingabe, drei Testaufträgen, Prüfung und Zweigen für Beleg oder Ablehnung.',
+    en: 'n8n run with a manual trigger, three sample orders, validation and branches for a receipt or rejection.',
+  },
+  hubspot: {
+    de: 'HubSpot-Editor mit manueller Kontaktaufnahme und einer Aufgabe für die Prüfung.',
+    en: 'HubSpot editor with manual contact enrolment and a review task.',
+  },
+} as const;
 
+function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
+  const de = lang === 'de';
+  if (id === 'retry-repair') {
+    return {
+      caption: de
+        ? 'Diagramm zum Reparaturtest in n8n 2.50.7 nach der Korrektur'
+        : 'Diagram of the corrected flow in the n8n 2.50.7 repair test',
+      stages: de
+        ? [['Testauftrag O-123'], ['n8n · HTTP-Anfrage mit Idempotency-Key'], ['Empfänger · SQLite'], ['503 → gleicher Schlüssel beim Retry', '200 → gespeicherten Beleg zurückgeben']]
+        : [['Sample order O-123'], ['n8n · HTTP request with Idempotency-Key'], ['Receiver · SQLite'], ['503 → retry with the same key', '200 → return the saved receipt']],
+    };
+  }
+  const caption = id === 'hubspot'
+    ? (de ? 'Vollständiger Workflow im HubSpot-Testkonto' : 'Complete workflow in the HubSpot test account')
+    : id === 'webhook-replay'
+      ? (de ? 'Vollständiger Workflow in n8n Cloud · Ausführung 41' : 'Complete workflow in n8n Cloud · Execution 41')
+      : (de ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor');
+  return { image: { ...canvasImages[id], alt: canvasLabels[id][lang] }, caption };
+}
+
+export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
+  if (workflow.id === 'e-invoice') return [];
+  const id = workflow.id;
+  return (['de', 'en'] as const).map((lang) => {
+    const de = lang === 'de';
+    const copy = workflow[lang];
+    return workflowDetailPage(lang, {
+      id,
+      platform: workflow.platform ?? 'HubSpot',
+      paths: N8N_WORKFLOW_PATHS[id],
+      title: copy.title,
+      summary: copy.result,
+      status: workflow.status,
+      overview: overviewFor(id, lang),
+      sections: [{
+        id: 'result',
+        heading: de ? 'Ergebnis und Checks' : 'Results and checks',
+        intro: copy.detail,
+        ...(workflow.image && copy.caption && copy.alt && { evidence: { ...workflow.image, alt: copy.alt, caption: copy.caption } }),
+        ...(id === 'retry-repair' && { links: [{
+          label: de ? 'Zur n8n-Reparaturberatung' : 'About n8n repairs',
+          href: de ? '/n8n-beratung-stuttgart/#n8n-reparatur-test' : '/en/process-automation/#n8n-repair-test',
+        }] }),
+        layout: 'text',
+      }],
+    });
+  });
+});
+
+function casesPage(lang: PageLanguage): PageDefinition {
+  const de = lang === 'de';
+  const index = de ? 0 : 1;
+  const path = PAGE_PAIRS.cases[index];
+  const title = de ? 'Workflows mit n8n und Mistral AI' : 'n8n and Mistral AI Workflows';
   return {
-    key: german ? 'cases-de' : 'cases-en',
+    key: de ? 'cases-de' : 'cases-en',
     path,
     lang,
-    locale: german ? 'de_DE' : 'en_GB',
+    locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(
       lang,
       path,
-      german ? 'Praxisbeispiele für Automatisierung | Hugo Martin' : 'Workflow Examples | Hugo Martin',
-      german
-        ? 'Praxisbeispiele für Automatisierung mit n8n und Mistral AI. Tests zu E-Rechnung, Buchhaltung, Dokumenten, KI-Agenten und Freigaben.'
-        : 'Workflow examples for n8n and Mistral AI. Explore tests for e-invoicing, document processing, AI agents and human approvals.',
+      `${title} | Hugo Martin`,
+      de
+        ? 'Workflows für E-Rechnung, Belegverarbeitung, OCR, KI-Agenten und Freigaben. Mit n8n-Editoransichten, Studio-Aufnahmen und Ergebnissen aus Stuttgart.'
+        : 'Workflows for e-invoicing, document processing, OCR, AI agents and approvals. Explore n8n canvases, Studio captures and results from Stuttgart.',
       PAGE_PAIRS.cases,
     ),
-    header: pageHeader(lang, alternate, 'process-automation'),
+    header: pageHeader(lang, PAGE_PAIRS.cases[1 - index], 'process-automation'),
     breadcrumbs: [
-      { label: german ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[languageIndex] },
-      { label: title, path },
+      { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
+      { label: 'Workflows', path },
     ],
     hero: {
       h1: title,
-      lead: german ? 'Getestete Abläufe mit Beispieldaten.' : 'Workflows tested with sample data.',
-      secondaryCta: {
-        label: german ? 'Acht Mistral-Beispiele ansehen' : 'See eight Mistral examples',
-        href: PAGE_PAIRS.mistralCases[languageIndex],
-      },
+      lead: de
+        ? 'E-Rechnung, Belege, KI-Agenten und Freigaben. Jeder Workflow zeigt den Ablauf und die Ergebnisse mit Beispieldaten.'
+        : 'E-invoicing, receipts, AI agents and approvals. Each workflow shows the full flow and results with sample data.',
+      sectionLinks: [
+        { label: 'n8n Workflows', href: '#cases' },
+        { label: 'Mistral Workflows', href: '#mistral-workflows' },
+      ],
     },
     sections: [
       {
         id: 'cases',
-        heading: german ? 'Workflow-Übersicht' : 'Workflow gallery',
-        items: workflows.map((workflow) => workflowCard(workflow, lang)),
+        heading: 'n8n Workflows',
+        items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
       },
-      ...detailSections,
+      {
+        id: 'mistral-workflows',
+        heading: 'Mistral Workflows',
+        items: mistralWorkflowCards(lang),
+        layout: 'cards',
+      },
+      {
+        id: 'crm-workflow',
+        heading: 'HubSpot Workflow',
+        items: workflows.filter((workflow) => !workflow.platform).map((workflow) => workflowCard(workflow, lang)),
+        layout: 'cards',
+      },
       {
         id: 'lab',
-        heading: german ? 'Weitere Beispiele im Automation Lab' : 'More examples in the Automation Lab',
-        paragraphs: [german
-          ? 'Im Lab finden Sie weitere Demos zu CRM, Webhooks, Nachrichten und Abläufen mit manueller Freigabe. Die jeweiligen Seiten zeigen, welche Teile umgesetzt und welche simuliert sind.'
-          : 'The lab contains further demos for CRM, webhooks, messaging and workflows with human approval. Each demo describes its implementation and which parts use simulated inputs.'],
-        links: [{ label: german ? 'Automation Lab öffnen (Englisch)' : 'Open the Automation Lab', href: 'https://hugomenz.github.io/automation-portfolio/', external: true }],
+        heading: de ? 'Weitere Beispiele im Automation Lab' : 'More examples in the Automation Lab',
+        links: [{ label: de ? 'Automation Lab öffnen (Englisch)' : 'Open the Automation Lab', href: 'https://hugomenz.github.io/automation-portfolio/', external: true }],
         layout: 'text',
       },
     ],
     finalCta: {
-      heading: german ? 'Welchen Ablauf möchten Sie prüfen?' : 'Which workflow would you like to review?',
-      body: german
+      heading: de ? 'Welchen Workflow möchten Sie prüfen?' : 'Which workflow would you like to review?',
+      body: de
         ? 'Beschreiben Sie Ihren Eingang, das beteiligte System und das Ergebnis, das Sie brauchen.'
         : 'Describe the input, the system involved and the result you need.',
       action: contactAction(lang, 'process-automation'),

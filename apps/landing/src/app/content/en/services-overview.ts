@@ -23,7 +23,7 @@ export const SERVICES_OVERVIEW_EN = {
     h1: 'Automation for the workflows you already use',
     lead: 'I connect your existing tools and use a specific test case to check that the handover works as agreed.',
     primaryCta: contactAction('en', 'process-automation', 'Discuss a workflow'),
-    secondaryCta: { label: 'See workflow examples', href: PAGE_PAIRS.cases[1] },
+    secondaryCta: { label: 'See workflows', href: PAGE_PAIRS.cases[1] },
     trustLine: 'Stuttgart and remote · direct contact · clear project scope',
   },
   sections: [

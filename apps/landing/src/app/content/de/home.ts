@@ -1,4 +1,6 @@
 import { featuredWorkflowCards } from '../case-gallery';
+import { mistralWorkflowCards } from '../mistral-cases';
+import { allWorkflowsLink } from '../workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
@@ -11,7 +13,7 @@ export const HOME_DE = {
     'de',
     '/',
     'Prozessautomatisierung für E-Rechnung und Belege | Hugo Martin',
-    'E-Rechnungen auslesen, den Rechnungseingang im Testpostfach prüfen und Belegfotos erfassen. Beispiele mit Testdaten. Unterstützung aus Stuttgart.',
+    'E-Rechnung und Belege mit n8n, OCR, KI-Agenten und Freigaben mit Mistral AI. Workflows mit Beispieldaten von Hugo Martin aus Stuttgart.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('de', '/en/'),
@@ -20,15 +22,23 @@ export const HOME_DE = {
     h1: 'E-Rechnungen und Belege erfassen',
     lead: 'Ich bereite Rechnungsdaten und Belegfotos zur Prüfung vor. Im Test sehen Sie, welche Daten ankommen und wo Ihr Team nachsehen muss.',
     primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
-    secondaryCta: { label: 'Beispiele ansehen', href: '#examples' },
+    sectionLinks: [
+      { label: 'n8n Workflows', href: '#examples' },
+      { label: 'Mistral Workflows', href: '#mistral-workflows' },
+    ],
   },
   sections: [
     {
       id: 'examples',
-      heading: 'Getestete Abläufe',
-      intro: 'Ergebnisse mit Beispieldaten.',
+      heading: 'n8n Workflows',
       items: featuredWorkflowCards('de'),
-      links: [{ label: 'Alle Praxisbeispiele', href: PAGE_PAIRS.cases[0] }],
+      layout: 'cards',
+    },
+    {
+      id: 'mistral-workflows',
+      heading: 'Mistral Workflows',
+      items: mistralWorkflowCards('de', true),
+      links: [allWorkflowsLink('de')],
       layout: 'cards',
     },
     {

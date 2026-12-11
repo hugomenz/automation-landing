@@ -3,6 +3,7 @@
   [class.page-home]="isHome"
   [class.page-mcp]="isMcp"
   [class.page-cases]="isCases"
+  [class.page-workflow]="page.workflowOverview"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
   @if (!isHome) {
@@ -18,6 +19,13 @@
         <h1>{{ page.hero.h1 }}</h1>
         @if (page.hero.lead) {
           <p class="hero-lead">{{ page.hero.lead }}</p>
+        }
+        @if (page.hero.sectionLinks; as links) {
+          <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
+            @for (link of links; track link.href) {
+              <a [href]="page.path + link.href">{{ link.label }}</a>
+            }
+          </nav>
         }
         @if (isMcp) {
           <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'MCP-Projekte' : 'MCP projects'">
@@ -58,7 +66,37 @@
     </div>
   </header>
 
-  @if (!isMcp && !isMistralCases) {
+  @if (page.workflowOverview; as overview) {
+    <div class="container">
+      <figure class="workflow-overview" id="workflow">
+        @if ('image' in overview) {
+          <a class="workflow-original" [href]="overview.image.src" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
+            <img
+              [src]="overview.image.src"
+              [alt]="overview.image.alt"
+              [width]="overview.image.width"
+              [height]="overview.image.height"
+              fetchpriority="high"
+            />
+            <span>{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} <span aria-hidden="true">↗</span></span>
+          </a>
+        } @else {
+          <ol class="workflow-diagram">
+            @for (stage of overview.stages; track $index) {
+              <li>
+                @for (node of stage; track node) {
+                  <span class="workflow-node">{{ node }}</span>
+                }
+              </li>
+            }
+          </ol>
+        }
+        <figcaption>{{ overview.caption }}</figcaption>
+      </figure>
+    </div>
+  }
+
+  @if (!isHome && !isMcp && !isCases && !page.workflowOverview) {
     <app-section-index [items]="sectionNavigation" [language]="page.lang" />
   }
 
@@ -72,7 +110,7 @@
     >
       <div class="container section-layout">
         <div class="section-content">
-          <div class="section-head" [class.visually-hidden]="isCases && section.id === 'cases'">
+          <div class="section-head">
             @if (section.eyebrow) {
               <p class="eyebrow">{{ section.eyebrow }}</p>
             }
@@ -152,7 +190,7 @@
             } @else {
               <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
                 @for (item of section.items; track $index) {
-                  <article class="item-card">
+                  <article class="item-card" [attr.id]="item.id">
                     @if (item.cover && item.link) {
                       <a
                         class="case-cover"
@@ -206,14 +244,16 @@
 
           @if (section.evidence; as evidence) {
             <figure class="section-evidence">
-              <img
-                [src]="evidence.src"
-                [alt]="evidence.alt"
-                [width]="evidence.width"
-                [height]="evidence.height"
-                loading="lazy"
-                decoding="async"
-              />
+              <a [href]="evidence.src" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
+                <img
+                  [src]="evidence.src"
+                  [alt]="evidence.alt"
+                  [width]="evidence.width"
+                  [height]="evidence.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
               <figcaption>{{ evidence.caption }}</figcaption>
             </figure>
           }
