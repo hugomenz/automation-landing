@@ -1,9 +1,10 @@
 .page-workflow .page-hero { padding-block: clamp(24px, 4vw, 48px) 20px; }
 .page-workflow .hero-copy h1 { max-width: 32ch; margin-top: 8px; }
 .page-workflow .hero-lead { margin-top: 10px; }
+.page-workflow #result { padding-block-start: clamp(28px, 4vw, 48px); }
 .page-workflow .section-evidence { max-width: 62rem; }
 
-.workflow-overview { margin: 0 0 clamp(30px, 5vw, 64px); }
+.workflow-overview { margin: 0 0 28px; }
 .workflow-overview figcaption { margin-top: 10px; color: var(--text-secondary); font-size: 0.875rem; }
 .workflow-original { display: block; width: fit-content; max-width: 100%; text-decoration: none; }
 .workflow-original img {
