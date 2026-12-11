@@ -17,7 +17,6 @@ export const HOME_DE = {
   header: pageHeader('de', '/en/'),
   breadcrumbs: [{ label: 'Startseite', path: '/' }],
   hero: {
-    kicker: 'Stuttgart · Remote',
     h1: 'E-Rechnungen und Belege erfassen',
     lead: 'Ich bereite Rechnungsdaten und Belegfotos zur Prüfung vor. Im Test sehen Sie, welche Daten ankommen und wo Ihr Team nachsehen muss.',
     primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
