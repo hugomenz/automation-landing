@@ -136,3 +136,11 @@ Visitors who follow a missing page can return to home, services or contact in ei
 Do not invent customer results, savings, testimonials, certifications or production claims. Preserve official employment titles while keeping the freelance offer precise. A component library or implementation of an existing design system does not imply an offer of visual design.
 
 Avoid exposing internal implementation states, archived research, old RFQ terminology or debugging labels in the customer journey.
+
+## Cambio de idioma y consulta sobre la reparación de n8n
+
+Quien llega a la ficha alemana desde un enlace de trabajo puede leer la misma prueba de reintentos en inglés. Los enlaces EN de cabecera y pie llevan a la sección inglesa. Junto al resultado en inglés, un enlace en alemán devuelve al mismo ensayo. El selector de la página general de automatización conserva su pareja de páginas. Las dos secciones siguen siendo accesibles por enlace directo en el HTML prerenderizado. El ensayo traducido forma parte de una página general y conserva las canónicas y los alternates existentes.
+
+El CTA «Fehler beschreiben» de la ficha y el CTA «Describe the error» junto al ensayo inglés reutilizan el diálogo existente. Piden el paso que falla, lo que se esperaba y lo que ocurrió. El contexto enviado sigue siendo process-automation. El primer campo recibe el foco y Escape devuelve al control de origen. Se conserva IBM Plex, la jerarquía, los tokens, el orden de tabulación, los estados de validación y recuperación y las transiciones del diálogo. Los enlaces y el botón se adaptan con el flujo existente.
+
+La comprobación cubre ida y vuelta a la prueba en las dos lenguas, teclado, móvil, reflujo, movimiento reducido, reapertura del diálogo y recuperación ante un error de transporte interceptado en local.

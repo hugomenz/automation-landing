@@ -170,6 +170,22 @@ describe('bilingual pages', () => {
     }
   });
 
+  it('links the same n8n repair test in both languages', () => {
+    const german = getPageByKey('n8n-consulting-stuttgart');
+    const english = getPageByKey('process-automation-en');
+    const germanTest = german.sections.find((section) => section.id === 'n8n-reparatur-test');
+    const englishTest = english.sections.find((section) => section.id === 'n8n-repair-test');
+
+    expect(german.header?.languagePath).toBe('/en/process-automation/#n8n-repair-test');
+    expect(englishTest?.links).toContainEqual(expect.objectContaining({
+      href: '/n8n-beratung-stuttgart/#n8n-reparatur-test',
+      lang: 'de',
+    }));
+    expect(germanTest?.evidence?.src).toBeTruthy();
+    expect(englishTest?.evidence?.src).toBe(germanTest?.evidence?.src);
+    expect(english.header?.languagePath).toBe('/leistungen/prozessautomatisierung/');
+  });
+
   it('does not invent translations for the two local German pages', () => {
     for (const key of ['stuttgart', 'n8n-consulting-stuttgart'] as const) {
       const page = getPageByKey(key);
@@ -296,6 +312,21 @@ describe('service positioning and contact intent', () => {
         );
       }
     }
+  });
+
+  it('uses the repair form copy for the repair actions within the automation context', () => {
+    const german = getPageByKey('n8n-consulting-stuttgart');
+    const english = getPageByKey('process-automation-en');
+    const englishAction = english.sections
+      .find((section) => section.id === 'n8n-repair-test')?.links
+      ?.find((link) => link.href === '#contact-form');
+
+    for (const action of [german.hero.primaryCta, german.finalCta.action, englishAction]) {
+      expect(action?.contactContext).toBe('process-automation');
+      expect(action?.contactFormVariant).toBe('n8n-repair');
+    }
+    expect(english.hero.primaryCta?.contactFormVariant).toBeUndefined();
+    expect(english.finalCta.action.contactFormVariant).toBeUndefined();
   });
 
   it('keeps the current role factual and limits design-system work to Angular', () => {

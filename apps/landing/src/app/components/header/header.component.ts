@@ -85,7 +85,7 @@ export class HeaderComponent {
   openContactForm(): void {
     const restoreFocusTo = this.menuOpen() ? this.navToggle()?.nativeElement : null;
     this.closeMenu();
-    this.contactDialog.open('general', restoreFocusTo);
+    this.contactDialog.open('general', { restoreFocusTo });
   }
 
   @HostListener('document:keydown.escape')

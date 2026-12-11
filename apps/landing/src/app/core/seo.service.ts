@@ -22,6 +22,7 @@ export class SeoService {
     const image = resolveAbsoluteUrl(page.seo.openGraph.imagePath);
     const oppositeHreflang = page.lang === 'de' ? 'en' : 'de-DE';
     const languagePath =
+      page.header?.languagePath ??
       page.seo.alternates?.find((alternate) => alternate.hreflang === oppositeHreflang)?.path ??
       (page.lang === 'de' ? '/en/' : '/');
 

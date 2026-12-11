@@ -1,7 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
 
-export type ContactDialogContext = 'general' | 'angular' | 'copilot' | 'process-automation';
+import type { ContactContext, ContactFormVariant } from './content/page.types';
+
+interface ContactDialogOptions {
+  readonly restoreFocusTo?: HTMLElement | null;
+  readonly formVariant?: ContactFormVariant;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ContactDialogService {
@@ -9,20 +14,19 @@ export class ContactDialogService {
   private previouslyFocusedElement: HTMLElement | null = null;
 
   readonly isOpen = signal(false);
-  readonly context = signal<ContactDialogContext>('general');
+  readonly context = signal<ContactContext>('general');
+  readonly formVariant = signal<ContactFormVariant | undefined>(undefined);
 
-  open(
-    context: ContactDialogContext = 'general',
-    restoreFocusTo: HTMLElement | null = null,
-  ): void {
+  open(context: ContactContext = 'general', options: ContactDialogOptions = {}): void {
     if (!this.isOpen()) {
       const activeElement = this.document.activeElement;
       this.previouslyFocusedElement =
-        restoreFocusTo ??
+        options.restoreFocusTo ??
         (activeElement && 'focus' in activeElement ? (activeElement as HTMLElement) : null);
     }
 
     this.context.set(context);
+    this.formVariant.set(options.formVariant);
     this.isOpen.set(true);
   }
 

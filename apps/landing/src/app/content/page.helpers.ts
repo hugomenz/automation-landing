@@ -6,6 +6,7 @@ import type {
   PageHeaderCopy,
   PageLanguage,
   PageKey,
+  PageLinkTarget,
   PagePath,
   PageSeo,
 } from './page.types';
@@ -111,7 +112,7 @@ export function contactAction(
 
 export function pageHeader(
   lang: PageLanguage,
-  alternatePath: PagePath,
+  alternatePath: PageLinkTarget,
   context: ContactContext = 'general',
 ): PageHeaderCopy {
   const alternateLanguage = lang === 'de' ? 'en' : 'de';
@@ -122,6 +123,7 @@ export function pageHeader(
       ...PRIMARY_NAVIGATION[lang],
       { label: alternateLanguage.toUpperCase(), href: alternatePath, lang: alternateLanguage },
     ],
+    languagePath: alternatePath,
     cta: contactAction(lang, context),
   };
 }
