@@ -340,11 +340,22 @@ export const PROCESS_AUTOMATION_EN = {
         alt: 'Test summary showing one HTTP 503 response and two successful responses.',
         caption: 'Summary of the three attempts using synthetic data.',
       },
-      links: [{
-        label: 'Automatic retries in the n8n documentation',
-        href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
-        external: true,
-      }],
+      links: [
+        {
+          ...contactAction('en', 'process-automation', 'Describe the error'),
+          contactFormVariant: 'n8n-repair',
+        },
+        {
+          label: 'n8n-Reparaturtest auf Deutsch',
+          href: '/n8n-beratung-stuttgart/#n8n-reparatur-test',
+          lang: 'de',
+        },
+        {
+          label: 'Automatic retries in the n8n documentation',
+          href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
+          external: true,
+        },
+      ],
       callout: 'For a repair, we agree on one workflow and a test case. You receive the results and rollback steps so you can decide when to apply the change.',
       layout: 'list',
     },

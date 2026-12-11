@@ -26,6 +26,7 @@ export class ContentLinkComponent {
   });
 
   openContactForm(): void {
-    this.contactDialog.open(this.link().contactContext ?? 'general');
+    const { contactContext, contactFormVariant } = this.link();
+    this.contactDialog.open(contactContext, { formVariant: contactFormVariant });
   }
 }

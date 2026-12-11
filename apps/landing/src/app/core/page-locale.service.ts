@@ -1,17 +1,17 @@
 import { Injectable, signal } from '@angular/core';
-import type { PageKey, PagePath } from '../content/page.types';
+import type { PageKey, PageLinkTarget, PagePath } from '../content/page.types';
 import { SupportedLanguage } from '../site.config';
 
 @Injectable({ providedIn: 'root' })
 export class PageLocaleService {
   readonly language = signal<SupportedLanguage>('de');
-  readonly languagePath = signal<PagePath>('/en/');
+  readonly languagePath = signal<PageLinkTarget>('/en/');
   readonly pageKey = signal<PageKey | null>(null);
   readonly pagePath = signal<PagePath>('/');
 
   setLanguage(
     language: SupportedLanguage,
-    languagePath: PagePath = language === 'de' ? '/en/' : '/',
+    languagePath: PageLinkTarget = language === 'de' ? '/en/' : '/',
     pageKey: PageKey | null = null,
     pagePath: PagePath = language === 'de' ? '/' : '/en/',
   ): void {

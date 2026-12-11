@@ -3,6 +3,7 @@ export type PageLanguage = 'de' | 'en';
 export type PageLocale = 'de_DE' | 'en_GB';
 
 export type PagePath = '/' | `/${string}/`;
+export type PageLinkTarget = PagePath | `${PagePath}#${string}`;
 
 export type PageKey =
   | 'home-de'
@@ -31,6 +32,7 @@ export type PageKey =
   | 'mistral-cases-en';
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
+export type ContactFormVariant = 'n8n-repair';
 
 export type SchemaKind =
   | 'BreadcrumbList'
@@ -83,6 +85,7 @@ export interface ContentLink {
   readonly lang?: PageLanguage;
   readonly dataCta?: string;
   readonly contactContext?: ContactContext;
+  readonly contactFormVariant?: ContactFormVariant;
   readonly external?: boolean;
   readonly download?: boolean;
 }
@@ -192,6 +195,7 @@ export interface PageHeaderCopy {
   readonly brand: string;
   readonly subtitle: string;
   readonly navigation: readonly ContentLink[];
+  readonly languagePath: PageLinkTarget;
   readonly cta: ContentLink;
 }
 
