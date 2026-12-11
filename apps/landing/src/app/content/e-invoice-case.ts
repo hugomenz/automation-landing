@@ -1,5 +1,7 @@
+import { XRECHNUNG_STEPS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
+import { workflowSteps } from './workflow-walkthrough';
 import type { PageDefinition, PageLanguage } from './page.types';
 
 export const UBL_RESULT_IMAGE = { src: '/case-evidence/xrechnung.webp', width: 403, height: 343 } as const;
@@ -57,13 +59,14 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
       caption: german ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor',
     },
     sections: [
+      workflowSteps(lang, XRECHNUNG_STEPS[lang]),
       {
         id: 'result',
         navigationLabel: german ? 'Leseergebnis' : 'Test output',
         heading: german ? 'Drei Felder aus einer XRechnung' : 'Three fields read from an XRechnung',
         intro: german
-          ? 'Ich habe das Beispiel am 10. Dezember 2026 in n8n Cloud ausgeführt. Die KoSIT-Prüfung mit XRechnung 3.0.2 hat dieselbe Datei separat akzeptiert. Die Rechnung verwendet fiktive Daten.'
-          : 'I ran the sample in n8n Cloud on 10 December 2026. A separate KoSIT validation with the XRechnung 3.0.2 configuration accepted the same file. The invoice uses fictitious data.',
+          ? 'n8n Cloud · Lauf 52 vom 10. Dezember 2026 mit einer fiktiven Rechnung. n8n meldete XML_UBL_FELDER_GELESEN. Die separate KoSIT-Prüfung mit XRechnung 3.0.2 akzeptierte dieselbe Datei.'
+          : 'n8n Cloud · Run 52 on 10 December 2026 with a fictitious invoice. n8n returned XML_UBL_FELDER_GELESEN. A separate KoSIT validation using XRechnung 3.0.2 accepted the same file.',
         items: [
           { title: german ? 'Rechnungsnummer' : 'Invoice number', body: invoice.number },
           { title: german ? 'Währung' : 'Currency', body: invoice.currency },

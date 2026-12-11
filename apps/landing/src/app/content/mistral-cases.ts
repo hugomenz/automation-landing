@@ -1,6 +1,8 @@
 import proof from './mistral-proof.fixture.json';
+import { MISTRAL_TEST_LINES, MISTRAL_WALKTHROUGHS } from './mistral-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { allWorkflowsLink, workflowDetailPage } from './workflow-detail';
+import { workflowChecks } from './workflow-walkthrough';
 import type { PageDefinition, PageLanguage, PagePath, PageSection, SectionItem } from './page.types';
 
 type Scenario = keyof typeof proof;
@@ -9,9 +11,7 @@ interface Copy {
   readonly title: readonly [string, string];
   readonly headline: string;
   readonly stages: readonly (readonly string[])[];
-  readonly check: string;
   readonly outcome: string;
-  readonly detail: string;
   readonly action: string;
 }
 
@@ -31,24 +31,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/inference/conversations/structured-output',
     de: {
       headline: 'Supportanfragen mit JSON vorsortieren',
-      check: 'D-17 landet bei der Lieferprüfung. Eine Antwort mit fremder Ticket-ID löst einen Prüffehler aus.',
       stages: [
         ['Ticket D-17'], ['Mistral · JSON-Schema'], ['Ticket-ID und Kategorie prüfen'], ['Lieferprüfung', 'Fehler zur Prüfung'],
       ],
       title: ['Anfragen', 'vorsortieren.'],
       outcome: 'Der Test ordnet eine Meldung über fehlende Kartons der Lieferprüfung zu.',
-      detail: 'Ein JSON-Schema gibt die Vorgangsfelder vor. Der lokale Test prüft Ticket-ID und Kategorie. Bei einer falschen ID meldet der Ablauf, dass eine Person den Vorgang prüfen muss.',
       action: 'Ticket-Test öffnen',
     },
     en: {
       headline: 'Triage support tickets with JSON',
-      check: 'D-17 routes to delivery review. A response with a different ticket ID raises a review error.',
       stages: [
         ['Ticket D-17'], ['Mistral · JSON schema'], ['Check ticket ID and category'], ['Delivery review', 'Flag a validation error'],
       ],
       title: ['Route incoming', 'requests.'],
       outcome: 'The test marks a report about missing boxes for delivery review.',
-      detail: 'A JSON schema specifies the ticket fields. The local test checks the ticket ID and category. An ID mismatch raises a manual review error.',
       action: 'Open ticket test',
     },
   },
@@ -57,24 +53,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/studio/document-processing/basic-ocr',
     de: {
       headline: 'Lieferschein mit Mistral OCR auslesen',
-      check: 'Studio las LS-017 und fünf Kartons aus dem Muster-PDF. Im lokalen Adaptertest bleibt die Menge leer, wenn sie im Text fehlt.',
       stages: [
         ['Lieferschein-PDF'], ['Document AI OCR'], ['Markdown lesen'], ['Belegnummer und Menge übernehmen'], ['Wareneingang prüft'],
       ],
       title: ['Lieferscheine', 'auslesen.'],
       outcome: 'Aus dem Musterbeleg übernimmt der Ablauf LS-017 und fünf Kartons zur Prüfung.',
-      detail: 'Document AI stellt den Seitentext als Markdown bereit. Der Adaptertest liest daraus Belegnummer und Anzahl. Ein fehlender Wert bleibt leer, damit die Person am Wareneingang den Originalbeleg prüfen kann.',
       action: 'OCR-Test öffnen',
     },
     en: {
       headline: 'Read a delivery note with Mistral OCR',
-      check: 'Studio read LS-017 and five boxes from the sample PDF. In the local adapter test, the quantity stays blank when missing from the text.',
       stages: [
         ['Delivery note PDF'], ['Document AI OCR'], ['Read Markdown'], ['Extract reference and quantity'], ['Receiving team reviews'],
       ],
       title: ['Read delivery', 'notes.'],
       outcome: 'The sample records delivery note LS-017 and five boxes for review.',
-      detail: 'Document AI provides page text as Markdown. The adapter test extracts the note number and quantity from that response. Missing fields stay empty so the receiving team can check the original document.',
       action: 'Open OCR test',
     },
   },
@@ -83,24 +75,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-files',
     de: {
       headline: 'Sprachnotiz mit Voxtral transkribieren',
-      check: 'Voxtral schrieb „Am Tor 3 fehlt das Etikett“. Der lokale Test weist ein leeres Transkript zurück.',
       stages: [
         ['Synthetische WAV-Datei'], ['Voxtral · Transkription'], ['Text prüfen'], ['Text vorlegen', 'Leeres Transkript melden'],
       ],
       title: ['Sprachnotizen', 'als Text.'],
       outcome: 'Eine deutsche Sprachnotiz über ein fehlendes Etikett liegt als Text zur Prüfung vor.',
-      detail: 'Die WAV-Datei enthält eine synthetische Stimme. Der Adaptertest übernimmt das Transkript. Bleibt es leer, kann der Service die Aufnahme vor einem neuen Versuch prüfen.',
       action: 'Audiotest öffnen',
     },
     en: {
       headline: 'Transcribe a service note with Voxtral',
-      check: 'Voxtral transcribed ‘Am Tor 3 fehlt das Etikett’. The local test rejects an empty transcript.',
       stages: [
         ['Synthetic WAV file'], ['Voxtral transcription'], ['Check the text'], ['Show transcript', 'Flag an empty transcript'],
       ],
       title: ['Turn field notes', 'into text.'],
       outcome: 'A German voice memo about a missing label becomes a transcript for review.',
-      detail: 'The WAV file uses a synthetic voice. The adapter test accepts the transcript. If it comes back empty, the service team can check the recording before trying again.',
       action: 'Open audio test',
     },
   },
@@ -109,24 +97,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/studio/search',
     de: {
       headline: 'Servicehandbuch mit Mistral Embed durchsuchen',
-      check: 'Der lokale Test liefert das wörtliche Zitat aus Abschnitt 4.2. Bei zu geringer Ähnlichkeit bleibt die Fundstelle leer.',
       stages: [
         ['Frage und Handbuchabschnitte'], ['Mistral Embed'], ['Ähnlichkeit berechnen'], ['Treffer gegen Schwelle prüfen'], ['Zitat und Fundstelle', 'Kein Treffer'],
       ],
       title: ['Anleitungen', 'mit Fundstelle.'],
       outcome: 'Die Frage zum beschädigten Paket führt zu Abschnitt 4.2 des Servicehandbuchs.',
-      detail: 'Die Suche vergleicht Vektoren für Frage und Textabschnitte. Das Beispiel zeigt das wörtliche Zitat samt Fundstelle. Bei zu geringer Übereinstimmung bleibt das Ergebnis leer.',
       action: 'Suchtest öffnen',
     },
     en: {
       headline: 'Search a service handbook with Mistral Embed',
-      check: 'The local test returns the exact quote from section 4.2. Below the threshold, it returns no source.',
       stages: [
         ['Question and handbook passages'], ['Mistral Embed'], ['Score similarity'], ['Check the score against the threshold'], ['Quote and section', 'No match'],
       ],
       title: ['Find a procedure', 'with a source.'],
       outcome: 'The damaged parcel question points to section 4.2 of the sample service handbook.',
-      detail: 'The search compares vectors for the question and the passages. The example returns the exact quote and its source. If similarity is too low, it returns an empty result.',
       action: 'Open search test',
     },
   },
@@ -135,24 +119,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/inference/conversations/function-calling',
     de: {
       headline: 'Auftragsstatus mit Function Calling abfragen',
-      check: 'SO-18 liefert fünf von acht gepackten Kartons. Die Probe mit SO-19 wird abgewiesen.',
       stages: [
         ['Musterauftrag SO-18'], ['Tool-Aufruf anfordern'], ['Werkzeug und Auftrags-ID prüfen'], ['Testdatensatz lesen', 'Fremde ID abweisen'], ['Packstatus anzeigen'],
       ],
       title: ['Auftragsstatus', 'gezielt abfragen.'],
       outcome: 'Die Abfrage zeigt fünf von acht gepackten Kartons für den Musterauftrag SO-18.',
-      detail: 'Das Modell fordert ein Werkzeug an. Der Anwendungscode prüft Werkzeugname und Auftragsnummer, bevor er den Beispieldatensatz liest. Eine andere Nummer wird abgewiesen.',
       action: 'Tool-Test öffnen',
     },
     en: {
       headline: 'Look up an order with function calling',
-      check: 'SO-18 returns five of eight packed boxes. The SO-19 check is rejected.',
       stages: [
         ['Sample order SO-18'], ['Request a tool call'], ['Check tool and order ID'], ['Read sample record', 'Reject other order IDs'], ['Return packing status'],
       ],
       title: ['Look up', 'an order status.'],
       outcome: 'The lookup returns five of eight packed boxes for sample order SO-18.',
-      detail: 'The model requests a tool call. Application code checks the tool name and order ID before reading the sample record. Other orders are rejected.',
       action: 'Open tool test',
     },
   },
@@ -161,24 +141,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/inference/batch-processing',
     de: {
       headline: 'Tickets mit der Mistral Batch API abgleichen',
-      check: 'Die Auswertung erkennt je ein fertiges, fehlendes und fehlgeschlagenes Ergebnis. Eine wiederholte Ausgabe-ID löst einen Fehler aus.',
       stages: [
         ['Drei Testtickets'], ['Batch mit Ticket-IDs einreichen'], ['Batch-Beleg zurückgeben'], ['Ergebnisse nach ID abgleichen'], ['Fertig', 'Fehlt', 'Fehlgeschlagen'],
       ],
       title: ['Tickets', 'im Stapel prüfen.'],
       outcome: 'Bei drei Testtickets erkennt die Auswertung je ein fertiges, fehlendes und fehlgeschlagenes Ergebnis.',
-      detail: 'Die Batch API verarbeitet Anfragen im Hintergrund. Der lokale Test ordnet die zurückgegebenen Ergebnisse anhand der Ticket-ID zu. So kann das Team gezielt die betroffenen Fälle erneut prüfen.',
       action: 'Batch-Test öffnen',
     },
     en: {
       headline: 'Reconcile tickets with the Mistral Batch API',
-      check: 'Reconciliation identifies one complete, one missing and one failed result. A repeated output ID raises an error.',
       stages: [
         ['Three sample tickets'], ['Submit batch with ticket IDs'], ['Return batch receipt'], ['Reconcile rows by ID'], ['Complete', 'Missing', 'Failed'],
       ],
       title: ['Review tickets', 'in batches.'],
       outcome: 'Three sample tickets produce one classified, one missing and one failed result.',
-      detail: 'The Batch API processes requests in the background. The local test matches output rows by ticket ID so the team can review the affected items separately.',
       action: 'Open batch test',
     },
   },
@@ -187,24 +163,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/studio/agents',
     de: {
       headline: 'KI-Agent für Supportantworten vorbereiten',
-      check: 'Beim Musterauftrag SO-18 übernimmt der Entwurf fünf von acht gepackten Kartons. Beim Fall zur Abrechnung überspringt der Ablauf die Auftragsabfrage.',
       stages: [
         ['Supportticket'], ['Kategorie prüfen'], ['Lieferung: Auftragsdaten lesen', 'Andere Kategorie: direkt prüfen'], ['Antwortentwurf aus Auftragsdaten', 'Entwurf fehlt: manuell klären'], ['Support prüft'],
       ],
       title: ['Supportantwort', 'vorbereiten.'],
       outcome: 'Der Ablauf prüft den Musterauftrag und legt einen Antwortentwurf für den Support vor.',
-      detail: 'Der lokale Agentenablauf kombiniert Klassifikation, einen Lesezugriff und einen Entwurf. Die Person im Support entscheidet über die Antwort. Eine Vorlage für den Agents SDK liegt im Quellcode.',
       action: 'Agententest öffnen',
     },
     en: {
       headline: 'Use an AI agent to draft support replies',
-      check: 'For SO-18, the draft uses five of eight packed boxes. The billing test skips the order lookup.',
       stages: [
         ['Support ticket'], ['Check category'], ['Delivery: read order data', 'Other: send to review'], ['Draft from order data', 'No draft: hand off'], ['Support reviews'],
       ],
       title: ['Draft a reply', 'for support.'],
       outcome: 'The workflow checks the sample order and prepares a reply for a support reviewer.',
-      detail: 'The local agent flow combines triage, a read-only lookup and a draft. The support reviewer controls the reply. The repository includes an Agents SDK template.',
       action: 'Open agent test',
     },
   },
@@ -213,24 +185,20 @@ const examples: readonly MistralCase[] = [
     source: 'https://docs.mistral.ai/studio/workflows',
     de: {
       headline: 'Manuelle Freigabe mit dauerhaftem Verlauf',
-      check: 'Nach dem Neustart öffnet sich derselbe Vorgang. Eine wiederholte Freigabeanforderung erzeugt keinen weiteren Verlaufseintrag.',
       stages: [
         ['Prüfantrag D-17'], ['SQLite · Antrag speichern'], ['Wiederholung nach Neustart'], ['Freigabe erfassen'], ['Einmaliger Verlaufseintrag'],
       ],
       title: ['Freigabe', 'festhalten.'],
       outcome: 'Nach dem Neustart bleibt derselbe Prüfvorgang erhalten. Die Freigabe steht einmal im Verlauf.',
-      detail: 'Der lokale Lauf prüft Wiederholung und Freigabe in SQLite. Die separate Studio-Vorlage wartet bei einer Abweichung auf ein Freigabesignal. Die Ausführung in Studio steht noch aus.',
       action: 'Freigabetest öffnen',
     },
     en: {
       headline: 'Keep a durable record of manual approval',
-      check: 'The same review opens after restart. A repeated approval creates no extra event.',
       stages: [
         ['Review request D-17'], ['SQLite · Store request'], ['Replay after restart'], ['Record approval'], ['Keep one approval event'],
       ],
       title: ['Record', 'an approval.'],
       outcome: 'The same review survives a restart. Approval appears once in its history.',
-      detail: 'The local run checks replay and approval in SQLite. The separate Studio template waits for a decision signal when counts differ. The Studio execution is pending.',
       action: 'Open approval test',
     },
   },
@@ -242,7 +210,9 @@ const levels = {
   advanced: { de: 'Fortgeschritten', en: 'Advanced' },
 };
 const platform = { name: 'Mistral AI', src: '/workflow-logos/mistral.svg', width: 676, height: 450 } as const;
-const codeUrl = 'https://github.com/hugomenz/automation-landing/tree/9503f584228a96944e74f97c41962559290ebc6a/examples/mistral';
+const repository = 'https://github.com/hugomenz/automation-landing';
+const sampleRevision = '9503f584228a96944e74f97c41962559290ebc6a';
+const codeUrl = `${repository}/tree/${sampleRevision}/examples/mistral`;
 
 function mistralPaths(entry: MistralCase): readonly [PagePath, PagePath] {
   return [`/faelle/mistral/${entry.deSlug}/`, `/en/cases/mistral/${entry.id}/`];
@@ -275,7 +245,7 @@ function studioOcrEvidence(lang: PageLanguage): readonly PageSection[] {
   const de = lang === 'de';
   return [{
     id: 'invoice-ocr',
-    heading: de ? 'Zweiter OCR-Check: Rechnung als JSON' : 'Second OCR check: invoice as JSON',
+    heading: de ? 'Rechnungsnummer als JSON' : 'Invoice number as JSON',
     intro: de
       ? 'Aus der Musterrechnung von Mistral las Studio zusätzlich die Rechnungsnummer INV-2026-0142 als JSON-Feld.'
       : 'Studio also returned the invoice number INV-2026-0142 as a JSON field from Mistral’s sample invoice.',
@@ -291,20 +261,22 @@ function studioOcrEvidence(lang: PageLanguage): readonly PageSection[] {
 function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
   const de = lang === 'de';
   const copy = entry[lang];
+  const walkthrough = MISTRAL_WALKTHROUGHS[entry.id][lang];
   const result: PageSection = {
-    id: 'result',
-    heading: de ? 'Ergebnis und Checks' : 'Results and checks',
-    intro: copy.check,
-    paragraphs: [copy.detail],
+    ...workflowChecks(lang, walkthrough),
     codeExample: {
       label: de ? 'Lokale Testausgabe' : 'Local test output',
       code: JSON.stringify(proof[entry.id], null, 2),
     },
     links: [
-      { label: de ? 'Quellcode und Testanleitung' : 'Source code and test guide', href: codeUrl, external: true },
+      {
+        label: de ? 'Prüfcode ansehen' : 'See the test assertions',
+        href: `${repository}/blob/${sampleRevision}/examples/mistral/lab.test.mjs#${MISTRAL_TEST_LINES[entry.id]}`,
+        external: true,
+      },
+      { label: de ? 'Test lokal wiederholen' : 'Repeat the test locally', href: codeUrl, external: true },
       { label: entry.feature, href: entry.source, external: true },
     ],
-    layout: 'text',
     ...(entry.id === 'delivery-note-ocr' && { evidence: {
       src: '/workflow-evidence/mistral-studio-delivery.webp', width: 1250, height: 420,
       alt: de ? 'Mistral Studio zeigt den Musterlieferschein links. Rechts stehen LS-017 und Kartons: 5 im OCR-Ergebnis.' : 'Mistral Studio shows the sample delivery note on the left. The OCR result on the right contains LS-017 and 5 boxes.',
@@ -324,6 +296,7 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
     summary: copy.outcome,
     status: mistralStatus(entry),
     feature: entry.feature,
+    steps: walkthrough.steps,
     overview: {
       stages: copy.stages,
       caption: de ? 'Workflow vom Eingang bis zur Ausgabe · Diagramm zum lokalen Quellcode' : 'Workflow from input to output · Diagram of the local source code',

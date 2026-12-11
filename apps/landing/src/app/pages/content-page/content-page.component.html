@@ -91,7 +91,12 @@
             }
           </ol>
         }
-        <figcaption>{{ overview.caption }}</figcaption>
+        <figcaption>
+          <span>{{ overview.caption }}</span>
+          <a [href]="page.path + '#result'">
+            {{ page.lang === 'de' ? 'Zum Testergebnis' : 'See the test results' }} <span aria-hidden="true">↓</span>
+          </a>
+        </figcaption>
       </figure>
     </div>
   }
