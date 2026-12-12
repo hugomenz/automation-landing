@@ -1,5 +1,6 @@
 import { featuredWorkflowCards } from '../case-gallery';
 import { mistralWorkflowCards } from '../mistral-cases';
+import { POWER_AUTOMATE_SECTION, powerAutomateCards, powerAutomateCatalogueLink } from '../power-automate-cases';
 import { allWorkflowsLink } from '../workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
@@ -13,7 +14,7 @@ export const HOME_EN = {
     'en',
     '/en/',
     'Workflow Automation for E-invoices and Receipts | Hugo Martin',
-    'Explore n8n workflows for e-invoices and receipts and Mistral AI workflows for OCR, AI agents and approvals. Based in Stuttgart.',
+    'Workflow automation from Stuttgart. Explore n8n for e-invoices, Mistral for OCR and AI agents, and Power Automate for Microsoft 365.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('en', '/'),
@@ -25,6 +26,7 @@ export const HOME_EN = {
     sectionLinks: [
       { label: 'n8n Workflows', href: '#examples' },
       { label: 'Mistral Workflows', href: '#mistral-workflows' },
+      { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
     ],
   },
   sections: [
@@ -39,6 +41,13 @@ export const HOME_EN = {
       heading: 'Mistral Workflows',
       items: mistralWorkflowCards('en', true),
       links: [allWorkflowsLink('en')],
+      layout: 'cards',
+    },
+    {
+      id: POWER_AUTOMATE_SECTION,
+      heading: 'Power Automate Workflows',
+      items: powerAutomateCards('en', true),
+      links: [powerAutomateCatalogueLink('en')],
       layout: 'cards',
     },
     {

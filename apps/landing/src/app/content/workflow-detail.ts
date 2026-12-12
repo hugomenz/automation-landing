@@ -14,7 +14,7 @@ export const N8N_WORKFLOW_PATHS = {
 
 export interface WorkflowDetail {
   readonly id: string;
-  readonly platform: 'n8n' | 'Mistral AI' | 'HubSpot';
+  readonly platform: 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate';
   readonly paths: readonly [PagePath, PagePath];
   readonly title: string;
   readonly summary: string;

@@ -7,9 +7,11 @@
 .page-cases .hero-lead { margin-top: 10px; }
 .page-cases #cases { padding-top: 0; border-top: 0; }
 .page-home #examples,
-.page-home #mistral-workflows { padding-block: clamp(28px, 3vw, 40px) clamp(40px, 5vw, 64px); }
+.page-home #mistral-workflows,
+.page-home #power-automate-workflows { padding-block: clamp(28px, 3vw, 40px) clamp(40px, 5vw, 64px); }
 .page-home #examples .section-head,
-.page-home #mistral-workflows .section-head { margin-bottom: 24px; }
+.page-home #mistral-workflows .section-head,
+.page-home #power-automate-workflows .section-head { margin-bottom: 24px; }
 
 .item-grid.card-layout {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));

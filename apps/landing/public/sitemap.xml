@@ -372,4 +372,116 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/hubspot/review-task/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/hubspot/freigabeaufgabe/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/formular-anfragen/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/formular-anfragen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/form-intake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/formular-anfragen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/form-intake/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/formular-anfragen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/form-intake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/formular-anfragen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/outlook-anhaenge/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/outlook-anhaenge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/attachment-intake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/outlook-anhaenge/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/attachment-intake/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/outlook-anhaenge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/attachment-intake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/outlook-anhaenge/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/dateien-pruefen/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/dateien-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/document-routing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/dateien-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/document-routing/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/dateien-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/document-routing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/dateien-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/excel-tabellen-abgleichen/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/excel-tabellen-abgleichen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/reconciliation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/excel-tabellen-abgleichen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/reconciliation/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/excel-tabellen-abgleichen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/reconciliation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/excel-tabellen-abgleichen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/pruefentscheidungen/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/pruefentscheidungen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/review-queue/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/pruefentscheidungen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/review-queue/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/pruefentscheidungen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/review-queue/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/pruefentscheidungen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/dubletten-und-retry/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/dubletten-und-retry/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/duplicate-recovery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/dubletten-und-retry/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/duplicate-recovery/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/dubletten-und-retry/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/duplicate-recovery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/dubletten-und-retry/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/ueberfaellige-aufgaben/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/ueberfaellige-aufgaben/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/overdue-tasks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/ueberfaellige-aufgaben/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/overdue-tasks/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/ueberfaellige-aufgaben/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/overdue-tasks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/ueberfaellige-aufgaben/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/power-automate/tagesuebersicht/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/tagesuebersicht/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/operations-summary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/tagesuebersicht/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/power-automate/operations-summary/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/power-automate/tagesuebersicht/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/operations-summary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/tagesuebersicht/" />
+  </url>
 </urlset>

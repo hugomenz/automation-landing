@@ -214,7 +214,10 @@ export interface PageFooterCopy {
   readonly secondaryLink?: ContentLink;
 }
 
-export type WorkflowOverview = { readonly caption: string } & (
+export type WorkflowOverview = {
+  readonly caption: string;
+  readonly resultLinkLabel?: string;
+} & (
   | { readonly image: PageImage }
   | { readonly stages: readonly (readonly string[])[] }
 );

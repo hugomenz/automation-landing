@@ -1,0 +1,151 @@
+{
+  "form-intake": {
+    "lookups": [
+      1,
+      2,
+      1
+    ],
+    "decisions": [
+      "Record created",
+      "Missing required information",
+      "Duplicate suppressed"
+    ],
+    "requests": {
+      "FORM-PORTFOLIO-1": {
+        "title": "Replace sample printer label",
+        "details": "One label for a fictional reception desk.",
+        "status": "Open"
+      }
+    }
+  },
+  "attachment-intake": {
+    "beforeRetry": {
+      "files": 1,
+      "rows": 0
+    },
+    "fileWrites": 1,
+    "files": [
+      "visitor-guide.txt"
+    ],
+    "register": {
+      "MAIL-601": {
+        "status": "Saved",
+        "destination": "visitor-guide.txt"
+      },
+      "MAIL-602": {
+        "status": "Review",
+        "destination": ""
+      }
+    }
+  },
+  "document-routing": {
+    "rowsBefore": 1,
+    "rowsAfter": 3,
+    "records": {
+      "DOC-303": "Review — malformed JSON",
+      "DOC-301": "Valid",
+      "DOC-302": "Review — missing Description"
+    }
+  },
+  "reconciliation": {
+    "rows": 6,
+    "register": [
+      {
+        "caseId": "REC-401",
+        "expected": 3,
+        "delivered": 3
+      },
+      {
+        "caseId": "REC-401",
+        "id": "R-101",
+        "issue": "Duplicate",
+        "wanted": 1,
+        "found": 2
+      },
+      {
+        "caseId": "REC-401",
+        "id": "R-102",
+        "issue": "Missing",
+        "wanted": 1,
+        "found": 0
+      },
+      {
+        "caseId": "REC-402",
+        "expected": 2,
+        "delivered": 2
+      },
+      {
+        "caseId": "REC-402",
+        "id": "R-202",
+        "issue": "Missing",
+        "wanted": 1,
+        "found": 0
+      },
+      {
+        "caseId": "REC-402",
+        "id": "R-209",
+        "issue": "Unexpected",
+        "wanted": 0,
+        "found": 1
+      }
+    ]
+  },
+  "review-queue": {
+    "outcomes": [
+      "Apply decision",
+      "Apply decision",
+      "Invalid transition",
+      "Repeat ignored"
+    ],
+    "queue": {
+      "REV-501": "Accepted",
+      "REV-502": "More information",
+      "REV-503": "Awaiting review"
+    },
+    "history": {
+      "REV-501-01": {
+        "action": "Accept",
+        "reason": "All details supplied"
+      },
+      "REV-502-01": {
+        "action": "Return",
+        "reason": "Add a storage location"
+      }
+    }
+  },
+  "duplicate-recovery": {
+    "repeat": "Duplicate suppressed",
+    "fault": "Invalid column",
+    "rowsBeforeRetry": 0,
+    "retry": "Saved",
+    "register": {
+      "GUARD-601": "Open",
+      "GUARD-602": "Open"
+    }
+  },
+  "overdue-tasks": {
+    "day": "2026-12-10",
+    "changes": [
+      1,
+      0
+    ],
+    "flagged": [
+      "TASK-701"
+    ]
+  },
+  "operations-summary": {
+    "file": "Operations-2026-12-10.txt",
+    "decisions": [
+      "Create report",
+      "Keep existing report"
+    ],
+    "files": 1,
+    "lines": [
+      "Operations summary 2026-12-10",
+      "Total: 3",
+      "Open: 2",
+      "Closed: 1",
+      "Unresolved: TASK-701, TASK-703"
+    ]
+  }
+}

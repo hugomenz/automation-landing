@@ -168,9 +168,10 @@ describe('Angular architecture guardrails', () => {
 
 describe('interaction and accessibility guardrails', () => {
   it('keeps the start script free of hardcoded host or port values', () => {
-    expect(packageJson.scripts.start).toBe('ng serve');
-    expect(packageJson.scripts.start).not.toContain('4200');
-    expect(packageJson.scripts.start).not.toContain('127.0.0.1');
+    const start = packageJson.scripts['start'];
+    expect(start).toBe('ng serve');
+    expect(start).not.toContain('4200');
+    expect(start).not.toContain('127.0.0.1');
   });
 
   it('jumps to anchors directly and keeps them clear of the header', () => {

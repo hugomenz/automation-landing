@@ -1,6 +1,7 @@
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
+import { POWER_AUTOMATE_SECTION, powerAutomateCards, supportDesigns } from './power-automate-cases';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
 import { n8nCaptures } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
@@ -288,7 +289,9 @@ function casesPage(lang: PageLanguage): PageDefinition {
   const de = lang === 'de';
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.cases[index];
-  const title = de ? 'Workflows mit n8n und Mistral AI' : 'n8n and Mistral AI Workflows';
+  const title = de
+    ? 'Workflows mit n8n, Mistral AI und Power Automate'
+    : 'Workflows with n8n, Mistral AI and Power Automate';
   return {
     key: de ? 'cases-de' : 'cases-en',
     path,
@@ -299,8 +302,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       path,
       `${title} | Hugo Martin`,
       de
-        ? 'Workflows für E-Rechnung, Belegverarbeitung, OCR, KI-Agenten und Freigaben. Mit n8n-Editoransichten, Studio-Aufnahmen und Ergebnissen aus Stuttgart.'
-        : 'Workflows for e-invoicing, document processing, OCR, AI agents and approvals. Explore n8n canvases, Studio captures and results from Stuttgart.',
+        ? 'Workflows für E-Rechnung, OCR, KI-Agenten und Microsoft 365. Sehen Sie Abläufe für n8n, Mistral AI und Power Automate mit ihrem Prüfstand.'
+        : 'Workflows for e-invoicing, OCR, AI agents and Microsoft 365. See the steps and verification status for n8n, Mistral AI and Power Automate.',
       PAGE_PAIRS.cases,
     ),
     header: pageHeader(lang, PAGE_PAIRS.cases[1 - index], 'process-automation'),
@@ -311,11 +314,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: title,
       lead: de
-        ? 'E-Rechnung, Belege, KI-Agenten und Freigaben. Jeder Workflow zeigt den Ablauf und die Ergebnisse mit Beispieldaten.'
-        : 'E-invoicing, receipts, AI agents and approvals. Each workflow shows the full flow and results with sample data.',
+        ? 'E-Rechnung, Belege, KI-Agenten und Microsoft 365. Jede Seite zeigt den Ablauf und den Stand der Prüfung.'
+        : 'E-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
       sectionLinks: [
         { label: 'n8n Workflows', href: '#cases' },
         { label: 'Mistral Workflows', href: '#mistral-workflows' },
+        { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
       ],
     },
     sections: [
@@ -331,6 +335,16 @@ function casesPage(lang: PageLanguage): PageDefinition {
         items: mistralWorkflowCards(lang),
         layout: 'cards',
       },
+      {
+        id: POWER_AUTOMATE_SECTION,
+        heading: 'Power Automate Workflows',
+        intro: de
+          ? 'Acht Beispiele mit fiktiven Daten. Jedes zeigt einen lokalen Test mit simulierten Verbindungen und Aufnahmen aus einer separaten Übung.'
+          : 'Eight examples with fictional data. Each includes a local test with simulated connectors and screenshots from a separate practice environment.',
+        items: powerAutomateCards(lang),
+        layout: 'cards',
+      },
+      supportDesigns(lang),
       {
         id: 'crm-workflow',
         heading: 'HubSpot Workflow',

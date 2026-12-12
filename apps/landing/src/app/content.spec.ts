@@ -1,4 +1,6 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   getAbsoluteHreflangAlternates,
@@ -10,6 +12,8 @@ import {
   validatePageRegistry,
 } from './content/page.registry';
 import type { PageDefinition, PageKey, PagePath } from './content/page.types';
+import { POWER_AUTOMATE_SECTION } from './content/power-automate-cases';
+import replay from './content/power-automate-proof.fixture.json';
 
 const REQUIRED_PATHS = [
   '/',
@@ -61,8 +65,8 @@ function sortedAlternates(page: PageDefinition): readonly string[] {
 
 describe('public service page registry', () => {
   it('publishes the agreed routes and passes registry validation', () => {
-    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 30);
-    expect(PUBLIC_PAGE_PATHS).toEqual(expect.arrayContaining(REQUIRED_PATHS));
+    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 46);
+    expect(PUBLIC_PAGE_PATHS).toEqual(expect.arrayContaining([...REQUIRED_PATHS]));
     expect(validatePageRegistry()).toEqual([]);
   });
 
@@ -149,7 +153,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(52);
+    expect(translated).toHaveLength(68);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -236,12 +240,12 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('gives each case an overview, operating context and at least five distinct proof captures', () => {
+  it('links all 24 cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(16);
+      expect(new Set(destinations).size).toBe(24);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       for (const path of destinations) {
         const detail = pageByPath.get(path)!;
@@ -257,7 +261,7 @@ describe('workflow catalogue and evidence', () => {
         expect(results.id, path).toBe('result');
         expect(results.intro, path).toBeTruthy();
         expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
-        const captures = results.captures ?? [];
+        const captures = detail.sections.flatMap((section) => section.captures ?? []);
         expect(new Set(captures.map(({ src }) => src)).size, path).toBeGreaterThanOrEqual(5);
         for (const { src, alt, caption, width, height } of captures) {
           expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src).toBe(true);
@@ -271,6 +275,92 @@ describe('workflow catalogue and evidence', () => {
           expect(overview.stages.length).toBeGreaterThanOrEqual(4);
         }
       }
+    }
+  });
+
+  it('replays the eight local examples and checks the actual changes and repeat paths', () => {
+    const script = fileURLToPath(new URL('../../../../examples/power-automate/replay.mjs', import.meta.url));
+    const actual = JSON.parse(execFileSync(process.execPath, [script], { encoding: 'utf8' }));
+    expect(actual).toEqual(replay);
+    expect(Object.keys(actual['form-intake'].requests)).toEqual(['FORM-PORTFOLIO-1']);
+    expect(actual['form-intake'].decisions).toEqual(['Record created', 'Missing required information', 'Duplicate suppressed']);
+    expect(actual['attachment-intake']).toEqual({
+      beforeRetry: { files: 1, rows: 0 },
+      fileWrites: 1,
+      files: ['visitor-guide.txt'],
+      register: {
+        'MAIL-601': { status: 'Saved', destination: 'visitor-guide.txt' },
+        'MAIL-602': { status: 'Review', destination: '' },
+      },
+    });
+    expect(actual['document-routing']).toEqual({
+      rowsBefore: 1, rowsAfter: 3,
+      records: { 'DOC-301': 'Valid', 'DOC-302': 'Review — missing Description', 'DOC-303': 'Review — malformed JSON' },
+    });
+    expect(actual.reconciliation.register).toMatchObject([
+      { expected: 3, delivered: 3 }, { id: 'R-101', issue: 'Duplicate' }, { id: 'R-102', issue: 'Missing' },
+      { expected: 2, delivered: 2 }, { id: 'R-202', issue: 'Missing' }, { id: 'R-209', issue: 'Unexpected' },
+    ]);
+    expect(actual['review-queue'].queue).toEqual({
+      'REV-501': 'Accepted', 'REV-502': 'More information', 'REV-503': 'Awaiting review',
+    });
+    expect(Object.keys(actual['review-queue'].history)).toEqual(['REV-501-01', 'REV-502-01']);
+    expect(actual['duplicate-recovery']).toEqual({
+      repeat: 'Duplicate suppressed', fault: 'Invalid column', rowsBeforeRetry: 0, retry: 'Saved',
+      register: { 'GUARD-601': 'Open', 'GUARD-602': 'Open' },
+    });
+    expect(actual['overdue-tasks']).toEqual({ day: '2026-12-10', changes: [1, 0], flagged: ['TASK-701'] });
+    expect(actual['operations-summary']).toMatchObject({
+      file: 'Operations-2026-12-10.txt', files: 1, decisions: ['Create report', 'Keep existing report'],
+      lines: ['Operations summary 2026-12-10', 'Total: 3', 'Open: 2', 'Closed: 1', 'Unresolved: TASK-701, TASK-703'],
+    });
+  });
+
+  it('separates local output, practice screenshots and read-only Teams designs in both languages', () => {
+    for (const language of ['de', 'en'] as const) {
+      const catalogue = getPageByKey(`cases-${language}`);
+      const cards = catalogue.sections.find(({ id }) => id === POWER_AUTOMATE_SECTION)?.items ?? [];
+      expect(cards).toHaveLength(8);
+      expect(new Set(cards.map(({ link }) => link?.href)).size).toBe(8);
+      expect(new Set(cards.map(({ cover }) => cover?.image.src)).size).toBe(8);
+      const reviews = catalogue.sections.find(({ id }) => id === 'power-automate-reviews')!;
+      expect(reviews.eyebrow).toContain('Architecture only');
+      expect(reviews.columns?.map(({ heading }) => heading)).toEqual(['Support Channel Tracker', 'Sprint Support Rotation']);
+      expect(reviews.columns?.[1].intro).toContain('Support Engineer on Duty');
+      expect(reviews.captures).toBeUndefined();
+      const paths = new Set<string>();
+      for (const card of cards) {
+        expect(card.label).toBe('Mocked adapter');
+        expect(card.cover?.platform?.name).toBe('Microsoft Power Automate');
+        for (const asset of [card.cover?.image.src, card.cover?.platform?.src]) {
+          expect(existsSync(new URL(`../../public${asset}`, import.meta.url)), asset).toBe(true);
+        }
+        const detail = pageByPath.get(card.link?.href as PagePath)!;
+        const overview = detail.workflowOverview!;
+        expect(detail.lang).toBe(language);
+        expect(detail.hero.kicker).toContain('Mocked adapter');
+        expect(overview.resultLinkLabel).toBe(language === 'de' ? 'Zum lokalen Test' : 'See the local test');
+        expect('stages' in overview && overview.stages.length).toBeGreaterThanOrEqual(4);
+        const [steps, local, screenshots] = detail.sections;
+        expect(steps.id).toBe('steps');
+        expect(steps.items).toHaveLength(4);
+        const id = card.id!.slice('power-automate-'.length) as keyof typeof replay;
+        expect(local.id).toBe('result');
+        expect(local.items).toHaveLength(3);
+        expect(local.captures).toBeUndefined();
+        expect(local.codeExample?.code).toBe(JSON.stringify(replay[id], null, 2));
+        expect(screenshots.id).toBe('screenshots');
+        expect(screenshots.intro).toMatch(/11\.? De[cz]ember 2026/);
+        expect(screenshots.captures).toHaveLength(6);
+        for (const [i, capture] of screenshots.captures!.entries()) {
+          const role = ['input', 'decision', 'before', 'after', 'run', 'edge'][i];
+          expect(capture.src).toBe(`/workflow-evidence/power-automate/${id}-${role}.png`);
+          const png = readFileSync(new URL(`../../public${capture.src}`, import.meta.url));
+          expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([capture.width, capture.height]);
+          paths.add(capture.src);
+        }
+      }
+      expect(paths.size).toBe(48);
     }
   });
 
@@ -353,16 +443,18 @@ describe('service positioning and contact intent', () => {
       ]);
       expect(getPageLinks(about).map(({ href }) => href)).toContain(getPageByKey(`angular-development-${lang}`).path);
 
-      const [n8n, mistral] = home.sections;
-      expect(home.hero.sectionLinks?.map(({ href }) => href)).toEqual(['#examples', '#mistral-workflows']);
-      expect([n8n.heading, mistral.heading]).toEqual(['n8n Workflows', 'Mistral Workflows']);
-      for (const [preview, gallery] of [[n8n, cases.sections[0]], [mistral, cases.sections[1]]]) {
+      const [n8n, mistral, powerAutomate] = home.sections;
+      expect(home.hero.sectionLinks?.map(({ href }) => href)).toEqual(['#examples', '#mistral-workflows', `#${POWER_AUTOMATE_SECTION}`]);
+      expect([n8n.heading, mistral.heading, powerAutomate.heading])
+        .toEqual(['n8n Workflows', 'Mistral Workflows', 'Power Automate Workflows']);
+      for (const [preview, gallery] of [[n8n, cases.sections[0]], [mistral, cases.sections[1]], [powerAutomate, cases.sections[2]]]) {
         expect(preview.items).toHaveLength(3);
         for (const item of preview.items ?? []) {
           expect(gallery.items).toContainEqual(item);
         }
       }
       expect(mistral.links?.map(({ href }) => href)).toContain(cases.path);
+      expect(powerAutomate.links?.map(({ href }) => href)).toContain(`${cases.path}#${POWER_AUTOMATE_SECTION}`);
 
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));

@@ -13,6 +13,7 @@ import { HOME_EN } from './en/home';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
 import { MCP_PROJECTS_DE, MCP_PROJECTS_EN } from './mcp-projects';
 import { MISTRAL_CASES_DE, MISTRAL_CASES_EN, MISTRAL_WORKFLOW_PAGES } from './mistral-cases';
+import { POWER_AUTOMATE_WORKFLOW_PAGES } from './power-automate-cases';
 import { SERVICES_OVERVIEW_EN } from './en/services-overview';
 import {
   ANGULAR_DEVELOPMENT_EN,
@@ -54,6 +55,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'mistral-cases-en',
   ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
+  ...POWER_AUTOMATE_WORKFLOW_PAGES.map(({ key }) => key),
 ];
 
 export const PAGE_REGISTRY: readonly PageDefinition[] = [
@@ -83,6 +85,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   MISTRAL_CASES_EN,
   ...N8N_WORKFLOW_PAGES,
   ...MISTRAL_WORKFLOW_PAGES,
+  ...POWER_AUTOMATE_WORKFLOW_PAGES,
 ];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(
