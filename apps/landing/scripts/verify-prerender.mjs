@@ -388,6 +388,16 @@ function validatePage(page) {
     }
 
 
+    if (page.path === '/' || page.path === '/en/') {
+      const catalogue = page.path === '/' ? '/faelle/' : '/en/cases/';
+      const links = matchingTags(mainElements[0], 'a', 'href').map((tag) => attributes(tag).get('href'));
+      for (const id of ['cases', 'mistral-workflows', 'power-automate-workflows']) {
+        if (!links.includes(`${catalogue}#${id}`)) errors.push(`missing homepage catalogue link for ${id}`);
+      }
+      const details = links.filter((href) => href.startsWith(catalogue) && href !== catalogue && !href.includes('#'));
+      if (new Set(details).size !== 9) errors.push('expected nine distinct workflow links in the initial homepage HTML');
+    }
+
     if (
       page.path === '/' &&
       (/<time\b/i.test(mainElements[0]) ||

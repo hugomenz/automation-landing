@@ -26,6 +26,7 @@
 }
 
 .header-inner {
+  container-type: inline-size;
   position: relative;
   display: flex;
   align-items: center;
@@ -110,7 +111,8 @@
 
 .nav-toggle-bar { display: block; width: 100%; height: 2px; background: var(--text); transition: transform 160ms ease; }
 
-@media (max-width: 1080px) {
+/* Keep the same 1080px breakpoint including gutters, and account for larger text. */
+@container (width <= max(1000px, 62.5rem)) {
   .nav-toggle { display: inline-flex; }
   .site-header.is-open .nav-toggle-bar:first-child { transform: translateY(4px) rotate(45deg); }
   .site-header.is-open .nav-toggle-bar:last-child { transform: translateY(-4px) rotate(-45deg); }
@@ -137,7 +139,8 @@
   .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
   .nav-links a { min-height: 48px; border-bottom: 1px solid var(--border-muted); font-size: 1rem; }
   .nav-links a.is-active { box-shadow: none; font-weight: 600; }
-  .header-controls { justify-content: space-between; }
+  .header-controls { justify-content: space-between; flex-wrap: wrap; }
+  .nav-cta { white-space: normal; }
 }
 
 @media (max-width: 560px) {

@@ -1,0 +1,51 @@
+<article class="container">
+  @for (bookmark of bookmarks; track bookmark[0]) {
+    <a class="bookmark" [id]="bookmark[0]" [href]="bookmark[2]">{{ bookmark[1] }} →</a>
+  }
+
+  <header>
+    <h1>{{ page.hero.h1 }}</h1>
+    @if (page.hero.primaryCta; as catalogue) {
+      <app-content-link [link]="catalogue" />
+    }
+  </header>
+
+  <div class="platforms">
+    @for (group of groups; track group.id) {
+      <section [id]="group.id" [attr.aria-labelledby]="group.id + '-title'">
+        @if (group.platform && group.catalogue) {
+          <h2 [id]="group.id + '-title'">
+            <a [href]="group.catalogue.href">
+              <span class="mark">
+                <img [src]="group.platform.src" [width]="group.platform.width" [height]="group.platform.height" alt="" />
+              </span>
+              <span>{{ group.platform.name }}</span>
+              <span class="all">{{ group.catalogue.label }} <span aria-hidden="true">→</span></span>
+            </a>
+          </h2>
+        }
+        <ul>
+          @for (item of group.items; track item.id) {
+            @if (item.link && item.cover) {
+              <li [id]="item.id">
+                <a class="workflow" [href]="item.link.href">
+                  <img [src]="item.cover.image.src" [width]="item.cover.image.width"
+                       [height]="item.cover.image.height" alt="" />
+                  <span class="copy">
+                    <span class="title">{{ item.title }}</span>
+                    <span class="status" lang="en">{{ item.status }}</span>
+                  </span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            }
+          }
+        </ul>
+      </section>
+    }
+  </div>
+
+  <div id="contact">
+    <app-content-link [link]="page.finalCta.action" />
+  </div>
+</article>
