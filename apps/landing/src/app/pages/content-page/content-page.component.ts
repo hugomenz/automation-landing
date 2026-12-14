@@ -34,6 +34,7 @@ export class ContentPageComponent {
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
   readonly isCases = this.page.key.startsWith('cases-') || this.isMistralCases;
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
+  readonly hasScreenshots = this.page.sections.some((section) => section.id === 'screenshots');
   readonly portrait = siteConfig.founder;
   readonly sectionNavigation: readonly SectionNavigationItem[] = [
     ...this.page.sections.map((section) => ({

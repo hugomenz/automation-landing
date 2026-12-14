@@ -1,5 +1,6 @@
 import { featuredWorkflowCards } from '../case-gallery';
 import { mistralWorkflowCards } from '../mistral-cases';
+import { POWER_AUTOMATE_SECTION, powerAutomateCards, powerAutomateCatalogueLink } from '../power-automate-cases';
 import { allWorkflowsLink } from '../workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
@@ -13,7 +14,7 @@ export const HOME_DE = {
     'de',
     '/',
     'Prozessautomatisierung für E-Rechnung und Belege | Hugo Martin',
-    'E-Rechnung und Belege mit n8n, OCR, KI-Agenten und Freigaben mit Mistral AI. Workflows mit Beispieldaten von Hugo Martin aus Stuttgart.',
+    'Prozessautomatisierung aus Stuttgart. Workflows für E-Rechnung und Belege mit n8n, KI mit Mistral und Microsoft 365 mit Power Automate.',
     PAGE_PAIRS.home,
   ),
   header: pageHeader('de', '/en/'),
@@ -25,6 +26,7 @@ export const HOME_DE = {
     sectionLinks: [
       { label: 'n8n Workflows', href: '#examples' },
       { label: 'Mistral Workflows', href: '#mistral-workflows' },
+      { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
     ],
   },
   sections: [
@@ -39,6 +41,13 @@ export const HOME_DE = {
       heading: 'Mistral Workflows',
       items: mistralWorkflowCards('de', true),
       links: [allWorkflowsLink('de')],
+      layout: 'cards',
+    },
+    {
+      id: POWER_AUTOMATE_SECTION,
+      heading: 'Power Automate Workflows',
+      items: powerAutomateCards('de', true),
+      links: [powerAutomateCatalogueLink('de')],
       layout: 'cards',
     },
     {

@@ -185,3 +185,21 @@ Under the results, show at least five distinct inspectable captures per workflow
 Use the existing IBM Plex, navy canvas, muted surfaces and visible focus. Keep animation static. Shorten labels that break across too many lines in narrow diagram columns. The catalogue finishes after the workflows and the project enquiry. Remove the external Automation Lab promotion and label the Mistral service link by its destination.
 
 Check every case in both languages for the full workflow, input, decision, output, team handoff and at least five distinct inspectable captures. Verify deep links, reading order, return from a full image, keyboard, mobile, 200% text and legacy URLs.
+
+### Microsoft Power Automate in the workflow catalogue
+
+A Microsoft 365 user arrives from the homepage or a shared workflow link. Keep the Forms, Outlook and Excel examples on the homepage and all eight cases in the catalogue. Preserve the existing n8n, Mistral and HubSpot routes, group links and cards. Each new card has its own bilingual detail URL. The Power Automate group is directly linkable.
+
+Keep the IBM Plex typography and flyer covers. The new photos show the work object for each flow, from an intake form to a dated report. Show the official Power Automate icon with the full product name, Microsoft Power Automate, as a technology label in the documentation cards. Preserve the existing Hugo Martin brand. The Microsoft corporate name appears as text at the user's direction.
+
+Decision of 12 December 2026. A reader should be able to trace one sample from input to the destination and explain what happens on a repeat or an error. Reuse the static, navy Mistral diagram for each reconstruction. The original designer views hide actions inside groups. Follow the diagram with the four-step ledger, the local checks and an expandable JSON result. Use Mocked adapter for the local examples. Explain the scope before the results. Only the local rules are reproducible here.
+
+Separate the six screenshot excerpts per case from the local output. Attribute them to the 11 December exercise in another environment. Keep the original text, remove tracking details and omit entire source files from the site. Pair input with decision, before with after and run with exception. Reuse the existing two-column figure links, one column on mobile, visible focus, native history and reduced-motion behavior. Captions and alternative text must carry the evidence when an image fails. Use the existing contact flow with a precise project prompt. Limit the two read-only Teams examples to short, fictional architecture notes in the catalogue. Keep their images, real names and settings private.
+
+Verify the homepage and catalogue groups, German and English URLs, initial HTML, keyboard navigation, 200% text and 375 to 1920 px. Check the assets for private identifiers and confirm metadata, sitemap and language alternates.
+
+### Reading the expanded flows, 14 December 2026
+
+Someone checking why two Excel lists disagree needs to see both comparison branches. Replace the provisional Power Automate diagram with the complete designer screenshot and numbered close-ups of its actual actions. Show the full image without cropping, link to its original resolution and name each section by its decision. Keep the date of the designer separate from the six earlier practice views and the local replay. The first card is a manual trigger in Spanish. Leave the original screenshot text intact.
+
+Use the existing workflow figure, full-size links and native details controls for keyboard and script-free access. Put the overview beside the section list on desktop. On narrow screens the title and full-size link stay next to the preview and the section list gets the whole width. The preview alone is too small to read. Open the key decision in each flow by default and put the link to enlarge it above the image. Keep IBM Plex Sans, mono numbers, the existing accent, rules and focus ring. No animation. Reserve image space, defer other close-ups until needed and keep the text links usable for retry if an image fails. Preserve the walkthrough, result, screenshot and catalogue anchors and all locale pairs. Verify that a visitor can inspect a branch, open its original and return to the same case.
