@@ -1,6 +1,7 @@
 import { PAGE_PAIRS } from './page.helpers';
 import type { ContentLink, PageDefinition, PageLanguage, PagePath, PageSection, SectionItem } from './page.types';
 import { practiceCaptures } from './power-automate-captures';
+import { expandedFlow } from './power-automate-designer';
 import replay from './power-automate-proof.fixture.json';
 import { workflowDetailPage } from './workflow-detail';
 import { workflowChecks, type WorkflowUse, type WorkflowWalkthrough } from './workflow-walkthrough';
@@ -18,7 +19,6 @@ interface ScenarioCopy {
   readonly title: string;
   readonly cover: readonly [string, string];
   readonly summary: string;
-  readonly stages: readonly (readonly string[])[];
   readonly steps: WorkflowWalkthrough['steps'];
   readonly use: WorkflowUse;
   readonly checks: WorkflowWalkthrough['checks'];
@@ -43,7 +43,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Formularanfragen in Microsoft Lists erfassen',
       cover: ['Anfragen', 'aus Formularen.'],
       summary: 'Eine Anfrage für ein Druckeretikett kommt zweimal an. Einer zweiten fehlt die Beschreibung. Nur ein Eintrag landet in Microsoft Lists.',
-      stages: [['Antworten 1, 2, 1 abrufen'], ['Titel und Details lesen'], ['Felder und ID prüfen'], ['Offen erfassen', 'Mit Grund auslassen']],
       steps: [
         ['Antworten manuell abrufen', 'Die Abfrage liest in Forms zuerst Antwort 1, dann 2 und noch einmal 1. So lässt sich eine Wiederholung prüfen.'],
         ['Beschreibung prüfen', 'Nach dem Entfernen von Leerzeichen müssen Titel und Beschreibung ausgefüllt sein. Sonst endet die Prüfung vor dem Eintrag.'],
@@ -64,7 +63,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Capture form requests in Microsoft Lists',
       cover: ['Capture', 'form requests.'],
       summary: 'A printer label request comes in twice. A second request has no details. Only one item reaches Microsoft Lists.',
-      stages: [['Look up IDs 1, 2, 1'], ['Read title and details'], ['Check fields and ID'], ['Create open item', 'Skip and explain why']],
       steps: [
         ['Read three responses manually', 'Look up Forms responses 1, 2 and 1 again. Using the same ID twice lets us check the repeat path.'],
         ['Check the description', 'Trim the title and details. A blank field stops the request before it reaches Lists.'],
@@ -90,12 +88,11 @@ const scenarios: readonly Scenario[] = [
     de: {
       title: 'Outlook-Anhänge in SharePoint ablegen',
       cover: ['Anhänge', 'aus Outlook.'],
-      summary: 'Die Datei liegt schon in SharePoint, als die Protokollierung abbricht. Der nächste Versuch ergänzt das Protokoll und vermeidet eine zweite Kopie.',
-      stages: [['Zwei Entwürfe lesen'], ['Typ und Inhalt prüfen'], ['Dateinamen suchen'], ['Datei und Ziel erfassen', 'CSV zur Prüfung geben']],
+      summary: 'Was passiert, wenn der Anhang schon in SharePoint liegt und der Protokolleintrag fehlt? Im lokalen Test ergänzt der zweite Versuch nur den fehlenden Eintrag.',
       steps: [
         ['Mit Entwürfen beginnen', 'Zwei fiktive Outlook-Entwürfe ohne Empfänger enthalten visitor-guide.txt und visitor-inventory.csv.'],
         ['Anhänge prüfen', 'Nur eine gefüllte .txt-Datei mit dem Typ text/plain darf direkt in die Ablage. Bei einem Prüffall bleibt das Ziel leer.'],
-        ['Nach dem Abbruch fortsetzen', 'Der erste Versuch endet nach dem Speichern der Textdatei. Beim nächsten Versuch findet die Suche nach dem Dateinamen die vorhandene Kopie.'],
+        ['Nach dem Abbruch fortsetzen', 'Der lokale Test simuliert einen Abbruch nach dem Speichern der Textdatei. Beim nächsten Versuch findet die Suche nach dem Dateinamen die vorhandene Kopie.'],
       ],
       use: {
         situation: 'Der Besucherleitfaden gehört in die Bibliothek. Die Tabelle aus demselben Ordner muss vorher jemand prüfen.',
@@ -105,18 +102,17 @@ const scenarios: readonly Scenario[] = [
       checks: [
         ['Eine Datei ohne Protokoll', 'Nach dem Abbruch lag visitor-guide.txt in der Bibliothek. Das Protokoll war leer.'],
         ['Eine Kopie nach dem Neustart', 'Der zweite Versuch nutzte die Datei erneut und erfasste MAIL-601 als Saved.'],
-        ['Zwei Protokolleinträge', 'MAIL-602 erhielt den Status Review und ein leeres Ziel. Beide Nachrichten blieben Entwürfe.'],
+        ['Zwei Protokolleinträge', 'MAIL-602 erhielt den Status Review und ein leeres Ziel.'],
       ],
     },
     en: {
       title: 'File Outlook attachments in SharePoint',
       cover: ['File Outlook', 'attachments.'],
-      summary: 'The visitor guide reached SharePoint before the log failed. A retry fills in the missing entry and keeps one copy.',
-      stages: [['Read two drafts'], ['Check type and content'], ['Check for a saved copy'], ['Log the saved file', 'Log CSV for review']],
+      summary: 'What if the attachment is already in SharePoint but its log entry is missing? In the local test, a retry adds just the missing entry.',
       steps: [
         ['Start with unsent drafts', 'Read visitor-guide.txt and visitor-inventory.csv from two fictional Outlook drafts. Both have empty recipient lists.'],
         ['Check each attachment', 'Accept a nonempty .txt file with the type text/plain. Leave the destination blank for files that need review.'],
-        ['Recover a partial save', 'Stop after the text file reaches the library. On retry, check the file name first and reuse the copy already there.'],
+        ['Recover a partial save', 'The local test simulates a failure after the file is saved. On retry, the flow checks the file name and reuses the saved copy.'],
       ],
       use: {
         situation: 'A visitor guide belongs in the shared library. A spreadsheet in the same folder needs a person to check it first.',
@@ -126,7 +122,7 @@ const scenarios: readonly Scenario[] = [
       checks: [
         ['One file, no log entry', 'The interrupted attempt left visitor-guide.txt in the library and zero rows in the log.'],
         ['One copy after retry', 'The second pass reused the file and recorded MAIL-601 as Saved.'],
-        ['Two rows in the log', 'MAIL-602 went to Review with an empty destination. Both messages stayed in drafts.'],
+        ['Two rows in the log', 'MAIL-602 went to Review with an empty destination.'],
       ],
     },
   },
@@ -139,7 +135,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Dateien aus SharePoint prüfen und zuordnen',
       cover: ['JSON-Dateien', 'prüfen.'],
       summary: 'Eine JSON-Datei ist vollständig, einer fehlt die Beschreibung und eine ist unlesbar. Zu jeder Datei braucht das Team einen eigenen Eintrag.',
-      stages: [['Drei Dateien lesen'], ['JSON prüfen'], ['Felder und Datum prüfen'], ['Als gültig erfassen', 'Prüfgrund speichern']],
       steps: [
         ['Dateikennung behalten', 'Die Kennung aus SharePoint bleibt erhalten. Damit lässt sich auch eine unlesbare Datei zuordnen.'],
         ['Dateien einzeln lesen', 'Scheitert das Einlesen des JSON, wird der Grund zur Dateikennung gespeichert. Die nächste Datei bleibt bearbeitbar.'],
@@ -160,7 +155,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Validate and route files from SharePoint',
       cover: ['Validate', 'JSON files.'],
       summary: 'One JSON file is valid. Two need review. The log shows which file needs a description and which has broken JSON.',
-      stages: [['Read three files'], ['Try to read JSON'], ['Check fields and date'], ['Mark valid', 'Record a review reason']],
       steps: [
         ['Keep the file reference', 'Use the source file key from SharePoint so a broken document can still be identified.'],
         ['Read each file separately', 'Try to parse the JSON. If that fails, record the reason against the file key and continue.'],
@@ -186,8 +180,7 @@ const scenarios: readonly Scenario[] = [
     de: {
       title: 'Soll und Ist in Excel nach Referenz abgleichen',
       cover: ['Excel-Tabellen', 'abgleichen.'],
-      summary: 'Beide Excel-Tabellen haben drei Zeilen. Eine Lieferung steht doppelt darin, eine andere fehlt. Der Vergleich je Referenz zeigt beide Fehler.',
-      stages: [['Tabellen lesen'], ['IDs bereinigen'], ['Je ID beidseitig zählen'], ['Summen und Abweichungen speichern']],
+      summary: 'Beim ersten Abgleich haben beide Excel-Tabellen drei Zeilen. Der Vergleich der Referenzen zeigt, dass eine Lieferung doppelt erfasst ist und eine andere fehlt.',
       steps: [
         ['Expected und Delivered lesen', 'Die Zeilen werden je Fall getrennt. So kann eine andere Lieferung keine Lücke verdecken.'],
         ['Referenzen bereinigen', 'Leerzeichen am Rand entfernen und alle Buchstaben großschreiben. So gehören „ r-101 “ und „R-101“ zusammen.'],
@@ -207,8 +200,7 @@ const scenarios: readonly Scenario[] = [
     en: {
       title: 'Reconcile expected and delivered Excel rows',
       cover: ['Reconcile', 'Excel tables.'],
-      summary: 'Both Excel tables have three rows. Counting each reference reveals a duplicate delivery and a missing one.',
-      stages: [['Read both tables'], ['Clean reference IDs'], ['Count each ID on both sides'], ['Save totals and differences']],
+      summary: 'In the first comparison, both Excel tables have three rows. Counting each reference reveals a duplicate delivery and a missing one.',
       steps: [
         ['Read Expected and Delivered', 'Group the Excel rows by case so a reference in one delivery cannot hide a gap in another.'],
         ['Clean each reference', 'Trim extra spaces and use uppercase. The values “ r-101 ” and “R-101” now refer to the same item.'],
@@ -235,7 +227,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Prüfentscheidungen in Microsoft Lists protokollieren',
       cover: ['Prüfung', 'protokollieren.'],
       summary: 'Vier Entscheidungen treffen zu drei Anfragen ein. Zwei ändern den Status, eine ist ungültig und eine wurde bereits erfasst.',
-      stages: [['Entscheidung lesen'], ['Entscheidungs-ID suchen'], ['Status prüfen'], ['Ändern und erfassen', 'Ohne Änderung beenden']],
       steps: [
         ['Entscheidung zuordnen', 'Jede manuelle Eingabe enthält Anfrage, Entscheidungsnummer und Grund. Zuerst wird die Nummer im Verlauf gesucht.'],
         ['Status prüfen', 'Nur wartende Anfragen dürfen geändert werden. Erlaubt sind Accept und Return.'],
@@ -256,7 +247,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Record review decisions in Microsoft Lists',
       cover: ['Record review', 'decisions.'],
       summary: 'Four review decisions arrive for three requests. Two change the queue, one is invalid and one is a repeat.',
-      stages: [['Read a decision'], ['Look up decision ID'], ['Check current status'], ['Update queue and history', 'Skip invalid or repeat']],
       steps: [
         ['Read the decision key', 'Each manual choice has a request ID, a decision ID and a reason. Check whether the decision is already in the history.'],
         ['Check the current state', 'Only requests awaiting review can change. Accept and Return are the two allowed choices.'],
@@ -283,7 +273,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Doppelte Listeneinträge bei Wiederholungen vermeiden',
       cover: ['Dubletten', 'vermeiden.'],
       summary: 'Doppelte Eingaben und Schreibfehler brauchen unterschiedliche Antworten. Vor einem neuen Versuch prüft der Ablauf den Schlüssel der Anfrage.',
-      stages: [['Schlüssel lesen'], ['In Lists suchen'], ['Nach Fehler erneut prüfen'], ['Zeile behalten', 'Fehlenden Eintrag anlegen']],
       steps: [
         ['Schlüssel beibehalten', 'Dieselbe Anfrage behält bei jedem Versuch ihren RequestKey. Vor dem Schreiben wird dieser in der Liste gesucht.'],
         ['Wiederholung erkennen', 'GUARD-601 kommt zweimal an. Beim zweiten Versuch sollte der erste Eintrag schon vorhanden sein.'],
@@ -304,7 +293,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Prevent duplicate list entries on retries',
       cover: ['One list entry', 'after a retry.'],
       summary: 'A second submission and a failed write need different responses. Check the request key before trying to save again.',
-      stages: [['Read request key'], ['Look in Lists'], ['Recheck after a failed write'], ['Keep existing row', 'Retry only if absent']],
       steps: [
         ['Keep the original key', 'Use the same RequestKey each time a request arrives. Look it up before writing.'],
         ['Skip a repeat', 'Submit GUARD-601 twice. The second attempt should find the row saved by the first.'],
@@ -331,7 +319,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Überfällige Aufgaben in Microsoft Lists markieren',
       cover: ['Überfällige', 'Aufgaben sehen.'],
       summary: 'Eine offene Aufgabe war gestern fällig, eine andere ist es heute. Nur die erste ist überfällig.',
-      stages: [['10. Dez. 2026 setzen'], ['Drei Aufgaben lesen'], ['Offen und überfällig?'], ['Einmal markieren', 'Unverändert lassen']],
       steps: [
         ['Stichtag festlegen', 'Für beide Durchläufe gilt der 10. Dezember 2026. So bleibt das Ergebnis auch bei späterer Wiederholung vergleichbar.'],
         ['Drei Aufgaben lesen', 'Jede Aufgabe hat einen Status, ein Fälligkeitsdatum und eine Markierung. Anfangs ist keine Markierung gesetzt.'],
@@ -352,7 +339,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Flag overdue tasks in Microsoft Lists',
       cover: ['Flag', 'overdue tasks.'],
       summary: 'An open task was due yesterday. Another is due today. Only the first needs an overdue flag.',
-      stages: [['Set 10 Dec 2026'], ['Read three tasks'], ['Open and past due?'], ['Flag once', 'Leave unchanged']],
       steps: [
         ['Set a fixed date', 'Use 10 December 2026 for both checks. The answer stays the same whenever the example runs.'],
         ['Read the three tasks', 'Each item has a status, a due date and an overdue flag. Start with all three flags clear.'],
@@ -379,7 +365,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Tagesübersicht aus Microsoft Lists in SharePoint ablegen',
       cover: ['Tagesübersicht', 'ablegen.'],
       summary: 'Aus drei Aufgaben entsteht eine Datei für die Übergabe. Ein zweiter Durchlauf für denselben Tag behält den ersten Bericht.',
-      stages: [['Stichtag wählen'], ['Aufgaben lesen'], ['Status zählen und offene IDs sammeln'], ['Datei anlegen', 'Datei behalten']],
       steps: [
         ['Berichtstag wählen', 'Der 10. Dezember 2026 steht im Dateinamen. Derselbe Tag verweist dadurch immer auf denselben Bericht.'],
         ['Aufgaben zählen', 'Aus drei Zeilen entstehen die Summen für offene und erledigte Aufgaben sowie die Liste der offenen Kennungen.'],
@@ -400,7 +385,6 @@ const scenarios: readonly Scenario[] = [
       title: 'Archive an operations summary in SharePoint',
       cover: ['Archive a', 'daily report.'],
       summary: 'Turn three tasks into one dated handover file. A second run for the same day keeps the first report.',
-      stages: [['Set report date'], ['Read tasks in Lists'], ['Count tasks and list open IDs'], ['Create daily file', 'Keep existing file']],
       steps: [
         ['Choose the reporting day', 'Use 10 December 2026. Include the date in the file name so the same day always points to the same report.'],
         ['Count tasks by status', 'Read the three source rows. Count open and closed items, then collect the IDs of all open tasks.'],
@@ -499,8 +483,8 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
     status,
     feature: scenario.connectors,
     overview: {
-      stages: copy.stages,
-      caption: german ? 'Rekonstruktion mit fiktiven Daten' : 'Reconstructed workflow with fictional data',
+      ...expandedFlow(scenario.id, lang, copy.title),
+      caption: german ? 'Power Automate-Designer vom 14. Dezember 2026' : 'Power Automate designer on 14 December 2026',
       resultLinkLabel: german ? 'Zum lokalen Test' : 'See the local test',
     },
     steps: copy.steps,
@@ -524,8 +508,8 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
         id: 'screenshots',
         heading: german ? 'Aufnahmen aus der Übung' : 'Practice screenshots',
         intro: german
-          ? 'Die Aufnahmen stammen aus einer Power Automate-Übung vom 11. Dezember 2026. Ein Agent nutzte dafür fiktive Daten in einer separaten Umgebung.'
-          : 'These screenshots come from an agent’s Power Automate exercise on 11 December 2026. The agent used fictional data in a separate environment.',
+          ? 'Diese Aufnahmen zeigen die Power Automate-Übung vom 11. Dezember 2026 mit fiktiven Daten. Eingaben und Regeln können vom lokalen Test abweichen.'
+          : 'These screenshots show the Power Automate exercise on 11 December 2026 with fictional data. Its inputs and rules can differ from the local test.',
         captures: practiceCaptures(scenario.id, lang),
         links: [{
           label: german ? 'Dokumentation bei Microsoft Learn' : 'Documentation on Microsoft Learn',

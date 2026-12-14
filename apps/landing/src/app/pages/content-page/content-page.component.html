@@ -69,7 +69,35 @@
   @if (page.workflowOverview; as overview) {
     <div class="container">
       <figure class="workflow-overview" id="workflow">
-        @if ('image' in overview) {
+        @if ('image' in overview && overview.parts) {
+          <div class="flow-designer">
+            <a class="flow-map" [href]="overview.image.src">
+              <img [src]="overview.image.src" [alt]="overview.image.alt"
+                [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
+            </a>
+            <div class="flow-intro">
+              <h2>{{ page.lang === 'de' ? 'Flow im Detail' : 'Inside the flow' }}</h2>
+              <p>{{ page.lang === 'de'
+                ? 'Der Flow startet manuell. Öffnen Sie die einzelnen Abschnitte, um die Aktionen zu lesen.'
+                : 'The flow starts manually. Expand a section to read its actions.' }}</p>
+              <a class="btn btn-primary" [href]="overview.image.src">
+                {{ page.lang === 'de' ? 'Gesamten Flow öffnen' : 'Open full flow' }} (PNG)
+              </a>
+            </div>
+            <div class="flow-parts">
+              @for (part of overview.parts; track part.src) {
+                <details [attr.open]="overview.featuredPart === $index + 1 ? '' : null">
+                  <summary><span class="mono">{{ $index + 1 }}</span>{{ part.alt }}</summary>
+                  <a class="workflow-original" [href]="part.src">
+                    <span>{{ page.lang === 'de' ? 'Abschnitt vergrößern' : 'Enlarge section' }} <span aria-hidden="true">↗</span></span>
+                    <img [src]="part.src" [alt]="part.alt" [width]="part.width" [height]="part.height"
+                      loading="lazy" decoding="async" />
+                  </a>
+                </details>
+              }
+            </div>
+          </div>
+        } @else if ('image' in overview) {
           <a class="workflow-original" [href]="overview.image.src" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
             <img
               [src]="overview.image.src"
@@ -83,7 +111,7 @@
         } @else {
           <ol class="workflow-diagram">
             @for (stage of overview.stages; track $index) {
-              <li [class.workflow-fork]="$last && stage.length === 2">
+              <li>
                 @for (node of stage; track node) {
                   <span class="workflow-node">{{ node }}</span>
                 }

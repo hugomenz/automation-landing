@@ -340,11 +340,23 @@ describe('workflow catalogue and evidence', () => {
         expect(detail.lang).toBe(language);
         expect(detail.hero.kicker).toContain('Mocked adapter');
         expect(overview.resultLinkLabel).toBe(language === 'de' ? 'Zum lokalen Test' : 'See the local test');
-        expect('stages' in overview && overview.stages.length).toBeGreaterThanOrEqual(4);
+        expect(overview.caption).toMatch(/14\.? De[cz]ember 2026/);
         const [steps, local, screenshots] = detail.sections;
         expect(steps.id).toBe('steps');
         expect(steps.items).toHaveLength(4);
         const id = card.id!.slice('power-automate-'.length) as keyof typeof replay;
+        if (!('image' in overview) || !overview.parts) throw new Error(`Missing expanded flow for ${id}`);
+        expect(overview.parts.length).toBeGreaterThanOrEqual(2);
+        expect(overview.featuredPart).toBeGreaterThan(0);
+        expect(overview.featuredPart).toBeLessThanOrEqual(overview.parts.length);
+        for (const [i, image] of [overview.image, ...overview.parts].entries()) {
+          const suffix = i === 0 ? 'flow' : `part-${String(i).padStart(2, '0')}`;
+          expect(image.src).toBe(`/workflow-evidence/power-automate/${id}-${suffix}.png`);
+          expect(image.alt.trim()).toBeTruthy();
+          const file = readFileSync(new URL(`../../public${image.src}`, import.meta.url));
+          expect([file.readUInt32BE(16), file.readUInt32BE(20)]).toEqual([image.width, image.height]);
+          paths.add(image.src);
+        }
         expect(local.id).toBe('result');
         expect(local.items).toHaveLength(3);
         expect(local.captures).toBeUndefined();
@@ -360,7 +372,7 @@ describe('workflow catalogue and evidence', () => {
           paths.add(capture.src);
         }
       }
-      expect(paths.size).toBe(48);
+      expect(paths.size).toBe(8 + 29 + 48);
     }
   });
 

@@ -218,7 +218,7 @@ export type WorkflowOverview = {
   readonly caption: string;
   readonly resultLinkLabel?: string;
 } & (
-  | { readonly image: PageImage }
+  | { readonly image: PageImage; readonly parts?: readonly PageImage[]; readonly featuredPart?: number }
   | { readonly stages: readonly (readonly string[])[] }
 );
 

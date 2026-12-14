@@ -339,8 +339,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: POWER_AUTOMATE_SECTION,
         heading: 'Power Automate Workflows',
         intro: de
-          ? 'Acht Beispiele mit fiktiven Daten. Jedes zeigt einen lokalen Test mit simulierten Verbindungen und Aufnahmen aus einer separaten Übung.'
-          : 'Eight examples with fictional data. Each includes a local test with simulated connectors and screenshots from a separate practice environment.',
+          ? 'Öffnen Sie einen der acht Flows im Ganzen oder sehen Sie sich einzelne Schritte an. Die Aufnahmen zeigen Übungen mit fiktiven Daten. Die lokalen Tests simulieren die Microsoft-Verbindungen.'
+          : 'Open any of the eight flows in full or inspect individual steps. The screenshots show practice flows with fictional data. The separate local tests simulate the Microsoft connectors.',
         items: powerAutomateCards(lang),
         layout: 'cards',
       },
