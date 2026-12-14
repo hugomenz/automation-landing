@@ -1,14 +1,11 @@
 <article
   class="page"
-  [class.page-home]="isHome"
   [class.page-mcp]="isMcp"
   [class.page-cases]="isCases"
   [class.page-workflow]="page.workflowOverview"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
-  @if (!isHome) {
-    <app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang" />
-  }
+  <app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang" />
 
   <header class="page-hero">
     <div class="container" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
@@ -137,7 +134,7 @@
     </div>
   }
 
-  @if (!isHome && !isMcp && !isCases && !page.workflowOverview) {
+  @if (!isMcp && !isCases && !page.workflowOverview) {
     <app-section-index [items]="sectionNavigation" [language]="page.lang" />
   }
 

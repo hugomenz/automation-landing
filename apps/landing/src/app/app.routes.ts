@@ -3,13 +3,14 @@ import { PAGE_REGISTRY } from './content/page.registry';
 import legacyRedirects from './legacy-redirects.json';
 import { ContentPageComponent } from './pages/content-page/content-page.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { WorkflowHomeComponent } from './pages/workflow-home/workflow-home.component';
 
 const routePath = (path: string): string => path.replace(/^\/+|\/+$/g, '');
 
 export const routes: Routes = [
   ...PAGE_REGISTRY.map((page) => ({
     path: routePath(page.path),
-    component: ContentPageComponent,
+    component: page.key.startsWith('home-') ? WorkflowHomeComponent : ContentPageComponent,
     data: { pageKey: page.key },
   })),
   ...legacyRedirects.map(({ from, to }) => ({

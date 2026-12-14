@@ -456,23 +456,30 @@ describe('service positioning and contact intent', () => {
       expect(getPageLinks(about).map(({ href }) => href)).toContain(getPageByKey(`angular-development-${lang}`).path);
 
       const [n8n, mistral, powerAutomate] = home.sections;
-      expect(home.hero.sectionLinks?.map(({ href }) => href)).toEqual(['#examples', '#mistral-workflows', `#${POWER_AUTOMATE_SECTION}`]);
+      expect(home.sections.map(({ id }) => id)).toEqual(['examples', 'mistral-workflows', POWER_AUTOMATE_SECTION]);
+      expect(home.hero.primaryCta?.href).toBe(cases.path);
+      expect(home.hero.lead).toBeUndefined();
+      expect(home.faq).toBeUndefined();
+      expect(home.schemaKinds).not.toContain('FAQPage');
+      expect(home.finalCta.action.contactContext).toBe('process-automation');
       expect([n8n.heading, mistral.heading, powerAutomate.heading])
         .toEqual(['n8n Workflows', 'Mistral Workflows', 'Power Automate Workflows']);
       for (const [preview, gallery] of [[n8n, cases.sections[0]], [mistral, cases.sections[1]], [powerAutomate, cases.sections[2]]]) {
         expect(preview.items).toHaveLength(3);
+        expect(preview.links).toEqual([{
+          href: `${cases.path}#${gallery.id}`,
+          label: `${lang === 'de' ? 'Alle' : 'All'} ${gallery.items?.length}`,
+        }]);
         for (const item of preview.items ?? []) {
           expect(gallery.items).toContainEqual(item);
+          expect(item.cover?.platform?.name).toBeTruthy();
+          expect(item.label).toBeTruthy();
+          expect(item.link?.href.startsWith(cases.path)).toBe(true);
         }
       }
-      expect(mistral.links?.map(({ href }) => href)).toContain(cases.path);
-      expect(powerAutomate.links?.map(({ href }) => href)).toContain(`${cases.path}#${POWER_AUTOMATE_SECTION}`);
-
-      for (const parent of [home, automation]) {
-        const destinations = new Set(getPageLinks(parent).map((link) => link.href));
-        expect(destinations.has(cases.path), parent.key).toBe(true);
-        expect(destinations.has(getPageByKey(`github-copilot-${lang}`).path), parent.key).toBe(true);
-      }
+      const destinations = getPageLinks(automation).map(({ href }) => href);
+      expect(destinations).toContain(cases.path);
+      expect(destinations).toContain(getPageByKey(`github-copilot-${lang}`).path);
     }
   });
 

@@ -30,7 +30,6 @@ export class ContentPageComponent {
   private readonly seo = inject(SeoService);
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
-  readonly isHome = this.page.path === '/' || this.page.path === '/en/';
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
   readonly isCases = this.page.key.startsWith('cases-') || this.isMistralCases;
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
