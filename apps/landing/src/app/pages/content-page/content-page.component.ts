@@ -11,6 +11,7 @@ import { BreadcrumbsComponent } from '../../shared/breadcrumbs/breadcrumbs.compo
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
 import { ServiceFlowComponent } from '../../shared/service-flow/service-flow.component';
 import { siteConfig } from '../../site.config';
+import { QaDemoComponent } from '../qa-demo/qa-demo.component';
 
 @Component({
   selector: 'app-content-page',
@@ -20,6 +21,7 @@ import { siteConfig } from '../../site.config';
     ContentLinkComponent,
     ServiceFlowComponent,
     SectionIndexComponent,
+    QaDemoComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
@@ -31,6 +33,7 @@ export class ContentPageComponent {
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
+  readonly isQa = this.page.key.startsWith('qa-demo-');
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
   readonly isCases = this.page.key.startsWith('cases-') || this.isMistralCases;
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';

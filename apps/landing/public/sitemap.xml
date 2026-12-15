@@ -484,4 +484,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/power-automate/operations-summary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/power-automate/tagesuebersicht/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/qa-mobil-vergleich/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/qa-mobil-vergleich/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/qa-visual-mobile/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/qa-mobil-vergleich/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/qa-visual-mobile/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/qa-mobil-vergleich/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/qa-visual-mobile/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/qa-mobil-vergleich/" />
+  </url>
 </urlset>
