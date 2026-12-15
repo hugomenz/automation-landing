@@ -1,0 +1,20 @@
+<section class="qa-workbench" id="demo" aria-labelledby="qa-heading">
+  <div class="container">
+    <div class="qa-topline"><span class="mono">01 / 03</span><span>{{ de() ? 'Fiktive Daten · Browser-Fixierung' : 'Fictional data · browser fixture' }}</span></div>
+    <div class="qa-grid">
+      <div class="qa-explain">
+        <p class="eyebrow">{{ de() ? 'Interaktiver Prüfstand' : 'Interactive test bench' }}</p>
+        <h2 id="qa-heading">{{ de() ? 'Wiederholen, ohne die Eingabe zu verlieren' : 'Retry without losing the entry' }}</h2>
+        <p>{{ de() ? 'Der erste Abschluss scheitert absichtlich. Der zweite bestätigt denselben fiktiven Vorgang.' : 'The first confirmation fails on purpose. The second confirms the same fictional request.' }}</p>
+        <ol class="qa-steps"><li>{{ de() ? 'Zwei Werte eingeben' : 'Enter two values' }}</li><li>{{ de() ? 'Ersten Fehler sehen' : 'See the first failure' }}</li><li>{{ de() ? 'Mit unveränderten Werten wiederholen' : 'Retry with retained values' }}</li></ol>
+      </div>
+      <div class="qa-stage"><h3>{{ de() ? 'Vorgang QA-021' : 'Request QA-021' }}</h3><div class="qa-progress" aria-label="{{ de() ? 'Schritt' : 'Step' }}"><strong [class.active]="step() === 1">01 {{ de() ? 'Eingabe' : 'Entry' }}</strong><strong [class.active]="step() === 2">02 {{ de() ? 'Prüfung' : 'Review' }}</strong></div>
+@if (step() === 1) { <label for="qa-owner">{{ de() ? 'Name' : 'Name' }}</label><input id="qa-owner" [value]="name()" (input)="name.set($any($event.target).value)" /><label for="qa-need">{{ de() ? 'Prüfgegenstand' : 'Item to check' }}</label><input id="qa-need" [value]="request()" (input)="request.set($any($event.target).value)" /><div class="qa-actions"><button type="button" (click)="next()" [disabled]="!name().trim() || !request().trim()">{{ de() ? 'Zur Prüfung' : 'Review request' }}</button></div> }
+@else { <dl class="qa-review"><div><dt>{{ de() ? 'Name' : 'Name' }}</dt><dd>{{ name() }}</dd></div><div><dt>{{ de() ? 'Prüfgegenstand' : 'Item to check' }}</dt><dd>{{ request() }}</dd></div></dl><div class="qa-actions"><button type="button" (click)="submit()" [disabled]="state() === 'success'">{{ state() === 'error' ? (de() ? 'Erneut versuchen' : 'Retry') : (de() ? 'Lokal bestätigen' : 'Confirm locally') }}</button><button type="button" class="secondary" (click)="step.set(1)">{{ de() ? 'Bearbeiten' : 'Edit' }}</button><button type="button" class="secondary" (click)="reset()">{{ de() ? 'Neu beginnen' : 'Start again' }}</button></div> }
+@if (state() === 'error') { <p class="qa-error" role="alert">{{ de() ? 'Simulierter Fehler beim ersten Versuch. Die Eingaben bleiben erhalten.' : 'Simulated first-attempt failure. Your entries are retained.' }}</p> }
+@if (state() === 'success') { <p class="qa-result" role="status" data-testid="retry-result">{{ de() ? 'Lokaler Testbeleg QA-021 nach zwei Versuchen.' : 'Local test receipt QA-021 after two attempts.' }}</p> }
+</div>
+    </div>
+    <p class="qa-footnote">{{ de() ? 'Diese Ansicht ist eine lokale Demonstration. Es werden keine Nachrichten gesendet und keine echten Datensätze verarbeitet.' : 'This is a local demonstration. It sends no messages and processes no real records.' }}</p>
+  </div>
+</section>
