@@ -66,6 +66,8 @@
     </div>
   </header>
 
+  @if (isQa) { <app-qa-demo [lang]="page.lang" /> }
+
   @if (page.workflowOverview; as overview) {
     <div class="container">
       <figure class="workflow-overview" id="workflow">

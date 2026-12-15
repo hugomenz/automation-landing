@@ -1,0 +1,24 @@
+<section class="qa-workbench" id="demo" aria-labelledby="qa-heading">
+  <div class="container">
+    <div class="qa-topline"><span class="mono">01 / 03</span><span>{{ de() ? 'Fiktive Daten · Browser-Fixierung' : 'Fictional data · browser fixture' }}</span></div>
+    <div class="qa-grid">
+      <div class="qa-explain">
+        <p class="eyebrow">{{ de() ? 'Interaktiver Prüfstand' : 'Interactive test bench' }}</p>
+        <h2 id="qa-heading">{{ de() ? 'Vom Beispieldatensatz zum bestätigten Formular' : 'From sample data to confirmed form' }}</h2>
+        <p>{{ de() ? 'Die Felder werden sichtbar, wenn sie gebraucht werden. Der Abschluss ist ein lokaler Testbeleg, keine versendete Anfrage.' : 'Fields appear when needed. Completion is a local test receipt, not a submitted enquiry.' }}</p>
+        <ol class="qa-steps"><li>{{ de() ? 'Fiktive Daten einsetzen' : 'Insert fictional data' }}</li><li>{{ de() ? 'E-Mail ungültig machen und korrigieren' : 'Make the email invalid, then correct it' }}</li><li>{{ de() ? 'Einmal lokal bestätigen' : 'Confirm once locally' }}</li></ol>
+      </div>
+      <div class="qa-stage"><h3>{{ de() ? 'Anfrage · Beispiel' : 'Request · sample' }}</h3>
+@if (!revealed()) { <p class="qa-note">{{ de() ? 'Beispieldaten einsetzen. Die Ansicht zeigt danach nur die drei Felder, die geprüft werden.' : 'Insert sample data. The view then shows only the three fields under test.' }}</p><button type="button" (click)="fillSample()">{{ de() ? 'Fiktive Daten einsetzen' : 'Insert fictional data' }}</button> }
+@else { <form (submit)="$event.preventDefault(); submit()" novalidate>
+  <label for="qa-name">{{ de() ? 'Name' : 'Name' }}</label><input id="qa-name" [value]="name()" (input)="name.set($any($event.target).value)" autocomplete="off" />
+  <label for="qa-email">E-Mail</label><input id="qa-email" type="email" [value]="email()" (input)="email.set($any($event.target).value)" autocomplete="off" [attr.aria-invalid]="error()" [attr.aria-describedby]="error() ? 'qa-error' : null" />
+  <div class="qa-actions"><button type="submit" [disabled]="receipt()">{{ de() ? 'Lokal bestätigen' : 'Confirm locally' }}</button></div>
+</form> }
+@if (error()) { <p id="qa-error" class="qa-error" role="alert">{{ de() ? 'Geben Sie eine gültige E-Mail-Adresse ein. Die Daten bleiben erhalten.' : 'Enter a valid email address. Your entries remain available.' }}</p> }
+@if (receipt()) { <div class="qa-result" role="status" data-testid="receipt"><strong>{{ de() ? 'Ein lokaler Beleg: QA-001' : 'One local receipt: QA-001' }}</strong><p>{{ name() }} · {{ email() }}</p></div> }
+</div>
+    </div>
+    <p class="qa-footnote">{{ de() ? 'Diese Ansicht ist eine lokale Demonstration. Es werden keine Nachrichten gesendet und keine echten Datensätze verarbeitet.' : 'This is a local demonstration. It sends no messages and processes no real records.' }}</p>
+  </div>
+</section>
