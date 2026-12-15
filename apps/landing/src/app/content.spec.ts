@@ -65,7 +65,7 @@ function sortedAlternates(page: PageDefinition): readonly string[] {
 
 describe('public service page registry', () => {
   it('publishes the agreed routes and passes registry validation', () => {
-    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 46);
+    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 48);
     expect(PUBLIC_PAGE_PATHS).toEqual(expect.arrayContaining([...REQUIRED_PATHS]));
     expect(validatePageRegistry()).toEqual([]);
   });
@@ -153,7 +153,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(68);
+    expect(translated).toHaveLength(70);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -243,7 +243,7 @@ describe('workflow catalogue and evidence', () => {
   it('links all 24 cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
-      const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
+      const cards = catalogue.sections.filter(({ id }) => id !== 'qa-demo').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
       expect(new Set(destinations).size).toBe(24);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);

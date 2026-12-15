@@ -330,7 +330,7 @@ function validatePage(page) {
         '/en/cases/mistral/': 'CollectionPage',
         '/faelle/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
-      }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) ? 'WebPage' : 'Service');
+      }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) || /^\/(?:faelle\/qa-|en\/cases\/qa-)/.test(page.path) ? 'WebPage' : 'Service');
       if (!types.has(expectedPrimaryType)) {
         errors.push('JSON-LD is missing ' + expectedPrimaryType);
       }

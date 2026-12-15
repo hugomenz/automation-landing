@@ -1,0 +1,21 @@
+<section class="qa-workbench" id="demo" aria-labelledby="qa-heading">
+  <div class="container">
+    <div class="qa-topline"><span class="mono">01 / 03</span><span>{{ de() ? 'Fiktive Daten · Browser-Fixierung' : 'Fictional data · browser fixture' }}</span></div>
+    <div class="qa-grid">
+      <div class="qa-explain">
+        <p class="eyebrow">{{ de() ? 'Interaktiver Prüfstand' : 'Interactive test bench' }}</p>
+        <h2 id="qa-heading">{{ de() ? 'Zwei Klicks, nur ein Ergebnis' : 'Two clicks, only one result' }}</h2>
+        <p>{{ de() ? 'Die lokale Latenz macht den kritischen Moment sichtbar. Ein laufender Vorgang wird nicht ein zweites Mal gestartet.' : 'The local delay exposes the critical moment. An in-flight request is not started twice.' }}</p>
+        <ol class="qa-steps"><li>{{ de() ? 'Speichern zweimal schnell auslösen' : 'Trigger Save twice quickly' }}</li><li>{{ de() ? 'Genau einen Eintrag prüfen' : 'Check exactly one record' }}</li><li>{{ de() ? 'Fehler auslösen und wiederholen' : 'Trigger a failure and retry' }}</li></ol>
+      </div>
+      <div class="qa-stage"><h3>{{ de() ? 'Testvorgang QA-018' : 'Test request QA-018' }}</h3><p class="qa-note">{{ de() ? 'Lokale Verzögerung: 700 ms. Kein Netzwerkaufruf.' : 'Local delay: 700 ms. No network request.' }}</p>
+<label class="qa-check"><input type="checkbox" [checked]="failNext()" (change)="failNext.set($any($event.target).checked)" [disabled]="state() === 'pending' || state() === 'saved'" />{{ de() ? 'Nächsten Versuch scheitern lassen' : 'Fail the next attempt' }}</label>
+<div class="qa-actions"><button type="button" (click)="save()" [disabled]="state() === 'pending' || state() === 'saved'">{{ state() === 'pending' ? (de() ? 'Speichert …' : 'Saving …') : (de() ? 'Eintrag speichern' : 'Save record') }}</button><button type="button" class="secondary" (click)="reset()">{{ de() ? 'Zurücksetzen' : 'Reset' }}</button></div>
+@if (state() === 'pending') { <p role="status">{{ de() ? 'Ein Vorgang wird verarbeitet.' : 'One request is processing.' }}</p> }
+@if (state() === 'error') { <p class="qa-error" role="alert">{{ de() ? 'Lokaler Testfehler. Der Eintrag ist nicht gespeichert; erneut versuchen.' : 'Local test failure. No record was saved; retry.' }}</p> }
+@if (state() === 'saved') { <p class="qa-result" role="status" data-testid="saved-count">{{ de() ? 'Gespeicherte Testeinträge:' : 'Saved test records:' }} {{ count() }}</p> }
+</div>
+    </div>
+    <p class="qa-footnote">{{ de() ? 'Diese Ansicht ist eine lokale Demonstration. Es werden keine Nachrichten gesendet und keine echten Datensätze verarbeitet.' : 'This is a local demonstration. It sends no messages and processes no real records.' }}</p>
+  </div>
+</section>
