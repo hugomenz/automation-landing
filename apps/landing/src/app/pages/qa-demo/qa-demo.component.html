@@ -1,0 +1,21 @@
+<section class="qa-workbench" id="demo" aria-labelledby="qa-heading">
+  <div class="container">
+    <div class="qa-topline"><span class="mono">01 / 03</span><span>{{ de() ? 'Fiktive Daten · Browser-Fixierung' : 'Fictional data · browser fixture' }}</span></div>
+    <div class="qa-grid">
+      <div class="qa-explain">
+        <p class="eyebrow">{{ de() ? 'Interaktiver Prüfstand' : 'Interactive test bench' }}</p>
+        <h2 id="qa-heading">{{ de() ? 'Ein Zustand, der nach dem Neuladen bleibt' : 'A state that survives a reload' }}</h2>
+        <p>{{ de() ? 'Die Karte benutzt nur eine lokale Test-Fixture. Die Taste ist die gleichwertige Alternative zum Ziehen.' : 'The card uses a local test fixture only. The button is an equal alternative to dragging.' }}</p>
+        <ol class="qa-steps"><li>{{ de() ? 'QA-017 nach Erledigt verschieben' : 'Move QA-017 to Done' }}</li><li>{{ de() ? 'Seite neu laden und Zustand prüfen' : 'Reload and check the state' }}</li><li>{{ de() ? 'Fixture zurücksetzen' : 'Reset the fixture' }}</li></ol>
+      </div>
+      <div class="qa-stage"><h3>{{ de() ? 'Aufgabe QA-017' : 'Task QA-017' }}</h3><div class="qa-board">
+  <div class="qa-lane" aria-label="{{ de() ? 'Offen' : 'Open' }}"><strong>{{ de() ? 'Offen' : 'Open' }}</strong>@if (!done()) { <div class="qa-ticket" draggable="true" (dragstart)="drag($event)"><span class="mono">QA-017</span><p>{{ de() ? 'Fehler in der Bestätigung prüfen' : 'Check confirmation error' }}</p><button type="button" (click)="move()">{{ de() ? 'Nach Erledigt' : 'Move to Done' }}</button></div> }</div>
+  <div class="qa-lane" aria-label="{{ de() ? 'Erledigt' : 'Done' }}" (dragover)="$event.preventDefault()" (drop)="drop($event)"><strong>{{ de() ? 'Erledigt' : 'Done' }}</strong>@if (done()) { <div class="qa-ticket" data-testid="done-ticket"><span class="mono">QA-017</span><p>{{ de() ? 'Fehler in der Bestätigung prüfen' : 'Check confirmation error' }}</p></div> } @else { <p class="qa-note">{{ de() ? 'Karte hierher ziehen oder die Taste benutzen.' : 'Drag the card here or use its button.' }}</p> }</div>
+</div><div class="qa-actions"><button type="button" class="secondary" (click)="reset()">{{ de() ? 'Fixture zurücksetzen' : 'Reset fixture' }}</button></div>
+@if (done()) { <p class="qa-result" role="status">{{ de() ? 'QA-017 ist im Browser als erledigt gespeichert.' : 'QA-017 is saved as Done in this browser.' }}</p> }
+@if (storageError()) { <p class="qa-error" role="alert">{{ de() ? 'Der Browser hat die Speicherung blockiert. Erlauben Sie lokalen Speicher und versuchen Sie es erneut.' : 'The browser blocked storage. Allow local storage and try again.' }}</p> }
+</div>
+    </div>
+    <p class="qa-footnote">{{ de() ? 'Diese Ansicht ist eine lokale Demonstration. Es werden keine Nachrichten gesendet und keine echten Datensätze verarbeitet.' : 'This is a local demonstration. It sends no messages and processes no real records.' }}</p>
+  </div>
+</section>
