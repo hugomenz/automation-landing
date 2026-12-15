@@ -320,6 +320,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
         { label: 'n8n Workflows', href: '#cases' },
         { label: 'Mistral Workflows', href: '#mistral-workflows' },
         { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
+        { label: de ? 'QA-Prüfstand' : 'QA test bench', href: '#qa-demo' },
       ],
     },
     sections: [
@@ -350,6 +351,13 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: 'HubSpot Workflow',
         items: workflows.filter((workflow) => !workflow.platform).map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
+      },
+      {
+        id: 'qa-demo',
+        heading: de ? 'QA-Prüfstand' : 'QA test bench',
+        intro: de ? 'Ein lokaler Angular-Testfall mit fiktiven Daten. Der Playwright-Lauf ist im PR dokumentiert.' : 'A local Angular test case with fictional data. The Playwright run is documented in the PR.',
+        items: [{ title: de ? 'Eintrag trotz Doppelklick' : 'One record after double click', body: de ? 'Verzögerung, Sperre gegen doppelte Einträge und Fehler mit Wiederholung.' : 'Latency, duplicate guard and a recoverable failure.', label: 'Built and testable', link: { label: de ? 'Prüfstand öffnen' : 'Open test bench', href: de ? '/faelle/qa-einmal-speichern/' : '/en/cases/qa-single-submit/' } }],
+        layout: 'list',
       },
     ],
     finalCta: {
