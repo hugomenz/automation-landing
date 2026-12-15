@@ -30,7 +30,8 @@ export type PageKey =
   | 'e-invoice-en'
   | 'mcp-projects-en'
   | 'mistral-cases-en'
-  | `workflow-${string}-${PageLanguage}`;
+  | `workflow-${string}-${PageLanguage}`
+  | `qa-demo-${string}-${PageLanguage}`;
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
 export type ContactFormVariant = 'n8n-repair';

@@ -1,0 +1,18 @@
+<section class="qa-workbench" id="demo" aria-labelledby="qa-heading">
+  <div class="container">
+    <div class="qa-topline"><span class="mono">01 / 03</span><span>{{ de() ? 'Fiktive Daten · Browser-Fixierung' : 'Fictional data · browser fixture' }}</span></div>
+    <div class="qa-grid">
+      <div class="qa-explain">
+        <p class="eyebrow">{{ de() ? 'Interaktiver Prüfstand' : 'Interactive test bench' }}</p>
+        <h2 id="qa-heading">{{ de() ? 'Ein sichtbarer Unterschied im mobilen Ablauf' : 'A visible difference in the mobile flow' }}</h2>
+        <p>{{ de() ? 'Die beiden Zustände werden im selben Browser bei gleicher Breite aufgenommen. Der Vergleich betrifft diese Fixture, keine fremde Website.' : 'Both states are captured in the same browser at the same width. The comparison covers this fixture, not another site.' }}</p>
+        <ol class="qa-steps"><li>{{ de() ? 'Referenz bei 390 px aufnehmen' : 'Capture reference at 390 px' }}</li><li>{{ de() ? 'Absichtlichen Fehler einschalten' : 'Enable intentional defect' }}</li><li>{{ de() ? 'Aufnahmen vergleichen' : 'Compare screenshots' }}</li></ol>
+      </div>
+      <div class="qa-stage"><h3>{{ de() ? 'Mobile Test-Fixture' : 'Mobile test fixture' }}</h3><div class="qa-actions"><button type="button" [class.secondary]="defect()" (click)="defect.set(false)">{{ de() ? 'Referenz' : 'Reference' }}</button><button type="button" [class.secondary]="!defect()" (click)="defect.set(true)">{{ de() ? 'Absichtlicher Fehler' : 'Intentional defect' }}</button></div>
+<div class="qa-phone" [class.defect]="defect()" data-testid="visual-fixture"><div class="qa-phone-head">{{ de() ? 'Auftrag QA-019' : 'Order QA-019' }}</div><p>{{ de() ? 'Etikett prüfen' : 'Check label' }}</p><div class="qa-phone-row"><span>{{ de() ? 'Status' : 'Status' }}</span><strong>{{ de() ? 'Bereit' : 'Ready' }}</strong></div><div class="qa-phone-row"><span>{{ de() ? 'Menge' : 'Quantity' }}</span><strong>12</strong></div><div class="qa-phone-action">{{ de() ? 'Prüfung öffnen' : 'Open check' }}</div></div>
+<p class="qa-note" role="status">{{ defect() ? (de() ? 'Absichtliche Abweichung: Der Mengenwert rückt auf schmalen Ansichten aus der Zeile.' : 'Intentional difference: the quantity shifts out of alignment on narrow views.') : (de() ? 'Referenzzustand ohne absichtliche Abweichung.' : 'Reference state without the intentional difference.') }}</p>
+</div>
+    </div>
+    <p class="qa-footnote">{{ de() ? 'Diese Ansicht ist eine lokale Demonstration. Es werden keine Nachrichten gesendet und keine echten Datensätze verarbeitet.' : 'This is a local demonstration. It sends no messages and processes no real records.' }}</p>
+  </div>
+</section>
