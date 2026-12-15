@@ -1,4 +1,5 @@
 import { CASES_DE, CASES_EN, N8N_WORKFLOW_PAGES } from './case-gallery';
+import { QA_DE, QA_EN } from './qa-page';
 import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE, STUTTGART } from './de/company-pages';
 import { HOME_DE } from './de/home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
@@ -56,6 +57,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
   ...POWER_AUTOMATE_WORKFLOW_PAGES.map(({ key }) => key),
+  QA_DE.key, QA_EN.key,
 ];
 
 export const PAGE_REGISTRY: readonly PageDefinition[] = [
@@ -86,6 +88,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ...N8N_WORKFLOW_PAGES,
   ...MISTRAL_WORKFLOW_PAGES,
   ...POWER_AUTOMATE_WORKFLOW_PAGES,
+  QA_DE, QA_EN,
 ];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(
