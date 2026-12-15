@@ -1,0 +1,23 @@
+<section class="qa-workbench" id="demo" aria-labelledby="qa-heading">
+  <div class="container">
+    <div class="qa-topline"><span class="mono">01 / 03</span><span>{{ de() ? 'Fiktive Daten · Browser-Fixierung' : 'Fictional data · browser fixture' }}</span></div>
+    <div class="qa-grid">
+      <div class="qa-explain">
+        <p class="eyebrow">{{ de() ? 'Interaktiver Prüfstand' : 'Interactive test bench' }}</p>
+        <h2 id="qa-heading">{{ de() ? 'Fokus zeigt, was als Nächstes zu tun ist' : 'Focus shows the next task' }}</h2>
+        <p>{{ de() ? 'Die Pflichtfelder sind mit sichtbarer Fehlermeldung verbunden. Eine Tastatur kann die gesamte Fixture bedienen.' : 'Required fields have visible errors. A keyboard can operate the complete fixture.' }}</p>
+        <ol class="qa-steps"><li>{{ de() ? 'Mit Tab zu den Feldern' : 'Use Tab to reach the fields' }}</li><li>{{ de() ? 'Fehler per Enter auslösen' : 'Trigger errors with Enter' }}</li><li>{{ de() ? 'Korrigieren und abschließen' : 'Correct and complete' }}</li></ol>
+      </div>
+      <div class="qa-stage"><h3>{{ de() ? 'Tastaturprüfung QA-020' : 'Keyboard check QA-020' }}</h3><form (submit)="$event.preventDefault(); submit()" novalidate>
+<label for="qa-person">{{ de() ? 'Ansprechperson' : 'Contact name' }}</label><input #firstField id="qa-person" [value]="name()" (input)="name.set($any($event.target).value)" [attr.aria-invalid]="error() && !name().trim()" [attr.aria-describedby]="error() && !name().trim() ? 'name-error' : null" />
+@if (error() && !name().trim()) { <p id="name-error" class="qa-error">{{ de() ? 'Name fehlt.' : 'Name is missing.' }}</p> }
+<label for="qa-reference">{{ de() ? 'Vorgangsnummer' : 'Request reference' }}</label><input #referenceField id="qa-reference" [value]="reference()" (input)="reference.set($any($event.target).value)" [attr.aria-invalid]="error() && !reference().trim()" [attr.aria-describedby]="error() && !reference().trim() ? 'reference-error' : null" />
+@if (error() && !reference().trim()) { <p id="reference-error" class="qa-error">{{ de() ? 'Vorgangsnummer fehlt.' : 'Reference is missing.' }}</p> }
+<div class="qa-actions"><button type="submit">{{ de() ? 'Lokal prüfen' : 'Check locally' }}</button><button type="button" class="secondary" (click)="reset()">{{ de() ? 'Zurücksetzen' : 'Reset' }}</button></div></form>
+@if (error()) { <p role="alert" class="qa-note">{{ de() ? 'Bitte die markierten Felder korrigieren. Fokus steht auf dem ersten Fehler.' : 'Correct the marked fields. Focus is on the first error.' }}</p> }
+@if (complete()) { <p role="status" class="qa-result" data-testid="keyboard-result">{{ de() ? 'Lokale Prüfung abgeschlossen:' : 'Local check complete:' }} {{ name() }} · {{ reference() }}</p> }
+</div>
+    </div>
+    <p class="qa-footnote">{{ de() ? 'Diese Ansicht ist eine lokale Demonstration. Es werden keine Nachrichten gesendet und keine echten Datensätze verarbeitet.' : 'This is a local demonstration. It sends no messages and processes no real records.' }}</p>
+  </div>
+</section>
