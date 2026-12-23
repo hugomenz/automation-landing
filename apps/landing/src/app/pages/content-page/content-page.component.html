@@ -3,6 +3,7 @@
   [class.page-home]="isHome"
   [class.page-mcp]="isMcp"
   [class.page-cases]="isCases"
+  [class.page-accounting]="isAccounting"
   [class.page-workflow]="page.workflowOverview"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
@@ -11,16 +12,16 @@
   }
 
   <header class="page-hero">
-    <div class="container" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
+    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
       <div class="hero-copy">
         @if (page.hero.kicker) {
           <p class="eyebrow">{{ page.hero.kicker }}</p>
         }
-        <h1>{{ page.hero.h1 }}</h1>
+        <h1 [attr.id]="isAccounting ? 'beleg' : null">{{ page.hero.h1 }}</h1>
         @if (page.hero.lead) {
-          <p class="hero-lead">{{ page.hero.lead }}</p>
+          <p class="hero-lead" [attr.id]="isAccounting ? 'weg' : null">{{ page.hero.lead }}</p>
         }
-        @if (page.hero.sectionLinks; as links) {
+        @if (!isHome && page.hero.sectionLinks; as links) {
           <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
             @for (link of links; track link.href) {
               <a [href]="page.path + link.href">{{ link.label }}</a>
@@ -34,13 +35,20 @@
             }
           </nav>
         }
+        @if (page.hero.services; as services) {
+          <nav class="service-links" [id]="page.lang === 'de' ? 'leistungen' : 'services'" [attr.aria-label]="page.lang === 'de' ? 'Leistungen' : 'Services'">
+            @for (link of services; track link.href) {
+              <a [href]="link.href">{{ link.label }}</a>
+            }
+          </nav>
+        }
         @if (page.hero.primaryCta || page.hero.secondaryCta) {
           <div class="hero-actions">
             @if (page.hero.primaryCta) {
               <app-content-link [link]="page.hero.primaryCta" variant="primary" />
             }
             @if (page.hero.secondaryCta) {
-              <app-content-link [link]="page.hero.secondaryCta" variant="secondary" />
+              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'text' : 'secondary'" />
             }
           </div>
         }
@@ -60,10 +68,32 @@
             [height]="page.hero.portrait.height"
             decoding="async"
           />
-          <figcaption class="mono">Hugo Martin · Stuttgart</figcaption>
+          @if (!isHome) { <figcaption class="mono">Hugo Martin · Stuttgart</figcaption> }
         </figure>
       }
     </div>
+    @if (page.hero.platforms; as platforms) {
+      <div class="platform-band">
+        <nav class="container" [attr.aria-label]="page.lang === 'de' ? 'Beispiele nach Plattform' : 'Examples by platform'">
+          <span>{{ page.lang === 'de' ? 'Getestete Beispiele' : 'Tested examples' }}</span>
+          @for (platform of platforms; track platform.href) {
+            <a [href]="platform.href">
+              @switch (platform.label) {
+                @case ('n8n') { <img src="/workflow-logos/n8n.svg" width="240" height="96" alt="" /> }
+                @case ('Mistral Studio') { <img src="/workflow-logos/mistral.svg" width="676" height="450" alt="" /> }
+                @case ('Telegram') { <img src="/workflow-logos/telegram.svg" width="128" height="128" alt="" /> }
+                @case ('Power Automate') { <img src="/workflow-logos/power-automate.svg" width="96" height="96" alt="" /> }
+              }
+              {{ platform.label }}
+            </a>
+          }
+        </nav>
+        <p class="container channel-options">
+          <span>{{ page.lang === 'de' ? 'Mögliche Kanäle' : 'Optional channels' }} <strong>WhatsApp, Slack</strong></span>
+          <span>{{ page.lang === 'de' ? 'In Vorbereitung' : 'In preparation' }} <strong>WISO MeinBüro</strong></span>
+        </p>
+      </div>
+    }
   </header>
 
   @if (page.workflowOverview; as overview) {
@@ -71,7 +101,7 @@
       <figure class="workflow-overview" id="workflow">
         @if ('image' in overview && overview.parts) {
           <div class="flow-designer">
-            <a class="flow-map" [href]="overview.image.src">
+            <a class="flow-map" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
               <img [src]="overview.image.src" [alt]="overview.image.alt"
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
             </a>
@@ -80,7 +110,7 @@
               <p>{{ page.lang === 'de'
                 ? 'Der Flow startet manuell. Öffnen Sie die einzelnen Abschnitte, um die Aktionen zu lesen.'
                 : 'The flow starts manually. Expand a section to read its actions.' }}</p>
-              <a class="btn btn-primary" [href]="overview.image.src">
+              <a class="btn btn-primary" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
                 {{ page.lang === 'de' ? 'Gesamten Flow öffnen' : 'Open full flow' }} (PNG)
               </a>
             </div>
@@ -88,7 +118,7 @@
               @for (part of overview.parts; track part.src) {
                 <details [attr.open]="overview.featuredPart === $index + 1 ? '' : null">
                   <summary><span class="mono">{{ $index + 1 }}</span>{{ part.alt }}</summary>
-                  <a class="workflow-original" [href]="part.src">
+                  <a class="workflow-original" [href]="part.src" (click)="showCapture($event, part)">
                     <span>{{ page.lang === 'de' ? 'Abschnitt vergrößern' : 'Enlarge section' }} <span aria-hidden="true">↗</span></span>
                     <img [src]="part.src" [alt]="part.alt" [width]="part.width" [height]="part.height"
                       loading="lazy" decoding="async" />
@@ -98,7 +128,7 @@
             </div>
           </div>
         } @else if ('image' in overview) {
-          <a class="workflow-original" [href]="overview.image.src" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
+          <a class="workflow-original" [href]="overview.image.src" (click)="showCapture($event, overview.image)" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
             <img
               [src]="overview.image.src"
               [alt]="overview.image.alt"
@@ -151,7 +181,7 @@
     >
       <div class="container section-layout">
         <div class="section-content">
-          <div class="section-head">
+          <div class="section-head" [class.visually-hidden]="isAccounting && section.id === 'pruefung'">
             @if (section.eyebrow) {
               <p class="eyebrow">{{ section.eyebrow }}</p>
             }
@@ -215,7 +245,7 @@
             @if (section.ordered) {
               <ol class="item-grid step-grid order-ledger">
                 @for (item of section.items; track $index) {
-                  <li class="item-card">
+                  <li class="item-card" [attr.id]="item.id">
                     @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
                     @if (item.title) { <h3>{{ item.title }}</h3> }
                     @if (item.body) { <p>{{ item.body }}</p> }
@@ -229,57 +259,98 @@
                 }
               </ol>
             } @else {
-              <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
-                @for (item of section.items; track $index) {
-                  <article class="item-card" [attr.id]="item.id">
-                    @if (item.cover && item.link) {
-                      <a
-                        class="case-cover"
-                        [href]="item.link.href"
-                        [attr.aria-label]="item.cover.platform ? item.link.label + ' · ' + item.title + ' · ' + item.cover.platform.name : item.link.label"
-                      >
-                        <img
-                          class="case-cover-photo"
-                          [src]="item.cover.image.src"
-                          alt=""
-                          [width]="item.cover.image.width"
-                          [height]="item.cover.image.height"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div class="case-cover-identity">
-                          <span class="case-cover-brand">
-                            <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
-                            Hugo Martin
-                          </span>
-                          @if (item.cover.platform; as platform) {
-                            <span class="case-cover-platform">
-                              <img [src]="platform.src" alt="" [width]="platform.width" [height]="platform.height" />
-                              {{ platform.name }}
+              <ng-template #itemGrid let-items>
+                <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'" [class.offers]="isHome && section.layout === 'comparison'">
+                  @for (item of items; track $index) {
+                    <article class="item-card" [class.with-preview]="item.preview" [attr.id]="item.id">
+                      @if (item.cover && item.link) {
+                        @let brand = item.cover.platformName ?? item.cover.platform?.name;
+                        <a
+                          class="case-cover"
+                          (click)="item.preview && item.preview.src === item.link.href ? showCapture($event, item.preview) : null"
+                          [href]="item.link.href"
+                          [attr.aria-label]="(brand ? item.link.label + ' · ' + item.title + ' · ' + brand : item.link.label) + (item.previewResult ? ' · ' + item.previewResult : '')"
+                        >
+                          @if (!item.preview) {
+                            <img class="case-cover-photo" [src]="item.cover.image.src" alt=""
+                              [width]="item.cover.image.width" [height]="item.cover.image.height"
+                              loading="lazy" decoding="async" />
+                          }
+                          <div class="case-cover-identity">
+                            <span class="case-cover-brand">
+                              <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
+                              Hugo Martin
                             </span>
+                            @if (brand) {
+                              <span class="case-cover-platform">
+                                @if (item.cover.platform; as platform) {
+                                  <img [src]="platform.src" alt="" [width]="platform.width" [height]="platform.height" />
+                                }
+                                {{ brand }}
+                              </span>
+                            }
+                          </div>
+                          <h3 [attr.id]="isAccounting && item.id === 'storno' ? 'fava' : isAccounting && item.id === 'invoice-review' ? 'n8n' : null">
+                            {{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span>
+                          </h3>
+                          @if (item.preview; as picture) {
+                            <div class="case-frame">
+                              @if (item.previewResult) { <span class="case-result">{{ item.previewResult }}</span> }
+                              @let area = item.previewArea;
+                              <div class="case-window" [class.has-area]="area">
+                                <img class="case-preview" [src]="picture.src" [width]="picture.width" [height]="picture.height"
+                                  [style.width.%]="area ? 100 * picture.width / area.width : null"
+                                  [style.left.%]="area ? -100 * area.x / area.width : null"
+                                  [style.margin-top.%]="area ? -100 * area.y / area.width : null"
+                                  [alt]="picture.alt" [attr.loading]="$first ? 'eager' : 'lazy'" />
+                              </div>
+                            </div>
+                          }
+                          <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
+                        </a>
+                        <div class="case-cover-summary">
+                          <p>{{ item.body }}</p>
+                          @if (item.preview; as picture) {
+                            @if (item.link.href !== picture.src) {
+                              <a class="capture-link" [href]="picture.src" (click)="showCapture($event, picture)"
+                                [attr.aria-label]="(page.lang === 'de' ? 'Originalaufnahme öffnen. ' : 'Open screenshot. ') + picture.alt">
+                                {{ page.lang === 'de' ? 'Originalaufnahme' : 'Original screenshot' }}
+                              </a>
+                            }
+                          } @else {
+                            <span class="item-label mono">{{ item.label }}</span>
                           }
                         </div>
-                        <h3>{{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span></h3>
-                        <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
-                      </a>
-                      <div class="case-cover-summary">
-                        <p>{{ item.body }}</p>
-                        <span class="item-label mono">{{ item.label }}</span>
-                      </div>
-                    } @else {
-                      @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
-                      @if (item.title) { <h3>{{ item.title }}</h3> }
-                      @if (item.body) { <p>{{ item.body }}</p> }
-                      @if (item.points) {
-                        <ul>
-                          @for (point of item.points; track point) { <li>{{ point }}</li> }
-                        </ul>
+                      } @else {
+                        @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
+                        @if (item.title) { <h3>{{ item.title }}</h3> }
+                        @if (item.body) { <p>{{ item.body }}</p> }
+                        @if (item.points) {
+                          <ul>
+                            @for (point of item.points; track point) { <li>{{ point }}</li> }
+                          </ul>
+                        }
+                        @if (item.link) {
+                          <app-content-link [link]="item.link" [variant]="isHome && section.layout === 'comparison' ? 'primary' : 'text'" />
+                        }
                       }
-                      @if (item.link) { <app-content-link [link]="item.link" /> }
-                    }
-                  </article>
-                }
-              </div>
+                    </article>
+                  }
+                </div>
+              </ng-template>
+              @let limit = section.initialItems;
+              @if (limit && section.items.length > limit) {
+                <ng-container *ngTemplateOutlet="itemGrid; context: { $implicit: section.items.slice(0, limit) }" />
+                <details class="more-cases">
+                  <summary>
+                    <span class="more-label">{{ page.lang === 'de' ? 'Mehr anzeigen' : 'Show more' }} (+{{ section.items.length - limit }})</span>
+                    <span class="less-label">{{ page.lang === 'de' ? 'Weniger anzeigen' : 'Show less' }}</span>
+                  </summary>
+                  <ng-container *ngTemplateOutlet="itemGrid; context: { $implicit: section.items.slice(limit) }" />
+                </details>
+              } @else {
+                <ng-container *ngTemplateOutlet="itemGrid; context: { $implicit: section.items }" />
+              }
             }
           }
 
@@ -288,7 +359,7 @@
             <div [class.workflow-captures]="captures.length > 1">
               @for (evidence of captures; track evidence.src) {
                 <figure class="section-evidence">
-                  <a [href]="evidence.src" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
+                  <a [href]="evidence.src" (click)="showCapture($event, evidence)" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
                     <img
                       [src]="evidence.src"
                       [alt]="evidence.alt"
@@ -297,7 +368,7 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    @if (captures.length > 1) {
+                    @if (isAccounting || page.workflowOverview || captures.length > 1) {
                       <span class="capture-zoom" aria-hidden="true">{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} ↗</span>
                     }
                   </a>
@@ -317,10 +388,57 @@
             </details>
           }
 
+          @if (isHome && section.layout === 'comparison') {
+            <details class="case-index" [id]="page.lang === 'de' ? 'fragen' : 'questions'">
+              <summary>{{ page.lang === 'de' ? 'Was brauche ich für das erste Gespräch?' : 'What should I bring to the first call?' }}</summary>
+              <p>{{ page.lang === 'de'
+                ? 'Ein Beispiel genügt. Wir klären, wo der Ablauf stockt und welche Systeme beteiligt sind. Vor dem Auftrag vereinbaren wir Kosten und Verfügbarkeit.'
+                : 'One example is enough. We identify where the process gets stuck and which systems are involved. We agree on costs and availability before work starts.' }}</p>
+            </details>
+          }
           @if (section.callout) {
             <aside class="callout"><p>{{ section.callout }}</p></aside>
           }
 
+          @if (isHome && section.id === 'examples') {
+            <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
+              @for (link of page.hero.sectionLinks; track link.href) {
+                <a [href]="link.href" [attr.id]="$first ? null : link.href.split('#')[1]">{{ link.label }}</a>
+              }
+            </nav>
+          }
+          @if (section.relatedWorkflows; as workflows) {
+            <details class="case-index">
+              <summary>{{ page.lang === 'de' ? 'Weitere Workflows nach Aufgabe' : 'More workflows by task' }}</summary>
+              <ul>
+                @for (link of workflows; track link.id) {
+                  <li><a [id]="link.id" [href]="link.href">{{ link.label }}</a></li>
+                }
+              </ul>
+            </details>
+          }
+          @if (section.testNotes; as notes) {
+            <details class="case-index">
+              <summary>{{ page.lang === 'de' ? 'Weitere dokumentierte Tests' : 'More documented tests' }}</summary>
+              <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Lokale Prüfungen' : 'Local checks'">
+                <a [href]="page.path + '#community'">n8n Community · CLI</a>
+                <a [href]="page.path + '#datev'">DXSO · XSD</a>
+                <a [href]="page.path + '#kosit'">KoSIT · XRechnung</a>
+                <a [href]="page.path + '#camt'">CAMT.053</a>
+              </nav>
+              @for (group of notes; track group.headingId) {
+                <section [attr.id]="group.id" [attr.aria-labelledby]="group.headingId" tabindex="-1">
+                  <h3 [id]="group.headingId" tabindex="-1">{{ group.title }}</h3>
+                  <p>{{ group.scope }}</p>
+                  <ul>
+                    @for (result of group.results; track result[0]) {
+                      <li [id]="result[0]" tabindex="-1">{{ result[1] }}</li>
+                    }
+                  </ul>
+                </section>
+              }
+            </details>
+          }
           @if (section.links) {
             <nav class="context-links" [attr.aria-label]="section.heading">
               @for (link of section.links; track link.href) {
@@ -338,12 +456,12 @@
       <div class="container">
         <div class="section-head">
           @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }
-          <h2>{{ page.faq.heading }}</h2>
+          <h2 [attr.id]="isAccounting ? 'faq-title' : null">{{ page.faq.heading }}</h2>
         </div>
         <div class="faq-list">
           @for (item of page.faq.items; track item.question) {
-            <details>
-              <summary>{{ item.question }}</summary>
+            <details [attr.id]="isAccounting && $first ? 'umfang' : null">
+              <summary [attr.id]="isAccounting && $first ? 'umfang-title' : null">{{ item.question }}</summary>
               <p>{{ item.answer }}</p>
             </details>
           }
@@ -356,7 +474,7 @@
     <div class="container final-cta-inner">
       <div>
         @if (page.finalCta.eyebrow) { <p class="eyebrow">{{ page.finalCta.eyebrow }}</p> }
-        <h2>{{ page.finalCta.heading }}</h2>
+        <h2 [attr.id]="isAccounting ? 'next' : null">{{ page.finalCta.heading }}</h2>
         <p>{{ page.finalCta.body }}</p>
       </div>
       <div class="final-cta-action">
@@ -365,4 +483,24 @@
       </div>
     </div>
   </section>
+  @if (isHome) {
+    <p class="container brand-credit" lang="en">Slack is a trademark and service mark of Slack Technologies, Inc., registered in the U.S. and in other countries. Copyright 2023 Slack Technologies, LLC.</p>
+  }
 </article>
+
+@if (isHome || isAccounting || isCases || page.workflowOverview) {
+  <dialog class="original-view" #viewer (close)="dismissCapture()"
+    [attr.aria-label]="page.lang === 'de' ? 'Aufnahme in Originalgröße' : 'Original size'">
+    @if (openedImage(); as image) {
+      <div class="original-bar">
+        <a [href]="image.src">{{ page.lang === 'de' ? 'Originaldatei' : 'Source file' }} ↗</a>
+        <span class="mono">{{ image.width }} × {{ image.height }}</span>
+        <button type="button" (click)="viewer.close()">{{ page.lang === 'de' ? 'Schließen' : 'Close' }} ×</button>
+      </div>
+      <div class="original-scroll" tabindex="0" role="region" [attr.aria-label]="image.alt">
+        <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" />
+      </div>
+      <p>{{ image.alt }}</p>
+    }
+  </dialog>
+}

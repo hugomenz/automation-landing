@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import {
   SectionIndexComponent,
   SectionNavigationItem,
 } from '../../components/section-index/section-index.component';
 import { getPageByKey } from '../../content/page.registry';
-import { PageKey } from '../../content/page.types';
+import { PageImage, PageKey } from '../../content/page.types';
 import { SeoService } from '../../core/seo.service';
 import { BreadcrumbsComponent } from '../../shared/breadcrumbs/breadcrumbs.component';
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
@@ -14,8 +15,10 @@ import { siteConfig } from '../../site.config';
 
 @Component({
   selector: 'app-content-page',
+  host: { '(window:hashchange)': 'revealLinkedTest()' },
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
@@ -23,16 +26,21 @@ import { siteConfig } from '../../site.config';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
+  private readonly viewer = viewChild<ElementRef<HTMLDialogElement>>('viewer');
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  protected readonly openedImage = signal<PageImage | null>(null);
+
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
-  readonly isCases = this.page.key.startsWith('cases-') || this.isMistralCases;
+  readonly isAccounting = this.page.key.startsWith('buchhaltung-');
+  readonly isCases = this.isAccounting || this.page.key.startsWith('cases-') || this.isMistralCases;
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
   readonly hasScreenshots = this.page.sections.some((section) => section.id === 'screenshots');
   readonly portrait = siteConfig.founder;
@@ -59,5 +67,40 @@ export class ContentPageComponent {
 
   constructor() {
     this.seo.applyPage(this.page);
+    if (this.isHome || this.isAccounting) {
+      afterNextRender(() => this.revealLinkedTest());
+    }
+  }
+
+  // The anchor still opens the original without JS and for modified clicks.
+  protected showCapture(event: MouseEvent, image: PageImage): void {
+    const dialog = this.viewer()?.nativeElement;
+    if (!dialog?.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    // The native dialog restores this element synchronously, before the queued close event.
+    (event.currentTarget as HTMLElement).focus({ preventScroll: true });
+    this.openedImage.set(image);
+    this.changeDetector.detectChanges();
+    dialog.showModal();
+    const viewport = dialog.querySelector<HTMLElement>('.original-scroll')!;
+    viewport.scrollTo(0, 0);
+    viewport.focus({ preventScroll: true });
+  }
+
+  protected dismissCapture(): void {
+    // The visitor may already have moved on or opened another image.
+    if (!this.viewer()?.nativeElement.open) this.openedImage.set(null);
+  }
+
+  // Retain direct links in browsers that leave a fragment inside closed details hidden.
+  protected revealLinkedTest(): void {
+    if ((!this.isHome && !this.isAccounting) || !location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const disclosure = target?.closest('details');
+    if (!target || !disclosure) return;
+    disclosure.open = true;
+    const focusTarget = target === disclosure ? disclosure.querySelector('summary') : target;
+    focusTarget?.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
   }
 }

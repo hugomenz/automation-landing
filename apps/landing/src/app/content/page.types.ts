@@ -35,7 +35,7 @@ export type PageKey =
   | `workflow-${string}-${PageLanguage}`;
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
-export type ContactFormVariant = 'n8n-repair';
+export type ContactFormVariant = 'n8n-repair' | 'invoice-review';
 
 export type SchemaKind =
   | 'BreadcrumbList'
@@ -128,9 +128,11 @@ export interface PageHero {
   readonly primaryCta?: ContentLink;
   readonly secondaryCta?: ContentLink;
   readonly trustLine?: string;
+  readonly services?: readonly ContentLink[];
   readonly sectionLinks?: readonly ContentLink[];
   readonly diagram?: HeroDiagram;
   readonly portrait?: PageImage;
+  readonly platforms?: readonly ContentLink[];
 }
 
 export interface SectionItem {
@@ -140,10 +142,15 @@ export interface SectionItem {
   readonly points?: readonly string[];
   readonly link?: ContentLink;
   readonly label?: string;
+  readonly preview?: PageImage;
+  /** One continuous area of the original file, in source pixels. */
+  readonly previewArea?: { readonly x: number; readonly y: number; readonly width: number };
+  readonly previewResult?: string;
   readonly cover?: {
     readonly title: readonly [string, string];
     readonly image: Omit<PageImage, 'alt'>;
     readonly platform?: Omit<PageImage, 'alt'> & { readonly name: string };
+    readonly platformName?: string;
   };
 }
 
@@ -163,7 +170,18 @@ export type SectionLayout =
   | 'steps'
   | 'text';
 
+export interface TestNoteGroup {
+  readonly id?: string;
+  readonly headingId: string;
+  readonly title: string;
+  readonly scope: string;
+  readonly results: readonly (readonly [id: string, text: string])[];
+}
+
 export interface PageSection {
+  readonly initialItems?: number;
+  readonly relatedWorkflows?: readonly (ContentLink & { readonly id: string })[];
+  readonly testNotes?: readonly TestNoteGroup[];
   readonly id: string;
   readonly eyebrow?: string;
   readonly heading: string;

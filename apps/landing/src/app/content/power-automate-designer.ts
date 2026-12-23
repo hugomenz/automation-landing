@@ -39,7 +39,7 @@ const designers: Record<FlowId, {
     ],
   },
   'reconciliation': {
-    featuredPart: 3,
+    featuredPart: 1,
     size: [1160, 5976],
     parts: [
       [690, 745, 'Read the register and locate the workbook', 'Register lesen und Arbeitsmappe finden'],
@@ -51,7 +51,7 @@ const designers: Record<FlowId, {
     ],
   },
   'review-queue': {
-    featuredPart: 3,
+    featuredPart: 1,
     size: [1303, 6673],
     parts: [
       [981, 842, 'Read the queue and decision history', 'Warteschlange und Verlauf lesen'],

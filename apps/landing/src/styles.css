@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
-@import './app/pages/buchhaltung/theme.css';
 
 :root {
   --header-offset: 88px;
@@ -250,6 +249,11 @@ svg {
 .btn-secondary:focus-visible {
   border-color: var(--text-secondary);
   background: var(--surface-2);
+}
+
+@media (max-width: 480px) {
+  .page-home .hero-actions .btn,
+  .page-accounting .hero-actions .btn { width: 100%; }
 }
 
 /* Scroll reveal ----------------------------------------------------------- */

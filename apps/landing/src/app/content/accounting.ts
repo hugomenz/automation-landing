@@ -1,68 +1,115 @@
-import { contactAction, PAGE_PAIRS, pageHeader, pageSeo } from './page.helpers';
+import { accountingCards, studioInvoiceCard } from './case-gallery';
+import { contactAction, PAGE_PAIRS, pageFooter, pageHeader, pageSeo } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
+import { favaCard } from './fava';
+import { expandedFlow } from './power-automate-designer';
+import { powerAutomateCards } from './power-automate-cases';
+import { accountingNotes } from './test-notes';
+import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 
 function accountingPage(lang: PageLanguage): PageDefinition {
   const de = lang === 'de';
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.accounting[index];
-  const title = de ? 'Buchhaltung' : 'Accounting';
+  const title = de ? 'Buchhaltung' : 'Accounting workflows';
+  const action = {
+    ...contactAction(lang, 'process-automation', de ? 'Prüfpilot besprechen' : 'Discuss a pilot'),
+    contactFormVariant: 'invoice-review' as const,
+  };
+  const studio = studioInvoiceCard(lang);
+  const fava = favaCard(lang);
+  const reconciliation = powerAutomateCards(lang).find(item => item.id === 'power-automate-reconciliation')!;
+  const [match, xml, ...otherChecks] = accountingCards(lang);
+  const expense = {
+    src: '/workflow-evidence/sevdesk-entwurf.jpg' as const, width: 1250, height: 250,
+    alt: de ? 'sevdesk zeigt den Testbeleg 23456 als Entwurf. 68,76 € sind offen. Die Lieferantenzuordnung „Muster“ steht noch aus.'
+      : 'sevdesk shows test expense 23456 as a draft with 68.76 € outstanding. The provisional supplier “Muster” needs review.',
+  };
+  const designer = expandedFlow('reconciliation', lang, reconciliation.title!);
+  const invoice = {
+    label: de ? '15 € Abweichung ansehen' : 'See the 15 € discrepancy',
+    href: N8N_WORKFLOW_PATHS['invoice-review'][index],
+  };
   return {
     key: de ? 'buchhaltung-de' : 'buchhaltung-en',
     path, lang,
     locale: de ? 'de_DE' : 'en_GB',
-    seo: pageSeo(lang, path,
-      de ? 'Buchhaltung – Rechnungen und Belege prüfen | Hugo Martin'
-        : 'Accounting – check invoices and reconcile statements | Hugo Martin',
-      de ? 'Wie lassen sich falsche Zahlbeträge, fehlende Belege und doppelte Eingänge erkennen? Beispiele mit XRechnung, DATEV-XML und CAMT.053.'
-        : 'Find duplicate invoices, explain an amount discrepancy and reconcile statement entries. See the results and limits of XRechnung, DATEV XML and CAMT.053 checks.',
+    seo: pageSeo(lang, path, (de ? 'Buchhaltung automatisieren' : title) + ' | Hugo Martin',
+      de ? 'Rechnungen abgleichen, Dubletten erkennen und Buchungen nach Ihren Regeln umsetzen. Beispiele aus n8n, Mistral Studio und Fava mit Originalaufnahmen.'
+        : 'Match invoices, flag duplicates and implement your posting rules. Explore workflows with original screenshots from n8n, Mistral Studio and Fava.',
       PAGE_PAIRS.accounting),
     header: pageHeader(lang, PAGE_PAIRS.accounting[1 - index], 'process-automation'),
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
       { label: 'Workflows', path: PAGE_PAIRS.cases[index] },
-      { label: title, path },
+      { label: de ? 'Buchhaltung' : 'Accounting', path },
     ],
     hero: {
       h1: title,
-      lead: de ? 'Wir prüfen, warum.' : 'We check where the difference comes from.',
+      lead: de ? 'Ich gleiche Rechnungen mit Bestellungen ab und automatisiere Buchungen nach Ihren freigegebenen Regeln.'
+        : 'I match invoices to orders and automate posting under the rules your team approves.',
+      primaryCta: action,
+      secondaryCta: invoice,
     },
     sections: [
-      { id: 'pruefung', heading: de ? 'Rechnungseingang und Klärfälle' : 'Invoice exceptions' },
-      { id: 'kosit', heading: de ? 'E-Rechnung prüfen' : 'Validate an e-invoice' },
-      { id: 'n8n', heading: de ? 'Offene Posten' : 'Outstanding invoices' },
-      { id: 'community', heading: de ? 'Belege zur Prüfung vorlegen' : 'Route documents for review' },
-      { id: 'camt', heading: de ? 'Kontoauszug prüfen' : 'Check a statement' },
-      { id: 'datev', heading: de ? 'Belegpakete' : 'Document packages' },
-      { id: 'fava', heading: de ? 'Monatsabschluss' : 'Month-end close' },
-      { id: 'logger', heading: de ? 'Eingangsprotokoll' : 'Intake log' },
-      { id: 'studio', heading: de ? 'KI-Hinweise' : 'AI flags' },
-      { id: 'umfang', heading: de ? 'Leistungsumfang' : 'Scope of work' },
+      {
+        id: 'pruefung', heading: de ? 'Beispiele mit Testdaten' : 'Examples with test data',
+        layout: 'cards', initialItems: 3,
+        items: [
+          match,
+          { ...fava, previewArea: { x: 181, y: 103, width: 395 } },
+          studio,
+          {
+            ...reconciliation, preview: designer.parts[0],
+            cover: { ...reconciliation.cover!, title: de ? ['Excel-Listen', 'abgleichen.'] : ['Compare', 'Excel tables.'] },
+            body: de ? 'Excel-Abgleich im Power-Automate-Designer. Im lokalen Test waren die Konnektoren simuliert.'
+              : 'Excel comparison in the Power Automate designer. The local test used simulated connectors.',
+            link: { ...reconciliation.link!, label: de ? 'Designer ansehen' : 'View designer' },
+          },
+          {
+            id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
+            body: de ? 'Testbeleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
+              : 'Saved test receipt 23456 manually as a draft. 68.76 € outstanding. Supplier “Muster” needs review. No API, posting or payment.',
+            preview: expense, previewArea: { x: 24, y: 31, width: 404 },
+            cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: expense },
+            link: { label: de ? 'Entwurf ansehen' : 'View draft', href: expense.src, download: true },
+          },
+          xml,
+        ],
+        relatedWorkflows: otherChecks.map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
+        testNotes: accountingNotes(lang),
+      },
     ],
     faq: {
       id: 'fragen',
-      heading: de ? 'Fragen aus der Buchhaltung' : 'Questions from accounting teams',
+      heading: de ? 'Freigabe und Buchung' : 'Approval and posting',
       items: de ? [
-        { question: 'Wann muss das Team eine Rechnung prüfen?',
-          answer: 'Im XML-Beispiel passt der Zahlbetrag nicht zur Rechnungssumme. Das Team prüft Vorauszahlungen und Rundungen am Original und klärt offene Abweichungen mit dem Absender.' },
-        { question: 'Kommt das geprüfte Paket bei DATEV an?',
-          answer: 'Der Test endet vor dem Versand. Die lokale Prüfung bestätigt weder die Annahme durch DATEV noch eine Buchung.' },
-        { question: 'Was wird im Test automatisch freigegeben?',
-          answer: 'Nichts. Die Prüfungen liefern Hinweise. Für die Freigabe bleibt Ihr Team zuständig.' },
+        { question: 'Was gehört zum Auftrag?',
+          answer: 'Im Prüfpiloten testen wir einen passenden Beleg und eine Abweichung oder Dublette. Das Protokoll enthält die Belegreferenz, Sollwert und tatsächliches Ergebnis. Auf Wunsch automatisiere ich anschließend Buchungen nach Ihren freigegebenen Regeln.' },
+        { question: 'Wer legt die Buchungsregeln fest?',
+          answer: 'Ihr fachlich verantwortliches Team bestimmt Kontierung und Freigaben. Ich setze diese Vorgaben technisch um und prüfe die Ergebnisse mit Ihnen. Ich biete keine Steuerberatung an.' },
+        { question: 'Was ist in DATEV getestet?',
+          answer: 'Ich habe das XML-Format lokal gegen das DATEV-Schema v060 geprüft. Ein Import oder eine Buchung in DATEV wurde dabei nicht getestet.' },
+        { question: 'Wie prüfen wir die Übergabe?',
+          answer: 'Wir vereinbaren den erwarteten Eintrag und prüfen ihn nach der Übergabe im Zielsystem. Dafür brauche ich einen autorisierten Zugang. Das Fava-Beispiel zeigt diesen Abgleich in einem lokalen Testbuch.' },
       ] : [
-        { question: 'When should the team review an invoice?',
-          answer: 'In the XML example the amount due differs from the invoice total. Check the original for prepayments and rounding, then ask the sender about any remaining difference.' },
-        { question: 'Does DATEV receive the checked package?',
-          answer: 'The test stops before transmission. Local validation cannot confirm acceptance by DATEV or a posting.' },
-        { question: 'What gets approved automatically in the test?',
-          answer: 'Nothing. The checks flag items for review. Your team remains responsible for approval.' },
+        { question: 'What does the work include?',
+          answer: 'The pilot covers a matching invoice and a discrepancy or duplicate. The report includes document references, expected values and actual results. I can then automate posting under your approved rules.' },
+        { question: 'Who sets the posting rules?',
+          answer: 'Your accounting team decides which accounts to use and who can approve transactions. I implement those rules and check the results with you. I do not provide tax advice.' },
+        { question: 'What has been tested with DATEV?',
+          answer: 'I checked the XML format locally against DATEV schema v060. The test did not cover importing or posting in DATEV.' },
+        { question: 'How do we verify the handover?',
+          answer: 'We agree on the expected entry and read it back from the target system. That requires authorised access. The Fava example shows this check in a local test ledger.' },
       ],
     },
     finalCta: {
-      heading: de ? 'Wo hängt Ihre Belegprüfung?' : 'Where do your invoices get stuck?',
-      body: de ? 'Für das erste Gespräch genügen ein fiktiver Beleg und die Stelle, an der Ihr Team heute nachfragt.'
-        : 'For a first conversation, bring a fictional invoice and show us where your team has to ask for clarification.',
-      action: contactAction(lang, 'process-automation', de ? 'Ablauf besprechen' : 'Discuss the process'),
+      heading: de ? 'Wo bleibt eine Rechnung liegen?' : 'Where do invoices get stuck?',
+      body: de ? 'Nennen Sie mir den Arbeitsschritt und Ihre Software. Eine Beispielrechnung mit erfundenen Daten genügt.'
+        : 'Tell me which step holds you up and what software you use. A sample invoice with fictional data is enough.',
+      action,
     },
+    footer: pageFooter(lang),
     schemaKinds: ['BreadcrumbList', 'CollectionPage', 'FAQPage'],
   };
 }

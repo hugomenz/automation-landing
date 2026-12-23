@@ -27,6 +27,8 @@ const REQUIRED_PATHS = [
   '/n8n-beratung-stuttgart/',
   '/faelle/',
   '/faelle/buchhaltung/',
+  '/faelle/buchhaltung/buchung-stornieren/',
+  '/faelle/dolibarr/kundenauftrag/',
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
   '/faelle/mistral/',
@@ -39,6 +41,8 @@ const REQUIRED_PATHS = [
   '/en/contact/',
   '/en/cases/',
   '/en/cases/accounting/',
+  '/en/cases/accounting/reverse-entry/',
+  '/en/cases/dolibarr/customer-order/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
   '/en/cases/mistral/',
@@ -155,7 +159,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(70);
+    expect(translated).toHaveLength(74);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -206,13 +210,13 @@ describe('bilingual pages', () => {
 });
 
 describe('cases and the e-invoice sample', () => {
-  it('makes eight distinct case photos available in both languages', () => {
+  it('makes seven distinct n8n case photos available in both languages', () => {
     for (const key of ['cases-de', 'cases-en'] as const) {
       const allSections = getPageByKey(key).sections;
       const cards = allSections
-        .filter(({ id }) => id === 'cases' || id === 'crm-workflow')
+        .filter(({ id }) => id === 'cases')
         .flatMap(({ items }) => items ?? []);
-      expect(cards).toHaveLength(8);
+      expect(cards).toHaveLength(7);
       const coverPaths = new Set<string>();
       for (const item of cards) {
         expect(item.link?.href, item.title).toBeTruthy();
@@ -225,7 +229,7 @@ describe('cases and the e-invoice sample', () => {
           item.title,
         ).toBe(true);
       }
-      expect(coverPaths.size, key).toBe(8);
+      expect(coverPaths.size, key).toBe(7);
     }
   });
 
@@ -249,6 +253,8 @@ describe('workflow catalogue and evidence', () => {
       const destinations = cards.map(({ link }) => link?.href as PagePath);
       expect(new Set(destinations).size).toBe(24);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
+      expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
+      expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
       for (const path of destinations) {
         const detail = pageByPath.get(path)!;
         const overview = detail.workflowOverview!;
@@ -264,7 +270,7 @@ describe('workflow catalogue and evidence', () => {
         expect(results.intro, path).toBeTruthy();
         expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
         const captures = detail.sections.flatMap((section) => section.captures ?? []);
-        expect(new Set(captures.map(({ src }) => src)).size, path).toBeGreaterThanOrEqual(5);
+        expect(new Set(captures.map(({ src }) => src)).size, path).toBeGreaterThanOrEqual(path.includes('/dolibarr/') ? 2 : 5);
         for (const { src, alt, caption, width, height } of captures) {
           expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src).toBe(true);
           expect([alt, caption].every((text) => text.trim()), src).toBe(true);
@@ -442,8 +448,8 @@ describe('MCP projects', () => {
 describe('service positioning and contact intent', () => {
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Automatisierung', 'Workflows', 'Über mich', 'Kontakt']],
-      ['en', ['Automation', 'Workflows', 'About', 'Contact']],
+      ['de', ['Leistungen', 'Workflows', 'Buchhaltung', 'Über mich']],
+      ['en', ['Services', 'Workflows', 'Accounting', 'About']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
@@ -452,23 +458,26 @@ describe('service positioning and contact intent', () => {
       const navigation = home.header?.navigation.filter((link) => !link.lang);
       expect(navigation?.map((link) => link.label)).toEqual(labels);
       expect(navigation?.slice(0, 2).map((link) => link.href)).toEqual([
-        automation.path,
+        getPageByKey(`services-overview-${lang}`).path,
         cases.path,
       ]);
       expect(getPageLinks(about).map(({ href }) => href)).toContain(getPageByKey(`angular-development-${lang}`).path);
 
-      const [n8n, mistral, powerAutomate] = home.sections;
-      expect(home.hero.sectionLinks?.map(({ href }) => href)).toEqual(['#examples', '#mistral-workflows', `#${POWER_AUTOMATE_SECTION}`]);
-      expect([n8n.heading, mistral.heading, powerAutomate.heading])
-        .toEqual(['n8n Workflows', 'Mistral Workflows', 'Power Automate Workflows']);
-      for (const [preview, gallery] of [[n8n, cases.sections[0]], [mistral, cases.sections[1]], [powerAutomate, cases.sections[2]]]) {
-        expect(preview.items).toHaveLength(3);
-        for (const item of preview.items ?? []) {
-          expect(gallery.items).toContainEqual(item);
-        }
-      }
-      expect(mistral.links?.map(({ href }) => href)).toContain(cases.path);
-      expect(powerAutomate.links?.map(({ href }) => href)).toContain(`${cases.path}#${POWER_AUTOMATE_SECTION}`);
+      const accounting = getPageByKey(`buchhaltung-${lang}`);
+      expect(home.hero.services?.map(link => link.href)).toEqual([
+        accounting.path, getPageByKey(`github-copilot-${lang}`).path,
+        lang === 'de' ? '/n8n-beratung-stuttgart/' : '/en/process-automation/#n8n-repair-test',
+        getPageByKey(`angular-development-${lang}`).path,
+      ]);
+      expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
+      expect(home.hero.sectionLinks?.map(link => link.href)).toEqual(
+        ['cases', 'mistral-workflows', POWER_AUTOMATE_SECTION].map(id => cases.path + '#' + id),
+      );
+      const examples = home.sections.find(section => section.id === 'examples')!;
+      expect(examples.items?.map(item => item.id)).toEqual(['invoice-review', 'studio', 'dolibarr-order']);
+      expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-retry-repair-${lang}`).path)).toBe(true);
+      expect(examples.links?.map(link => link.href)).toContain(cases.path);
+      expect(automation.sections.flatMap(section => section.items ?? []).some(i => i.link?.href === accounting.path)).toBe(true);
 
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));

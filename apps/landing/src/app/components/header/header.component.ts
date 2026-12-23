@@ -14,19 +14,19 @@ import type { PageKey } from '../../content/page.types';
 import { PageLocaleService } from '../../core/page-locale.service';
 
 const PARENT_SECTION: Partial<Record<PageKey, PageKey>> = {
-  'github-copilot-de': 'process-automation-de',
-  'github-copilot-en': 'process-automation-en',
-  'n8n-consulting-stuttgart': 'process-automation-de',
-  'buchhaltung-de': 'cases-de',
-  'buchhaltung-en': 'cases-en',
+  'github-copilot-de': 'services-overview-de',
+  'github-copilot-en': 'services-overview-en',
+  'n8n-consulting-stuttgart': 'services-overview-de',
+  'process-automation-de': 'services-overview-de',
+  'process-automation-en': 'services-overview-en',
   'e-invoice-de': 'cases-de',
   'e-invoice-en': 'cases-en',
   'mistral-cases-de': 'cases-de',
   'mistral-cases-en': 'cases-en',
-  'mcp-projects-de': 'process-automation-de',
-  'mcp-projects-en': 'process-automation-en',
-  'angular-development-de': 'about-hugo-martin-de',
-  'angular-development-en': 'about-hugo-martin-en',
+  'mcp-projects-de': 'services-overview-de',
+  'mcp-projects-en': 'services-overview-en',
+  'angular-development-de': 'services-overview-de',
+  'angular-development-en': 'services-overview-en',
 };
 
 @Component({
@@ -49,6 +49,7 @@ export class HeaderComponent {
   readonly pageKey = this.pageLocale.pageKey;
   readonly sectionKey = computed(() => {
     const key = this.pageKey();
+    if (key?.startsWith('workflow-fava-')) return `buchhaltung-${this.language()}`;
     if (key?.startsWith('workflow-')) return `cases-${this.language()}`;
     return key ? PARENT_SECTION[key] ?? key : null;
   });

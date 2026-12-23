@@ -249,8 +249,8 @@ function studioOcrEvidence(lang: PageLanguage): readonly PageSection[] {
     id: 'invoice-ocr',
     heading: de ? 'Rechnungsnummer als JSON' : 'Invoice number as JSON',
     intro: de
-      ? 'Aus der Musterrechnung von Mistral las Studio zusätzlich die Rechnungsnummer INV-2026-0142 als JSON-Feld.'
-      : 'Studio also returned the invoice number INV-2026-0142 as a JSON field from Mistral’s sample invoice.',
+      ? 'Im manuellen Test in Mistral Studio wurde INV-2026-0142 aus der Musterrechnung als JSON-Feld ausgelesen. Dafür wurde keine API angebunden.'
+      : 'In a manual test, Mistral Studio extracted INV-2026-0142 from its sample invoice as a JSON field. No API was connected.',
     evidence: mistralInvoiceCapture(lang),
     layout: 'text',
   }];

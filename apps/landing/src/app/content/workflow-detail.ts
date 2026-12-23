@@ -14,7 +14,7 @@ export const N8N_WORKFLOW_PATHS = {
 
 export interface WorkflowDetail {
   readonly id: string;
-  readonly platform: 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate';
+  readonly platform: 'Dolibarr' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate';
   readonly paths: readonly [PagePath, PagePath];
   readonly title: string;
   readonly summary: string;
@@ -57,6 +57,9 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
       { label: 'Workflows', path: PAGE_PAIRS.cases[index] },
+      ...(detail.id === 'fava'
+        ? [{ label: de ? 'Buchhaltung' : 'Accounting', path: PAGE_PAIRS.accounting[index] }]
+        : []),
       { label: detail.title, path },
     ],
     header: pageHeader(lang, detail.paths[1 - index], 'process-automation'),
@@ -75,7 +78,10 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     finalCta: {
       heading: de ? 'Workflow besprechen' : 'Discuss a workflow',
       body: detail.use.integration,
-      action: contactAction(lang, 'process-automation'),
+      action: {
+        ...contactAction(lang, 'process-automation'),
+        ...(detail.id === 'invoice-review' && { contactFormVariant: 'invoice-review' as const }),
+      },
     },
     footer: pageFooter(lang),
     schemaKinds: ['WebPage', 'BreadcrumbList'],

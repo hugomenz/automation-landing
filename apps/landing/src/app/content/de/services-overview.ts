@@ -46,6 +46,16 @@ export const SERVICES_OVERVIEW_DE = {
           body: 'Einem Agenten die Daten und Schnittstellen für eine konkrete Aufgabe geben und festlegen, wo ein Mensch das Ergebnis prüft.',
           link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] },
         },
+        {
+          title: 'Buchhaltung automatisieren',
+          body: 'Rechnungen mit Bestellungen abgleichen und Abweichungen vor der Freigabe klären.',
+          link: { label: 'Buchhaltungsabläufe', href: PAGE_PAIRS.accounting[0] },
+        },
+        {
+          title: 'Angular-Entwicklung und Tests',
+          body: 'Komponenten für interne Anwendungen entwickeln und ihre Funktionen mit Tests absichern.',
+          link: { label: 'Angular-Entwicklung', href: PAGE_PAIRS.angular[0] },
+        },
       ],
       layout: 'list',
     },

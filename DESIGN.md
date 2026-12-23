@@ -8,15 +8,11 @@ MCP is explained through its use: connecting AI applications with tools and cont
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
-## First-screen focus for automation
+## First-screen focus
 
-Someone responsible for a recurring document intake needs to see which work Hugo can automate and whether there is an example close to their own. The first screen names e-invoices and receipts, explains the review boundary and offers a conversation or a jump to tested examples. A visitor with a broken n8n workflow can use the repair entry below the examples to reach the original before-and-after test.
+Give a visitor one direct way to discuss a project and four service links in the first viewport. Use the established IBM Plex heading at 44 px on wide screens and about 28 px on phones. Keep Hugo’s existing portrait on desktop. On a phone, give the heading the whole line. Lead with business processes. Name accounting, orders and approvals together. Link to the accounting pilot and n8n repair.
 
-Start the German and English home introductions with the service heading. Keep the shared footer focused on navigation and copyright. Use the existing IBM Plex typography, spacing, colour tokens and controls. The examples jump and contact dialog retain their current focus, feedback and motion.
-
-Use a compact introduction followed by three covers from the existing gallery. Start with e-invoice extraction, finding a test invoice email in Gmail and receipt photos from a Telegram test bot. Someone whose invoices arrive by email can find the inbox test directly. Keep the duplicate check in the full gallery. On desktop the covers start within the first viewport. On mobile the reading order is title, short explanation, actions and one card per row. Each cover retains its own title, result, test status and detail destination in the initial HTML.
-
-Reuse the shared contact dialog with the process automation context, including its confirmation and local retry behaviour. Check both locales, direct anchors, contact focus restoration, mobile reflow and a repeat of the key actions. The design record uses the hierarchy and responsive criteria in [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md).
+Two layouts were considered. A second invoice canvas beside the headline would repeat the first workflow example and make the editor too small to interpret. The portrait leaves the real screens in one stable gallery. A single navy strip links six tested examples, including the Telegram test bot. Keep WhatsApp and Slack as optional channels and WISO MeinBüro in preparation, outside those links. Use names when logo usage is unclear. Only the case links use icons, without a partnership claim. The [Telegram icon](https://telegram.org/img/t_logo.svg) is from the [official press resources](https://telegram.org/press). See the [n8n](https://guidelines.n8n.design/logo), [Mistral](https://mistral.ai/brand), [Microsoft documentation](https://learn.microsoft.com/en-us/power-platform/guidance/icons) and [Slack](https://slack.com/terms-of-service/slack-brand) guidelines. Scope belongs alongside individual results.
 
 ## Search and repair test
 
@@ -44,7 +40,7 @@ Each workflow opens from a single cover link and has an address for sharing its 
 
 ### Navigation to services and examples
 
-The main navigation provides direct access to Automatisierung, Praxisbeispiele, About and Contact. The workflow examples link goes to the full gallery. Its detail pages highlight the same section. Angular evidence and checked training records are linked from About on their existing dedicated route. Keep the existing paths, language pairs, focus behaviour and direct links.
+The main navigation provides direct access to Services, Workflows, Accounting and About. The contact action opens the shared dialog. The footer retains the contact page. The workflow examples link goes to the full gallery. Its detail pages highlight the same section. Angular evidence and checked training records are linked from About on their existing dedicated route. Keep the existing paths, language pairs, focus behaviour and direct links.
 
 Verify direct access from the home and service pages, then check the covers in the gallery and the Angular link from About with keyboard and touch.
 
@@ -158,13 +154,13 @@ El CTA «Fehler beschreiben» de la ficha y el CTA «Describe the error» junto 
 La comprobación cubre ida y vuelta a la prueba en las dos lenguas, teclado, móvil, reflujo, movimiento reducido, reapertura del diálogo y recuperación ante un error de transporte interceptado en local.
 ### Workflow catalogue and case detail refresh · 2026-12-11
 
-A visitor starts from the home page after hearing about n8n or Mistral. Show three covers for each, in that order. Keep the shortcuts in the home introduction so the floating picker leaves the cards clear. Keep the existing n8n selection and feature OCR, the support agent and manual approval for Mistral. The Workflows tab opens one catalogue with direct jump links to n8n and Mistral and their complete sets of cards. The separate HubSpot test remains discoverable under its own name. Use the same flyer covers, IBM Plex type, spacing, surface tokens and visible focus.
+A visitor starts from the home page after hearing about n8n or Mistral. Use the three selected cases and the platform links in the home introduction. The Workflows tab opens one catalogue with direct jump links to n8n and Mistral and their complete sets of cards. The separate HubSpot test remains discoverable under its own name. Use the same flyer covers, IBM Plex type, spacing, surface tokens and visible focus.
 
 Each cover opens one bilingual case page with its own canonical URL. Start with a short title, one line of context and the complete diagram or editor canvas. Preserve the existing e-invoice paths and keep older case fragments on the corresponding cards. Keep the historic language-switch targets on the service page for the repair example. On a case page, use the matching DE/EN case link. The catalogue and proof remain navigable through native links and browser history, including without JavaScript.
 
 Show a full, enlarged n8n canvas where the original is available, then a short list of the verified results. Diagrams for the local Mistral implementations keep the actual stages and relevant branches in view. Give screen captures from Mistral Studio their own factual captions. A diagram carries its source and a screenshot carries its execution context. Treat node labels, proof status and key results as readable text. Let diagrams reflow on small screens. Link a canvas image to its original resolution for inspection. Keep motion static and use the existing contact and code-disclosure controls.
 
-Verify the six home cards, the platform links, every case from a direct URL in its initial locale, the matching alternate page, old fragments and Back. Check the first figure at 375 and 1280 pixels, enlarged text, keyboard focus, the local contact error and retry, and image clarity against the original capture.
+Verify the three home cards, the platform links, every case from a direct URL in its initial locale, the matching alternate page, old fragments and Back. Check the first figure at 375 and 1280 pixels, enlarged text, keyboard focus, the local contact error and retry, and image clarity against the original capture.
 
 ### Workflow walkthroughs and test evidence
 
@@ -188,7 +184,7 @@ Check every case in both languages for the full workflow, input, decision, outpu
 
 ### Microsoft Power Automate in the workflow catalogue
 
-A Microsoft 365 user arrives from the homepage or a shared workflow link. Keep the Forms, Outlook and Excel examples on the homepage and all eight cases in the catalogue. Preserve the existing n8n, Mistral and HubSpot routes, group links and cards. Each new card has its own bilingual detail URL. The Power Automate group is directly linkable.
+A Microsoft 365 user arrives from the homepage or a shared workflow link. Keep the Power Automate link on the homepage and all eight cases in the catalogue. Preserve the existing n8n, Mistral and HubSpot routes, group links and cards. Each new card has its own bilingual detail URL. The Power Automate group is directly linkable.
 
 Keep the IBM Plex typography and flyer covers. The new photos show the work object for each flow, from an intake form to a dated report. Show the official Power Automate icon with the full product name, Microsoft Power Automate, as a technology label in the documentation cards. Preserve the existing Hugo Martin brand. The Microsoft corporate name appears as text at the user's direction.
 
@@ -206,8 +202,12 @@ Use the existing workflow figure, full-size links and native details controls fo
 
 ## Buchhaltung and Accounting
 
-Start with the blocked invoice. F-04 puts the billed amount, expected amount and difference together on a light receipt. The five steps separate the archived test from the approval and handover that still require a person. The three topic cards use the existing Workflows covers, M mark and navigation pattern. Keep the platform name, test environment and limitations together above each set of findings.
+Use the Workflows catalogue and the shared content page. Preserve IBM Plex, the light reading surface, dark blue covers, the M mark, cyan emphasis and the warm yellow action. Covers are illustrations for navigation. Evidence appears on the individual page, with its own full-size original, steps, results and contact action.
 
-Use the existing header, breadcrumbs, footer, contact dialog and IBM Plex typography. Scope the navy surface (#071523), paper (#fbfaf5), light text and yellow (#ffda63) to the two accounting routes. Show three checks initially per group. Use native disclosures to reveal additional checks and next steps by keyboard without motion. Keep the XML readable at increased text sizes. Preserve the original evidence images and full-size links.
+Put the service and contact action before the examples. The repair link takes someone with a broken n8n workflow directly to support. The technology strip links to specific examples. The catalogue sections are accessible below the featured examples. Give each shortcut a 44 px target. The accounting hero opens the €15 invoice discrepancy. Keep the journal reversal separate. Show three cases across platforms first. A native disclosure shows three more with keyboard access and no motion. Old section anchors still land on the related examples or scope. The manual Mistral Studio example links to its invoice screenshot. The Beancount and Fava case uses the original journal screenshot and identifies synthetic test data. Neither check implies access to an ERP or approval of a payment.
 
-Every new check needs a distinct task, an observed result, a reference and a separate proposed action in both languages. Keep sample amounts out of service pricing. For an external service, identify whether the evidence comes from a historical run, a local validation or a manual test. A successful local check does not establish delivery to another system.
+On the home page and accounting index, keep the case template’s M, platform, navy field, white and cyan heading and yellow action. Use one continuous area of the actual screenshot between title and action. Keep its proportions and the original full-size asset. State the invoice amounts, discrepancy and posting status before the image. The linked original opens in a native, keyboard-scrollable dialog. Escape returns focus. Never join separate areas of one image.
+
+Lead with the n8n invoice check, local Fava ledger and manual Studio OCR. The next three examples use the real Power Automate designer, the manual sevdesk draft and the n8n XML workflow. Name simulated connectors in the designer example. Leave four related n8n tasks and the earlier technical checks linked under the index. Reuse the existing native disclosure behaviour for keyboard access and direct links.
+
+Use the established workflow pages for individual cases. Keep the complete editor before the steps, with the result in selectable text. For tall Power Automate flows, show a named original stage and link the full designer file. The home enquiry, invoice pilot and repair still use the existing contact form. No additional framework or transitions.

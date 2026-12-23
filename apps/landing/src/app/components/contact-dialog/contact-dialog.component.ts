@@ -194,6 +194,23 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
   },
 } as const;
 
+const INVOICE_REVIEW_CONTACT_COPY = {
+  de: {
+    ...PROCESS_AUTOMATION_CONTACT_COPY.de,
+    eyebrow: 'Rechnungsabgleich',
+    title: 'Wo hakt die Rechnungsprüfung?',
+    body: 'Welche Angaben vergleichen Sie und wer klärt Abweichungen?',
+    messagePlaceholder: 'Beschreiben Sie den Ablauf mit Beispieldaten. Bitte keine echten Belegdaten eingeben.',
+  },
+  en: {
+    ...PROCESS_AUTOMATION_CONTACT_COPY.en,
+    eyebrow: 'Invoice matching',
+    title: 'Where does invoice review get stuck?',
+    body: 'Which details do you compare and who checks discrepancies?',
+    messagePlaceholder: 'Describe the process using sample data. Please leave out real invoice details.',
+  },
+} as const;
+
 const N8N_REPAIR_CONTACT_COPY = {
   de: {
     ...PROCESS_AUTOMATION_CONTACT_COPY.de,
@@ -237,6 +254,9 @@ export class ContactDialogComponent implements OnDestroy {
 
   readonly copy = computed(() => {
     const language = this.pageLocale.language();
+    if (this.contactDialog.formVariant() === 'invoice-review') {
+      return INVOICE_REVIEW_CONTACT_COPY[language];
+    }
     if (this.contactDialog.formVariant() === 'n8n-repair') {
       return N8N_REPAIR_CONTACT_COPY[language];
     }
