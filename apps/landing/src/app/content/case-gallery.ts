@@ -316,6 +316,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
       lead: de
         ? 'E-Rechnung, Belege, KI-Agenten und Microsoft 365. Jede Seite zeigt den Ablauf und den Stand der Prüfung.'
         : 'E-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
+      secondaryCta: { label: de ? 'Buchhaltung' : 'Accounting', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
         { label: 'n8n Workflows', href: '#cases' },
         { label: 'Mistral Workflows', href: '#mistral-workflows' },

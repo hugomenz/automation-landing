@@ -323,6 +323,8 @@ function validatePage(page) {
         '/kontakt/': 'ContactPage',
         '/en/contact/': 'ContactPage',
         '/faelle/': 'CollectionPage',
+        '/faelle/buchhaltung/': 'CollectionPage',
+        '/en/cases/accounting/': 'CollectionPage',
         '/en/cases/': 'CollectionPage',
         '/faelle/mcp/': 'CollectionPage',
         '/en/cases/mcp/': 'CollectionPage',
