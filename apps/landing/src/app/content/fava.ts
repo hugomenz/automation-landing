@@ -18,6 +18,8 @@ export function favaCard(lang: PageLanguage): SectionItem {
   };
 }
 
+export const FAVA_JOURNAL = { src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660 } as const;
+
 export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
   const de = lang === 'de';
   return workflowDetailPage(lang, {
@@ -27,8 +29,13 @@ export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
       : 'Beancount writes the entry and its reversal to the local test ledger. Fava displays both transactions and the XML document in the journal.',
     status: de ? 'Lokaler Test' : 'Local test',
     overview: {
+      detailCapture: {
+        ...FAVA_JOURNAL, position: '77% 22%',
+        alt: de ? 'Fava zeigt die Beträge beider Buchungen.' : 'Fava displays the amounts of both journal entries.',
+        caption: de ? 'Buchung und Storno im lokalen Testbuch.' : 'Entry and reversal in the local test ledger.',
+      },
       image: {
-        src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660,
+        ...FAVA_JOURNAL,
         alt: de ? 'Fava-Journal mit LAB-2026-001 über 124,35 €, XML-Beleg und Storno am Folgetag.'
           : 'Fava journal showing LAB-2026-001 for 124.35 €, the XML document and a reversal the next day.',
       },

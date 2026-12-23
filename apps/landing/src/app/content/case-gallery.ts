@@ -3,7 +3,7 @@ import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { POWER_AUTOMATE_SECTION, powerAutomateCards, supportDesigns } from './power-automate-cases';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
-import { n8nCaptures } from './workflow-captures';
+import { n8nCaptures, outputDetail } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
 import { workflowChecks } from './workflow-walkthrough';
 import type { PageDefinition, PageImage, PageLanguage, SectionItem, WorkflowOverview } from './page.types';
@@ -287,7 +287,7 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
     : id === 'webhook-replay'
       ? (de ? 'Vollständiger Workflow in n8n Cloud · Ausführung 41' : 'Complete workflow in n8n Cloud · Execution 41')
       : (de ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor');
-  return { image: { ...canvasImages[id], alt: canvasLabels[id][lang] }, caption };
+  return { detailCapture: outputDetail(id, lang), image: { ...canvasImages[id], alt: canvasLabels[id][lang] }, caption };
 }
 
 export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {

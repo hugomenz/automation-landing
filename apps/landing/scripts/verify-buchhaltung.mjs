@@ -17,6 +17,7 @@ const scenarios = [
   ['n8n/bestellung-wiederholen', 'n8n/order-replay', 'captures/replay-first', 'captures/replay-second', 'captures/replay-readback'],
   ['n8n/telegram-belegjournal', 'n8n/telegram-receipt-journal', 'captures/telegram-run51', 'captures/journal-invoice'],
   ['mistral/lieferschein-ocr', 'mistral/delivery-note-ocr', 'mistral-studio-invoice'],
+  ['power-automate/excel-tabellen-abgleichen', 'power-automate/reconciliation', 'power-automate/reconciliation-part-01.png', 'power-automate/reconciliation-part-03.png'],
   ['buchhaltung/buchung-stornieren', 'accounting/reverse-entry', 'fava-journal.png'],
 ];
 
@@ -35,6 +36,14 @@ for (const [lang, home, gallery, path] of [
     assert(homeIds.includes(id), id);
   }
   assert(front.includes('class="service-links"'));
+  const banner=front.split('class="platform-band"')[1].split('</nav>')[0];
+  assert.equal(banner.match(/<a /g).length,8);
+  assert(banner.includes('Fava / Beancount') && banner.includes('Mistral Studio') && banner.includes('Power Automate'));
+  assert(!/DATEV|Lexware|WISO/i.test(banner));
+  assert(banner.includes(path+'#sevdesk'));
+  assert(html.includes('src="/workflow-evidence/sevdesk-entwurf.jpg"'));
+  assert.equal(createHash('sha256').update(readFileSync(new URL('workflow-evidence/sevdesk-entwurf.jpg',output))).digest('hex'),
+    '9a855d57ac46941ce759bfa24d54e0d618d1b9aabf6aa81215a29b253795b1b2');
   assert(front.includes('href="' + path + '"'));
   assert.equal(front.match(/class="case-cover-photo"/g)?.length, 3);
   assert(read(gallery + 'index.html').includes('href="' + path + '"'));
@@ -54,8 +63,12 @@ for (const [lang, home, gallery, path] of [
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
   assert.equal(new Set(ids).size, ids.length);
   const hero = html.split('</header>').find(part => part.includes('class="invoice-preview"'));
-  assert(hero?.includes('src="/workflow-evidence/captures/review-draft.webp"'));
+  assert(hero?.includes('src="/workflow-evidence/fava-journal.png"'));
   assert(!hero.includes('/review-calculation.webp'));
+  for (const name of ['Fava / Beancount', 'n8n Cloud', 'Mistral Studio', 'Power Automate']) assert(hero.includes(name));
+  assert.equal(hero.match(/aria-pressed="true"/g)?.length,1);
+  for (const id of ['community', 'datev', 'kosit', 'camt']) assert(hero.includes('href="' + path + '#' + id + '"'));
+  assert(front.includes(lang === 'de' ? 'Workflow-Automatisierung für Buchhaltung' : 'Workflow automation for accounting'));
   assert(!html.includes('anchor-alias'));
   for (const id of [
     'beleg', 'pruefung', 'weg', 'kosit', 'xml-title', 'n8n', 'n8n-title', 'stapel', 'offene-posten', 'xml',
@@ -69,7 +82,7 @@ for (const [lang, home, gallery, path] of [
   }
   assert.equal(html.match(/class="case-cover-photo"/g)?.length, scenarios.length);
   const grid = html.split('id="n8n"')[1].split('</section>')[0].split('<details');
-  assert.deepEqual(grid.map(part => part.match(/class="case-cover-photo"/g)?.length), [3, 3]);
+  assert.deepEqual(grid.map(part => part.match(/class="case-cover-photo"/g)?.length).filter(Boolean), [3, 3]);
   for (const [de, en, ...shots] of scenarios) {
     const target = gallery + (lang === 'de' ? de : en) + '/';
     const detail = read(target + 'index.html');

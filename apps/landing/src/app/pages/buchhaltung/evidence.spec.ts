@@ -17,7 +17,7 @@ describe('accounting evidence', () => {
   it('routes the six archived examples to real workflows and separates the local ledger', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
-      const [n8n, other] = page.sections;
+      const [other, n8n] = page.sections;
       expect(n8n.initialItems).toBe(3);
       expect(n8n.items?.map(item => item.id)).toEqual([
         'invoice-review', 'e-invoice', 'invoice-intake', 'invoice-mail', 'webhook-replay', 'receipt-journal',
@@ -25,7 +25,8 @@ describe('accounting evidence', () => {
       expect(new Set(n8n.items?.map(item => item.link?.href)).size).toBe(6);
       expect(other.items?.[0].link?.href).toMatch(/#invoice-ocr$/);
       const ledger = getPageByKey(`workflow-fava-${lang}`);
-      expect(other.items?.[1].link?.href).toBe(ledger.path);
+      expect(other.items?.[2].link?.href).toBe(ledger.path);
+      expect(other.items?.[1].body).toMatch(/simulierte Konnektoren|simulated connectors/);
       expect(ledger.workflowOverview).toMatchObject({
         image: { src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660 },
       });
@@ -34,22 +35,28 @@ describe('accounting evidence', () => {
     }
   });
 
-  it('uses the unmodified draft from the invoice case in the hero and keeps contact in the same service', () => {
+  it('keeps the original n8n and the local ledger distinct and uses the invoice form', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
       const detail = getPageByKey(`workflow-invoice-review-${lang}`);
-      const hero = page.hero.invoicePreview!;
-      expect(hero).toMatchObject({ src: '/workflow-evidence/captures/review-draft.webp', width: 716, height: 180 });
-      expect(hero.caption).toMatch(/610 €.*595 €.*15 €/);
+      const [first, hero, studio, designer] = page.hero.platformCaptures!;
+      expect(first).toMatchObject({src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660});
+      expect(studio.src).toBe('/workflow-evidence/mistral-studio-invoice.webp');
+      expect(studio.caption).toMatch(/ohne API|without an API/);
+      expect(designer.src).toBe('/workflow-evidence/power-automate/reconciliation-part-03.png');
+      expect(designer.caption).toMatch(/simuliert|simulated/);
+      expect(hero).toMatchObject({ src: '/workflow-evidence/captures/review-fields.webp', width: 702, height: 592 });
+      expect(hero.caption).toMatch(/610 €.*595 €.*15\s€/);
       expect(detail.sections.flatMap(section => section.captures ?? []).map(item => item.src)).toContain(hero.src);
       expect(detail.finalCta.action).toMatchObject({ contactContext: 'process-automation', contactFormVariant: 'invoice-review' });
-      expect(page.finalCta.action.contactFormVariant).toBeUndefined();
+      expect(page.finalCta.action.contactFormVariant).toBe('invoice-review');
+      expect(page.hero.primaryCta?.contactFormVariant).toBe('invoice-review');
     }
   });
 
   it('maps every previously published result to one matching technical note', () => {
     for (const lang of ['de', 'en'] as const) {
-      const notes = getPageByKey(`buchhaltung-${lang}`).sections[1].testNotes!;
+      const notes = getPageByKey(`buchhaltung-${lang}`).sections.find(section => section.testNotes)!.testNotes!;
       for (const group of evidence) {
         const note = notes.find(entry => entry.headingId === group.id + '-title')!;
         expect(note.results.map(([id]) => id)).toEqual(group.cases.map(item => item.id));
@@ -64,9 +71,51 @@ describe('accounting evidence', () => {
   it('keeps each earlier home shortcut linked to its own workflow', () => {
     for (const lang of ['de','en'] as const) {
       const catalogue = getPageByKey(`cases-${lang}`).sections.flatMap(section => section.items ?? []);
-      const links = getPageByKey(`home-${lang}`).sections[0].relatedWorkflows!;
+      const links = getPageByKey(`home-${lang}`).sections.find(section => section.id === 'examples')!.relatedWorkflows!;
       expect(links).toHaveLength(9);
       for (const link of links) expect(catalogue.find(item => item.id === link.id)?.link?.href).toBe(link.href);
+    }
+  });
+
+  it('pairs each early offer with the corresponding enquiry and deliverable', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const home = getPageByKey(`home-${lang}`);
+      expect(home.hero.h1).toMatch(/Workflow.*(Buchhaltung|accounting)/);
+      expect(home.seo.title).toMatch(/Workflow.*(Buchhaltung|accounting)/);
+      expect(home.sections[0].items?.map(item => item.link?.contactFormVariant)).toEqual(['invoice-review', 'n8n-repair']);
+      expect(home.sections[0].items?.[0].body).toMatch(/Prüfprotokoll|report/);
+      expect(home.sections[0].items?.[1].body).toMatch(/Zurücksetzen|rolling it back/);
+    }
+  });
+
+  it('links the home banner to the four proven interfaces and labels the sample accounts separately', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const home = getPageByKey(`home-${lang}`);
+      const hub = getPageByKey(`buchhaltung-${lang}`);
+      expect(home.hero.platforms?.slice(0, 4).map(p => p.href).sort()).toEqual(hub.hero.platformCaptures?.map(p => p.detail.href).sort());
+      expect(home.hero.platforms?.[4].href).toEqual(hub.path + '#sevdesk');
+      expect(hub.sections.find(section => section.id === 'sevdesk')?.evidence).toMatchObject({
+        src: '/workflow-evidence/sevdesk-entwurf.jpg', width: 1250, height: 250,
+      });
+      const draft = hub.sections.find(section => section.id === 'sevdesk')!;
+      expect(draft.callout).toContain('Muster');
+      expect(JSON.stringify(draft)).not.toMatch(/OCR|n8n|19%|0%|Steuersatz|VAT rate/i);
+      expect(draft.evidence?.caption).toMatch(/ohne API|without an API/);
+      expect(home.hero.tools?.map(p => p.label.split(/[ -]/)[0])).toEqual(['Gmail', 'Telegram', 'HubSpot']);
+    }
+  });
+
+  it('uses an actual original, never a cover, for each of the four platform choices', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const page = getPageByKey(`buchhaltung-${lang}`);
+      const cards = page.sections.flatMap(section => section.items ?? []);
+      const proofs = page.hero.platformCaptures!;
+      expect(proofs.map(p => p.platform)).toEqual(['Fava / Beancount', 'n8n Cloud', 'Mistral Studio', 'Power Automate']);
+      for (const proof of proofs) {
+        expect(proof.src).toMatch(/^\/workflow-evidence\//);
+        expect(proof.src).not.toMatch(/review-calculation|ubl-validator|cover-/);
+        expect(cards.find(item => item.link?.href === proof.detail.href)).toBeDefined();
+      }
     }
   });
 

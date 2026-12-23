@@ -1,7 +1,7 @@
 import { XRECHNUNG_STEPS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
-import { n8nCaptures } from './workflow-captures';
+import { n8nCaptures, outputDetail } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
 import { workflowSteps } from './workflow-walkthrough';
 import type { PageDefinition, PageLanguage } from './page.types';
@@ -50,6 +50,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
         : 'The n8n workflow reads the invoice number, currency and gross amount from a structured UBL file.',
     },
     workflowOverview: {
+      detailCapture: outputDetail('e-invoice', lang),
       image: {
         src: '/workflow-evidence/n8n-xrechnung.webp',
         width: 776, height: 327,

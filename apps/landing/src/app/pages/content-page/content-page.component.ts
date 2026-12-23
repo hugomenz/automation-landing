@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import {
@@ -6,7 +6,7 @@ import {
   SectionNavigationItem,
 } from '../../components/section-index/section-index.component';
 import { getPageByKey } from '../../content/page.registry';
-import { PageKey } from '../../content/page.types';
+import { PageImage, PageKey } from '../../content/page.types';
 import { SeoService } from '../../core/seo.service';
 import { BreadcrumbsComponent } from '../../shared/breadcrumbs/breadcrumbs.component';
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
@@ -26,11 +26,17 @@ import { siteConfig } from '../../site.config';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
+
+  private readonly viewer = viewChild<ElementRef<HTMLDialogElement>>('viewer');
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private imageTrigger?: HTMLElement;
+  protected readonly openedImage = signal<PageImage | null>(null);
+  protected readonly selectedProof = signal(0);
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
@@ -66,6 +72,32 @@ export class ContentPageComponent {
     if (this.isHome || this.isAccounting) {
       afterNextRender(() => this.revealLinkedTest());
     }
+  }
+
+  protected cropPosition([x, y]: readonly [number, number]) {
+    return `${x}% ${y}%`;
+  }
+
+  // The anchor still opens the original without JS and for modified clicks.
+  protected showCapture(event: MouseEvent, image: PageImage, position = '50% 0%'): void {
+    const dialog = this.viewer()?.nativeElement;
+    if (!dialog?.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    this.imageTrigger = event.currentTarget as HTMLElement;
+    this.openedImage.set(image);
+    this.changeDetector.detectChanges();
+    dialog.showModal();
+    const viewport = dialog.querySelector<HTMLElement>('.original-scroll')!;
+    const [x, y] = position.split(' ').map(value => parseFloat(value) / 100);
+    viewport.scrollLeft = x * (viewport.scrollWidth - viewport.clientWidth);
+    viewport.scrollTop = y * (viewport.scrollHeight - viewport.clientHeight);
+    viewport.focus({ preventScroll: true });
+  }
+
+  protected dismissCapture(): void {
+    this.openedImage.set(null);
+    this.imageTrigger?.focus({ preventScroll: true });
+    this.imageTrigger = undefined;
   }
 
   // Retain direct links in browsers that leave a fragment inside closed details hidden.

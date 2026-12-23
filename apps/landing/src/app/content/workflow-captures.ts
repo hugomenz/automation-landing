@@ -162,3 +162,20 @@ export function mistralCaptures(id: keyof typeof mistral, lang: PageLanguage): r
 export function mistralInvoiceCapture(lang: PageLanguage): PageEvidence {
   return capture(studioInvoice, lang);
 }
+
+// Keep a legible section of the original output next to the complete canvas on small screens.
+export function outputDetail(id: keyof typeof n8n, lang: PageLanguage) {
+  const selection: Partial<Record<keyof typeof n8n, readonly [CaptureId, string]>> = {
+    'invoice-mail': ['gmail-json', '0% 0%'],
+    'invoice-intake': ['intake-input', '0% 0%'],
+    'invoice-review': ['review-luna', '16% 79%'],
+    'receipt-journal': ['journal-delivery', '0% 0%'],
+    'webhook-replay': ['replay-upsert', '0% 0%'],
+    'e-invoice': ['xrechnung-fields', '0% 0%'],
+  };
+  const selected = selection[id];
+  if (!selected) return undefined;
+  const [asset, position] = selected;
+  const original = n8n[id].find(item => item[0] === asset);
+  return original && { ...capture(original, lang), position };
+}

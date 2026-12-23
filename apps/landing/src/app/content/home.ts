@@ -1,7 +1,7 @@
 import { accountingCards, homeWorkflowCards } from './case-gallery';
 import { mistralWorkflowCards } from './mistral-cases';
 import { POWER_AUTOMATE_SECTION, powerAutomateCards } from './power-automate-cases';
-import { allWorkflowsLink } from './workflow-detail';
+import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
 
@@ -10,28 +10,42 @@ function home(lang: PageLanguage): PageDefinition {
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.home[index];
   const catalogue = PAGE_PAIRS.cases[index];
+  const [invoice, , studio] = homeWorkflowCards(lang);
+  const designer = powerAutomateCards(lang).find(card => card.id === 'power-automate-reconciliation')!;
   const action = contactAction(lang, 'general', de ? 'Projekt besprechen' : 'Discuss a project');
   return {
     key: de ? 'home-de' : 'home-en',
     path, lang, locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(lang, path,
-      de ? 'Workflow-Automatisierung aus Stuttgart | Hugo Martin' : 'Workflow automation and API integration | Hugo Martin',
-      de ? 'Ich automatisiere Abläufe mit n8n und APIs, verbinde KI-Agenten mit Ihren Tools und entwickle Angular-Anwendungen. In Stuttgart und remote.'
-        : 'I automate workflows with n8n and APIs, connect AI agents to your tools and develop Angular applications. Based in Stuttgart and available remotely.',
+      de ? 'Workflow-Automatisierung & Buchhaltung | Hugo Martin' : 'Workflow automation & accounting | Hugo Martin',
+      de ? 'Ich prüfe Rechnungsabläufe, repariere n8n-Workflows und verbinde interne Tools über APIs. KI-Agenten und Angular-Entwicklung aus Stuttgart, auch remote.'
+        : 'I test invoice workflows, repair n8n automations and connect internal tools via APIs. AI agents and Angular development in Stuttgart and remotely.',
       PAGE_PAIRS.home),
     header: pageHeader(lang, PAGE_PAIRS.home[1 - index]),
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
-      h1: de ? 'Workflows automatisieren. Systeme verbinden.' : 'Automate workflows. Connect your systems.',
-      lead: de ? 'Ich automatisiere wiederkehrende Aufgaben und behebe Fehler in bestehenden Workflows. Von Rechnungen und Belegen bis zu internen Tools.'
-        : 'I automate recurring tasks and fix problems in existing workflows, from processing invoices and receipts to connecting internal tools.',
+      h1: de ? 'Workflow-Automatisierung für Buchhaltung und Geschäftsprozesse' : 'Workflow automation for accounting and business operations',
+      lead: de ? 'Ich prüfe Rechnungsdaten, repariere n8n-Workflows und verbinde Ihre Systeme über APIs. Interne Tools entwickle ich mit Angular.'
+        : 'I check invoice data, fix n8n workflows and connect your systems via APIs. I build internal tools in Angular.',
       primaryCta: action,
       secondaryCta: { label: de ? 'Workflows ansehen' : 'See workflows', href: catalogue },
       services: [
         { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
         { label: de ? 'KI-Agenten & MCP' : 'AI agents & MCP', href: PAGE_PAIRS.copilot[index] },
         { label: de ? 'n8n-Fehler beheben' : 'Fix n8n errors', href: de ? '/n8n-beratung-stuttgart/' : PAGE_PAIRS.automation[1] + '#n8n-repair-test' },
-        { label: de ? 'Angular & Tests' : 'Angular & testing', href: PAGE_PAIRS.angular[index] },
+        { label: 'Angular & Playwright', href: PAGE_PAIRS.angular[index] },
+      ],
+      platforms: [
+        { label: 'n8n Cloud', task: de ? 'Abgleich · Archiv' : 'Matching · archive', href: invoice.link!.href },
+        { label: 'Mistral Studio', task: de ? 'OCR · manuell' : 'Manual OCR', href: studio.link!.href },
+        { label: 'Power Automate', task: de ? 'Designer · Übung' : 'Designer practice', href: designer.link!.href },
+        { label: 'Fava / Beancount', task: de ? 'Storno · Testbuch' : 'Reversal · test ledger', href: PAGE_PAIRS.fava[index] },
+        { label: 'sevdesk', task: de ? 'Manueller Test · Belegentwurf' : 'Manual test · draft expense', href: PAGE_PAIRS.accounting[index] + '#sevdesk' },
+      ],
+      tools: [
+        { label: de ? 'Gmail-Test' : 'Gmail test', href: N8N_WORKFLOW_PATHS['invoice-mail'][index] },
+        { label: de ? 'Telegram-Testbot' : 'Telegram test bot', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
+        { label: de ? 'HubSpot-Vorschau' : 'HubSpot preview', href: N8N_WORKFLOW_PATHS.hubspot[index] },
       ],
       sectionLinks: [
         { label: 'n8n', href: catalogue + '#cases' },
@@ -41,6 +55,26 @@ function home(lang: PageLanguage): PageDefinition {
     },
     sections: [
       {
+        id: de ? 'zusammenarbeit' : 'working-together',
+        heading: de ? 'Wobei brauchen Sie Hilfe?' : 'What do you need help with?',
+        layout: 'comparison',
+        items: [
+          {
+            id: de ? 'einstieg' : 'starting-point',
+            title: de ? 'Rechnungsprozess prüfen' : 'Test an invoice workflow',
+            body: de ? 'Ich gleiche Rechnung und Bestellung ab. Wir testen einen passenden Beleg und eine Abweichung oder Dublette. Ihr Team erhält das Prüfprotokoll mit Belegreferenz, Soll und Ist und entscheidet über die Freigabe.'
+              : 'I match invoices to orders. We test a match and a discrepancy or duplicate. Your team gets a report with the document reference, expected and actual values, and decides what to approve.',
+            link: { ...contactAction(lang, 'process-automation', de ? 'Prüfpilot besprechen' : 'Discuss a pilot'), contactFormVariant: 'invoice-review' },
+          },
+          {
+            title: de ? 'n8n-Workflow reparieren' : 'Repair an n8n workflow',
+            body: de ? 'Ich reproduziere den Fehler und korrigiere den Workflow. Mit Ihrer Freigabe prüfe ich das Ergebnis im Zielsystem, auch nach einem erneuten Versuch. Sie erhalten die Änderung und eine Anleitung zum Zurücksetzen.'
+              : 'I reproduce the error and fix the workflow. With authorised access, I check the destination after a normal run and a retry. You get the change and instructions for rolling it back.',
+            link: { ...contactAction(lang, 'process-automation', de ? 'Fehler beschreiben' : 'Describe the error'), contactFormVariant: 'n8n-repair' },
+          },
+        ],
+      },
+      {
         id: 'examples',
         heading: de ? 'Drei Workflows im Test' : 'Three workflow tests',
         items: homeWorkflowCards(lang), layout: 'cards', links: [allWorkflowsLink(lang)],
@@ -49,20 +83,6 @@ function home(lang: PageLanguage): PageDefinition {
           ...mistralWorkflowCards(lang, true),
           ...powerAutomateCards(lang, true),
         ].map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
-      },
-      {
-        id: de ? 'zusammenarbeit' : 'working-together',
-        heading: de ? 'So arbeiten wir zusammen' : 'How we work together',
-        layout: 'ledger', ordered: true,
-        items: de ? [
-          { id: 'einstieg', title: 'Ablauf klären', body: 'Sie zeigen mir einen konkreten Fall. Wir vereinbaren Ergebnis, Zugänge, Kosten und Zeitrahmen.' },
-          { title: 'Mit Testdaten prüfen', body: 'Ich setze den Ablauf um. Wir testen, was ankommt und was bei fehlenden oder doppelten Daten passiert.' },
-          { title: 'Übergeben', body: 'Sie erhalten die vereinbarten Dateien und eine Anleitung für Betrieb und Fehlerfälle.' },
-        ] : [
-          { id: 'starting-point', title: 'Agree on scope', body: 'Show me a specific task. We agree on the outcome, access, cost and timeline.' },
-          { title: 'Test with sample data', body: 'I implement the workflow. We check the output and what happens with missing or duplicate data.' },
-          { title: 'Hand over', body: 'You receive the agreed files and instructions for running the workflow and handling errors.' },
-        ],
       },
       {
         id: de ? 'ueber-mich' : 'about-me', layout: 'profile',

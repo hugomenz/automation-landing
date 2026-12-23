@@ -12,7 +12,7 @@
   }
 
   <header class="page-hero">
-    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || page.hero.invoicePreview">
+    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || page.hero.platformCaptures">
       <div class="hero-copy">
         @if (page.hero.kicker) {
           <p class="eyebrow">{{ page.hero.kicker }}</p>
@@ -57,22 +57,38 @@
               <a [href]="link.href">{{ link.label }} <span aria-hidden="true">→</span></a>
             }
           </nav>
-          <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
-            @for (link of page.hero.sectionLinks; track link.href) {
-              <a [href]="link.href" [attr.id]="$first ? null : link.href.split('#')[1]">{{ link.label }}</a>
-            }
-          </nav>
         </div>
       }
-      @if (page.hero.invoicePreview; as proof) {
+      @if (page.hero.platformCaptures; as proofs) {
         <figure class="invoice-preview" id="pruefung">
-          <figcaption id="beleg">
-            <span class="mono">{{ proof.title }}</span>
-            <strong id="weg">{{ proof.caption }}</strong>
+          <figcaption id="beleg" class="mono">
+            {{ page.lang === 'de' ? 'Originalausschnitte · Testdaten' : 'Original excerpts · Test data' }}
           </figcaption>
-          <a [href]="proof.src">
-            <img [src]="proof.src" [width]="proof.width" [height]="proof.height" [alt]="proof.alt" fetchpriority="high" />
-          </a>
+          <div class="platform-picker" role="group" aria-labelledby="beleg">
+            @for (platform of proofs; track platform.platform) {
+              <button type="button" [attr.aria-pressed]="selectedProof() === $index"
+                aria-controls="selected-capture" (click)="selectedProof.set($index)">
+                {{ platform.platform }}<span>{{ platform.scope }}</span>
+              </button>
+            }
+          </div>
+          @let proof = proofs[selectedProof()];
+          <div id="selected-capture" aria-live="polite" aria-atomic="true">
+            <a class="preview-crop" [class.journal-pair]="proof.src === '/workflow-evidence/fava-journal.png'" [href]="proof.src" (click)="showCapture($event, proof, cropPosition(proof.position))">
+              <img [src]="proof.src" [width]="proof.width" [height]="proof.height" [alt]="proof.alt"
+                [style.object-position]="proof.src === '/workflow-evidence/fava-journal.png' ? null : cropPosition(proof.position)" fetchpriority="high" />
+              @if (proof.src === '/workflow-evidence/fava-journal.png') {
+                <img class="journal-values" [src]="proof.src" [width]="proof.width" [height]="proof.height" alt="" />
+              }
+            </a>
+            <p id="weg">{{ proof.caption }}</p>
+            <div class="preview-actions">
+              <app-content-link [link]="proof.detail" />
+              <a [href]="proof.src" (click)="showCapture($event, proof, cropPosition(proof.position))">
+                Original ↗
+              </a>
+            </div>
+          </div>
         </figure>
       }
       @if (page.hero.diagram) {
@@ -90,6 +106,37 @@
         </figure>
       }
     </div>
+    @if (page.hero.platforms; as platforms) {
+      <div class="container">
+        <nav class="platform-band" [attr.aria-label]="page.lang === 'de' ? 'Beispiele nach Plattform' : 'Examples by platform'">
+          <div class="platform-examples">
+            @for (platform of platforms; track platform.href) {
+              <a [href]="platform.href">
+                <strong>{{ platform.label }}</strong>
+                <span>{{ platform.task }} <span aria-hidden="true">→</span></span>
+              </a>
+            }
+          </div>
+          <div class="tool-examples">
+            @for (tool of page.hero.tools; track tool.href) {
+              <a [href]="tool.href">{{ tool.label }}</a>
+            }
+          </div>
+        </nav>
+      </div>
+    }
+    @if (isAccounting) {
+      <div class="container draft-link">
+        <a [href]="page.path + '#sevdesk'">{{ page.lang === 'de' ? 'sevdesk · Belegentwurf im manuellen Test' : 'sevdesk · Manual expense draft test' }} →</a>
+      </div>
+      <nav class="container format-links" [attr.aria-label]="page.lang === 'de' ? 'Lokale Prüfungen' : 'Local checks'">
+        <strong>{{ page.lang === 'de' ? 'Lokale Prüfungen' : 'Local checks' }}</strong>
+        <a [href]="page.path + '#community'">n8n Community · CLI</a>
+        <a [href]="page.path + '#datev'">{{ page.lang === 'de' ? 'DXSO · lokales XML-Schema' : 'DXSO · local XML schema' }}</a>
+        <a [href]="page.path + '#kosit'">KoSIT · XRechnung</a>
+        <a [href]="page.path + '#camt'">CAMT.053</a>
+      </nav>
+    }
   </header>
 
   @if (page.workflowOverview; as overview) {
@@ -97,7 +144,7 @@
       <figure class="workflow-overview" id="workflow">
         @if ('image' in overview && overview.parts) {
           <div class="flow-designer">
-            <a class="flow-map" [href]="overview.image.src">
+            <a class="flow-map" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
               <img [src]="overview.image.src" [alt]="overview.image.alt"
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
             </a>
@@ -106,7 +153,7 @@
               <p>{{ page.lang === 'de'
                 ? 'Der Flow startet manuell. Öffnen Sie die einzelnen Abschnitte, um die Aktionen zu lesen.'
                 : 'The flow starts manually. Expand a section to read its actions.' }}</p>
-              <a class="btn btn-primary" [href]="overview.image.src">
+              <a class="btn btn-primary" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
                 {{ page.lang === 'de' ? 'Gesamten Flow öffnen' : 'Open full flow' }} (PNG)
               </a>
             </div>
@@ -114,7 +161,7 @@
               @for (part of overview.parts; track part.src) {
                 <details [attr.open]="overview.featuredPart === $index + 1 ? '' : null">
                   <summary><span class="mono">{{ $index + 1 }}</span>{{ part.alt }}</summary>
-                  <a class="workflow-original" [href]="part.src">
+                  <a class="workflow-original" [href]="part.src" (click)="showCapture($event, part)">
                     <span>{{ page.lang === 'de' ? 'Abschnitt vergrößern' : 'Enlarge section' }} <span aria-hidden="true">↗</span></span>
                     <img [src]="part.src" [alt]="part.alt" [width]="part.width" [height]="part.height"
                       loading="lazy" decoding="async" />
@@ -124,7 +171,7 @@
             </div>
           </div>
         } @else if ('image' in overview) {
-          <a class="workflow-original" [href]="overview.image.src" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
+          <a class="workflow-original" [href]="overview.image.src" (click)="showCapture($event, overview.image, overview.detailCapture?.src === overview.image.src ? overview.detailCapture?.position : undefined)" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
             <img
               [src]="overview.image.src"
               [alt]="overview.image.alt"
@@ -144,6 +191,16 @@
               </li>
             }
           </ol>
+        }
+        @if (overview.detailCapture; as detail) {
+          <div class="output-detail">
+            <p>{{ detail.title ?? detail.caption }} · {{ page.lang === 'de' ? 'Ausschnitt' : 'Detail' }} 1:1</p>
+            <a class="preview-crop" [href]="detail.src" (click)="showCapture($event, detail, detail.position)">
+              <img [src]="detail.src" [alt]="detail.alt" [width]="detail.width" [height]="detail.height"
+                [style.object-position]="detail.position" [style.max-height.px]="detail.height" loading="lazy" />
+
+            </a>
+          </div>
         }
         <figcaption>
           <span>{{ overview.caption }}</span>
@@ -256,7 +313,7 @@
               </ol>
             } @else {
               <ng-template #itemGrid let-items>
-                <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
+                <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'" [class.offers]="isHome && section.layout === 'comparison'">
                   @for (item of items; track $index) {
                     <article class="item-card" [attr.id]="item.id">
                       @if (item.cover && item.link) {
@@ -302,7 +359,9 @@
                             @for (point of item.points; track point) { <li>{{ point }}</li> }
                           </ul>
                         }
-                        @if (item.link) { <app-content-link [link]="item.link" /> }
+                        @if (item.link) {
+                          <app-content-link [link]="item.link" [variant]="isHome && section.layout === 'comparison' ? 'primary' : 'text'" />
+                        }
                       }
                     </article>
                   }
@@ -329,7 +388,7 @@
             <div [class.workflow-captures]="captures.length > 1">
               @for (evidence of captures; track evidence.src) {
                 <figure class="section-evidence">
-                  <a [href]="evidence.src" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
+                  <a [href]="evidence.src" (click)="showCapture($event, evidence, section.id === 'invoice-ocr' ? '71% 0%' : section.id === 'sevdesk' ? '98% 50%' : undefined)" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
                     <img
                       [src]="evidence.src"
                       [alt]="evidence.alt"
@@ -338,7 +397,7 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    @if (captures.length > 1) {
+                    @if (isAccounting || page.workflowOverview || captures.length > 1) {
                       <span class="capture-zoom" aria-hidden="true">{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} ↗</span>
                     }
                   </a>
@@ -358,7 +417,7 @@
             </details>
           }
 
-          @if (isHome && section.ordered) {
+          @if (isHome && section.layout === 'comparison') {
             <details class="case-index" [id]="page.lang === 'de' ? 'fragen' : 'questions'">
               <summary>{{ page.lang === 'de' ? 'Was brauche ich für das erste Gespräch?' : 'What should I bring to the first call?' }}</summary>
               <p>{{ page.lang === 'de'
@@ -370,6 +429,13 @@
             <aside class="callout"><p>{{ section.callout }}</p></aside>
           }
 
+          @if (isHome && section.id === 'examples') {
+            <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
+              @for (link of page.hero.sectionLinks; track link.href) {
+                <a [href]="link.href" [attr.id]="$first ? null : link.href.split('#')[1]">{{ link.label }}</a>
+              }
+            </nav>
+          }
           @if (section.relatedWorkflows; as workflows) {
             <details class="case-index">
               <summary>{{ page.lang === 'de' ? 'Weitere Workflows nach Aufgabe' : 'More workflows by task' }}</summary>
@@ -441,3 +507,20 @@
     </div>
   </section>
 </article>
+
+@if (isAccounting || page.workflowOverview) {
+  <dialog class="original-view" #viewer (close)="dismissCapture()"
+    [attr.aria-label]="page.lang === 'de' ? 'Aufnahme in Originalgröße' : 'Original size'">
+    @if (openedImage(); as image) {
+      <div class="original-bar">
+        <a [href]="image.src">{{ page.lang === 'de' ? 'Originaldatei' : 'Source file' }} ↗</a>
+        <span class="mono">{{ image.width }} × {{ image.height }}</span>
+        <button type="button" (click)="viewer.close()">{{ page.lang === 'de' ? 'Schließen' : 'Close' }} ×</button>
+      </div>
+      <div class="original-scroll" tabindex="0" role="region" [attr.aria-label]="image.alt">
+        <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" />
+      </div>
+      <p>{{ image.alt }}</p>
+    }
+  </dialog>
+}
