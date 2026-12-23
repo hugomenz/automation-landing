@@ -39,9 +39,19 @@ describe('accounting evidence', () => {
     }
   });
 
+  it('accounts for all five outcomes of one Community run in each language', () => {
+    for (const groups of [evidence, englishEvidence]) {
+      const run = groups.find(group => group.id === 'community')!;
+      expect(run.scope).toContain('SQLite');
+      expect(run.scope).toContain('2.49.9');
+      const codes = run.cases.flatMap(item => item.reference.split(' · ')[1].split(' / '));
+      expect(codes).toEqual(['FORMAL_OK', 'KEINE_RECHNUNG', 'PFLICHTFELD', 'MEHRDEUTIG', 'DUPLIKAT']);
+    }
+  });
+
   it('distinguishes historical, local and manually reviewed evidence', () => {
     const cases = Object.fromEntries(evidence.map(group => [group.id, group.cases.length]));
-    expect(cases).toEqual({ n8n: 6, camt: 3, datev: 5, fava: 6, logger: 3, studio: 3 });
+    expect(cases).toEqual({ n8n: 6, community: 3, camt: 3, datev: 5, fava: 6, logger: 3, studio: 3 });
     expect(evidence.find(g => g.id === 'n8n')?.scope).toContain('abgelaufen');
     expect(evidence.find(g => g.id === 'camt')?.scope).toContain('Kein Bankzugriff');
     expect(evidence.find(g => g.id === 'datev')?.scope).toContain('Kein Import');

@@ -26,7 +26,7 @@ for (const [lang, gallery, path, title] of [
   for (const item of graph.find(x => x['@type'] === 'FAQPage').mainEntity) {
     assert(html.includes(item.name) && html.includes(item.acceptedAnswer.text));
   }
-  assert.equal(html.match(/<article\b/g)?.length, 26);
+  assert.equal(html.match(/<article\b/g)?.length, 29);
   assert.equal(html.match(/<details[^>]*class="more"/g)?.length, 3);
   assert.equal(html.match(/class="case-cover-photo"/g)?.length, 3);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
@@ -34,9 +34,10 @@ for (const [lang, gallery, path, title] of [
   for (const [, id] of html.matchAll(/href="[^"]*\/#([^"]+)"/g)) assert(ids.includes(id), id);
   for (const term of [
     'TEST-OFFLINE-001', 'BR-CO-15', 'BR-CO-16', 'TEST-U', 'TEST-C', 'F-006', 'F-100',
+    'n8n Community 2.49.9', 'SQLite', 'FORMAL_OK', 'KEINE_RECHNUNG', 'PFLICHTFELD', 'MEHRDEUTIG', 'DUPLIKAT',
     'review-draft.webp', 'replay-readback.webp', 'HTTP 403', 'XSD v060', 'CAMT.053',
     ...(lang === 'de' ? ['7 von 9', '989,25 €', '0,50 €', 'Prüfpilot'] : ['7 of 9', '989.25 €', '0.50 €', 'Pilot']),
   ]) assert(html.includes(term), term);
   assert(!/Private Vorschau|noindex|localhost|libfile_|chatgpt\.com/.test(html));
-  console.log('PASS', lang, 'gallery, canonical, sitemap, robots, JSON-LD, FAQ, anchors and 26 checks');
+  console.log('PASS', lang, 'gallery, canonical, sitemap, robots, JSON-LD, FAQ, anchors and 29 checks');
 }

@@ -50,6 +50,32 @@ export const englishEvidence: readonly EvidenceGroup[] = [
     ],
   },
   {
+    id: 'community',
+    platform: 'n8n Community',
+    title: 'Which documents need clarification?',
+    scope: 'A separate n8n Community 2.49.9 lab run applied fixed rules to five fictional document texts. All five results were read back from SQLite. Nobody approved a document. Posting was disabled. No AI or ERP system was involved.',
+    cases: [
+      {
+        id: 'review-required', task: 'Review a complete invoice', value: '1 awaiting approval',
+        observation: 'The invoice for 42.50 € passed the basic checks. It still required manual approval.',
+        action: 'The reviewer compares the invoice with the order before deciding whether to approve it.',
+        reference: 'CLI 1 · FORMAL_OK',
+      },
+      {
+        id: 'clarify-input', task: 'Set unclear documents aside', value: '3 exceptions',
+        observation: 'A quote, an invoice with no recognised amount and an ambiguous text were flagged for clarification.',
+        action: 'Check the document type and the missing amount against the original. For a quote, request the corresponding invoice.',
+        reference: 'CLI 1 · KEINE_RECHNUNG / PFLICHTFELD / MEHRDEUTIG',
+      },
+      {
+        id: 'batch-repeat', task: 'Spot a repeated entry', value: '1 duplicate',
+        observation: 'Invoice DEMO-01 appeared twice in the same batch. The second occurrence was flagged as a duplicate.',
+        action: 'Compare the two entries. The test only checked for duplicates within a single batch.',
+        reference: 'CLI 1 · DUPLIKAT',
+      },
+    ],
+  },
+  {
     id: 'camt',
     platform: 'CAMT.053',
     title: 'Check a bank statement',
