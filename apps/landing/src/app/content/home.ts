@@ -29,7 +29,7 @@ function home(lang: PageLanguage): PageDefinition {
       services: [
         { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
         { label: de ? 'KI-Agenten & MCP' : 'AI agents & MCP', href: PAGE_PAIRS.copilot[index] },
-        { label: 'n8n & APIs', href: PAGE_PAIRS.automation[index] },
+        { label: de ? 'n8n-Fehler beheben' : 'Fix n8n errors', href: de ? '/n8n-beratung-stuttgart/' : PAGE_PAIRS.automation[1] + '#n8n-repair-test' },
         { label: de ? 'Angular & Tests' : 'Angular & testing', href: PAGE_PAIRS.angular[index] },
       ],
       sectionLinks: [

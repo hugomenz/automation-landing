@@ -140,6 +140,7 @@
 .service-links a span { color: var(--accent); }
 .service-links a:hover { color: var(--accent); text-decoration: underline; }
 .home-services .mcp-project-index { margin-top: 6px; gap: 0 18px; font-size: 0.94rem; }
+.home-services .mcp-project-index a { min-width: 44px; }
 .page-workflow .hero-copy h1, .page-accounting .hero-copy h1 { overflow-wrap: anywhere; }
 .page-home #examples, .page-accounting #n8n { padding-top: 12px; border-top: 0; }
 .page-home #examples .section-head, .page-accounting .section-head { margin-bottom: 22px; }

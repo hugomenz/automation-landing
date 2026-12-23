@@ -462,8 +462,10 @@ describe('service positioning and contact intent', () => {
       const accounting = getPageByKey(`buchhaltung-${lang}`);
       expect(home.hero.services?.map(link => link.href)).toEqual([
         accounting.path, getPageByKey(`github-copilot-${lang}`).path,
-        automation.path, getPageByKey(`angular-development-${lang}`).path,
+        lang === 'de' ? '/n8n-beratung-stuttgart/' : '/en/process-automation/#n8n-repair-test',
+        getPageByKey(`angular-development-${lang}`).path,
       ]);
+      expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
       expect(home.hero.sectionLinks?.map(link => link.href)).toEqual(
         ['cases', 'mistral-workflows', POWER_AUTOMATE_SECTION].map(id => cases.path + '#' + id),
       );

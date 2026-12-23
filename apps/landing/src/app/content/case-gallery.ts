@@ -303,8 +303,8 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       paths: N8N_WORKFLOW_PATHS[id],
       title: copy.title,
       summary: id === 'invoice-review'
-        ? (de ? 'Die Testrechnung F-04 beträgt 610 € statt 595 €. n8n berechnet die Differenz von 15 €. Erst danach entwirft die KI eine Rückfrage.'
-          : 'Test invoice F-04 is for 610 € instead of 595 €. n8n calculates the 15 € difference before AI drafts a question.')
+        ? (de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n berechnet die Differenz von 15 €. Die KI entwirft eine Rückfrage. Der Test endet vor der Buchung.'
+          : 'Test invoice F-04 totals 610 € instead of 595 €. n8n calculates the 15 € difference. AI drafts a question for review. No entry was posted.')
         : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
         ? (de ? 'Archivierter Testlauf' : 'Archived test run') : workflow.status,

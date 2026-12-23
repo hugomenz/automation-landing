@@ -2,6 +2,7 @@ import { accountingCards, studioInvoiceCard } from './case-gallery';
 import { contactAction, PAGE_PAIRS, pageFooter, pageHeader, pageSeo } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
 import { favaCard } from './fava';
+import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 
 function accountingPage(lang: PageLanguage): PageDefinition {
   const de = lang === 'de';
@@ -29,7 +30,10 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         ? 'Ich verbinde Rechnungseingang, Abgleich und Freigabe. Die Buchung setze ich nach Ihren freigegebenen Regeln um. Weicht ein Betrag ab, bekommt Ihr Team den Beleg zur Prüfung.'
         : 'I connect invoice intake, matching and approval, then implement posting under your approved rules. When amounts differ, your team gets the invoice for review.',
       primaryCta: action,
-      secondaryCta: { label: de ? 'Buchung und Storno ansehen' : 'See a posting and reversal', href: PAGE_PAIRS.fava[index] },
+      secondaryCta: {
+        label: de ? '15 € Abweichung ansehen' : 'See the 15 € discrepancy',
+        href: N8N_WORKFLOW_PATHS['invoice-review'][index],
+      },
     },
     sections: [
       {

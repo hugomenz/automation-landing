@@ -78,16 +78,27 @@ const checkContrast = async page => {
           await page.screenshot({path:path.join(out,label+'-'+name+'.png')});
         }
       };
-      const openContact=async (name)=>{
-        const button=page.locator('.hero-actions button');
+      const openContact=async (name,button=page.locator('.hero-actions button'))=>{
         await button.press('Enter');
         const dialog=page.getByRole('dialog');
         await dialog.waitFor();
         assert(await dialog.locator('form').isVisible());
+        if(name==='repair-contact') {
+          assert.equal(await dialog.getByRole('heading').innerText(),
+            lang==='de'?'Wo tritt der Fehler im Workflow auf?':'Where does the workflow fail?');
+        }
         await shot(name);
+        if(name==='case-contact') {
+          // Native field validity only. Do not invoke submit or send any data.
+          const required=dialog.locator('input[required]').first();
+          assert(await required.evaluate(field=>field.validity.valueMissing));
+          await required.fill('Test');
+          assert(await required.evaluate(field=>field.validity.valid));
+          await required.clear();
+        }
         await page.keyboard.press('Escape');
         await dialog.waitFor({state:'hidden'});
-        await page.waitForFunction(()=>document.activeElement?.matches('.hero-actions button'));
+        await page.waitForFunction(el=>el===document.activeElement,await button.elementHandle());
       };
       try {
         await page.goto(origin+home);
@@ -105,6 +116,14 @@ const checkContrast = async page => {
         assert(box.height>=44 && box.y+box.height<=height);
         assert.equal(await page.locator('#examples .case-cover').count(),3);
         await checkContrast(page);
+        const shortcuts=await page.locator('.home-services .mcp-project-index a').evaluateAll(els=>
+          els.map(el=>{
+            const b=el.getBoundingClientRect();
+            return [el.innerText,Math.round(b.width),Math.round(b.height),Math.round(b.bottom)];
+          }));
+        assert.deepEqual(shortcuts.map(([text])=>text),['n8n','Mistral','Power Automate']);
+        assert(shortcuts.every(([,w,h,bottom])=>w>=44 && h>=44 && (width===320||bottom<=height)));
+        console.log(label,'tool width/height/bottom',JSON.stringify(shortcuts));
         if(width<=1080){
           const toggle=page.locator('.nav-toggle');
           await toggle.press('Enter');
@@ -118,7 +137,18 @@ const checkContrast = async page => {
         }
         await openContact('contact');
         await textZoom(page);
-        await page.locator('.service-links a').first().press('Enter');
+        // Start each task on the home page and use the visible actions.
+        const de=lang==='de';
+        await page.getByRole('link',{name:de?'n8n-Fehler beheben':'Fix n8n errors',exact:true}).press('Enter');
+        await page.waitForURL(origin+(de?'/n8n-beratung-stuttgart/':'/en/process-automation/#n8n-repair-test'));
+        const repair=page.locator(de?'.hero-actions':'#n8n-repair-test')
+          .getByRole('button',{name:de?'Fehler beschreiben':'Describe the error'});
+        await repair.waitFor();
+        if(!de)await page.locator('#n8n-repair-test').scrollIntoViewIfNeeded();
+        await shot('repair');
+        await openContact('repair-contact',repair);
+        await page.goto(origin+home);
+        await page.getByRole('link',{name:de?'Buchhaltung automatisieren':'Accounting automation',exact:true}).first().press('Enter');
         await page.waitForURL(origin+hub);
         await page.locator('#n8n .case-cover').first().waitFor();
         await page.evaluate(()=>window.scrollTo(0,0));
@@ -144,8 +174,15 @@ const checkContrast = async page => {
           await shot('cases');
         }
         await openContact('hub-contact');
-        await page.locator('#n8n .case-cover').first().press('Enter');
+        const proof=page.getByRole('link',{name:de?'15 € Abweichung ansehen':'See the 15 € discrepancy',exact:true});
+        assert.equal(await proof.getAttribute('href'),await page.locator('#n8n .case-cover').first().getAttribute('href'));
+        await proof.press('Enter');
         await page.waitForURL(origin+invoice);
+        const lead=page.locator('.hero-lead');
+        assert.match(await lead.innerText(),/F-04.*610 €.*595 €.*15 €.*(vor der Buchung|No entry was posted)/);
+        const boxLead=await lead.boundingBox();
+        assert(boxLead.y>=0 && boxLead.y+boxLead.height<=height);
+        assert(await lead.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
         const original=page.locator('.workflow-original');
         await original.locator('img').evaluate(img=>img.decode());
         await shot('invoice');
@@ -160,6 +197,15 @@ const checkContrast = async page => {
         await page.waitForURL(origin+'/workflow-evidence/captures/review-draft.webp');
         await page.goBack();
         await page.waitForURL(origin+invoice);
+        await openContact('case-contact',page.locator('.final-cta-action button'));
+        await page.goto(origin+home);
+        await page.locator('#examples').getByRole('link',{name:de?/OCR-Ausgabe ansehen/:/See the OCR output/}).press('Enter');
+        await page.waitForURL(origin+(de?'/faelle/mistral/lieferschein-ocr/':'/en/cases/mistral/delivery-note-ocr/')+'#invoice-ocr');
+        const studio=page.locator('#invoice-ocr');
+        assert.match(await studio.innerText(),/INV-2026-0142.*(keine API|No API)/s);
+        await studio.locator('img[src$="mistral-studio-invoice.webp"]').evaluate(img=>img.decode());
+        await studio.scrollIntoViewIfNeeded();
+        await shot('studio');
         await page.goto(origin+hub+'#fava');
         const fava=page.locator('#storno .case-cover');
         await fava.press('Enter');
@@ -170,7 +216,7 @@ const checkContrast = async page => {
         await layout(page);
         await textZoom(page);
         assert.deepEqual(errors,[]);
-        console.log('PASS',label,'home, contact/Escape, layout 100/200%, focus, contrast, 3+3, F-04 original, reversal');
+        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 3+3, F-04 + contact, Studio, reversal');
       } catch (error) {
         failures.push(label);
         console.error('FAIL',label,page.url().slice(origin.length),error.stack.slice(0,850));
