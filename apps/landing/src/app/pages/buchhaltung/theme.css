@@ -1,0 +1,30 @@
+/* Limit the accounting theme to its route. Keep the shared dialog on its normal theme. */
+.app-shell:has(app-buchhaltung) :is(app-header, app-site-footer, app-buchhaltung) {
+  --bg: #071523;
+  --surface: #0b1e30;
+  --surface-2: #102940;
+  --border: #385268;
+  --border-muted: #2b4358;
+  --text: #f8fbff;
+  --text-secondary: #d3e1ee;
+  --text-muted: #afc4d6;
+  --accent: #ffe083;
+  --accent-bright: #ffda63;
+  --accent-action: #ffda63;
+  --accent-action-hover: #ffea9a;
+  --on-accent: #071523;
+  background: var(--bg);
+  color: var(--text);
+}
+.app-shell:has(app-buchhaltung) main { background: #071523; }
+/* Preserve XML values and navigation when users enlarge text. */
+app-buchhaltung pre code { display:block; font:inherit; white-space:pre-line; overflow-wrap:anywhere; }
+html:has(app-buchhaltung) { --header-offset:max(88px,4.5rem); }
+.app-shell:has(app-buchhaltung) app-header .header-controls { flex-wrap:wrap; }
+@media (min-width:1081px) {
+  .app-shell:has(app-buchhaltung) app-header :is(.nav-links,.header-actions) {
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    row-gap:4px;
+  }
+}

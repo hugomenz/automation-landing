@@ -17,6 +17,8 @@ const PARENT_SECTION: Partial<Record<PageKey, PageKey>> = {
   'github-copilot-de': 'process-automation-de',
   'github-copilot-en': 'process-automation-en',
   'n8n-consulting-stuttgart': 'process-automation-de',
+  'buchhaltung-de': 'cases-de',
+  'buchhaltung-en': 'cases-en',
   'e-invoice-de': 'cases-de',
   'e-invoice-en': 'cases-en',
   'mistral-cases-de': 'cases-de',

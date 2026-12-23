@@ -20,6 +20,7 @@ export const PAGE_PAIRS = {
   about: ['/ueber-hugo-martin/', '/en/about/'],
   contact: ['/kontakt/', '/en/contact/'],
   cases: ['/faelle/', '/en/cases/'],
+  accounting: ['/faelle/buchhaltung/', '/en/cases/accounting/'],
   eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],
   mcpProjects: ['/faelle/mcp/', '/en/cases/mcp/'],
   mistralCases: ['/faelle/mistral/', '/en/cases/mistral/'],

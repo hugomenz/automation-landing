@@ -26,6 +26,7 @@ const REQUIRED_PATHS = [
   '/standorte/stuttgart/',
   '/n8n-beratung-stuttgart/',
   '/faelle/',
+  '/faelle/buchhaltung/',
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
   '/faelle/mistral/',
@@ -37,6 +38,7 @@ const REQUIRED_PATHS = [
   '/en/about/',
   '/en/contact/',
   '/en/cases/',
+  '/en/cases/accounting/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
   '/en/cases/mistral/',
@@ -153,7 +155,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(68);
+    expect(translated).toHaveLength(70);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(

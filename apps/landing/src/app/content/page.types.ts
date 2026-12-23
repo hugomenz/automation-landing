@@ -16,6 +16,8 @@ export type PageKey =
   | 'stuttgart'
   | 'n8n-consulting-stuttgart'
   | 'cases-de'
+  | 'buchhaltung-de'
+  | 'buchhaltung-en'
   | 'e-invoice-de'
   | 'mcp-projects-de'
   | 'mistral-cases-de'

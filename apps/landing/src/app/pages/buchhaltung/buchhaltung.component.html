@@ -1,0 +1,197 @@
+<app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang" />
+<div class="container">
+  <header class="intro">
+    <div>
+      <p class="tag">{{ de ? 'Rechnungsprüfung · Testdaten' : 'Invoice review · Test data' }}</p>
+      <h1>{{ page.hero.h1 }}</h1>
+      <p class="lead">
+        <strong>{{ de ? 'Rechnung passt nicht zur Bestellung?' : 'Invoice doesn’t match the order?' }}</strong>
+        {{ page.hero.lead }}
+      </p>
+      <a class="btn btn-primary" [href]="page.path + '#pruefung'">
+        {{ de ? 'Abweichung prüfen' : 'Check the difference' }} <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <figure aria-labelledby="beleg">
+      <figcaption id="beleg">{{ de ? 'Rechnungsprüfung' : 'Invoice check' }} <span>F-04</span></figcaption>
+      <dl>
+        <div><dt>{{ de ? 'Rechnung brutto' : 'Invoice total' }}</dt><dd>{{ de ? '610,00 €' : '610.00 €' }}</dd></div>
+        <div><dt>{{ de ? 'Erwarteter Betrag' : 'Expected amount' }}</dt><dd>{{ de ? '595,00 €' : '595.00 €' }}</dd></div>
+      </dl>
+      <p class="delta">{{ de ? 'Abweichung' : 'Difference' }} <strong>{{ de ? '+15,00 €' : '+15.00 €' }}</strong></p>
+      <p class="result">{{ de ? 'Rückfrage vorbereitet · Freigabe offen' : 'Query drafted · Awaiting review' }}</p>
+    </figure>
+  </header>
+
+  <nav class="item-grid card-layout" [attr.aria-label]="de ? 'Aufgaben in der Buchhaltung' : 'Accounting tasks'">
+    @for (topic of copy.topics; track topic.anchor) {
+      <div class="item-card">
+        <a class="case-cover" [href]="page.path + '#' + topic.anchor">
+          <img class="case-cover-photo" [src]="'/case-evidence/cover-' + topic.image + '.webp'"
+               alt="" [width]="topic.width" [height]="topic.height" loading="lazy" decoding="async">
+          <span class="case-cover-brand" aria-hidden="true">
+            <img src="/hugo-martin-m.svg" alt="" width="24" height="24">Hugo Martin
+          </span>
+          <h2>{{ topic.title[0] }} <span>{{ topic.title[1] }}</span></h2>
+          <span class="case-cover-action">{{ topic.action }} <span aria-hidden="true">↓</span></span>
+        </a>
+        <div class="related">
+          @for (link of topic.links; track link[0]) {
+            <a [href]="page.path + '#' + link[0]">{{ link[1] }}</a>
+          }
+        </div>
+      </div>
+    }
+  </nav>
+
+  <section id="pruefung" aria-labelledby="weg" tabindex="-1">
+    <p class="tag">{{ de ? 'n8n Cloud · Archiv · Lauf 19' : 'n8n Cloud · Archive · Run 19' }}</p>
+    <h2 id="weg">{{ de ? 'Wie aus 15 € Differenz eine Rückfrage wird' : 'How a 15 € difference became a query' }}</h2>
+    <ol>
+      @for (step of copy.steps; track step[0]) {
+        <li><h3>{{ step[0] }}</h3><p>{{ step[1] }}</p></li>
+      }
+    </ol>
+    <details class="proof">
+      <summary>{{ de ? 'Berechnung und Entwurf ansehen' : 'View the calculation and draft' }}</summary>
+      @if (de) {
+        <p>61.000 Cent minus 59.500 Cent ergeben 1.500 Cent. Im archivierten Test gab es weder eine bestätigte menschliche Freigabe noch eine Übergabe an ein ERP.</p>
+      } @else {
+        <p>61,000 cents minus 59,500 cents gives 1,500 cents. The archived test did not establish human approval or delivery to an ERP system.</p>
+      }
+      <a class="capture" href="/workflow-evidence/captures/review-draft.webp">
+        <img loading="lazy" width="716" height="180" src="/workflow-evidence/captures/review-draft.webp"
+             [alt]="de ? 'Prüfkarte zu F-04 mit 1.500 Cent Differenz und der Bitte, Original und Auftrag zu vergleichen.'
+                       : 'Review card for F-04 flagging a 1,500 cent difference and asking for a check against the original and the order.'">
+        {{ de ? 'Entwurf in Originalgröße öffnen' : 'Open the full-size draft (German)' }}
+      </a>
+      <a class="source" [href]="de ? '/faelle/n8n/rechnungsabgleich/' : '/en/cases/n8n/invoice-review/'">
+        {{ de ? 'Zum dokumentierten Rechnungsabgleich' : 'See the invoice review workflow' }} →
+      </a>
+    </details>
+  </section>
+
+  <section id="kosit" aria-labelledby="xml-title" tabindex="-1">
+    <p class="tag">KoSIT · XRechnung 3.0.2</p>
+    <h2 id="xml-title">{{ de ? 'Warum fällt die E-Rechnung durch?' : 'Why did the e-invoice fail?' }}</h2>
+    @if (de) {
+      <p class="scope">100,00 € netto und 19,00 € Umsatzsteuer ergeben 119,00 €. In beiden Formaten, UBL und CII, erkannte der Validator einen um 1,00 € zu hohen Bruttobetrag.</p>
+    } @else {
+      <p class="scope">100.00 € net plus 19.00 € VAT gives 119.00 €. The validator caught a gross amount overstated by 1.00 € in both UBL and CII.</p>
+    }
+    <dl class="totals">
+      <div><dt>{{ de ? '119,00 €' : '119.00 €' }}</dt><dd>{{ de ? 'Akzeptiert' : 'Accepted' }}</dd></div>
+      <div><dt>{{ de ? '120,00 €' : '120.00 €' }}</dt><dd>{{ de ? 'Abgelehnt' : 'Rejected' }} · BR-CO-15</dd></div>
+    </dl>
+    <details class="proof">
+      <summary>{{ de ? 'Prüfregel und Ergebnisse für UBL und CII' : 'Rule and results for UBL and CII' }}</summary>
+      @if (de) {
+        <p>KoSIT Validator 1.6.3 prüfte die Testrechnungen TEST-U und TEST-C lokal. Von 14 geprüften Berichten zeigten zwei eine Annahme und zwölf eine Ablehnung. Ein separater Kontrolllauf mit Zeitüberschreitung zählt nicht mit.</p>
+      } @else {
+        <p>KoSIT Validator 1.6.3 checked test invoices TEST-U and TEST-C locally. The 14 reviewed reports showed two acceptances and twelve rejections. A separate control run timed out and was excluded.</p>
+      }
+      <a class="source" href="https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-15/" hreflang="en">
+        {{ de ? 'Regel zur Bruttosumme bei Peppol (Englisch)' : 'Peppol rule for the gross total' }} ↗
+      </a>
+    </details>
+    <details class="proof">
+      <summary>{{ de ? 'Anderer Fehler bei korrekter Summe · 118,00 € Zahlbetrag' : 'A different error with a correct total · 118.00 € due' }}</summary>
+      @if (de) {
+        <p>Im separaten Test TEST-OFFLINE-001 akzeptierte der Validator 119,00 € brutto und 119,00 € Zahlbetrag. Bei 118,00 € Zahlbetrag lehnte er die Datei ab. Weder Vorauszahlung noch Rundung erklärten den Unterschied.</p>
+      } @else {
+        <p>In a separate test, TEST-OFFLINE-001, the validator accepted 119.00 € gross and 119.00 € due. It rejected 118.00 € due because neither prepayments nor rounding explained the difference.</p>
+      }
+      <pre [attr.aria-label]="de ? 'Werte der abgelehnten UBL-Datei in Euro' : 'Rejected UBL values in euros'"><code>TaxInclusiveAmount   119.00
+PayableAmount        118.00</code></pre>
+      <a class="source" href="https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-16/" hreflang="en">
+        {{ de ? 'Regel zum Zahlbetrag bei Peppol (Englisch)' : 'Peppol rule for the amount due' }} ↗
+      </a>
+    </details>
+  </section>
+
+  @for (group of groups; track group.id) {
+    <section [id]="group.id" [attr.aria-labelledby]="group.id + '-title'" tabindex="-1">
+      <p class="tag">{{ group.platform }}</p>
+      <h2 [id]="group.id + '-title'">{{ group.title }}</h2>
+      <p class="scope">{{ group.scope }}</p>
+      <div class="cards">
+        @for (finding of group.cases.slice(0, initial); track finding.id) {
+          <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: finding }" />
+        }
+      </div>
+      @if (group.cases.length > initial) {
+        <details class="more">
+          <summary>
+            <span class="closed">{{ de ? 'Mehr anzeigen' : 'Show more' }} (+{{ group.cases.length - initial }})</span>
+            <span class="opened">{{ de ? 'Weniger anzeigen' : 'Show less' }}</span>
+            <span class="sr"> {{ de ? 'für' : 'for' }} {{ group.platform }}</span>
+          </summary>
+          <div class="cards">
+            @for (finding of group.cases.slice(initial); track finding.id) {
+              <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: finding }" />
+            }
+          </div>
+        </details>
+      }
+      @if (group.id === 'camt') {
+        <div class="related">
+          <a href="https://www.nordea.com/en/en/our-services/cash-management/corporate-access-documents" hreflang="en">
+            {{ de ? 'Beispieldateien bei Nordea (Englisch)' : 'Nordea sample files' }} ↗
+          </a>
+          <a href="https://www.bundesbank.de/de/startseite/beispieldateien-zur-bereitstellung-der-elektronischen-kontoinformationen-zu-dotationskonten-von-banken-im-format-camt-052-und-camt-053-bei-kommunikation-via-ebics-example-files-for-the-provision-of-electronic-account-information-for-cash-handling-accounts-of-banks-in-camt-052-and-camt-053-format-when-communicating-via-ebics-943090" hreflang="de">
+            {{ de ? 'Beispieldateien der Bundesbank' : 'Bundesbank sample files (German)' }} ↗
+          </a>
+        </div>
+      }
+    </section>
+  }
+
+  <section id="umfang" aria-labelledby="umfang-title" tabindex="-1">
+    <h2 id="umfang-title">{{ de ? 'Was braucht Ihr Team?' : 'What does your team need?' }}</h2>
+    <p class="scope">{{ copy.scope }}</p>
+    <dl class="services">
+      @for (service of copy.services; track service[0]) {
+        <div><dt>{{ service[0] }}</dt><dd>{{ service[1] }}</dd></div>
+      }
+    </dl>
+  </section>
+
+  @if (page.faq; as faq) {
+    <section [id]="faq.id" aria-labelledby="faq-title">
+      <h2 id="faq-title">{{ faq.heading }}</h2>
+      @for (entry of faq.items; track entry.question) {
+        <details class="question">
+          <summary>{{ entry.question }}</summary>
+          <p>{{ entry.answer }}</p>
+        </details>
+      }
+    </section>
+  }
+
+  <section class="contact" aria-labelledby="next">
+    <div>
+      <h2 id="next">{{ page.finalCta.heading }}</h2>
+      <p>{{ page.finalCta.body }}</p>
+    </div>
+    <app-content-link [link]="page.finalCta.action" variant="primary" />
+  </section>
+</div>
+
+<ng-template #item let-finding>
+  <article [attr.aria-labelledby]="finding.id">
+    <h3 [id]="finding.id">{{ finding.task }}</h3>
+    <strong>{{ finding.value }}</strong>
+    <p>{{ finding.observation }}</p>
+    <details>
+      <summary>{{ de ? 'Nächster Schritt' : 'Next step' }}<span class="sr"> {{ de ? 'für' : 'for' }} {{ finding.task }}</span></summary>
+      <p>{{ finding.action }}</p>
+      <small>{{ finding.reference }}</small>
+      @if (finding.capture; as shot) {
+        <a class="capture" [href]="shot.src">
+          <img loading="lazy" [width]="shot.width" [height]="shot.height" [src]="shot.src" [alt]="shot.alt">
+          {{ de ? 'Tabelle in Originalgröße öffnen' : 'Open the full-size table' }}
+        </a>
+      }
+    </details>
+  </article>
+</ng-template>
