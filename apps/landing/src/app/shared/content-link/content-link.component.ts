@@ -25,8 +25,11 @@ export class ContentLinkComponent {
     return destination.startsWith('#') ? this.pagePath() + destination : destination;
   });
 
-  openContactForm(): void {
+  openContactForm(event: Event): void {
     const { contactContext, contactFormVariant } = this.link();
-    this.contactDialog.open(contactContext, { formVariant: contactFormVariant });
+    this.contactDialog.open(contactContext, {
+      formVariant: contactFormVariant,
+      restoreFocusTo: event.currentTarget instanceof HTMLElement ? event.currentTarget : null,
+    });
   }
 }

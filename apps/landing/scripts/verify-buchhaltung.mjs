@@ -27,6 +27,13 @@ for (const [lang, home, gallery, path] of [
   const html = read(path + 'index.html');
   const canonical = 'https://www.hugomenz.de' + path;
   const front = read(home + 'index.html');
+  const homeIds = [...front.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
+  assert.equal(new Set(homeIds).size, homeIds.length);
+  for (const id of ['examples', 'mistral-workflows', 'power-automate-workflows', 'e-invoice', 'invoice-mail',
+    'receipt-journal', 'delivery-note-ocr', 'support-agent', 'approval-workflow', 'power-automate-form-intake',
+    'power-automate-attachment-intake', 'power-automate-reconciliation', lang === 'de' ? 'fragen' : 'questions']) {
+    assert(homeIds.includes(id), id);
+  }
   assert(front.includes('class="service-links"'));
   assert(front.includes('href="' + path + '"'));
   assert.equal(front.match(/class="case-cover-photo"/g)?.length, 3);
@@ -46,7 +53,18 @@ for (const [lang, home, gallery, path] of [
   }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of ['pruefung', 'kosit', 'n8n', 'community', 'camt', 'datev', 'fava', 'logger', 'studio', 'umfang', 'fragen']) {
+  const hero = html.split('</header>').find(part => part.includes('class="invoice-preview"'));
+  assert(hero?.includes('src="/workflow-evidence/captures/review-draft.webp"'));
+  assert(!hero.includes('/review-calculation.webp'));
+  assert(!html.includes('anchor-alias'));
+  for (const id of [
+    'beleg', 'pruefung', 'weg', 'kosit', 'xml-title', 'n8n', 'n8n-title', 'stapel', 'offene-posten', 'xml',
+    'belegfoto', 'wiedervorlage', 'abbruch', 'community', 'community-title', 'review-required', 'clarify-input',
+    'batch-repeat', 'camt', 'camt-title', 'standard', 'extended', 'format', 'datev', 'datev-title', 'manifest',
+    'abgleich', 'ziel', 'originale', 'archiv', 'fava', 'fava-title', 'monatsende', 'differenz', 'dokument',
+    'journal', 'aufwand', 'konten', 'logger', 'logger-title', 'speichern', 'wiederholung', 'rollen', 'studio',
+    'studio-title', 'felder', 'rueckfrage', 'fehlalarm', 'umfang', 'umfang-title', 'fragen', 'faq-title', 'next',
+  ]) {
     assert(ids.includes(id), id);
   }
   assert.equal(html.match(/class="case-cover-photo"/g)?.length, scenarios.length);

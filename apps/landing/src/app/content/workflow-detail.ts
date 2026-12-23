@@ -78,7 +78,10 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     finalCta: {
       heading: de ? 'Workflow besprechen' : 'Discuss a workflow',
       body: detail.use.integration,
-      action: contactAction(lang, 'process-automation'),
+      action: {
+        ...contactAction(lang, 'process-automation'),
+        ...(detail.id === 'invoice-review' && { contactFormVariant: 'invoice-review' as const }),
+      },
     },
     footer: pageFooter(lang),
     schemaKinds: ['WebPage', 'BreadcrumbList'],

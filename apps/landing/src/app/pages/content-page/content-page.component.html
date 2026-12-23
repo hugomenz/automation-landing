@@ -12,7 +12,7 @@
   }
 
   <header class="page-hero">
-    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
+    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || page.hero.invoicePreview">
       <div class="hero-copy">
         @if (page.hero.kicker) {
           <p class="eyebrow">{{ page.hero.kicker }}</p>
@@ -63,6 +63,17 @@
             }
           </nav>
         </div>
+      }
+      @if (page.hero.invoicePreview; as proof) {
+        <figure class="invoice-preview" id="pruefung">
+          <figcaption id="beleg">
+            <span class="mono">{{ proof.title }}</span>
+            <strong id="weg">{{ proof.caption }}</strong>
+          </figcaption>
+          <a [href]="proof.src">
+            <img [src]="proof.src" [width]="proof.width" [height]="proof.height" [alt]="proof.alt" fetchpriority="high" />
+          </a>
+        </figure>
       }
       @if (page.hero.diagram) {
         <app-service-flow [diagram]="page.hero.diagram" />
@@ -164,9 +175,6 @@
       [class.section-contact]="section.layout === 'contact'"
       [id]="section.id"
     >
-      @for (alias of section.aliases; track alias) {
-        <span class="anchor-alias" [id]="alias" aria-hidden="true"></span>
-      }
       <div class="container section-layout">
         <div class="section-content">
           <div class="section-head">
@@ -233,7 +241,7 @@
             @if (section.ordered) {
               <ol class="item-grid step-grid order-ledger">
                 @for (item of section.items; track $index) {
-                  <li class="item-card">
+                  <li class="item-card" [attr.id]="item.id">
                     @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
                     @if (item.title) { <h3>{{ item.title }}</h3> }
                     @if (item.body) { <p>{{ item.body }}</p> }
@@ -350,10 +358,44 @@
             </details>
           }
 
+          @if (isHome && section.ordered) {
+            <details class="case-index" [id]="page.lang === 'de' ? 'fragen' : 'questions'">
+              <summary>{{ page.lang === 'de' ? 'Was brauche ich für das erste Gespräch?' : 'What should I bring to the first call?' }}</summary>
+              <p>{{ page.lang === 'de'
+                ? 'Ein Beispiel genügt. Wir klären, wo der Ablauf stockt und welche Systeme beteiligt sind. Vor dem Auftrag vereinbaren wir Kosten und Verfügbarkeit.'
+                : 'One example is enough. We identify where the process gets stuck and which systems are involved. We agree on costs and availability before work starts.' }}</p>
+            </details>
+          }
           @if (section.callout) {
             <aside class="callout"><p>{{ section.callout }}</p></aside>
           }
 
+          @if (section.relatedWorkflows; as workflows) {
+            <details class="case-index">
+              <summary>{{ page.lang === 'de' ? 'Weitere Workflows nach Aufgabe' : 'More workflows by task' }}</summary>
+              <ul>
+                @for (link of workflows; track link.id) {
+                  <li><a [id]="link.id" [href]="link.href">{{ link.label }}</a></li>
+                }
+              </ul>
+            </details>
+          }
+          @if (section.testNotes; as notes) {
+            <details class="case-index">
+              <summary>{{ page.lang === 'de' ? 'Weitere dokumentierte Tests' : 'More documented tests' }}</summary>
+              @for (group of notes; track group.headingId) {
+                <section [attr.id]="group.id" [attr.aria-labelledby]="group.headingId" tabindex="-1">
+                  <h3 [id]="group.headingId" tabindex="-1">{{ group.title }}</h3>
+                  <p>{{ group.scope }}</p>
+                  <ul>
+                    @for (result of group.results; track result[0]) {
+                      <li [id]="result[0]" tabindex="-1">{{ result[1] }}</li>
+                    }
+                  </ul>
+                </section>
+              }
+            </details>
+          }
           @if (section.links) {
             <nav class="context-links" [attr.aria-label]="section.heading">
               @for (link of section.links; track link.href) {
@@ -368,20 +410,15 @@
 
   @if (page.faq) {
     <section class="section faq-section" [id]="page.faq.id">
-      @if (isAccounting) {
-        @for (alias of ['umfang', 'datev', 'camt']; track alias) {
-          <span class="anchor-alias" [id]="alias" aria-hidden="true"></span>
-        }
-      }
       <div class="container">
         <div class="section-head">
           @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }
-          <h2>{{ page.faq.heading }}</h2>
+          <h2 [attr.id]="isAccounting ? 'faq-title' : null">{{ page.faq.heading }}</h2>
         </div>
         <div class="faq-list">
           @for (item of page.faq.items; track item.question) {
-            <details>
-              <summary>{{ item.question }}</summary>
+            <details [attr.id]="isAccounting && $first ? 'umfang' : null">
+              <summary [attr.id]="isAccounting && $first ? 'umfang-title' : null">{{ item.question }}</summary>
               <p>{{ item.answer }}</p>
             </details>
           }
@@ -394,7 +431,7 @@
     <div class="container final-cta-inner">
       <div>
         @if (page.finalCta.eyebrow) { <p class="eyebrow">{{ page.finalCta.eyebrow }}</p> }
-        <h2>{{ page.finalCta.heading }}</h2>
+        <h2 [attr.id]="isAccounting ? 'next' : null">{{ page.finalCta.heading }}</h2>
         <p>{{ page.finalCta.body }}</p>
       </div>
       <div class="final-cta-action">

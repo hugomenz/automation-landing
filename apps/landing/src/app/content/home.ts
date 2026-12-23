@@ -1,5 +1,6 @@
-import { homeWorkflowCards } from './case-gallery';
-import { POWER_AUTOMATE_SECTION } from './power-automate-cases';
+import { accountingCards, homeWorkflowCards } from './case-gallery';
+import { mistralWorkflowCards } from './mistral-cases';
+import { POWER_AUTOMATE_SECTION, powerAutomateCards } from './power-automate-cases';
 import { allWorkflowsLink } from './workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
@@ -41,20 +42,24 @@ function home(lang: PageLanguage): PageDefinition {
     sections: [
       {
         id: 'examples',
-        heading: de ? 'Drei Workflows im Test' : 'Three workflows in action',
+        heading: de ? 'Drei Workflows im Test' : 'Three workflow tests',
         items: homeWorkflowCards(lang), layout: 'cards', links: [allWorkflowsLink(lang)],
+        relatedWorkflows: [
+          ...accountingCards(lang).filter(item => ['e-invoice', 'invoice-mail', 'receipt-journal'].includes(item.id!)),
+          ...mistralWorkflowCards(lang, true),
+          ...powerAutomateCards(lang, true),
+        ].map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
       },
       {
         id: de ? 'zusammenarbeit' : 'working-together',
-        aliases: de ? ['einstieg'] : ['starting-point'],
         heading: de ? 'So arbeiten wir zusammen' : 'How we work together',
         layout: 'ledger', ordered: true,
         items: de ? [
-          { title: 'Ablauf klären', body: 'Sie zeigen mir einen konkreten Fall. Wir vereinbaren Ergebnis, Zugänge, Kosten und Zeitrahmen.' },
+          { id: 'einstieg', title: 'Ablauf klären', body: 'Sie zeigen mir einen konkreten Fall. Wir vereinbaren Ergebnis, Zugänge, Kosten und Zeitrahmen.' },
           { title: 'Mit Testdaten prüfen', body: 'Ich setze den Ablauf um. Wir testen, was ankommt und was bei fehlenden oder doppelten Daten passiert.' },
           { title: 'Übergeben', body: 'Sie erhalten die vereinbarten Dateien und eine Anleitung für Betrieb und Fehlerfälle.' },
         ] : [
-          { title: 'Agree on scope', body: 'Show me a specific task. We agree on the outcome, access, cost and timeline.' },
+          { id: 'starting-point', title: 'Agree on scope', body: 'Show me a specific task. We agree on the outcome, access, cost and timeline.' },
           { title: 'Test with sample data', body: 'I implement the workflow. We check the output and what happens with missing or duplicate data.' },
           { title: 'Hand over', body: 'You receive the agreed files and instructions for running the workflow and handling errors.' },
         ],

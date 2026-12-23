@@ -87,6 +87,10 @@ const checkContrast = async page => {
           assert.equal(await dialog.getByRole('heading').innerText(),
             lang==='de'?'Wo tritt der Fehler im Workflow auf?':'Where does the workflow fail?');
         }
+        if(name==='case-contact') {
+          assert.equal(await dialog.getByRole('heading').innerText(),
+            lang==='de'?'Wo hakt die Rechnungsprüfung?':'Where does invoice review get stuck?');
+        }
         await shot(name);
         if(name==='case-contact') {
           // Native field validity only. Do not invoke submit or send any data.
@@ -99,6 +103,8 @@ const checkContrast = async page => {
         await page.keyboard.press('Escape');
         await dialog.waitFor({state:'hidden'});
         await page.waitForFunction(el=>el===document.activeElement,await button.elementHandle());
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+        assert(await button.evaluate(el=>el===document.activeElement),'Closing the dialog must restore the invoking control');
       };
       try {
         await page.goto(origin+home);
@@ -152,7 +158,18 @@ const checkContrast = async page => {
         await page.waitForURL(origin+hub);
         await page.locator('#n8n .case-cover').first().waitFor();
         await page.evaluate(()=>window.scrollTo(0,0));
+        const preview=page.locator('#pruefung img');
+        await preview.evaluate(img=>img.decode());
+        assert.equal(await preview.getAttribute('src'),'/workflow-evidence/captures/review-draft.webp');
+        assert.deepEqual(await preview.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[716,180]);
+        const visible=await preview.boundingBox();
+        assert(visible.y>=0 && visible.y+visible.height<=height,'The actual n8n draft must fit in the first viewport');
+        console.log(label,'draft x/y/w/h',JSON.stringify(Object.values(visible).map(Math.round)));
         await shot('hub');
+        await page.locator('#pruefung a').press('Enter');
+        await page.waitForURL(origin+'/workflow-evidence/captures/review-draft.webp');
+        await page.goBack();
+        await page.waitForURL(origin+hub);
         await layout(page);
         await checkContrast(page);
         assert.equal(await page.locator('.nav-links .is-active').getAttribute('href'),hub);
@@ -215,8 +232,34 @@ const checkContrast = async page => {
         await shot('fava');
         await layout(page);
         await textZoom(page);
+        // Verify direct loads and subsequent changes of the fragment with collapsed results.
+        for (const [path,fragments] of [
+          [hub,['community','extended','kosit','logger','datev','review-required','umfang']],
+          [home,['invoice-mail','delivery-note-ocr','power-automate-reconciliation',de?'fragen':'questions']],
+        ]) {
+          for(const id of fragments) {
+            await page.goto(origin+path+'#'+id);
+            const target=page.locator('#'+id);
+            await page.waitForFunction(id=>{
+              const el=document.getElementById(id);
+              if(!el?.closest('details')?.open) return false;
+              const box=el.getBoundingClientRect();
+              const offset=document.querySelector('app-header header')?.getBoundingClientRect().bottom||70;
+              return box.top>=offset-1 && box.top<innerHeight-10;
+            },id);
+            assert((await target.innerText()).trim().length>5);
+            if(id==='community'||id==='invoice-mail') {
+              await shot(id==='community'?'notes':'index');
+              await textZoom(page);
+            }
+            const summary=target.locator('xpath=ancestor-or-self::details[1]/summary');
+            await summary.press('Space');
+            await visibleFocus(summary);
+            assert(!(await summary.evaluate(el=>el.parentElement.open)));
+          }
+        }
         assert.deepEqual(errors,[]);
-        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 3+3, F-04 + contact, Studio, reversal');
+        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
       } catch (error) {
         failures.push(label);
         console.error('FAIL',label,page.url().slice(origin.length),error.stack.slice(0,850));

@@ -2,6 +2,8 @@ import { accountingCards, studioInvoiceCard } from './case-gallery';
 import { contactAction, PAGE_PAIRS, pageFooter, pageHeader, pageSeo } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
 import { favaCard } from './fava';
+import { WORKFLOW_CAPTURE_IMAGES } from './workflow-capture-images';
+import { accountingNotes } from './test-notes';
 import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 
 function accountingPage(lang: PageLanguage): PageDefinition {
@@ -27,9 +29,17 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: title,
       lead: de
-        ? 'Ich verbinde Rechnungseingang, Abgleich und Freigabe. Die Buchung setze ich nach Ihren freigegebenen Regeln um. Weicht ein Betrag ab, bekommt Ihr Team den Beleg zur Prüfung.'
-        : 'I connect invoice intake, matching and approval, then implement posting under your approved rules. When amounts differ, your team gets the invoice for review.',
+        ? 'Ich automatisiere Rechnungsabgleich und Buchung nach Ihren freigegebenen Regeln. Abweichungen prüft Ihr Team.'
+        : 'I automate invoice matching and posting under your approved rules. Your team reviews any discrepancies.',
       primaryCta: action,
+      invoicePreview: {
+        ...WORKFLOW_CAPTURE_IMAGES['review-draft'],
+        alt: de ? 'Originalgröße öffnen. n8n zeigt den Prüfstatus KLÄREN und 1.500 Cent Abweichung für F-04.'
+          : 'Open full size. The n8n draft flags F-04 for review with a 1,500-cent difference.',
+        title: de ? 'Originalaufnahme · n8n · Testdaten' : 'Original screenshot · n8n · Test data',
+        caption: de ? 'F-04 über 610 € statt 595 €. n8n meldet 15 € Differenz.'
+          : 'F-04 totals 610 € instead of 595 €. n8n flags a 15 € difference.',
+      },
       secondaryCta: {
         label: de ? '15 € Abweichung ansehen' : 'See the 15 € discrepancy',
         href: N8N_WORKFLOW_PATHS['invoice-review'][index],
@@ -38,19 +48,22 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     sections: [
       {
         id: 'n8n', heading: de ? 'Rechnungen prüfen mit n8n' : 'Invoice checks with n8n',
-        aliases: ['beleg', 'weg', 'pruefung', 'kosit', 'community', 'logger'],
-        intro: de ? 'Originalaufnahmen aus früheren n8n-Cloud-Läufen mit Testdaten.' : 'Original screenshots from past n8n Cloud runs using test data.',
+        intro: de ? 'Die Detailseiten zeigen Originalaufnahmen früherer n8n-Cloud-Tests.'
+          : 'Each workflow page shows original screenshots from earlier n8n Cloud tests.',
         items: accountingCards(lang), initialItems: 3, layout: 'cards',
       },
       {
         id: 'fava', heading: de ? 'Vom Beleg zur Buchung' : 'From document to journal entry',
         items: [studioInvoiceCard(lang), favaCard(lang)], layout: 'cards',
+        testNotes: accountingNotes(lang),
       },
     ],
     faq: {
       id: 'fragen',
       heading: de ? 'Freigabe und Buchung' : 'Approval and posting',
       items: de ? [
+        { question: 'Was gehört zum Auftrag?',
+          answer: 'Beim Ablaufcheck klären wir Zuständigkeiten. Im Prüfpiloten dokumentiere ich Sollwert, Ergebnis und Ausnahmen. Für die Anbindung prüfen wir mit autorisiertem Zugang die Bestätigung und lesen das Ergebnis zurück.' },
         { question: 'Wer legt die Buchungsregeln fest?',
           answer: 'Ihr fachlich verantwortliches Team bestimmt Kontierung und Freigaben. Ich setze diese Vorgaben technisch um und prüfe die Ergebnisse mit Ihnen. Ich biete keine Steuerberatung an.' },
         { question: 'Was ist in DATEV getestet?',
@@ -58,6 +71,8 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         { question: 'Wie prüfen wir die Übergabe?',
           answer: 'Wir vereinbaren den erwarteten Eintrag und prüfen ihn nach der Übergabe im Zielsystem. Dafür brauche ich einen autorisierten Zugang. Das Fava-Beispiel zeigt diesen Abgleich in einem lokalen Testbuch.' },
       ] : [
+        { question: 'What does the work include?',
+          answer: 'We map responsibilities first. A pilot records expected and actual results and exceptions. For an integration, we use authorised access to verify receipt and read back the result.' },
         { question: 'Who sets the posting rules?',
           answer: 'Your accounting team decides which accounts to use and who can approve transactions. I implement those rules and check the results with you. I do not provide tax advice.' },
         { question: 'What has been tested with DATEV?',

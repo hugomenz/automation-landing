@@ -180,7 +180,7 @@ export function getPageLinks(page: PageDefinition): readonly ContentLink[] {
   links.push(...(page.hero.services ?? []));
   links.push(...(page.hero.sectionLinks ?? []));
   for (const section of page.sections) {
-    links.push(...(section.links ?? []));
+    links.push(...(section.links ?? []), ...(section.relatedWorkflows ?? []));
 
     for (const item of section.items ?? []) {
       if (item.link) {

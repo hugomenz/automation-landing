@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import {
@@ -15,6 +15,7 @@ import { siteConfig } from '../../site.config';
 
 @Component({
   selector: 'app-content-page',
+  host: { '(window:hashchange)': 'revealLinkedTest()' },
   standalone: true,
   imports: [
     NgTemplateOutlet,
@@ -62,5 +63,20 @@ export class ContentPageComponent {
 
   constructor() {
     this.seo.applyPage(this.page);
+    if (this.isHome || this.isAccounting) {
+      afterNextRender(() => this.revealLinkedTest());
+    }
+  }
+
+  // Retain direct links in browsers that leave a fragment inside closed details hidden.
+  protected revealLinkedTest(): void {
+    if ((!this.isHome && !this.isAccounting) || !location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const disclosure = target?.closest('details');
+    if (!target || !disclosure) return;
+    disclosure.open = true;
+    const focusTarget = target === disclosure ? disclosure.querySelector('summary') : target;
+    focusTarget?.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
   }
 }

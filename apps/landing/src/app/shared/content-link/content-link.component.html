@@ -3,7 +3,7 @@
     type="button"
     [class]="className()"
     [attr.data-cta]="link().dataCta ?? null"
-    (click)="openContactForm()"
+    (click)="openContactForm($event)"
   >
     {{ link().label }}
   </button>

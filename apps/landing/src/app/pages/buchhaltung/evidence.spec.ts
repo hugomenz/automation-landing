@@ -34,6 +34,42 @@ describe('accounting evidence', () => {
     }
   });
 
+  it('uses the unmodified draft from the invoice case in the hero and keeps contact in the same service', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const page = getPageByKey(`buchhaltung-${lang}`);
+      const detail = getPageByKey(`workflow-invoice-review-${lang}`);
+      const hero = page.hero.invoicePreview!;
+      expect(hero).toMatchObject({ src: '/workflow-evidence/captures/review-draft.webp', width: 716, height: 180 });
+      expect(hero.caption).toMatch(/610 €.*595 €.*15 €/);
+      expect(detail.sections.flatMap(section => section.captures ?? []).map(item => item.src)).toContain(hero.src);
+      expect(detail.finalCta.action).toMatchObject({ contactContext: 'process-automation', contactFormVariant: 'invoice-review' });
+      expect(page.finalCta.action.contactFormVariant).toBeUndefined();
+    }
+  });
+
+  it('maps every previously published result to one matching technical note', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const notes = getPageByKey(`buchhaltung-${lang}`).sections[1].testNotes!;
+      for (const group of evidence) {
+        const note = notes.find(entry => entry.headingId === group.id + '-title')!;
+        expect(note.results.map(([id]) => id)).toEqual(group.cases.map(item => item.id));
+        for (const [, text] of note.results) expect(text.trim().length).toBeGreaterThan(20);
+      }
+      expect(notes.find(g => g.id === 'community')?.title).toContain('CLI / SQLite');
+      expect(notes.find(g => g.id === 'camt')?.results[1][1]).toMatch(/0[,.]50 €/);
+      expect(notes.find(g => g.id === 'kosit')?.scope).toContain('14');
+    }
+  });
+
+  it('keeps each earlier home shortcut linked to its own workflow', () => {
+    for (const lang of ['de','en'] as const) {
+      const catalogue = getPageByKey(`cases-${lang}`).sections.flatMap(section => section.items ?? []);
+      const links = getPageByKey(`home-${lang}`).sections[0].relatedWorkflows!;
+      expect(links).toHaveLength(9);
+      for (const link of links) expect(catalogue.find(item => item.id === link.id)?.link?.href).toBe(link.href);
+    }
+  });
+
   it('keeps stable anchors and the same tests in both languages', () => {
     const refs = (groups: typeof evidence) => groups.flatMap(group =>
       group.cases.map(item => [group.id, item.id, item.reference, item.capture?.src]));
