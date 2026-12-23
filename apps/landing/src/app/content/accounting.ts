@@ -30,6 +30,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
       { id: 'pruefung', heading: de ? 'Rechnungseingang und Klärfälle' : 'Invoice exceptions' },
       { id: 'kosit', heading: de ? 'E-Rechnung prüfen' : 'Validate an e-invoice' },
       { id: 'n8n', heading: de ? 'Offene Posten' : 'Outstanding invoices' },
+      { id: 'community', heading: de ? 'Belege zur Prüfung vorlegen' : 'Route documents for review' },
       { id: 'camt', heading: de ? 'Kontoauszug prüfen' : 'Check a statement' },
       { id: 'datev', heading: de ? 'Belegpakete' : 'Document packages' },
       { id: 'fava', heading: de ? 'Monatsabschluss' : 'Month-end close' },

@@ -67,6 +67,32 @@ export const evidence: readonly EvidenceGroup[] = [
     ],
   },
   {
+    id: 'community',
+    platform: 'n8n Community',
+    title: 'Welche Belege brauchen eine Rückfrage?',
+    scope: 'Ein separater Laborlauf mit n8n Community 2.49.9 prüfte fünf fiktive Belegtexte nach festen Regeln. Alle fünf Ergebnisse wurden aus SQLite zurückgelesen. Niemand hat einen Beleg freigegeben. Buchungen waren gesperrt. Kein KI- oder ERP-Zugriff.',
+    cases: [
+      {
+        id: 'review-required', task: 'Vollständige Rechnung prüfen', value: '1 zur Freigabe',
+        observation: 'Die Rechnung über 42,50 € bestand die formale Prüfung. Sie blieb zur manuellen Freigabe offen.',
+        action: 'Die zuständige Person vergleicht Rechnung und Auftrag, bevor sie über die Freigabe entscheidet.',
+        reference: 'CLI 1 · FORMAL_OK',
+      },
+      {
+        id: 'clarify-input', task: 'Unklare Belege aussortieren', value: '3 Klärfälle',
+        observation: 'Ein Angebot, eine Rechnung ohne erkannten Betrag und ein mehrdeutiger Text wurden zur Klärung markiert.',
+        action: 'Den Belegtyp und den fehlenden Betrag am Original prüfen. Bei einem Angebot die zugehörige Rechnung anfordern.',
+        reference: 'CLI 1 · KEINE_RECHNUNG / PFLICHTFELD / MEHRDEUTIG',
+      },
+      {
+        id: 'batch-repeat', task: 'Wiederholten Eingang erkennen', value: '1 Dublette',
+        observation: 'Die Rechnung DEMO-01 kam zweimal im selben Stapel vor. Die zweite Eingabe wurde als Dublette markiert.',
+        action: 'Beide Eingänge vergleichen. Der Test prüfte nur Wiederholungen innerhalb eines Stapels.',
+        reference: 'CLI 1 · DUPLIKAT',
+      },
+    ],
+  },
+  {
     id: 'camt',
     platform: 'CAMT.053',
     title: 'Kontoauszug prüfen',
