@@ -1,4 +1,5 @@
 import { siteConfig } from '../site.config';
+import { dolibarrCard } from './dolibarr';
 import { accountingCards, homeWorkflowCards } from './case-gallery';
 import { mistralWorkflowCards } from './mistral-cases';
 import { POWER_AUTOMATE_SECTION, powerAutomateCards } from './power-automate-cases';
@@ -19,8 +20,8 @@ function home(lang: PageLanguage): PageDefinition {
     path, lang, locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(lang, path,
       de ? 'Workflow-Automatisierung & Buchhaltung | Hugo Martin' : 'Workflow automation & accounting | Hugo Martin',
-      de ? 'Ich prüfe Rechnungsabläufe, repariere n8n-Workflows und verbinde interne Tools über APIs. KI-Agenten und Angular-Entwicklung aus Stuttgart, auch remote.'
-        : 'I test invoice workflows, repair n8n automations and connect internal tools via APIs. AI agents and Angular development in Stuttgart and remotely.',
+      de ? 'Auftragsbearbeitung und Buchhaltung automatisieren, n8n-Workflows reparieren und Systeme verbinden. KI-Agenten und Angular aus Stuttgart, auch remote.'
+        : 'Automate order processing and accounting, repair n8n workflows and connect systems. AI agents and Angular development in Stuttgart and remotely.',
       PAGE_PAIRS.home),
     header: pageHeader(lang, PAGE_PAIRS.home[1 - index]),
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
@@ -43,6 +44,7 @@ function home(lang: PageLanguage): PageDefinition {
         { label: 'sevdesk', href: PAGE_PAIRS.accounting[index] + '#sevdesk' },
         { label: 'Fava / Beancount', href: PAGE_PAIRS.fava[index] },
         { label: 'Telegram', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
+        { label: 'Dolibarr', href: PAGE_PAIRS.dolibarr[index] },
       ],
       sectionLinks: [
         { label: 'n8n', href: catalogue + '#cases' },
@@ -54,9 +56,9 @@ function home(lang: PageLanguage): PageDefinition {
       {
         id: 'examples',
         heading: de ? 'Ausgewählte Workflows' : 'Selected workflows',
-        items: homeWorkflowCards(lang), layout: 'cards', links: [allWorkflowsLink(lang)],
+        items: [...homeWorkflowCards(lang).slice(0, 2), dolibarrCard(lang)], layout: 'cards', links: [allWorkflowsLink(lang)],
         relatedWorkflows: [
-          ...accountingCards(lang).filter(item => ['e-invoice', 'invoice-mail', 'receipt-journal'].includes(item.id!)),
+          ...accountingCards(lang).filter(item => ['e-invoice', 'invoice-mail', 'receipt-journal', 'webhook-replay'].includes(item.id!)),
           ...mistralWorkflowCards(lang, true),
           ...powerAutomateCards(lang, true),
         ].map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),

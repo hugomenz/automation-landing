@@ -488,7 +488,7 @@
   }
 </article>
 
-@if (isHome || isAccounting || page.workflowOverview) {
+@if (isHome || isAccounting || isCases || page.workflowOverview) {
   <dialog class="original-view" #viewer (close)="dismissCapture()"
     [attr.aria-label]="page.lang === 'de' ? 'Aufnahme in Originalgröße' : 'Original size'">
     @if (openedImage(); as image) {

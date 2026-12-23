@@ -78,7 +78,7 @@ describe('accounting evidence', () => {
     for (const lang of ['de','en'] as const) {
       const catalogue = getPageByKey(`cases-${lang}`).sections.flatMap(section => section.items ?? []);
       const links = getPageByKey(`home-${lang}`).sections.find(section => section.id === 'examples')!.relatedWorkflows!;
-      expect(links).toHaveLength(9);
+      expect(links).toHaveLength(10);
       for (const link of links) expect(catalogue.find(item => item.id === link.id)?.link?.href).toBe(link.href);
     }
   });
@@ -98,7 +98,7 @@ describe('accounting evidence', () => {
     }
   });
 
-  it('links the home banner to six tested examples and keeps trial limitations in the case', () => {
+  it('links the home banner to seven tested examples and keeps trial limitations in the case', () => {
     for (const lang of ['de', 'en'] as const) {
       const home = getPageByKey(`home-${lang}`);
       const hub = getPageByKey(`buchhaltung-${lang}`);
@@ -111,8 +111,9 @@ describe('accounting evidence', () => {
       expect(draft.body).not.toMatch(/OCR|n8n|19%|0%|Steuersatz|VAT rate/i);
       expect(draft.body).toMatch(/ohne API|no API/i);
       expect(draft.link!.href).toEqual(draft.preview!.src);
-      expect(home.hero.platforms?.map(p => p.label)).toEqual(['n8n', 'Mistral Studio', 'Power Automate', 'sevdesk', 'Fava / Beancount', 'Telegram']);
-      expect(home.hero.platforms!.at(-1)?.href).toMatch(/telegram/);
+      expect(home.hero.platforms?.map(p => p.label)).toEqual(['n8n', 'Mistral Studio', 'Power Automate', 'sevdesk', 'Fava / Beancount', 'Telegram', 'Dolibarr']);
+      expect(home.hero.platforms!.find(p => p.label === 'Telegram')?.href).toMatch(/telegram/);
+      expect(home.hero.platforms!.find(p => p.label === 'Dolibarr')?.href).toBe(getPageByKey(`workflow-dolibarr-order-${lang}`).path);
     }
   });
 

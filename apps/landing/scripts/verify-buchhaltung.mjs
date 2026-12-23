@@ -37,7 +37,7 @@ for (const [lang, home, gallery, path] of [
   }
   assert(front.includes('class="service-links"'));
   const banner=front.split('class="platform-band"')[1].split('</nav>')[0];
-  assert.equal(banner.match(/<a /g).length,6);
+  assert.equal(banner.match(/<a /g).length,7);
   assert(banner.includes(lang === 'de' ? 'Getestete Beispiele' : 'Tested examples'));
   assert(!/Gmail|WhatsApp|Slack|HubSpot/.test(banner));
   assert(banner.includes('/workflow-logos/telegram.svg') && banner.includes('Telegram'));

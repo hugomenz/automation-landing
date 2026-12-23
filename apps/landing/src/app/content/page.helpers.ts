@@ -20,6 +20,7 @@ export const PAGE_PAIRS = {
   about: ['/ueber-hugo-martin/', '/en/about/'],
   contact: ['/kontakt/', '/en/contact/'],
   cases: ['/faelle/', '/en/cases/'],
+  dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],
   fava: ['/faelle/buchhaltung/buchung-stornieren/', '/en/cases/accounting/reverse-entry/'],
   accounting: ['/faelle/buchhaltung/', '/en/cases/accounting/'],
   eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],

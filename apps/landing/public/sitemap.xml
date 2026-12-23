@@ -512,4 +512,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/accounting/reverse-entry/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/buchhaltung/buchung-stornieren/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/dolibarr/kundenauftrag/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/kundenauftrag/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/customer-order/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/kundenauftrag/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/dolibarr/customer-order/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/kundenauftrag/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/customer-order/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/kundenauftrag/" />
+  </url>
 </urlset>

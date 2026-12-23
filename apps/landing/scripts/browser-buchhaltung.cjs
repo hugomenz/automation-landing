@@ -88,7 +88,7 @@ const checkContrast = async page => {
       page.on('response',r=>{if(r.status()>=400 && r.url().startsWith(origin+'/'))errors.push(r.url().slice(origin.length))});
       await serveLocal(page,origin);
       const shot=async name=>{
-        if(lang==='de' && [390,1366].includes(width) && ['home','hub','invoice'].includes(name)){
+        if(lang==='de' && [390,1366].includes(width) && ['home','hub','invoice','dolibarr-card','dolibarr-detail','dolibarr-api','dolibarr-catalogue'].includes(name)){
           await page.evaluate(()=>document.fonts.ready);
           if(fontCache)assert(await page.evaluate(()=>document.fonts.check('700 28px "IBM Plex Sans"','Hugo Martin')), 'IBM Plex Sans');
           await page.locator('img:visible').evaluateAll(images=>Promise.all(images.filter(image=>
@@ -165,7 +165,7 @@ const checkContrast = async page => {
         assert.equal(await page.locator('#examples .case-cover').count(),3);
         await checkContrast(page);
         const band=page.locator('.platform-band');
-        assert.equal(await band.locator('a').count(),6);
+        assert.equal(await band.locator('a').count(),7);
         assert.match(await band.locator('.channel-options').innerText(),/WhatsApp, Slack.*(In Vorbereitung|In preparation).*WISO MeinBüro/s);
         assert.equal(await band.locator('.channel-options a').count(),0);
         assert(!/HubSpot/.test(await band.innerText()));
@@ -182,7 +182,7 @@ const checkContrast = async page => {
             const b=el.getBoundingClientRect();
             return [el.innerText.trim(),Math.round(b.width),Math.round(b.height),Math.round(b.bottom)];
           }));
-        assert.deepEqual(shortcuts.map(([text])=>text),['n8n','Mistral Studio','Power Automate','sevdesk','Fava / Beancount','Telegram']);
+        assert.deepEqual(shortcuts.map(([text])=>text),['n8n','Mistral Studio','Power Automate','sevdesk','Fava / Beancount','Telegram','Dolibarr']);
         assert(shortcuts.every(([,w,h,bottom])=>w>=44 && h>=44 && (width===320||bottom<=height)));
         console.log(label,'tool width/height/bottom',JSON.stringify(shortcuts));
         if(width<=390) {
@@ -322,6 +322,34 @@ const checkContrast = async page => {
         assert(retained,'Queued viewer close stole keyboard focus');
         await openContact('case-contact',nextButton);
         await page.goto(origin+home);
+        const orderCard=page.locator('#dolibarr-order .case-cover');
+        assert.match(await orderCard.innerText(),/170[,.]00 €.*(Entwurf|draft)/s);
+        await orderCard.locator('.case-preview').evaluate(img=>img.decode());
+        await page.locator('#dolibarr-order').evaluate(n=>n.scrollIntoView({block:'center'}));
+        await shot('dolibarr-card');
+        await inspectOriginal(page.locator('#dolibarr-order .capture-link'),null);
+        await orderCard.press('Enter');
+        await page.waitForURL(origin+(de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/'));
+        assert.match(await page.locator('#result').innerText(),/ID 1/);
+        assert.match(await page.locator('#result').innerText(),/170|0 Aufträge|0 orders/);
+        assert.match(await page.locator('#screenshots').innerText(),/noch nicht geprüft|has not yet been tested/);
+        await original.locator('img').evaluate(img=>img.decode());
+        await shot('dolibarr-detail');
+        await inspectOriginal(original,null);
+        const orderAPI=page.locator('.section-evidence a[href$="dolibarr-order-api.png"]');
+        await orderAPI.scrollIntoViewIfNeeded();
+        await orderAPI.locator('img').evaluate(img=>img.decode());
+        await inspectOriginal(orderAPI,'dolibarr-api');
+        await layout(page);
+        await textZoom(page);
+        await page.goto(origin+(de?'/faelle/':'/en/cases/')+'#dolibarr');
+        await page.locator('#dolibarr-order .case-preview').evaluate(img=>img.decode());
+        await page.locator('#dolibarr').evaluate(n=>n.scrollIntoView({block:'start'}));
+        if(width>=1280) assert((await page.locator('#dolibarr-order').boundingBox()).width<=450);
+        await shot('dolibarr-catalogue');
+        await inspectOriginal(page.locator('#dolibarr-order .capture-link'),null);
+        await layout(page);
+        await page.goto(origin+home);
         await page.locator('.platform-band').getByRole('link',{name:/Mistral Studio/}).press('Enter');
         await page.waitForURL(origin+(de?'/faelle/mistral/lieferschein-ocr/':'/en/cases/mistral/delivery-note-ocr/')+'#invoice-ocr');
         const studio=page.locator('#invoice-ocr');
@@ -403,7 +431,7 @@ const checkContrast = async page => {
       await page.goto(origin+cases);
       const paths=await page.locator('.case-cover').evaluateAll(links=>links.map(link=>link.pathname));
       assert.equal(new Set(paths).size,24);
-      for(const route of [...paths,ledger]) {
+      for(const route of [...paths,ledger,lang==='de'?'/faelle/hubspot/freigabeaufgabe/':'/en/cases/hubspot/review-task/']) {
         await page.goto(origin+route);
         const images=await page.locator('.workflow-overview img, .section-evidence img').evaluateAll(async imgs=>
           Promise.all(imgs.map(async img=>{
@@ -430,6 +458,6 @@ const checkContrast = async page => {
       await page.close();
     }
     fs.writeFileSync(path.join(out,'dimensions.txt'),[...inventory].sort().join('\n'));
-    console.log('PASS', '50 workflow pages with',inventory.size,'distinct decoded source images');
+    console.log('PASS', '52 workflow pages with',inventory.size,'distinct decoded source images');
   } finally {await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.close());

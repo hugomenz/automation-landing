@@ -1,3 +1,4 @@
+import { dolibarrCard } from './dolibarr';
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
@@ -343,8 +344,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.cases[index];
   const title = de
-    ? 'Workflows mit n8n, Mistral AI und Power Automate'
-    : 'Workflows with n8n, Mistral AI and Power Automate';
+    ? 'Workflows mit n8n, Dolibarr, Mistral und Power Automate'
+    : 'Workflows with n8n, Dolibarr, Mistral and Power Automate';
   return {
     key: de ? 'cases-de' : 'cases-en',
     path,
@@ -355,8 +356,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       path,
       `${title} | Hugo Martin`,
       de
-        ? 'Workflows für E-Rechnung, OCR, KI-Agenten und Microsoft 365. Sehen Sie Abläufe für n8n, Mistral AI und Power Automate mit ihrem Prüfstand.'
-        : 'Workflows for e-invoicing, OCR, AI agents and Microsoft 365. See the steps and verification status for n8n, Mistral AI and Power Automate.',
+        ? 'Workflows für Auftragsbearbeitung, E-Rechnung, OCR und KI-Agenten. Sehen Sie Testfälle mit Dolibarr, n8n, Mistral und Power Automate.'
+        : 'Workflows for order processing, e-invoicing, OCR and AI agents. See test cases with Dolibarr, n8n, Mistral and Power Automate.',
       PAGE_PAIRS.cases,
     ),
     header: pageHeader(lang, PAGE_PAIRS.cases[1 - index], 'process-automation'),
@@ -367,11 +368,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: title,
       lead: de
-        ? 'E-Rechnung, Belege, KI-Agenten und Microsoft 365. Jede Seite zeigt den Ablauf und den Stand der Prüfung.'
-        : 'E-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
+        ? 'Kundenaufträge, E-Rechnung, Belege, KI-Agenten und Microsoft 365. Jede Seite zeigt den Ablauf und den Stand der Prüfung.'
+        : 'Customer orders, e-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
         { label: 'n8n Workflows', href: '#cases' },
+        { label: 'Dolibarr', href: '#dolibarr' },
         { label: 'Mistral Workflows', href: '#mistral-workflows' },
         { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
       ],
@@ -382,6 +384,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: 'n8n Workflows',
         items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflowCard(workflow, lang)),
         layout: 'cards',
+      },
+      {
+        id: 'dolibarr',
+        heading: de ? 'Auftragsbearbeitung im ERP' : 'ERP order processing',
+        layout: 'cards',
+        items: [dolibarrCard(lang)],
       },
       {
         id: 'mistral-workflows',
@@ -399,12 +407,6 @@ function casesPage(lang: PageLanguage): PageDefinition {
         layout: 'cards',
       },
       supportDesigns(lang),
-      {
-        id: 'crm-workflow',
-        heading: 'HubSpot Workflow',
-        items: workflows.filter((workflow) => !workflow.platform).map((workflow) => workflowCard(workflow, lang)),
-        layout: 'cards',
-      },
     ],
     finalCta: {
       heading: de ? 'Welchen Workflow möchten Sie prüfen?' : 'Which workflow would you like to review?',

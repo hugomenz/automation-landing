@@ -18,6 +18,11 @@
   border-top: 0;
 }
 
+/* A single ERP example keeps the same width as the catalogue cards. */
+.page-cases #dolibarr .item-grid.card-layout {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+}
+
 .item-grid.card-layout .item-card {
   display: flex;
   flex-direction: column;
