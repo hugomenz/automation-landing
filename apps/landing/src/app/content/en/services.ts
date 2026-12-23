@@ -301,7 +301,7 @@ export const PROCESS_AUTOMATION_EN = {
         {
           title: 'E-invoicing, receipts and CRM',
           body: 'See how n8n reads an XRechnung, prevents duplicates on retry or previews a CRM task for review. Each example includes the test output.',
-          link: { label: 'All workflows', href: PAGE_PAIRS.cases[1] },
+          link: { label: 'Accounting automation', href: PAGE_PAIRS.accounting[1] },
         },
         {
           title: 'Connect AI agents to tools',

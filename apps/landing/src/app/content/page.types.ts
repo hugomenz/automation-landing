@@ -128,6 +128,7 @@ export interface PageHero {
   readonly primaryCta?: ContentLink;
   readonly secondaryCta?: ContentLink;
   readonly trustLine?: string;
+  readonly services?: readonly ContentLink[];
   readonly sectionLinks?: readonly ContentLink[];
   readonly diagram?: HeroDiagram;
   readonly portrait?: PageImage;
@@ -164,6 +165,8 @@ export type SectionLayout =
   | 'text';
 
 export interface PageSection {
+  readonly initialItems?: number;
+  readonly aliases?: readonly string[];
   readonly id: string;
   readonly eyebrow?: string;
   readonly heading: string;

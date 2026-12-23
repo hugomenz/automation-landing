@@ -43,7 +43,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
       { label: caseLabel, path },
     ],
     hero: {
-      kicker: 'n8n · Built and testable',
+      kicker: german ? 'n8n · Archivierter Testlauf' : 'n8n · Archived test run',
       h1: german ? 'Eine XRechnung mit n8n auslesen' : 'Read an XRechnung e-invoice with n8n',
       lead: german
         ? 'Der n8n-Workflow liest Rechnungsnummer, Währung und Bruttobetrag aus einer strukturierten UBL-Datei.'
@@ -98,6 +98,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
         links: [
           { label: german ? 'Doppelte Rechnungen und Fälligkeiten prüfen' : 'See duplicate and due-date checks', href: N8N_WORKFLOW_PATHS['invoice-intake'][index] },
           { label: german ? 'Abweichungen in Rechnungen prüfen' : 'See invoice discrepancy review', href: N8N_WORKFLOW_PATHS['invoice-review'][index] },
+          { label: german ? 'Zur Buchhaltung' : 'Back to accounting', href: PAGE_PAIRS.accounting[index] },
           allWorkflowsLink(lang),
         ],
         layout: 'text',

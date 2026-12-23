@@ -193,12 +193,46 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   };
 }
 
-const featuredWorkflows = workflows.filter(({ id }) =>
-  ['e-invoice', 'invoice-mail', 'receipt-journal'].includes(id),
-);
+function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): SectionItem {
+  const workflow = workflows.find(item => item.id === id)!;
+  const item = workflowCard(workflow, lang);
+  const de = lang === 'de';
+  const descriptions: Partial<Record<WorkflowCase['id'], string>> = {
+    'invoice-review': de ? 'F-04 liegt 15 € über dem Sollbetrag. n8n berechnet die Differenz, bevor die KI eine Rückfrage entwirft.'
+      : 'F-04 exceeds the expected amount by 15 €. n8n calculates the difference before AI drafts a question.',
+    'e-invoice': de ? 'n8n liest Rechnungsnummer, Währung und Bruttobetrag aus dem UBL-XML. Die Formatprüfung erfolgt separat.'
+      : 'n8n extracts the invoice number, currency and gross amount from UBL XML. Validation is a separate step.',
+    'invoice-intake': de ? 'Zu R-02 findet n8n einen Eintrag im Register und meldet die mögliche Dublette.'
+      : 'n8n finds a matching entry for R-02 in the register and flags a possible duplicate.',
+    'invoice-mail': de ? 'Die Suche im Gmail-Testkonto findet genau die Nachricht mit dem vereinbarten Betreff.'
+      : 'A search in the Gmail test account finds the message with the specified subject.',
+    'receipt-journal': de ? 'Zwei getrennte Tests zeigen den Telegram-Eingang und eine Musterrechnung im Journal.'
+      : 'Separate runs show the Telegram intake and a sample invoice in the journal.',
+  };
+  return { ...item, body: descriptions[id] ?? item.body, label: de ? 'Testdaten' : 'Test data' };
+}
 
-export function featuredWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
-  return featuredWorkflows.map((workflow) => workflowCard(workflow, lang));
+export function studioInvoiceCard(lang: PageLanguage): SectionItem {
+  const item = mistralWorkflowCards(lang).find(card => card.id === 'delivery-note-ocr')!;
+  const de = lang === 'de';
+  return {
+    ...item, id: 'studio',
+    title: de ? 'Rechnungsnummer auslesen' : 'Read the invoice number',
+    label: de ? 'Mistral Studio · manueller Test' : 'Mistral Studio · manual test',
+    body: de ? 'Studio liest INV-2026-0142 aus der Musterrechnung und gibt die Nummer als JSON-Feld zurück.'
+      : 'Studio extracts INV-2026-0142 from the sample invoice and returns the number as a JSON field.',
+    cover: { ...item.cover!, title: de ? ['Rechnung', 'auslesen.'] : ['Read', 'an invoice.'] },
+    link: { label: de ? 'OCR-Ausgabe ansehen' : 'See the OCR output', href: item.link!.href + '#invoice-ocr' },
+  };
+}
+
+export function homeWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
+  return [selectedWorkflow('invoice-review', lang), selectedWorkflow('retry-repair', lang), studioInvoiceCard(lang)];
+}
+
+export function accountingCards(lang: PageLanguage): readonly SectionItem[] {
+  return (['invoice-review', 'e-invoice', 'invoice-intake', 'invoice-mail', 'webhook-replay', 'receipt-journal'] as const)
+    .map(id => selectedWorkflow(id, lang));
 }
 
 const canvasImages = {
@@ -268,14 +302,21 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       platform: workflow.platform ?? 'HubSpot',
       paths: N8N_WORKFLOW_PATHS[id],
       title: copy.title,
-      summary: copy.result,
-      status: workflow.status,
+      summary: id === 'invoice-review'
+        ? (de ? 'Die Testrechnung F-04 beträgt 610 € statt 595 €. n8n berechnet die Differenz von 15 €. Erst danach entwirft die KI eine Rückfrage.'
+          : 'Test invoice F-04 is for 610 € instead of 595 €. n8n calculates the 15 € difference before AI drafts a question.')
+        : copy.result,
+      status: id !== 'retry-repair' && id !== 'hubspot'
+        ? (de ? 'Archivierter Testlauf' : 'Archived test run') : workflow.status,
       overview: overviewFor(id, lang),
       steps: walkthrough.steps,
       use: WORKFLOW_USE[id][lang],
       sections: [{
         ...workflowChecks(lang, walkthrough),
         captures: n8nCaptures(id, lang),
+        ...(id !== 'retry-repair' && id !== 'hubspot' && {
+          links: [{ label: de ? 'Zur Buchhaltung' : 'Back to accounting', href: PAGE_PAIRS.accounting[de ? 0 : 1] }],
+        }),
         ...(id === 'retry-repair' && { links: [{
           label: de ? 'Zur n8n-Reparaturberatung' : 'About n8n repairs',
           href: de ? '/n8n-beratung-stuttgart/#n8n-reparatur-test' : '/en/process-automation/#n8n-repair-test',
@@ -316,7 +357,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
       lead: de
         ? 'E-Rechnung, Belege, KI-Agenten und Microsoft 365. Jede Seite zeigt den Ablauf und den Stand der Prüfung.'
         : 'E-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
-      secondaryCta: { label: de ? 'Buchhaltung' : 'Accounting', href: PAGE_PAIRS.accounting[index] },
+      secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
         { label: 'n8n Workflows', href: '#cases' },
         { label: 'Mistral Workflows', href: '#mistral-workflows' },

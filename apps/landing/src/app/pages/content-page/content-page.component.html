@@ -3,6 +3,7 @@
   [class.page-home]="isHome"
   [class.page-mcp]="isMcp"
   [class.page-cases]="isCases"
+  [class.page-accounting]="isAccounting"
   [class.page-workflow]="page.workflowOverview"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
@@ -11,7 +12,7 @@
   }
 
   <header class="page-hero">
-    <div class="container" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
+    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
       <div class="hero-copy">
         @if (page.hero.kicker) {
           <p class="eyebrow">{{ page.hero.kicker }}</p>
@@ -20,7 +21,7 @@
         @if (page.hero.lead) {
           <p class="hero-lead">{{ page.hero.lead }}</p>
         }
-        @if (page.hero.sectionLinks; as links) {
+        @if (!isHome && page.hero.sectionLinks; as links) {
           <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
             @for (link of links; track link.href) {
               <a [href]="page.path + link.href">{{ link.label }}</a>
@@ -49,6 +50,20 @@
         }
       </div>
 
+      @if (page.hero.services; as services) {
+        <div class="home-services" [id]="page.lang === 'de' ? 'leistungen' : 'services'">
+          <nav class="service-links" [attr.aria-label]="page.lang === 'de' ? 'Leistungen' : 'Services'">
+            @for (link of services; track link.href) {
+              <a [href]="link.href">{{ link.label }} <span aria-hidden="true">→</span></a>
+            }
+          </nav>
+          <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
+            @for (link of page.hero.sectionLinks; track link.href) {
+              <a [href]="link.href" [attr.id]="$first ? null : link.href.split('#')[1]">{{ link.label }}</a>
+            }
+          </nav>
+        </div>
+      }
       @if (page.hero.diagram) {
         <app-service-flow [diagram]="page.hero.diagram" />
       } @else if (page.hero.portrait) {
@@ -149,6 +164,9 @@
       [class.section-contact]="section.layout === 'contact'"
       [id]="section.id"
     >
+      @for (alias of section.aliases; track alias) {
+        <span class="anchor-alias" [id]="alias" aria-hidden="true"></span>
+      }
       <div class="container section-layout">
         <div class="section-content">
           <div class="section-head">
@@ -229,57 +247,72 @@
                 }
               </ol>
             } @else {
-              <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
-                @for (item of section.items; track $index) {
-                  <article class="item-card" [attr.id]="item.id">
-                    @if (item.cover && item.link) {
-                      <a
-                        class="case-cover"
-                        [href]="item.link.href"
-                        [attr.aria-label]="item.cover.platform ? item.link.label + ' · ' + item.title + ' · ' + item.cover.platform.name : item.link.label"
-                      >
-                        <img
-                          class="case-cover-photo"
-                          [src]="item.cover.image.src"
-                          alt=""
-                          [width]="item.cover.image.width"
-                          [height]="item.cover.image.height"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div class="case-cover-identity">
-                          <span class="case-cover-brand">
-                            <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
-                            Hugo Martin
-                          </span>
-                          @if (item.cover.platform; as platform) {
-                            <span class="case-cover-platform">
-                              <img [src]="platform.src" alt="" [width]="platform.width" [height]="platform.height" />
-                              {{ platform.name }}
+              <ng-template #itemGrid let-items>
+                <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'">
+                  @for (item of items; track $index) {
+                    <article class="item-card" [attr.id]="item.id">
+                      @if (item.cover && item.link) {
+                        <a
+                          class="case-cover"
+                          [href]="item.link.href"
+                          [attr.aria-label]="item.cover.platform ? item.link.label + ' · ' + item.title + ' · ' + item.cover.platform.name : item.link.label"
+                        >
+                          <img
+                            class="case-cover-photo"
+                            [src]="item.cover.image.src"
+                            alt=""
+                            [width]="item.cover.image.width"
+                            [height]="item.cover.image.height"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div class="case-cover-identity">
+                            <span class="case-cover-brand">
+                              <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
+                              Hugo Martin
                             </span>
-                          }
+                            @if (item.cover.platform; as platform) {
+                              <span class="case-cover-platform">
+                                <img [src]="platform.src" alt="" [width]="platform.width" [height]="platform.height" />
+                                {{ platform.name }}
+                              </span>
+                            }
+                          </div>
+                          <h3>{{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span></h3>
+                          <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
+                        </a>
+                        <div class="case-cover-summary">
+                          <p>{{ item.body }}</p>
+                          <span class="item-label mono">{{ item.label }}</span>
                         </div>
-                        <h3>{{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span></h3>
-                        <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
-                      </a>
-                      <div class="case-cover-summary">
-                        <p>{{ item.body }}</p>
-                        <span class="item-label mono">{{ item.label }}</span>
-                      </div>
-                    } @else {
-                      @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
-                      @if (item.title) { <h3>{{ item.title }}</h3> }
-                      @if (item.body) { <p>{{ item.body }}</p> }
-                      @if (item.points) {
-                        <ul>
-                          @for (point of item.points; track point) { <li>{{ point }}</li> }
-                        </ul>
+                      } @else {
+                        @if (item.label) { <span class="item-label mono">{{ item.label }}</span> }
+                        @if (item.title) { <h3>{{ item.title }}</h3> }
+                        @if (item.body) { <p>{{ item.body }}</p> }
+                        @if (item.points) {
+                          <ul>
+                            @for (point of item.points; track point) { <li>{{ point }}</li> }
+                          </ul>
+                        }
+                        @if (item.link) { <app-content-link [link]="item.link" /> }
                       }
-                      @if (item.link) { <app-content-link [link]="item.link" /> }
-                    }
-                  </article>
-                }
-              </div>
+                    </article>
+                  }
+                </div>
+              </ng-template>
+              @let limit = section.initialItems;
+              @if (limit && section.items.length > limit) {
+                <ng-container *ngTemplateOutlet="itemGrid; context: { $implicit: section.items.slice(0, limit) }" />
+                <details class="more-cases">
+                  <summary>
+                    <span class="more-label">{{ page.lang === 'de' ? 'Mehr anzeigen' : 'Show more' }} (+{{ section.items.length - limit }})</span>
+                    <span class="less-label">{{ page.lang === 'de' ? 'Weniger anzeigen' : 'Show less' }}</span>
+                  </summary>
+                  <ng-container *ngTemplateOutlet="itemGrid; context: { $implicit: section.items.slice(limit) }" />
+                </details>
+              } @else {
+                <ng-container *ngTemplateOutlet="itemGrid; context: { $implicit: section.items }" />
+              }
             }
           }
 
@@ -335,6 +368,11 @@
 
   @if (page.faq) {
     <section class="section faq-section" [id]="page.faq.id">
+      @if (isAccounting) {
+        @for (alias of ['umfang', 'datev', 'camt']; track alias) {
+          <span class="anchor-alias" [id]="alias" aria-hidden="true"></span>
+        }
+      }
       <div class="container">
         <div class="section-head">
           @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }

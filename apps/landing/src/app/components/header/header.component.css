@@ -1,4 +1,5 @@
 :host {
+  container: navigation / inline-size;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -109,6 +110,14 @@
 }
 
 .nav-toggle-bar { display: block; width: 100%; height: 2px; background: var(--text); transition: transform 160ms ease; }
+
+/* Keep all destinations reachable when text is enlarged on a wide viewport. */
+@media (min-width: 1081px) {
+  @container navigation (width < 68rem) {
+    .header-actions { flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .nav-links { flex-wrap: wrap; }
+  }
+}
 
 @media (max-width: 1080px) {
   .nav-toggle { display: inline-flex; }

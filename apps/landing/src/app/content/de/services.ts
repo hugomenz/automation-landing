@@ -301,7 +301,7 @@ export const PROCESS_AUTOMATION_DE = {
         {
           title: 'E-Rechnung, Belege und CRM',
           body: 'Sehen Sie, wie n8n eine XRechnung ausliest, doppelte Einträge bei einem Neuversuch vermeidet oder eine CRM-Aufgabe zur Prüfung vorbereitet. Die Beispiele enthalten die Ausgabe der Tests.',
-          link: { label: 'Alle Workflows', href: PAGE_PAIRS.cases[0] },
+          link: { label: 'Buchhaltung automatisieren', href: PAGE_PAIRS.accounting[0] },
         },
         {
           title: 'KI-Agenten mit Tools verbinden',

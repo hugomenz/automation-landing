@@ -46,6 +46,16 @@ export const SERVICES_OVERVIEW_EN = {
           body: 'Give an agent the data and interfaces it needs for a specific task and decide where a person reviews its output.',
           link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] },
         },
+        {
+          title: 'Accounting automation',
+          body: 'Match invoices with orders and flag differences before approval.',
+          link: { label: 'Accounting workflows', href: PAGE_PAIRS.accounting[1] },
+        },
+        {
+          title: 'Angular development and testing',
+          body: 'Build components for internal applications and test how they behave.',
+          link: { label: 'Angular development', href: PAGE_PAIRS.angular[1] },
+        },
       ],
       layout: 'list',
     },

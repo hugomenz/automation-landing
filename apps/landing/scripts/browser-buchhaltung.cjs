@@ -7,10 +7,10 @@ const dir=path.resolve(process.argv[2]||'dist/landing/browser');
 const out=path.resolve(process.argv[3]||'qa');
 fs.mkdirSync(out,{recursive:true});
 const locales=[
-  ['/faelle/','/faelle/buchhaltung/','Buchhaltung','/en/cases/accounting/'],
-  ['/en/cases/','/en/cases/accounting/','Accounting','/faelle/buchhaltung/'],
+  ['de','/','/faelle/buchhaltung/','/faelle/n8n/rechnungsabgleich/','/faelle/buchhaltung/buchung-stornieren/'],
+  ['en','/en/','/en/cases/accounting/','/en/cases/n8n/invoice-review/','/en/cases/accounting/reverse-entry/'],
 ];
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jfif':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
  let name=new URL(req.url,'http://127.0.0.1').pathname;
  if(name.endsWith('/')) name+='index.html';
@@ -18,152 +18,165 @@ const server=http.createServer((req,res)=>{
  if(req.method!=='GET'||!file.startsWith(dir+path.sep)||!mime[path.extname(file)]||!fs.existsSync(file)){res.writeHead(404);res.end();return;}
  res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);
 });
-const checkLayout=async p=>{
- const bad=await p.evaluate(()=>Array.from(document.querySelectorAll('app-buchhaltung *:not(.sr),app-header *:not(.skip-link),app-site-footer *')).filter(n=>{
-    const r=n.getBoundingClientRect();
-    return r.width>0&&(r.left< -1||r.right>innerWidth+1);
- }).map(n=>n.localName+' '+n.className).slice(0,10));
- assert.deepEqual(bad,[]);
+
+const layout = async page => {
+  const overflow = await page.evaluate(() => {
+    const outside = [...document.querySelectorAll('.page *,app-header *:not(.skip-link),app-site-footer *')].filter(el => {
+      const b=el.getBoundingClientRect();
+      return b.width>0 && (b.left < -1 || b.right>innerWidth+1);
+    });
+    return { extra: document.documentElement.scrollWidth-innerWidth,
+      elements: outside.slice(0,5).map(n => n.localName+' '+n.className) };
+  });
+  assert.deepEqual(overflow,{extra:0,elements:[]}, JSON.stringify(overflow));
 };
-const contrast=(a,b)=>{
- const lum=rgb=>rgb.match(/\d+/g).slice(0,3).map(v=>v/255).reduce((s,v,i)=>s+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4),0);
- const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+const textZoom = async page => {
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await layout(page);
+  await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+};
+const visibleFocus = async locator => {
+  const result=await locator.evaluate(el=>el===document.activeElement && getComputedStyle(el).outlineStyle!=='none');
+  assert(result,'Expected visible keyboard focus on '+locator);
+};
+const checkContrast = async page => {
+  const pairs=await page.evaluate(()=>['h1','.hero-lead','.hero-actions button','.service-links a','.mcp-project-index a','.more-cases summary','.case-cover-action','.case-cover-summary p'].flatMap(selector=>{
+    const el=document.querySelector(selector);
+    if(!el)return [];
+    let n=el;
+    while(n && getComputedStyle(n).backgroundColor==='rgba(0, 0, 0, 0)')n=n.parentElement;
+    return [[selector,getComputedStyle(el).color,getComputedStyle(n).backgroundColor]];
+  }));
+  const luminance=rgb=>rgb.match(/\d+/g).slice(0,3).map(v=>v/255).reduce((s,v,i)=>s+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4),0);
+  for(const [key,a,b] of pairs){
+    const x=luminance(a),y=luminance(b);
+    const ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+    assert(ratio>=4.5, key+' contrast '+ratio);
+  }
 };
 (async()=>{
- await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const origin='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--disable-background-networking']});
- console.log('Chrome',browser.version());
- try{
-  for(const routes of locales)for(const width of [320,390,1280]){
-   const label=routes[2]==='Buchhaltung'?'de':'en';
-   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
-   page.setDefaultTimeout(6000);
-   console.log('Testing',label,width);
-   const errors=[];
-   page.on('pageerror',e=>errors.push(e.message));
-   page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('NG0'))errors.push(msg.text())});
-   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
-   await page.goto(origin+routes[0]);
-   await page.locator('main a[href="'+routes[1]+'"]').click();
-   await page.waitForURL(origin+routes[1]);
-   await page.locator('app-buchhaltung h1').waitFor();
-   assert.equal(await page.locator('h1').innerText(),routes[2]);
-   await checkLayout(page);
-   await page.locator('app-buchhaltung .case-cover-photo').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
-   await page.screenshot({path:path.join(out,label+'-'+width+'.png')});
-   const sectionShot=async id=>{
-    const section=page.locator('#'+id);
-    const box=await section.boundingBox();
-    await page.setViewportSize({width,height:Math.ceil(box.height)+175});
-    await section.evaluate(n=>n.scrollIntoView({block:'start'}));
-    await page.screenshot({path:path.join(out,label+'-'+id+'.png')});
-    await page.setViewportSize({width,height:900});
-   };
-   assert.equal(await page.locator('.nav-links .is-active').getAttribute('href'),routes[0]);
-   assert.equal(await page.locator('.language-link').getAttribute('href'),routes[3]);
-   if(width<1080){
-    const toggle=page.locator('.nav-toggle');
-    await toggle.press('Enter');
-    await page.waitForSelector('.nav-toggle[aria-expanded="true"]');
-    await page.keyboard.press('Escape');
-    await page.waitForSelector('.nav-toggle[aria-expanded="false"]');
-    assert(await toggle.evaluate(el=>el===document.activeElement));
-   }
-   const summary=page.locator('#datev .more > summary');
-   const datev=page.locator('#datev article:visible'),fava=page.locator('#fava article:visible');
-   assert.equal(await datev.count(),3); assert.equal(await fava.count(),3);
-   await page.locator('a[href$="#pruefung"]').first().click();
-   await page.waitForURL('**/#pruefung');
-   assert((await page.locator('#pruefung').boundingBox()).y>=69);
-   const proof=page.locator('#pruefung summary');
-   await proof.press('Enter');assert.equal(await page.locator('.proof[open]').count(),1);
-   const draft=page.locator('#pruefung .capture img');
-   await draft.scrollIntoViewIfNeeded();
-   await draft.evaluate(img=>img.decode());
-   assert.equal(await draft.evaluate(img=>img.naturalWidth),716);
-   if(width===1280)await sectionShot('pruefung');
-   const source=await page.locator('#pruefung .source').getAttribute('href');
-   assert.equal((await page.request.get(origin+source)).status(),200);
-   await proof.press('Space');assert.equal(await page.locator('.proof[open]').count(),0);
-   await page.locator('#kosit summary').first().press('Enter');
-   assert(await page.locator('#kosit .source').first().isVisible());
-   await page.locator('#kosit summary').nth(1).press('Space');
-   assert(await page.locator('#kosit pre').isVisible());
-   await checkLayout(page);
-   if(width===390)await sectionShot('kosit');
-   await page.locator('app-buchhaltung .case-cover[href$="#camt"]').click();
-   await page.waitForURL('**/#camt');
-   assert.equal(await page.locator('#camt article:visible').count(),3);
-   assert.equal(await page.locator('#camt .more').count(),0);
-   if(width===1280)await sectionShot('camt');
-   await page.locator('app-buchhaltung nav a[href$="#datev"]').click();
-   await page.waitForURL('**/#datev');
-   await page.locator('#datev article summary').nth(2).focus();
-   await page.keyboard.press('Tab');
-   assert(await summary.evaluate(el=>el===document.activeElement&&el.matches(':focus-visible')&&getComputedStyle(el).outlineStyle==='solid'));
-   for(let i=0;i<2;i++){
-    await page.keyboard.press('Enter');
-    assert.equal(await datev.count(),5);assert.equal(await fava.count(),3);
-    await page.keyboard.press('Tab');
-    assert(await page.locator('#datev .more article summary').first().evaluate(el=>el===document.activeElement));
-    await page.keyboard.press('Shift+Tab');await page.keyboard.press('Space');
-    assert.equal(await datev.count(),3);
-   }
-   const intake=page.locator('#n8n .more > summary');
-   await intake.press('Enter');assert.equal(await page.locator('#n8n article:visible').count(),6);
-   const replay=page.locator('#n8n .more article').nth(1);
-   await replay.locator('summary').press('Enter');
-   await replay.locator('img').scrollIntoViewIfNeeded();
-   await replay.locator('img').evaluate(img=>img.decode());
-   assert.equal(await replay.locator('img').evaluate(img=>img.naturalWidth),986);
-   await intake.press('Space');assert.equal(await page.locator('#n8n article:visible').count(),3);
-   const more=page.locator('#fava .more > summary');
-   await more.press('Enter');assert.equal(await fava.count(),6);
-   await summary.press('Space');assert.equal(await datev.count(),5);assert.equal(await fava.count(),6);
-   await checkLayout(page);
-   await summary.press('Enter');assert.equal(await datev.count(),3);assert.equal(await fava.count(),6);
-   await more.press('Space');assert.equal(await fava.count(),3);
-   await more.press('Space');assert.equal(await fava.count(),6);
-   if(width===1280)await sectionShot('fava');
-   const action=page.locator('#fava article summary').nth(3);
-   await action.press('Enter');
-   assert(await page.locator('#fava article small').nth(3).isVisible());
-   await action.press('Space');
-   assert(!(await page.locator('#fava article small').nth(3).isVisible()));
-   await page.locator('#fragen summary').first().press('Enter');await checkLayout(page);
-   const cta=page.locator('.contact button');await cta.press('Enter');
-   await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');
-   await page.getByRole('dialog').waitFor({state:'hidden'});
-   await page.waitForFunction(()=>document.activeElement?.matches('.contact button'));
-   const pairs=await page.evaluate(()=>['h1','.lead','figcaption','.delta','.tag','article p','article strong','.btn-primary','.more summary','.result','small'].map(selector=>{
-    const el=document.querySelector('app-buchhaltung '+selector);
-    let n=el;
-    while(n&&getComputedStyle(n).backgroundColor==='rgba(0, 0, 0, 0)')n=n.parentElement;
-    return [selector,getComputedStyle(el).color,getComputedStyle(n).backgroundColor];
-   }));
-   const ratios=pairs.map(([s,a,b])=>[s,contrast(a,b)]);
-   for(const [key,value] of ratios)assert(value>=4.5,key+' '+value);
-   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
-   await checkLayout(page);
-   if(width<1080){
-    await page.locator('.nav-toggle').press('Enter');
-    await page.waitForSelector('.nav-toggle[aria-expanded="true"]');
-    await checkLayout(page);
-    await page.keyboard.press('Escape');
-   }
-   await page.goto(origin+routes[1]+'#fava');
-   await page.waitForFunction(()=>document.querySelector('#fava')?.getBoundingClientRect().top<160);
-   assert((await page.locator('#fava').boundingBox()).y>=69);
-   assert.deepEqual(errors,[]);
-   console.log('PASS',label,width,'gallery, direct anchor, keyboard, focus, independent 3+2/3+3, FAQ, contact + Escape, reflow at 100/200% text; minimum contrast',Math.min(...ratios.map(x=>x[1])).toFixed(2));
-   await page.close();
-  }
- }catch(e){
-  for(const ctx of browser.contexts())for(const p of ctx.pages()){
-   console.error('Last URL',p.url(),'focus',await p.evaluate(()=>document.activeElement?.className));
-   await p.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});
-  }
-  throw e;
- }finally{await browser.close()}
-})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const origin='http://127.0.0.1:'+server.address().port;
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--disable-background-networking']});
+  console.log('Browser',browser.version());
+  const failures=[];
+  try {
+    for (const [lang,home,hub,invoice,ledger] of locales) for(const width of [390,1366,320,1280]){
+      const height=width===390?844:width===320?680:900;
+      const label=lang+'-'+width;
+      const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+      page.setDefaultTimeout(5500);
+      const errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('response',r=>{if(r.status()>=400 && r.url().startsWith(origin+'/'))errors.push(r.url().slice(origin.length))});
+      await page.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
+      const shot=async name=>{
+        if(lang==='de'||width===390||width===1366){
+          await page.locator('img:visible').evaluateAll(images=>Promise.all(images.filter(image=>
+            image.getBoundingClientRect().top < innerHeight && image.getBoundingClientRect().bottom > 0
+          ).map(image=>image.decode())));
+          await page.screenshot({path:path.join(out,label+'-'+name+'.png')});
+        }
+      };
+      const openContact=async (name)=>{
+        const button=page.locator('.hero-actions button');
+        await button.press('Enter');
+        const dialog=page.getByRole('dialog');
+        await dialog.waitFor();
+        assert(await dialog.locator('form').isVisible());
+        await shot(name);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({state:'hidden'});
+        await page.waitForFunction(()=>document.activeElement?.matches('.hero-actions button'));
+      };
+      try {
+        await page.goto(origin+home);
+        await page.locator('.service-links').waitFor();
+        await shot('home');
+        await layout(page);
+        const bounds=await page.locator('.service-links a').evaluateAll(els=>els.map(el=>{
+          const b=el.getBoundingClientRect();return [Math.round(b.bottom),Math.round(b.height)];
+        }));
+        assert.equal(bounds.length,4);
+        console.log(label,'service bottom/height',JSON.stringify(bounds));
+        assert(bounds.every(([_,h])=>h>=44));
+        assert(bounds.slice(0,width===320?2:4).every(([bottom])=>bottom<=height));
+        const box=await page.locator('.hero-actions button').boundingBox();
+        assert(box.height>=44 && box.y+box.height<=height);
+        assert.equal(await page.locator('#examples .case-cover').count(),3);
+        await checkContrast(page);
+        if(width<=1080){
+          const toggle=page.locator('.nav-toggle');
+          await toggle.press('Enter');
+          await page.waitForSelector('.nav-toggle[aria-expanded="true"]');
+          assert.equal(await page.locator('.nav-links a:visible').count(),4);
+          assert.equal(await page.locator('.nav-links a').nth(2).getAttribute('href'),hub);
+          await shot('menu');
+          await page.keyboard.press('Escape');
+          await page.waitForSelector('.nav-toggle[aria-expanded="false"]');
+          await visibleFocus(toggle);
+        }
+        await openContact('contact');
+        await textZoom(page);
+        await page.locator('.service-links a').first().press('Enter');
+        await page.waitForURL(origin+hub);
+        await page.locator('#n8n .case-cover').first().waitFor();
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await shot('hub');
+        await layout(page);
+        await checkContrast(page);
+        assert.equal(await page.locator('.nav-links .is-active').getAttribute('href'),hub);
+        assert.equal(await page.locator('#n8n .case-cover:visible').count(),3);
+        const more=page.locator('.more-cases summary');
+        await more.press('Enter');
+        await visibleFocus(more);
+        assert.equal(await page.locator('#n8n .case-cover:visible').count(),6);
+        await page.keyboard.press('Tab');
+        await visibleFocus(page.locator('.more-cases a').first());
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Space');
+        assert.equal(await page.locator('#n8n .case-cover:visible').count(),3);
+        await more.press('Enter');
+        await textZoom(page);
+        await more.press('Space');
+        if (width>=1280 && lang==='de') {
+          await page.locator('#n8n').evaluate(n=>n.scrollIntoView());
+          await shot('cases');
+        }
+        await openContact('hub-contact');
+        await page.locator('#n8n .case-cover').first().press('Enter');
+        await page.waitForURL(origin+invoice);
+        const original=page.locator('.workflow-original');
+        await original.locator('img').evaluate(img=>img.decode());
+        await shot('invoice');
+        await layout(page);
+        await textZoom(page);
+        assert.equal(await original.getAttribute('href'),'/workflow-evidence/n8n-invoice-review.webp');
+        const draft=page.locator('a[href$="/review-draft.webp"]');
+        await draft.scrollIntoViewIfNeeded();
+        await draft.locator('img').evaluate(img=>img.decode());
+        await shot('output');
+        await draft.press('Enter');
+        await page.waitForURL(origin+'/workflow-evidence/captures/review-draft.webp');
+        await page.goBack();
+        await page.waitForURL(origin+invoice);
+        await page.goto(origin+hub+'#fava');
+        const fava=page.locator('#storno .case-cover');
+        await fava.press('Enter');
+        await page.waitForURL(origin+ledger);
+        await original.locator('img').evaluate(img=>img.decode());
+        assert.equal(await original.locator('img').evaluate(img=>img.naturalWidth),1370);
+        await shot('fava');
+        await layout(page);
+        await textZoom(page);
+        assert.deepEqual(errors,[]);
+        console.log('PASS',label,'home, contact/Escape, layout 100/200%, focus, contrast, 3+3, F-04 original, reversal');
+      } catch (error) {
+        failures.push(label);
+        console.error('FAIL',label,page.url().slice(origin.length),error.stack.slice(0,850));
+        await shot('failure');
+      } finally {await page.close()}
+    }
+    assert.deepEqual(failures,[]);
+  } finally {await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.close());

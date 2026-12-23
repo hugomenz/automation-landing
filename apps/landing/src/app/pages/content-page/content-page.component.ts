@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import {
   SectionIndexComponent,
@@ -16,6 +17,7 @@ import { siteConfig } from '../../site.config';
   selector: 'app-content-page',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
@@ -32,7 +34,8 @@ export class ContentPageComponent {
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
-  readonly isCases = this.page.key.startsWith('cases-') || this.isMistralCases;
+  readonly isAccounting = this.page.key.startsWith('buchhaltung-');
+  readonly isCases = this.isAccounting || this.page.key.startsWith('cases-') || this.isMistralCases;
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
   readonly hasScreenshots = this.page.sections.some((section) => section.id === 'screenshots');
   readonly portrait = siteConfig.founder;

@@ -14,6 +14,26 @@ describe('accounting evidence', () => {
     }
   });
 
+  it('routes the six archived examples to real workflows and separates the local ledger', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const page = getPageByKey(`buchhaltung-${lang}`);
+      const [n8n, other] = page.sections;
+      expect(n8n.initialItems).toBe(3);
+      expect(n8n.items?.map(item => item.id)).toEqual([
+        'invoice-review', 'e-invoice', 'invoice-intake', 'invoice-mail', 'webhook-replay', 'receipt-journal',
+      ]);
+      expect(new Set(n8n.items?.map(item => item.link?.href)).size).toBe(6);
+      expect(other.items?.[0].link?.href).toMatch(/#invoice-ocr$/);
+      const ledger = getPageByKey(`workflow-fava-${lang}`);
+      expect(other.items?.[1].link?.href).toBe(ledger.path);
+      expect(ledger.workflowOverview).toMatchObject({
+        image: { src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660 },
+      });
+      expect(ledger.sections[0].items).toHaveLength(4);
+      expect(JSON.stringify(page)).not.toMatch(/FORMAL_OK|KEINE_RECHNUNG|postingAllowed/);
+    }
+  });
+
   it('keeps stable anchors and the same tests in both languages', () => {
     const refs = (groups: typeof evidence) => groups.flatMap(group =>
       group.cases.map(item => [group.id, item.id, item.reference, item.capture?.src]));

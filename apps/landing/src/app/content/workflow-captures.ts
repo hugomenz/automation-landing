@@ -10,7 +10,7 @@ const n8n = {
     ['xrechnung-fields', ['Ausgelesene Eingabefelder', 'Extracted input fields'], ['Lauf 16 übergibt die drei UBL-Felder an den Prüfzweig. Die Dokument- und Betragswährung lauten EUR.', 'Run 16 passes three UBL fields to the validation branch. Both currency fields are EUR.']],
     ['xrechnung-result', ['Erste n8n-Ausgabe', 'First n8n output'], ['Lauf 16 zeigt DEMO-AV-104 mit Bruttobetrag 595.00, Währung EUR und Lesestatus.', 'Run 16 shows DEMO-AV-104 with gross amount 595.00, currency EUR and read status.']],
     ['ubl-cloud', ['Gleiche Datei erneut gelesen', 'Same file read again'], ['Protokollauszug aus Lauf 52. Die drei Werte und der Lesestatus stimmen mit dem ersten Test überein.', 'Recorded output from run 52. The three fields and read status match the first run.']],
-    ['ubl-validator', ['Separate KoSIT-Validierung', 'Separate KoSIT validation'], ['Dokumentiertes Prüfergebnis für dieselbe Musterdatei nach XRechnung 3.0.2.', 'Recorded XRechnung 3.0.2 validation outcome for the same sample file.']],
+    ['ubl-validator', ['Ergebnistabelle · separate KoSIT-Prüfung', 'Summary table · separate KoSIT validation'], ['Dokumentiertes Prüfergebnis für dieselbe Musterdatei nach XRechnung 3.0.2.', 'Recorded XRechnung 3.0.2 validation outcome for the same sample file.']],
     ['xrechnung-error', ['Fehlerfall im XML-Zweig', 'XML branch on an unreadable file'], ['Lauf 15 gibt DATEI_NICHT_LESBAR mit einem Hinweis auf eine lesbare Kopie zurück.', 'Run 15 returns DATEI_NICHT_LESBAR and asks the reviewer for a readable copy.']],
   ],
   'invoice-mail': [
@@ -28,16 +28,16 @@ const n8n = {
     ['intake-retry', ['Zwei Abrufverläufe im Test', 'Two simulated read outcomes'], ['R-06 bleibt offen. R-09 kommt nach dem zweiten simulierten Versuch in die Prüfung.', 'R-06 stays open. R-09 returns to review after the second simulated attempt.']],
   ],
   'invoice-review': [
-    ['review-calculation', ['Rechnung und Sollbetrag', 'Invoice and expected amount'], ['Die Regel berechnet die Abweichung von 1.500 Cent für F-04.', 'The rule calculates a difference of 1,500 cents for F-04.']],
+    ['review-calculation', ['Rechenbeispiel · Ergebnistabelle', 'Calculation summary · table'], ['Die Regel berechnet die Abweichung von 1.500 Cent für F-04.', 'The rule calculates a difference of 1,500 cents for F-04.']],
     ['review-fields', ['Prüffelder von F-04', 'F-04 review fields'], ['Der n8n-Datensatz verbindet Beleg, Status und nächste Prüfung.', 'The n8n item keeps the document reference, state and next check together.']],
     ['review-draft', ['Text für die Rückfrage', 'Draft question text'], ['Der Entwurf übernimmt 1.500 Cent Abweichung und verlangt den Vergleich mit Original und Auftrag.', 'The draft uses the 1,500-cent difference and asks for a check against the original and the order.']],
     ['review-luna', ['Ausgabe mit KI-Entwurf', 'Output with the AI draft'], ['Die strukturierte Ausgabe enthält den Prüfstatus und den Text des Entwurfs.', 'The structured output contains both the review status and the draft text.']],
     ['review-incident', ['Quellenfehler im Vorfallprotokoll', 'Source failure in the incident record'], ['F-07 hält Referenz und nächsten Schritt für die Buchhaltung fest.', 'F-07 keeps the reference and the next step for accounting.']],
   ],
   'receipt-journal': [
-    ['journal-invoice', ['Musterrechnung im Journal', 'Sample invoice in the journal'], ['Das private Testjournal zeigt für DEMO-AV-105 den Bruttobetrag 595,00 in der Rechnungswährung EUR.', 'The private test journal shows a gross amount of 595.00 in invoice currency EUR for DEMO-AV-105.']],
+    ['journal-invoice', ['Musterrechnung aus Lauf 50', 'Sample invoice from run 50'], ['Das private Testjournal zeigt für DEMO-AV-105 den Bruttobetrag 595,00 in der Rechnungswährung EUR.', 'The private test journal shows a gross amount of 595.00 in invoice currency EUR for DEMO-AV-105.']],
     ['journal-delivery', ['Lieferschein im Journal', 'Delivery note in the journal'], ['Beim Test LS-DEMO-27 trägt der Eintrag „Ohne Preisangabe“.', 'Test entry LS-DEMO-27 appears without an amount.']],
-    ['telegram-run51', ['Lieferschein in Lauf 51', 'Delivery note in run 51'], ['Der gespeicherte n8n-Lauf zeigt die Ausführung bis zur Übergabe an das Journal.', 'The stored n8n run shows the path through the handoff to the journal.']],
+    ['telegram-run51', ['Lieferschein in Lauf 51', 'Delivery note in run 51'], ['Ein anderer Lauf zeigt die Übergabe des Lieferscheins an das Journal.', 'A separate run shows the delivery note reaching the journal.']],
     ['journal-recovery', ['Lokaler Fehler und erneuter Lauf', 'Local failure and replay'], ['Im Lauf mit Testadaptern war zuerst der Leser gestört. Der zweite Lauf füllte dieselbe Journalzeile.', 'With local test adapters, the first reader call failed. The second run recovered the same journal row.']],
     ['journal-ack', ['Eine Zeile nach der Wiederholung', 'One row after replay'], ['Der lokale Kontrolllauf für DEMO-AV-104 hinterließ eine Zeile mit 59.500 Cent.', 'The local DEMO-AV-104 check left one row containing 59,500 cents.']],
   ],

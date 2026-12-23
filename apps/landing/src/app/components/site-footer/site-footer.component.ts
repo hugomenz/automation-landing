@@ -21,6 +21,7 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
       links: [
         { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
         { label: 'Workflows', href: PAGE_PAIRS.cases[0] },
+        { label: 'Buchhaltung', href: PAGE_PAIRS.accounting[0] },
         { label: 'Alle Leistungen', href: PAGE_PAIRS.services[0] },
       ],
     },
@@ -39,6 +40,7 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
       links: [
         { label: 'Automation', href: PAGE_PAIRS.automation[1] },
         { label: 'Workflows', href: PAGE_PAIRS.cases[1] },
+        { label: 'Accounting', href: PAGE_PAIRS.accounting[1] },
         { label: 'All services', href: PAGE_PAIRS.services[1] },
       ],
     },
