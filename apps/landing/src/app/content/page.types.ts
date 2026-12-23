@@ -121,13 +121,6 @@ export interface PageEvidence extends PageImage {
   readonly title?: string;
 }
 
-export interface PlatformCapture extends PageEvidence {
-  readonly platform: string;
-  readonly scope: string;
-  readonly position: readonly [number, number];
-  readonly detail: ContentLink;
-}
-
 export interface PageHero {
   readonly kicker?: string;
   readonly h1: string;
@@ -139,9 +132,7 @@ export interface PageHero {
   readonly sectionLinks?: readonly ContentLink[];
   readonly diagram?: HeroDiagram;
   readonly portrait?: PageImage;
-  readonly platformCaptures?: readonly PlatformCapture[];
-  readonly platforms?: readonly (ContentLink & { readonly task: string })[];
-  readonly tools?: readonly ContentLink[];
+  readonly platforms?: readonly ContentLink[];
 }
 
 export interface SectionItem {
@@ -151,10 +142,12 @@ export interface SectionItem {
   readonly points?: readonly string[];
   readonly link?: ContentLink;
   readonly label?: string;
+  readonly preview?: PageImage;
   readonly cover?: {
     readonly title: readonly [string, string];
     readonly image: Omit<PageImage, 'alt'>;
     readonly platform?: Omit<PageImage, 'alt'> & { readonly name: string };
+    readonly platformName?: string;
   };
 }
 
@@ -239,7 +232,6 @@ export interface PageFooterCopy {
 }
 
 export type WorkflowOverview = {
-  readonly detailCapture?: PageEvidence & { readonly position: string };
   readonly caption: string;
   readonly resultLinkLabel?: string;
 } & (

@@ -177,8 +177,7 @@ export function getPageLinks(page: PageDefinition): readonly ContentLink[] {
     links.push(page.hero.secondaryCta);
   }
 
-  links.push(...(page.hero.platformCaptures ?? []).map(proof => proof.detail));
-  links.push(...(page.hero.services ?? []), ...(page.hero.platforms ?? []), ...(page.hero.tools ?? []));
+  links.push(...(page.hero.services ?? []), ...(page.hero.platforms ?? []));
   links.push(...(page.hero.sectionLinks ?? []));
   for (const section of page.sections) {
     links.push(...(section.links ?? []), ...(section.relatedWorkflows ?? []));

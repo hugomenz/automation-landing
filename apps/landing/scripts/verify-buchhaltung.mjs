@@ -45,7 +45,8 @@ for (const [lang, home, gallery, path] of [
   assert.equal(createHash('sha256').update(readFileSync(new URL('workflow-evidence/sevdesk-entwurf.jpg',output))).digest('hex'),
     '9a855d57ac46941ce759bfa24d54e0d618d1b9aabf6aa81215a29b253795b1b2');
   assert(front.includes('href="' + path + '"'));
-  assert.equal(front.match(/class="case-cover-photo"/g)?.length, 3);
+  assert.equal(front.match(/class="case-preview"/g)?.length, 3);
+  assert(!/Archiv|manuell|Übung|archive|practice|manual|Testbot/i.test(banner));
   assert(read(gallery + 'index.html').includes('href="' + path + '"'));
   assert(sitemap.includes('<loc>' + canonical + '</loc>'));
   assert.equal(html.match(/<h1\b/g)?.length, 1);
@@ -62,13 +63,12 @@ for (const [lang, home, gallery, path] of [
   }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
   assert.equal(new Set(ids).size, ids.length);
-  const hero = html.split('</header>').find(part => part.includes('class="invoice-preview"'));
-  assert(hero?.includes('src="/workflow-evidence/fava-journal.png"'));
-  assert(!hero.includes('/review-calculation.webp'));
-  for (const name of ['Fava / Beancount', 'n8n Cloud', 'Mistral Studio', 'Power Automate']) assert(hero.includes(name));
-  assert.equal(hero.match(/aria-pressed="true"/g)?.length,1);
-  for (const id of ['community', 'datev', 'kosit', 'camt']) assert(hero.includes('href="' + path + '#' + id + '"'));
-  assert(front.includes(lang === 'de' ? 'Workflow-Automatisierung für Buchhaltung' : 'Workflow automation for accounting'));
+  assert(!/platform-picker|preview-crop|journal-pair|review-fields\.webp/.test(html));
+  assert(!/class="case-cover-photo"/.test(front+html));
+  assert(html.includes('src="/workflow-evidence/fava-journal.png"'));
+  for (const name of ['Fava / Beancount', 'n8n', 'Mistral Studio', 'Power Automate','sevdesk']) assert(html.includes(name));
+  for (const id of ['community', 'datev', 'kosit', 'camt']) assert(html.includes('href="' + path + '#' + id + '"'));
+  assert(front.includes(lang === 'de' ? 'Workflows automatisieren.' : 'Automate your workflows.'));
   assert(!html.includes('anchor-alias'));
   for (const id of [
     'beleg', 'pruefung', 'weg', 'kosit', 'xml-title', 'n8n', 'n8n-title', 'stapel', 'offene-posten', 'xml',
@@ -80,9 +80,9 @@ for (const [lang, home, gallery, path] of [
   ]) {
     assert(ids.includes(id), id);
   }
-  assert.equal(html.match(/class="case-cover-photo"/g)?.length, scenarios.length);
-  const grid = html.split('id="n8n"')[1].split('</section>')[0].split('<details');
-  assert.deepEqual(grid.map(part => part.match(/class="case-cover-photo"/g)?.length).filter(Boolean), [3, 3]);
+  assert.equal(html.match(/class="case-preview"/g)?.length, 6);
+  const grid = html.split('id="pruefung"')[1].split('</section>')[0].split('<details');
+  assert.deepEqual(grid.map(part => part.match(/class="case-preview"/g)?.length).filter(Boolean), [3, 3]);
   for (const [de, en, ...shots] of scenarios) {
     const target = gallery + (lang === 'de' ? de : en) + '/';
     const detail = read(target + 'index.html');
@@ -95,5 +95,5 @@ for (const [lang, home, gallery, path] of [
     }
   }
   assert(!/Private Vorschau|noindex|localhost|libfile_|chatgpt\.com|FORMAL_OK|postingAllowed/.test(html));
-  console.log('PASS', lang, 'home, gallery, SEO, FAQ, anchors, 3+3 n8n, Studio OCR, Fava, enlarged originals');
+  console.log('PASS', lang, 'home, gallery, SEO, FAQ, anchors, 3+3 cases, six n8n links, Studio OCR, Fava, enlarged originals');
 }

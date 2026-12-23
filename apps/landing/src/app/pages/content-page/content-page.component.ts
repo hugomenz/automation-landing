@@ -34,9 +34,7 @@ export class ContentPageComponent {
 
   private readonly viewer = viewChild<ElementRef<HTMLDialogElement>>('viewer');
   private readonly changeDetector = inject(ChangeDetectorRef);
-  private imageTrigger?: HTMLElement;
   protected readonly openedImage = signal<PageImage | null>(null);
-  protected readonly selectedProof = signal(0);
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
@@ -74,30 +72,24 @@ export class ContentPageComponent {
     }
   }
 
-  protected cropPosition([x, y]: readonly [number, number]) {
-    return `${x}% ${y}%`;
-  }
-
   // The anchor still opens the original without JS and for modified clicks.
-  protected showCapture(event: MouseEvent, image: PageImage, position = '50% 0%'): void {
+  protected showCapture(event: MouseEvent, image: PageImage): void {
     const dialog = this.viewer()?.nativeElement;
     if (!dialog?.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
     event.preventDefault();
-    this.imageTrigger = event.currentTarget as HTMLElement;
+    // The native dialog restores this element synchronously, before the queued close event.
+    (event.currentTarget as HTMLElement).focus({ preventScroll: true });
     this.openedImage.set(image);
     this.changeDetector.detectChanges();
     dialog.showModal();
     const viewport = dialog.querySelector<HTMLElement>('.original-scroll')!;
-    const [x, y] = position.split(' ').map(value => parseFloat(value) / 100);
-    viewport.scrollLeft = x * (viewport.scrollWidth - viewport.clientWidth);
-    viewport.scrollTop = y * (viewport.scrollHeight - viewport.clientHeight);
+    viewport.scrollTo(0, 0);
     viewport.focus({ preventScroll: true });
   }
 
   protected dismissCapture(): void {
-    this.openedImage.set(null);
-    this.imageTrigger?.focus({ preventScroll: true });
-    this.imageTrigger = undefined;
+    // The visitor may already have moved on or opened another image.
+    if (!this.viewer()?.nativeElement.open) this.openedImage.set(null);
   }
 
   // Retain direct links in browsers that leave a fragment inside closed details hidden.

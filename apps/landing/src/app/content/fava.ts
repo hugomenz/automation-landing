@@ -8,9 +8,14 @@ export function favaCard(lang: PageLanguage): SectionItem {
     id: 'storno',
     title: de ? 'Buchung und Storno im Journal' : 'Posting and reversal in the journal',
     label: de ? 'Beancount und Fava · Testbuch' : 'Beancount and Fava · Test ledger',
-    body: de ? 'Die Buchung über 124,35 € bleibt sichtbar. Die Gegenbuchung gleicht beide Konten aus.'
-      : 'The 124.35 € entry stays visible. The reversal brings both accounts back to zero.',
+    body: de ? 'Das Storno gleicht die 124,35 € im Testbuch aus. Beide Buchungen bleiben im Journal.'
+      : 'The reversal offsets 124.35 € in the test ledger. Both entries stay in the journal.',
+    preview: {
+      ...FAVA_JOURNAL,
+      alt: de ? 'Fava-Journal mit Buchung und Storno über 124,35 €.' : 'Fava journal with a 124.35 € entry and its reversal.',
+    },
     cover: {
+      platformName: 'Fava / Beancount',
       title: de ? ['Buchung', 'stornieren.'] : ['Reverse', 'a posting.'],
       image: { src: '/case-evidence/cover-filing.webp', width: 438, height: 560 },
     },
@@ -29,11 +34,6 @@ export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
       : 'Beancount writes the entry and its reversal to the local test ledger. Fava displays both transactions and the XML document in the journal.',
     status: de ? 'Lokaler Test' : 'Local test',
     overview: {
-      detailCapture: {
-        ...FAVA_JOURNAL, position: '77% 22%',
-        alt: de ? 'Fava zeigt die Beträge beider Buchungen.' : 'Fava displays the amounts of both journal entries.',
-        caption: de ? 'Buchung und Storno im lokalen Testbuch.' : 'Entry and reversal in the local test ledger.',
-      },
       image: {
         ...FAVA_JOURNAL,
         alt: de ? 'Fava-Journal mit LAB-2026-001 über 124,35 €, XML-Beleg und Storno am Folgetag.'

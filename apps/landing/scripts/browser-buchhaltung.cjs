@@ -6,6 +6,20 @@ const assert=require('node:assert/strict');
 const dir=path.resolve(process.argv[2]||'dist/landing/browser');
 const out=path.resolve(process.argv[3]||'qa');
 fs.mkdirSync(out,{recursive:true});
+const fontCache=process.env.QA_FONT_CACHE;
+// Allow only the site's pre-fetched, unmodified Google Fonts files in offline QA.
+async function serveLocal(page, origin) {
+  await page.route('**/*',route=>{
+    const {origin:host,pathname}=new URL(route.request().url());
+    if(route.request().method()!=='GET') return route.abort();
+    if(host===origin) return route.continue();
+    if(fontCache && host==='https://fonts.gstatic.com' && /^\/s\/ibmplex(mono|sans)\/v\d+\/[\w-]+\.woff2$/.test(pathname)) {
+      const file=path.resolve(fontCache,path.basename(pathname));
+      if(fs.existsSync(file))return route.fulfill({path:file,contentType:'font/woff2',headers:{'Access-Control-Allow-Origin':'*'}});
+    }
+    return route.abort();
+  });
+}
 const locales=[
   ['de','/','/faelle/buchhaltung/','/faelle/n8n/rechnungsabgleich/','/faelle/buchhaltung/buchung-stornieren/'],
   ['en','/en/','/en/cases/accounting/','/en/cases/n8n/invoice-review/','/en/cases/accounting/reverse-entry/'],
@@ -40,7 +54,7 @@ const visibleFocus = async locator => {
   assert(result,'Expected visible keyboard focus on '+locator);
 };
 const checkContrast = async page => {
-  const pairs=await page.evaluate(()=>['h1','.hero-lead','.hero-actions button','.service-links a','.platform-band strong','.platform-examples a > span','.tool-examples a','.more-cases summary','.platform-picker button','.preview-actions a','.case-cover-action','.case-cover-summary p'].flatMap(selector=>{
+  const pairs=await page.evaluate(()=>['h1','.hero-lead','.hero-actions button','.service-links a','.platform-band a','.more-cases summary','.capture-link','.case-cover-action','.case-cover-summary p'].flatMap(selector=>{
     const el=document.querySelector(selector);
     if(!el)return [];
     let n=el;
@@ -69,9 +83,11 @@ const checkContrast = async page => {
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.status()>=400 && r.url().startsWith(origin+'/'))errors.push(r.url().slice(origin.length))});
-      await page.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
+      await serveLocal(page,origin);
       const shot=async name=>{
-        if(lang==='de'||width===390||width===1366){
+        if(lang==='de' && [390,1366].includes(width) && ['home','hub','invoice'].includes(name)){
+          await page.evaluate(()=>document.fonts.ready);
+          if(fontCache)assert(await page.evaluate(()=>document.fonts.check('700 28px "IBM Plex Sans"','Hugo Martin')), 'IBM Plex Sans');
           await page.locator('img:visible').evaluateAll(images=>Promise.all(images.filter(image=>
             image.getBoundingClientRect().top < innerHeight && image.getBoundingClientRect().bottom > 0
           ).map(image=>image.decode())));
@@ -82,7 +98,7 @@ const checkContrast = async page => {
         await button.press('Enter');
         const dialog=page.getByRole('dialog');
         await dialog.waitFor();
-        assert(await dialog.locator('form').isVisible());
+        await dialog.locator('form').waitFor({state:'visible'});
         if(name.includes('repair-contact')) {
           assert.equal(await dialog.getByRole('heading').innerText(),
             lang==='de'?'Wo tritt der Fehler im Workflow auf?':'Where does the workflow fail?');
@@ -107,6 +123,7 @@ const checkContrast = async page => {
         assert(await button.evaluate(el=>el===document.activeElement),'Closing the dialog must restore the invoking control');
       };
       const inspectOriginal=async (link,name)=>{
+        const opener=await link.elementHandle();
         const src=await link.getAttribute('href');
         await link.press('Enter');
         const dialog=page.locator('dialog.original-view[open]');
@@ -122,12 +139,15 @@ const checkContrast = async page => {
         if(name)await shot(name);
         await page.keyboard.press('Escape');
         await dialog.waitFor({state:'hidden'});
-        await page.waitForFunction(el=>el===document.activeElement,await link.elementHandle());
+        await page.waitForFunction(el=>el===document.activeElement,opener);
       };
       try {
         await page.goto(origin+home);
         await page.locator('.service-links').waitFor();
         await shot('home');
+        const portrait=await page.locator('.hero-portrait img').boundingBox();
+        assert(Math.abs(portrait.width-portrait.height)<1,'Portrait aspect ratio');
+        assert((await page.locator('h1').evaluate(h=>h.clientHeight/parseFloat(getComputedStyle(h).lineHeight)))<=2.1,'H1 length');
         await layout(page);
         const bounds=await page.locator('.service-links a').evaluateAll(els=>els.map(el=>{
           const b=el.getBoundingClientRect();return [Math.round(b.bottom),Math.round(b.height)];
@@ -148,12 +168,12 @@ const checkContrast = async page => {
           const target=new URL(href,origin);
           assert(fs.existsSync(path.join(dir,target.pathname,'index.html')));
         }
-        const shortcuts=await page.locator('.platform-examples a').evaluateAll(els=>
+        const shortcuts=await page.locator('.platform-band a').evaluateAll(els=>
           els.map(el=>{
             const b=el.getBoundingClientRect();
-            return [el.querySelector('strong').innerText,Math.round(b.width),Math.round(b.height),Math.round(b.bottom)];
+            return [el.innerText.trim(),Math.round(b.width),Math.round(b.height),Math.round(b.bottom)];
           }));
-        assert.deepEqual(shortcuts.map(([text])=>text),['n8n Cloud','Mistral Studio','Power Automate','Fava / Beancount','sevdesk']);
+        assert.deepEqual(shortcuts.map(([text])=>text),['n8n','Mistral Studio','Power Automate','sevdesk','Fava / Beancount','Gmail','Telegram','HubSpot']);
         assert(shortcuts.every(([,w,h,bottom])=>w>=44 && h>=44 && (width===320||bottom<=height)));
         console.log(label,'tool width/height/bottom',JSON.stringify(shortcuts));
         if(width<=390) {
@@ -191,77 +211,65 @@ const checkContrast = async page => {
         await shot('repair');
         await openContact('repair-contact',repair);
         await page.goto(origin+home);
-        await page.getByRole('link',{name:de?'Buchhaltung automatisieren':'Accounting automation',exact:true}).first().press('Enter');
+        await page.locator('.service-links').getByRole('link',{name:de?'Buchhaltung':'Accounting',exact:true}).press('Enter');
         await page.waitForURL(origin+hub);
-        await page.locator('#n8n .case-cover').first().waitFor();
+        await page.locator('#pruefung .case-cover').first().waitFor();
         await page.evaluate(()=>window.scrollTo(0,0));
-        const preview=page.locator('#pruefung img').first();
-        assert.equal(await page.locator('.journal-pair img').count(),2);
-        const journal=await page.locator('.journal-pair img').evaluateAll(images=>images.map(i=>[i.currentSrc,i.getBoundingClientRect().top,getComputedStyle(i).objectPosition]));
-        assert.equal(journal[0][0],journal[1][0]);
-        assert.equal(journal[0][1],journal[1][1]);
-        assert.notEqual(journal[0][2],journal[1][2]);
-        await preview.evaluate(img=>img.decode());
-        const platforms=page.locator('.platform-picker button');
-        assert.equal(await platforms.count(),4);
-        assert.equal(await preview.getAttribute('src'),'/workflow-evidence/fava-journal.png');
+        const preview=page.locator('#pruefung .case-preview').first();
+        await preview.evaluate(i=>i.decode());
+        assert.equal(await page.locator('.platform-picker,.preview-crop,.journal-pair').count(),0);
         const visible=await preview.boundingBox();
-        assert(visible.y>=0 && visible.y+visible.height<=height,'Fava amounts must fit in first viewport');
-        console.log(label,'first capture x/y/w/h',JSON.stringify(Object.values(visible).map(Math.round)));
+        assert(visible.y>=0 && visible.y+visible.height<=height,'First original visible without scrolling');
         await shot('hub');
+        await page.locator('.more-cases summary').press('Enter');
         const originals=[
-          ['fava-journal.png','ledger',/124[,.]35/],
-          ['captures/review-fields.webp','match',/610.*595.*15/],
-          ['mistral-studio-invoice.webp','ocr',/INV-2026-0142/],
-          ['power-automate/reconciliation-part-03.png','designer',/simuliert|simulated/],
+          ['fava-journal.png',/124[,.]35/],
+          ['n8n-invoice-review.webp',/610.*595.*15/],
+          ['mistral-studio-invoice.webp',/INV-2026-0142/],
+          ['power-automate/reconciliation-part-01.png',/simuliert|simulated/],
+          ['sevdesk-entwurf.jpg',/23456.*68[,.]76/],
+          ['n8n-xrechnung.webp',/UBL/],
         ];
-        for(const [i,[src,kind,caption]] of originals.entries()) {
-          const control=platforms.nth(i);
-          const rect=await control.boundingBox();
-          assert(rect.height>=44 && rect.width>=44 && rect.y+rect.height<=height);
-          await control.press('Enter');
-          await visibleFocus(control);
-          assert.equal(await control.getAttribute('aria-pressed'),'true');
-          assert.equal(await page.locator('.platform-picker [aria-pressed=true]').count(),1);
-          await preview.evaluate(img=>img.decode());
-          assert.equal(await preview.getAttribute('src'),'/workflow-evidence/'+src);
-          assert.equal(await preview.evaluate(i=>getComputedStyle(i).objectFit),'none');
-          assert.match(await page.locator('#weg').innerText(),caption);
-          if(width===390 || width===1366){
-            await page.locator('#pruefung').evaluate(n=>n.scrollIntoView({block:'center'}));
-            await shot('platform-'+kind);
-          }
-          await inspectOriginal(page.locator('#pruefung .preview-crop'),width===390 && kind==='ledger'?'ledger-original':null);
-          await page.evaluate(()=>window.scrollTo(0,0));
+        for(const [i,[src,caption]] of originals.entries()) {
+          const article=page.locator('#pruefung .item-card').nth(i);
+          const image=article.locator('.case-preview');
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate(i=>i.decode());
+          assert.equal(await image.getAttribute('src'),'/workflow-evidence/'+src);
+          assert.equal(await image.evaluate(i=>getComputedStyle(i).objectFit),'contain');
+          assert.match(await article.innerText(),caption);
+          const opener=article.locator('a[href="/workflow-evidence/'+src+'"]');
+          await inspectOriginal(opener,null);
         }
-        await platforms.first().press('Enter');
+        await page.locator('.more-cases summary').press('Space');
+        await page.evaluate(()=>window.scrollTo(0,0));
         await layout(page);
         await checkContrast(page);
         assert.equal(await page.locator('.nav-links .is-active').getAttribute('href'),hub);
-        assert.equal(await page.locator('#n8n .case-cover:visible').count(),3);
+        assert.equal(await page.locator('#pruefung .case-cover:visible').count(),3);
         const more=page.locator('.more-cases summary');
         await more.press('Enter');
         await visibleFocus(more);
-        assert.equal(await page.locator('#n8n .case-cover:visible').count(),6);
+        assert.equal(await page.locator('#pruefung .case-cover:visible').count(),6);
         await page.keyboard.press('Tab');
         await visibleFocus(page.locator('.more-cases a').first());
         await page.keyboard.press('Shift+Tab');
         await page.keyboard.press('Space');
-        assert.equal(await page.locator('#n8n .case-cover:visible').count(),3);
+        assert.equal(await page.locator('#pruefung .case-cover:visible').count(),3);
         await more.press('Enter');
         await textZoom(page);
         await more.press('Space');
         if (width>=1280 && lang==='de') {
-          await page.locator('#n8n').evaluate(n=>n.scrollIntoView());
+          await page.locator('#pruefung').evaluate(n=>n.scrollIntoView());
           await shot('cases');
         }
         await openContact('hub-contact');
-        const proof=page.getByRole('link',{name:de?'15 € Abweichung ansehen':'See the 15 € discrepancy',exact:true});
-        assert.equal(await proof.getAttribute('href'),await page.locator('#n8n .case-cover').first().getAttribute('href'));
+        const proof=page.locator('.hero-actions').getByRole('link',{name:de?/^15 € Abweichung ansehen/:/^See the 15 € discrepancy/});
+        assert.equal(await proof.getAttribute('href'),await page.locator('#invoice-review .case-cover').getAttribute('href'));
         await proof.press('Enter');
         await page.waitForURL(origin+invoice);
         const lead=page.locator('.hero-lead');
-        assert.match(await lead.innerText(),/F-04.*610 €.*595 €.*15 €.*(vor der Buchung|No entry was posted)/);
+        assert.match(await lead.innerText(),/F-04.*610\s€.*595\s€.*15\s€.*(vor der Buchung|No entry was posted)/);
         const boxLead=await lead.boundingBox();
         assert(boxLead.y>=0 && boxLead.y+boxLead.height<=height);
         assert(await lead.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
@@ -269,21 +277,29 @@ const checkContrast = async page => {
         await original.locator('img').evaluate(img=>img.decode());
         await shot('invoice');
         await inspectOriginal(original,null);
-        if(width<500) {
-          const detail=page.locator('.output-detail .preview-crop');
-          await detail.scrollIntoViewIfNeeded();
-          await shot('invoice-fields');
-          await inspectOriginal(detail,'invoice-original');
-        }
+        assert.equal(await page.locator('.output-detail, .preview-crop').count(),0);
+        const detail=page.locator('.section-evidence a[href$="/review-fields.webp"]');
+        await inspectOriginal(detail,null);
         await layout(page);
         await textZoom(page);
         assert.equal(await original.getAttribute('href'),'/workflow-evidence/n8n-invoice-review.webp');
-        const draft=page.locator('a[href$="/review-draft.webp"]');
+        const draft=page.locator('.section-evidence a[href$="/review-draft.webp"]');
         await draft.scrollIntoViewIfNeeded();
         await draft.locator('img').evaluate(img=>img.decode());
         await shot('output');
         await inspectOriginal(draft,'draft-original');
-        await openContact('case-contact',page.locator('.final-cta-action button'));
+        // Moving on immediately after close must not refocus the previous image.
+        await draft.press('Enter');
+        const nextButton=page.locator('.final-cta-action button');
+        const retained=await page.locator('dialog.original-view[open]').evaluate(async (viewer,button)=>{
+          const closed=new Promise(resolve=>viewer.addEventListener('close',resolve,{once:true}));
+          viewer.close();
+          button.focus();
+          await closed;
+          return document.activeElement===button;
+        },await nextButton.elementHandle());
+        assert(retained,'Queued viewer close stole keyboard focus');
+        await openContact('case-contact',nextButton);
         await page.goto(origin+home);
         await page.locator('.platform-band').getByRole('link',{name:/Mistral Studio/}).press('Enter');
         await page.waitForURL(origin+(de?'/faelle/mistral/lieferschein-ocr/':'/en/cases/mistral/delivery-note-ocr/')+'#invoice-ocr');
@@ -296,13 +312,14 @@ const checkContrast = async page => {
         await page.goto(origin+home);
         await page.locator('.platform-band').getByRole('link',{name:/sevdesk/}).press('Enter');
         await page.waitForURL(origin+hub+'#sevdesk');
-        const expense=page.locator('#sevdesk .section-evidence a');
-        await expense.locator('img').evaluate(img=>img.decode());
+        const expense=page.locator('#sevdesk .case-cover');
+        await expense.locator('.case-preview').evaluate(img=>img.decode());
         assert.match(await page.locator('#sevdesk').innerText(),/23456.*68[,.]76/s);
         await page.locator('#sevdesk').evaluate(n=>n.scrollIntoView({block:'center'}));
         await shot('sevdesk');
         await inspectOriginal(expense,null);
         await page.goto(origin+hub);
+        await page.locator('.more-cases summary').press('Enter');
         await page.locator('#power-automate-reconciliation .case-cover').press('Enter');
         await page.locator('.flow-parts details[open]').waitFor();
         assert.equal(await page.locator('.flow-parts details[open] img').getAttribute('src'),'/workflow-evidence/power-automate/reconciliation-part-01.png');
@@ -347,7 +364,7 @@ const checkContrast = async page => {
           }
         }
         assert.deepEqual(errors,[]);
-        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 4 original sources at 1:1, two offers, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
+        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 6 intact previews + 1:1 originals, two offers, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
       } catch (error) {
         failures.push(label);
         console.error('FAIL',label,page.url().slice(origin.length),error.stack.slice(0,850));
@@ -361,7 +378,7 @@ const checkContrast = async page => {
     for(const [lang,,, ,ledger] of locales) {
       const cases=lang==='de'?'/faelle/':'/en/cases/';
       const page=await browser.newPage({ viewport:{width:390,height:844},reducedMotion:'reduce' });
-      await page.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
+      await serveLocal(page,origin);
       await page.goto(origin+cases);
       const paths=await page.locator('.case-cover').evaluateAll(links=>links.map(link=>link.pathname));
       assert.equal(new Set(paths).size,24);
@@ -382,15 +399,11 @@ const checkContrast = async page => {
           inventory.add([src,w,h].join(' '));
         }
         await layout(page);
-        if(lang==='de' && (await page.locator('.output-detail:visible').count())) {
-          await page.locator('.output-detail').evaluate(n=>n.scrollIntoView({block:'center'}));
-          await page.screenshot({path:path.join(out,'detail-'+route.split('/').at(-2)+'.png')});
-        }
         if(await page.locator('.flow-parts').count()) {
           assert(!(await page.locator('.flow-map').isVisible()));
           const hero=page.locator('.flow-parts details[open] img');
           assert(await hero.isVisible(),route);
-          assert.equal(await hero.evaluate(i=>getComputedStyle(i).objectFit),'none');
+          assert(await hero.evaluate(i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.015));
         }
       }
       await page.close();

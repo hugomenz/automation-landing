@@ -470,7 +470,8 @@ describe('service positioning and contact intent', () => {
         ['cases', 'mistral-workflows', POWER_AUTOMATE_SECTION].map(id => cases.path + '#' + id),
       );
       const examples = home.sections.find(section => section.id === 'examples')!;
-      expect(examples.items?.map(item => item.id)).toEqual(['invoice-review', 'retry-repair', 'studio']);
+      expect(examples.items?.map(item => item.id)).toEqual(['invoice-review', 'studio', 'webhook-replay']);
+      expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-retry-repair-${lang}`).path)).toBe(true);
       expect(examples.links?.map(link => link.href)).toContain(cases.path);
       expect(automation.sections.flatMap(section => section.items ?? []).some(i => i.link?.href === accounting.path)).toBe(true);
 
