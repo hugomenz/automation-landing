@@ -37,7 +37,14 @@ for (const [lang, home, gallery, path] of [
   }
   assert(front.includes('class="service-links"'));
   const banner=front.split('class="platform-band"')[1].split('</nav>')[0];
-  assert.equal(banner.match(/<a /g).length,8);
+  assert.equal(banner.match(/<a /g).length,6);
+  assert(banner.includes(lang === 'de' ? 'Getestete Beispiele' : 'Tested examples'));
+  assert(!/Gmail|WhatsApp|Slack|HubSpot/.test(banner));
+  assert(banner.includes('/workflow-logos/telegram.svg') && banner.includes('Telegram'));
+  const options=front.split('class="container channel-options"')[1].split('</p>')[0];
+  assert(options.includes('WhatsApp, Slack') && options.includes('WISO MeinBüro'));
+  assert(options.includes(lang === 'de' ? 'In Vorbereitung' : 'In preparation'));
+  assert(!options.includes('<a '));
   assert(banner.includes('Fava / Beancount') && banner.includes('Mistral Studio') && banner.includes('Power Automate'));
   assert(!/DATEV|Lexware|WISO/i.test(banner));
   assert(banner.includes(path+'#sevdesk'));
@@ -68,8 +75,11 @@ for (const [lang, home, gallery, path] of [
   assert(html.includes('src="/workflow-evidence/fava-journal.png"'));
   for (const name of ['Fava / Beancount', 'n8n', 'Mistral Studio', 'Power Automate','sevdesk']) assert(html.includes(name));
   for (const id of ['community', 'datev', 'kosit', 'camt']) assert(html.includes('href="' + path + '#' + id + '"'));
-  assert(front.includes(lang === 'de' ? 'Workflows automatisieren.' : 'Automate your workflows.'));
+  assert(front.includes(lang === 'de' ? 'Geschäftsprozesse automatisieren' : 'Automate business processes'));
   assert(!html.includes('anchor-alias'));
+  assert(html.indexOf('id="invoice-review"') < html.indexOf('id="storno"'));
+  assert(html.indexOf('class="case-result"') > 0 && html.indexOf('class="case-result"') < html.indexOf('class="case-preview"'));
+  assert(/17 .*?7 (von|of) 8.*?1\.3.*?7 (von|of) 9/.test(html));
   for (const id of [
     'beleg', 'pruefung', 'weg', 'kosit', 'xml-title', 'n8n', 'n8n-title', 'stapel', 'offene-posten', 'xml',
     'belegfoto', 'wiedervorlage', 'abbruch', 'community', 'community-title', 'review-required', 'clarify-input',

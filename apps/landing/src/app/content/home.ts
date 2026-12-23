@@ -25,15 +25,15 @@ function home(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, PAGE_PAIRS.home[1 - index]),
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
-      h1: de ? 'Workflows automatisieren.' : 'Automate your workflows.',
-      lead: de ? 'Ich entwickle Schnittstellen für Ihre Buchhaltung und repariere n8n‑Workflows, die Daten verlieren oder doppelt erfassen.'
-        : 'I connect your accounting software to the tools you use and fix n8n workflows that lose or duplicate records.',
+      h1: de ? 'Geschäftsprozesse automatisieren' : 'Automate business processes',
+      lead: de ? 'Von der Buchhaltung über die Auftragsbearbeitung bis zur internen Freigabe. Ich automatisiere kaufmännische Abläufe und verbinde Ihre bestehenden Systeme.'
+        : 'From accounting and order processing to internal approvals, I automate day-to-day operations and connect the systems you already use.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: action,
       services: [
-        { label: de ? 'Buchhaltung' : 'Accounting', href: PAGE_PAIRS.accounting[index] },
+        { label: de ? 'Prüfpilot Buchhaltung' : 'Accounting pilot', href: PAGE_PAIRS.accounting[index] },
         { label: de ? 'KI-Agenten & MCP' : 'AI agents & MCP', href: PAGE_PAIRS.copilot[index] },
-        { label: de ? 'n8n-Fehler beheben' : 'Fix n8n errors', href: de ? '/n8n-beratung-stuttgart/' : PAGE_PAIRS.automation[1] + '#n8n-repair-test' },
+        { label: de ? 'n8n reparieren' : 'Repair n8n', href: de ? '/n8n-beratung-stuttgart/' : PAGE_PAIRS.automation[1] + '#n8n-repair-test' },
         { label: 'Angular & Playwright', href: PAGE_PAIRS.angular[index] },
       ],
       platforms: [
@@ -42,9 +42,7 @@ function home(lang: PageLanguage): PageDefinition {
         { label: 'Power Automate', href: designer.link!.href },
         { label: 'sevdesk', href: PAGE_PAIRS.accounting[index] + '#sevdesk' },
         { label: 'Fava / Beancount', href: PAGE_PAIRS.fava[index] },
-        { label: 'Gmail', href: N8N_WORKFLOW_PATHS['invoice-mail'][index] },
         { label: 'Telegram', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
-        { label: 'HubSpot', href: N8N_WORKFLOW_PATHS.hubspot[index] },
       ],
       sectionLinks: [
         { label: 'n8n', href: catalogue + '#cases' },

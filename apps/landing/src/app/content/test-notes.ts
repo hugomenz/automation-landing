@@ -85,7 +85,7 @@ export function accountingNotes(lang: PageLanguage): readonly TestNoteGroup[] {
       results: [
         ['felder', de ? 'In einem Einzeltest wurden sechs Felder richtig ausgelesen.' : 'One test extracted six fields correctly.'],
         ['rueckfrage', de ? 'Studio erkannte 1,00 € Differenz und schlug eine Prüfung vor.' : 'Studio detected a 1.00 € discrepancy and suggested a review.'],
-        ['fehlalarm', de ? 'In Version 1.3 bestanden sieben von neun Fällen. Zwei harmlose Eingaben lösten Fehlalarm aus.' : 'Version 1.3 passed seven of nine cases. Two benign inputs triggered false alarms.'],
+        ['fehlalarm', de ? 'In der ersten Serie mit 17 Läufen bestanden 7 von 8 Abschlussfällen. In der separaten Testreihe mit Version 1.3 bestanden 7 von 9 Fällen. Zwei harmlose Eingaben lösten Fehlalarm aus.' : 'The first series comprised 17 runs. 7 of 8 final cases passed. In a separate series with version 1.3, 7 of 9 cases passed. Two benign inputs triggered false alarms.'],
       ],
     },
   ];

@@ -75,17 +75,23 @@
     @if (page.hero.platforms; as platforms) {
       <div class="platform-band">
         <nav class="container" [attr.aria-label]="page.lang === 'de' ? 'Beispiele nach Plattform' : 'Examples by platform'">
+          <span>{{ page.lang === 'de' ? 'Getestete Beispiele' : 'Tested examples' }}</span>
           @for (platform of platforms; track platform.href) {
             <a [href]="platform.href">
               @switch (platform.label) {
                 @case ('n8n') { <img src="/workflow-logos/n8n.svg" width="240" height="96" alt="" /> }
                 @case ('Mistral Studio') { <img src="/workflow-logos/mistral.svg" width="676" height="450" alt="" /> }
+                @case ('Telegram') { <img src="/workflow-logos/telegram.svg" width="128" height="128" alt="" /> }
                 @case ('Power Automate') { <img src="/workflow-logos/power-automate.svg" width="96" height="96" alt="" /> }
               }
               {{ platform.label }}
             </a>
           }
         </nav>
+        <p class="container channel-options">
+          <span>{{ page.lang === 'de' ? 'Mögliche Kanäle' : 'Optional channels' }} <strong>WhatsApp, Slack</strong></span>
+          <span>{{ page.lang === 'de' ? 'In Vorbereitung' : 'In preparation' }} <strong>WISO MeinBüro</strong></span>
+        </p>
       </div>
     }
   </header>
@@ -263,7 +269,7 @@
                           class="case-cover"
                           (click)="item.preview && item.preview.src === item.link.href ? showCapture($event, item.preview) : null"
                           [href]="item.link.href"
-                          [attr.aria-label]="brand ? item.link.label + ' · ' + item.title + ' · ' + brand : item.link.label"
+                          [attr.aria-label]="(brand ? item.link.label + ' · ' + item.title + ' · ' + brand : item.link.label) + (item.previewResult ? ' · ' + item.previewResult : '')"
                         >
                           @if (!item.preview) {
                             <img class="case-cover-photo" [src]="item.cover.image.src" alt=""
@@ -288,8 +294,17 @@
                             {{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span>
                           </h3>
                           @if (item.preview; as picture) {
-                            <img class="case-preview" [src]="picture.src" [width]="picture.width" [height]="picture.height"
-                              [alt]="picture.alt" [attr.loading]="$first ? 'eager' : 'lazy'" />
+                            <div class="case-frame">
+                              @if (item.previewResult) { <span class="case-result">{{ item.previewResult }}</span> }
+                              @let area = item.previewArea;
+                              <div class="case-window" [class.has-area]="area">
+                                <img class="case-preview" [src]="picture.src" [width]="picture.width" [height]="picture.height"
+                                  [style.width.%]="area ? 100 * picture.width / area.width : null"
+                                  [style.left.%]="area ? -100 * area.x / area.width : null"
+                                  [style.margin-top.%]="area ? -100 * area.y / area.width : null"
+                                  [alt]="picture.alt" [attr.loading]="$first ? 'eager' : 'lazy'" />
+                              </div>
+                            </div>
                           }
                           <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
                         </a>
@@ -468,6 +483,9 @@
       </div>
     </div>
   </section>
+  @if (isHome) {
+    <p class="container brand-credit" lang="en">Slack is a trademark and service mark of Slack Technologies, Inc., registered in the U.S. and in other countries. Copyright 2023 Slack Technologies, LLC.</p>
+  }
 </article>
 
 @if (isHome || isAccounting || page.workflowOverview) {

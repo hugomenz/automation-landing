@@ -198,10 +198,10 @@ function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): SectionIt
   const item = workflowCard(workflow, lang);
   const de = lang === 'de';
   const descriptions: Partial<Record<WorkflowCase['id'], string>> = {
-    'invoice-review': de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n meldet 15 € Differenz. Es wurde nichts gebucht.'
-      : 'Test invoice F-04 totals 610 € instead of 595 €. n8n flags a 15 € difference. No entry was posted.',
-    'webhook-replay': de ? 'Zwei Läufe, ein Eintrag über 12,50 €. Beim zweiten Versuch findet n8n die Bestellung wieder.'
-      : 'Two runs leave one 12.50 € entry. The second run finds the order already on file.',
+    'invoice-review': de ? 'n8n prüft die Testrechnung F-04. Die KI entwirft eine Rückfrage zur Abweichung.'
+      : 'n8n checks test invoice F-04. AI drafts a question about the discrepancy.',
+    'webhook-replay': de ? 'Zwei Testläufe, ein Eintrag über 12,50 €. Beim zweiten Versuch findet n8n die Bestellung wieder.'
+      : 'Two test runs leave one 12.50 € entry. The second run finds the order already on file.',
     'e-invoice': de ? 'n8n liest Rechnungsnummer, Währung und Bruttobetrag aus dem UBL-XML. Die Formatprüfung erfolgt separat.'
       : 'n8n extracts the invoice number, currency and gross amount from UBL XML. Validation is a separate step.',
     'invoice-intake': de ? 'Zu R-02 findet n8n einen Eintrag im Register und meldet die mögliche Dublette.'
@@ -214,7 +214,13 @@ function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): SectionIt
   const preview = id === 'e-invoice'
     ? { src: '/workflow-evidence/n8n-xrechnung.webp' as const, width: 776, height: 327, alt: item.title! }
     : id === 'retry-repair' ? undefined : { ...canvasImages[id], alt: canvasLabels[id][lang] };
-  return { ...item, preview, body: descriptions[id] ?? item.body, label: de ? 'Testdaten' : 'Test data' };
+  return {
+    ...item, preview, body: descriptions[id] ?? item.body, label: de ? 'Testdaten' : 'Test data',
+    ...(id === 'invoice-review' && {
+      previewArea: { x: 10, y: 138, width: 310 },
+      previewResult: de ? '610 € vs. 595 € (+15 €), nicht gebucht' : '610 € vs 595 € (+15 €), not posted.',
+    }),
+  };
 }
 
 export function studioInvoiceCard(lang: PageLanguage): SectionItem {
@@ -222,6 +228,7 @@ export function studioInvoiceCard(lang: PageLanguage): SectionItem {
   const de = lang === 'de';
   return {
     ...item, id: 'studio', preview: mistralInvoiceCapture(lang),
+    previewArea: { x: 310, y: 23, width: 339 },
     title: de ? 'Rechnungsnummer auslesen' : 'Read the invoice number',
     label: de ? 'Mistral Studio · manueller Test' : 'Mistral Studio · manual test',
     body: de ? 'Mistral Studio liest INV-2026-0142 im manuellen OCR-Test aus der Rechnung.'
@@ -308,8 +315,8 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       paths: N8N_WORKFLOW_PATHS[id],
       title: copy.title,
       summary: id === 'invoice-review'
-        ? (de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n berechnet die Differenz von 15 €. Die KI entwirft eine Rückfrage. Der Test endet vor der Buchung.'
-          : 'Test invoice F-04 totals 610 € instead of 595 €. n8n calculates the 15 € difference. AI drafts a question for review. No entry was posted.')
+        ? (de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n meldet +15 € Differenz. Die KI entwirft eine Rückfrage. Es wurde nichts gebucht.'
+          : 'Test invoice F-04 totals 610 € instead of 595 €. n8n flags a +15 € difference. AI drafts a question. No entry was posted.')
         : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
         ? (de ? 'Archivierter Testlauf' : 'Archived test run') : workflow.status,

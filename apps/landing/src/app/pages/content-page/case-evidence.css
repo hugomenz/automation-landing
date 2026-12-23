@@ -5,7 +5,8 @@
   margin-top: 0;
   overflow-wrap: anywhere;
 }
-.page-home .hero-lead { margin-top: 16px; max-width: 55ch; text-wrap: pretty; }
+.page-home .hero-copy h1 { text-wrap: balance; }
+.page-home .hero-lead { margin-top: 16px; max-width: 68ch; text-wrap: pretty; }
 .page-home .hero-actions { margin-top: 20px; }
 .page-cases .page-hero { padding-block: clamp(24px, 4vw, 44px) 24px; }
 .page-cases .hero-copy h1 { margin-top: 0; }
@@ -172,31 +173,44 @@
   .offers .item-card { padding-block: 20px; }
 }
 
-/* Keep the original flyer masthead, title and gold action. The evidence fits in
-   a single image. The complete file is available separately at its native size. */
+/* Clip a single area in the gallery and keep the source file intact in the viewer. */
 .card-layout .item-card.with-preview { gap: 0; }
-.with-preview .case-cover { gap: 14px; align-content: start; }
+.with-preview .case-cover { grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
 .with-preview .case-cover::after { content: none; }
 .with-preview .case-cover h3 { width: 100%; }
 .with-preview .case-cover-platform { line-height: 1.3; }
-.with-preview .case-preview {
-  width: 100%;
-  height: auto;
+.case-frame {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   aspect-ratio: 1.85;
-  object-fit: contain;
+  width: 100%;
+}
+.case-result { overflow-wrap: anywhere; font-size: .875rem; line-height: 1.4; padding-bottom: 10px; }
+.case-window {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 86px;
   background: var(--surface);
   border-radius: 3px;
 }
-.with-preview .case-preview[src*="/n8n-"] { background: #171717; }
+.case-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.case-window:has(img[src*="/n8n-"]) { background: #171717; }
+.case-window.has-area .case-preview { max-width: none; height: auto; }
 .with-preview .case-cover-summary { padding-block: 16px 8px; gap: 0; }
 .with-preview .capture-link { font-size: .92rem; width: fit-content; }
 .with-preview .case-cover:focus-visible { outline-color: var(--accent); }
 .with-preview .case-cover:hover .case-cover-action { background-color: #f6f0db; }
 @media (max-width: 760px) {
-  .page-home .home-intro { grid-template-columns: minmax(0,1fr) min(23%, 112px); gap: 0 12px; }
-  .home-intro .hero-copy { display: contents; }
-  .home-intro .hero-portrait { grid-column: 2; grid-row: 1; }
-  .home-intro .hero-copy > :not(h1) { grid-column: 1 / -1; }
+  .page-home .home-intro { display: block; }
+  .home-intro .hero-portrait { display: none; }
   .page-home .hero-copy h1 { font-size: clamp(1.75rem, 5.6vw, 2.25rem); }
   .home-intro .hero-actions { margin-top: 12px; }
   .service-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; gap: 0 12px; }

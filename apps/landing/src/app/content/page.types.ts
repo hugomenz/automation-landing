@@ -143,6 +143,9 @@ export interface SectionItem {
   readonly link?: ContentLink;
   readonly label?: string;
   readonly preview?: PageImage;
+  /** One continuous area of the original file, in source pixels. */
+  readonly previewArea?: { readonly x: number; readonly y: number; readonly width: number };
+  readonly previewResult?: string;
   readonly cover?: {
     readonly title: readonly [string, string];
     readonly image: Omit<PageImage, 'alt'>;

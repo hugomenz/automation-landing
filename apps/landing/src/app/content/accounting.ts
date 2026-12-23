@@ -56,19 +56,21 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         id: 'pruefung', heading: de ? 'Beispiele mit Testdaten' : 'Examples with test data',
         layout: 'cards', initialItems: 3,
         items: [
-          fava, match, studio,
+          match,
+          { ...fava, previewArea: { x: 181, y: 103, width: 395 } },
+          studio,
           {
             ...reconciliation, preview: designer.parts[0],
             cover: { ...reconciliation.cover!, title: de ? ['Excel-Listen', 'abgleichen.'] : ['Compare', 'Excel tables.'] },
-            body: de ? 'Der Designer zeigt den Excel-Abgleich. Der lokale Test nutzte simulierte Konnektoren.'
-              : 'The designer shows an Excel comparison. The local test used simulated connectors.',
+            body: de ? 'Excel-Abgleich im Power-Automate-Designer. Im lokalen Test waren die Konnektoren simuliert.'
+              : 'Excel comparison in the Power Automate designer. The local test used simulated connectors.',
             link: { ...reconciliation.link!, label: de ? 'Designer ansehen' : 'View designer' },
           },
           {
             id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
             body: de ? 'Testbeleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
               : 'Saved test receipt 23456 manually as a draft. 68.76 € outstanding. Supplier “Muster” needs review. No API, posting or payment.',
-            preview: expense,
+            preview: expense, previewArea: { x: 24, y: 31, width: 404 },
             cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: expense },
             link: { label: de ? 'Entwurf ansehen' : 'View draft', href: expense.src, download: true },
           },

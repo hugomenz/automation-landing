@@ -36,6 +36,9 @@ const server=http.createServer((req,res)=>{
 const layout = async page => {
   const overflow = await page.evaluate(() => {
     const outside = [...document.querySelectorAll('.page *,app-header *:not(.skip-link),app-site-footer *')].filter(el => {
+      // The source can extend beyond the visible area only inside a clipped preview.
+      const frame=el.closest('.case-window.has-area');
+      if (el.matches('img.case-preview') && frame && getComputedStyle(frame).overflow==='hidden') return false;
       const b=el.getBoundingClientRect();
       return b.width>0 && (b.left < -1 || b.right>innerWidth+1);
     });
@@ -146,8 +149,9 @@ const checkContrast = async page => {
         await page.locator('.service-links').waitFor();
         await shot('home');
         const portrait=await page.locator('.hero-portrait img').boundingBox();
-        assert(Math.abs(portrait.width-portrait.height)<1,'Portrait aspect ratio');
-        assert((await page.locator('h1').evaluate(h=>h.clientHeight/parseFloat(getComputedStyle(h).lineHeight)))<=2.1,'H1 length');
+        if(width<=390) assert.equal(portrait,null);
+        else assert(Math.abs(portrait.width-portrait.height)<1,'Portrait aspect ratio');
+        assert((await page.locator('h1').evaluate(h=>h.clientHeight/parseFloat(getComputedStyle(h).lineHeight)))<=(width<=390?3.1:2.1),'H1 length');
         await layout(page);
         const bounds=await page.locator('.service-links a').evaluateAll(els=>els.map(el=>{
           const b=el.getBoundingClientRect();return [Math.round(b.bottom),Math.round(b.height)];
@@ -161,7 +165,12 @@ const checkContrast = async page => {
         assert.equal(await page.locator('#examples .case-cover').count(),3);
         await checkContrast(page);
         const band=page.locator('.platform-band');
-        assert.equal(await band.locator('a').count(),8);
+        assert.equal(await band.locator('a').count(),6);
+        assert.match(await band.locator('.channel-options').innerText(),/WhatsApp, Slack.*(In Vorbereitung|In preparation).*WISO MeinBüro/s);
+        assert.equal(await band.locator('.channel-options a').count(),0);
+        assert(!/HubSpot/.test(await band.innerText()));
+        assert((await page.locator('.hero-lead').evaluate(p=>p.clientHeight/parseFloat(getComputedStyle(p).lineHeight)))<=(width===320?5.1:width===390?4.1:3.1),'Intro length');
+        assert.equal(await band.locator('nav > span').innerText(),lang==='de'?'Getestete Beispiele':'Tested examples');
         for (const link of await band.locator('a').all()) {
           const href=await link.getAttribute('href');
           assert(href && !/datev|wiso|lexware/.test(href));
@@ -173,7 +182,7 @@ const checkContrast = async page => {
             const b=el.getBoundingClientRect();
             return [el.innerText.trim(),Math.round(b.width),Math.round(b.height),Math.round(b.bottom)];
           }));
-        assert.deepEqual(shortcuts.map(([text])=>text),['n8n','Mistral Studio','Power Automate','sevdesk','Fava / Beancount','Gmail','Telegram','HubSpot']);
+        assert.deepEqual(shortcuts.map(([text])=>text),['n8n','Mistral Studio','Power Automate','sevdesk','Fava / Beancount','Telegram']);
         assert(shortcuts.every(([,w,h,bottom])=>w>=44 && h>=44 && (width===320||bottom<=height)));
         console.log(label,'tool width/height/bottom',JSON.stringify(shortcuts));
         if(width<=390) {
@@ -202,7 +211,7 @@ const checkContrast = async page => {
         await textZoom(page);
         // Start each task on the home page and use the visible actions.
         const de=lang==='de';
-        await page.getByRole('link',{name:de?'n8n-Fehler beheben':'Fix n8n errors',exact:true}).press('Enter');
+        await page.getByRole('link',{name:de?'n8n reparieren':'Repair n8n',exact:true}).press('Enter');
         await page.waitForURL(origin+(de?'/n8n-beratung-stuttgart/':'/en/process-automation/#n8n-repair-test'));
         const repair=page.locator(de?'.hero-actions':'#n8n-repair-test')
           .getByRole('button',{name:de?'Fehler beschreiben':'Describe the error'});
@@ -211,20 +220,23 @@ const checkContrast = async page => {
         await shot('repair');
         await openContact('repair-contact',repair);
         await page.goto(origin+home);
-        await page.locator('.service-links').getByRole('link',{name:de?'Buchhaltung':'Accounting',exact:true}).press('Enter');
+        await page.locator('.service-links').getByRole('link',{name:de?'Prüfpilot Buchhaltung':'Accounting pilot',exact:true}).press('Enter');
         await page.waitForURL(origin+hub);
         await page.locator('#pruefung .case-cover').first().waitFor();
         await page.evaluate(()=>window.scrollTo(0,0));
         const preview=page.locator('#pruefung .case-preview').first();
         await preview.evaluate(i=>i.decode());
         assert.equal(await page.locator('.platform-picker,.preview-crop,.journal-pair').count(),0);
-        const visible=await preview.boundingBox();
+        const visible=await page.locator('#invoice-review .case-window').boundingBox();
+        const result=page.locator('#invoice-review .case-result');
+        assert.match(await result.innerText(),/610\s€.*595\s€.*\+15\s€.*(nicht gebucht|not posted)/);
+        assert((await result.boundingBox()).y < visible.y);
         assert(visible.y>=0 && visible.y+visible.height<=height,'First original visible without scrolling');
         await shot('hub');
         await page.locator('.more-cases summary').press('Enter');
         const originals=[
-          ['fava-journal.png',/124[,.]35/],
           ['n8n-invoice-review.webp',/610.*595.*15/],
+          ['fava-journal.png',/124[,.]35/],
           ['mistral-studio-invoice.webp',/INV-2026-0142/],
           ['power-automate/reconciliation-part-01.png',/simuliert|simulated/],
           ['sevdesk-entwurf.jpg',/23456.*68[,.]76/],
@@ -233,10 +245,19 @@ const checkContrast = async page => {
         for(const [i,[src,caption]] of originals.entries()) {
           const article=page.locator('#pruefung .item-card').nth(i);
           const image=article.locator('.case-preview');
-          await image.scrollIntoViewIfNeeded();
+          await article.locator('.case-window').scrollIntoViewIfNeeded();
           await image.evaluate(i=>i.decode());
           assert.equal(await image.getAttribute('src'),'/workflow-evidence/'+src);
           assert.equal(await image.evaluate(i=>getComputedStyle(i).objectFit),'contain');
+          if ([0,1,2,4].includes(i)) {
+            assert(await image.evaluate(img=>{
+              const source=img.getBoundingClientRect(), frame=img.parentElement.getBoundingClientRect();
+              return getComputedStyle(img.parentElement).overflow==='hidden'
+                && source.left<=frame.left && source.top<=frame.top
+                && source.right>=frame.right-1 && source.bottom>=frame.bottom-1
+                && Math.abs(source.width/source.height-img.naturalWidth/img.naturalHeight)<.01;
+            }),src);
+          }
           assert.match(await article.innerText(),caption);
           const opener=article.locator('a[href="/workflow-evidence/'+src+'"]');
           await inspectOriginal(opener,null);
@@ -269,7 +290,7 @@ const checkContrast = async page => {
         await proof.press('Enter');
         await page.waitForURL(origin+invoice);
         const lead=page.locator('.hero-lead');
-        assert.match(await lead.innerText(),/F-04.*610\s€.*595\s€.*15\s€.*(vor der Buchung|No entry was posted)/);
+        assert.match(await lead.innerText(),/F-04.*610\s€.*595\s€.*15\s€.*(nichts gebucht|No entry was posted)/);
         const boxLead=await lead.boundingBox();
         assert(boxLead.y>=0 && boxLead.y+boxLead.height<=height);
         assert(await lead.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
@@ -364,7 +385,7 @@ const checkContrast = async page => {
           }
         }
         assert.deepEqual(errors,[]);
-        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 6 intact previews + 1:1 originals, two offers, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
+        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 6 continuous previews + 1:1 originals, two offers, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
       } catch (error) {
         failures.push(label);
         console.error('FAIL',label,page.url().slice(origin.length),error.stack.slice(0,850));
