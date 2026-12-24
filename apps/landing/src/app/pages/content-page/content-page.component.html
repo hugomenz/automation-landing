@@ -7,6 +7,13 @@
             <h1>{{ page.hero.h1 }}</h1>
             <p class="hero-lead">{{ page.hero.lead }}</p>
             <div class="hero-actions"><app-content-link [link]="page.hero.primaryCta!" variant="primary" /></div>
+            <ul class="home-technologies" [attr.aria-label]="de ? 'Technologien' : 'Technologies'">
+              <li><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</li>
+              <li>Make</li>
+              <li><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</li>
+              <li><img src="/workflow-logos/angular.svg" alt="" width="18" height="18" />Angular</li>
+              <li>Playwright</li>
+            </ul>
           </div>
           <div class="home-service-list" [id]="de ? 'leistungen' : 'services'">
             <ul class="service-links">
@@ -20,7 +27,7 @@
       </header>
       <section class="section stitch-home-proofs" id="examples" tabindex="-1">
         <div class="container">
-          <h2>{{ page.sections[0].heading }}</h2><p class="proof-intro">{{ page.sections[0].intro }}</p>
+          <h2>{{ page.sections[0].heading }}</h2>
           <div class="home-case-list">
             @for (item of page.sections[0].items; track item.id; let i = $index) {
               <article class="stitch-evidence-card has-editorial-cover" [class.lead-case]="i === 0" [id]="item.id">
@@ -55,7 +62,7 @@
           <div>
             <strong>{{ de ? 'Erprobt' : 'Tested' }}</strong>
             <div class="platform-names">
-              <span><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</span>
+              <span><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</span><span>Make</span>
               <span><img src="/workflow-logos/dolibarr.png" alt="" width="20" height="20" />Dolibarr</span>
               <span>Fava</span><span>Gmail <small>({{ de ? 'Testpostfach' : 'test inbox' }})</small></span>
               <span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20" />Telegram <small>({{ de ? 'Testeingang' : 'test intake' }})</small></span>
@@ -161,7 +168,7 @@
           </aside>
         }
         @if (isMistralCases) {
-          <aside class="hero-result-panel"><span class="catalog-metadata">{{ de ? 'Aktueller Prüfstand' : 'Current test status' }}</span><p>{{ de ? 'Die Mistral-Studio-Beispiele sind manuelle UI-Tests mit Musterbelegen. Keine autonom laufenden Produktiv-Agenten.' : 'The Mistral Studio examples are manual UI tests with sample documents. No autonomous production agents.' }}</p></aside>
+          <aside class="hero-result-panel"><span class="catalog-metadata">{{ de ? 'Was getestet wurde' : 'What was tested' }}</span><p>{{ de ? 'Die Mistral-Studio-Beispiele sind manuelle UI-Tests mit Musterbelegen. Keine autonom laufenden Produktiv-Agenten.' : 'The Mistral Studio examples are manual UI tests with sample documents. No autonomous production agents.' }}</p></aside>
         }
 
       @if (page.hero.diagram) {
@@ -196,14 +203,13 @@
   @if (isInvoiceDetail) {
     <section class="section invoice-evidence">
       <div class="container">
-        <h2>{{ de ? 'Original-Ausschnitt: Ablauf im Test' : 'Original excerpt: tested workflow' }}</h2>
-        <p>{{ de ? 'Entscheidungszweig aus dem archivierten n8n-Testworkflow.' : 'Decision branch from the archived n8n test workflow.' }}</p>
+        <h2>{{ de ? 'Entscheidungsweg der Rechnung' : 'Invoice review path' }}</h2>
         <figure class="invoice-original">
           <a class="workflow-original" [href]="invoiceBranch.src" (click)="showCapture($event, invoiceBranch)">
             <img [src]="invoiceBranch.src" [alt]="invoiceBranch.alt" width="332" height="150" loading="eager" />
             <span>{{ de ? 'Originalbild öffnen' : 'Open original image' }} ↗</span>
           </a>
-          <figcaption>{{ de ? 'Kreditorenprüfung → Textvorschlag vorhanden? → Prüfkarte mit KI-Entwurf (manuelle Freigabe).' : 'Supplier check → draft available? → review card with AI draft (manual approval).' }}</figcaption>
+          <figcaption>{{ de ? 'Originalausschnitt aus dem archivierten n8n-Testworkflow: Kreditorenprüfung → Textvorschlag vorhanden? → Prüfkarte mit KI-Entwurf (manuelle Freigabe).' : 'Original excerpt from the archived n8n test workflow: supplier check → draft available? → review card with AI draft (manual approval).' }}</figcaption>
         </figure>
       </div>
     </section>
@@ -220,12 +226,9 @@
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
             </a>
             <div class="flow-intro">
-              <h2>{{ page.lang === 'de' ? 'Flow im Detail' : 'Inside the flow' }}</h2>
-              <p>{{ page.lang === 'de'
-                ? 'Öffnen Sie den Originalablauf und die Details der einzelnen Knoten.'
-                : 'Open the original flow and individual node details.' }}</p>
+              <h2>Workflow</h2>
               <a class="btn btn-primary" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
-                {{ page.lang === 'de' ? 'Gesamten Flow öffnen' : 'Open full flow' }} ({{ overview.image.src.endsWith('.png') ? 'PNG' : 'WebP' }})
+                {{ page.lang === 'de' ? 'Workflow vergrößern' : 'Enlarge workflow' }}
               </a>
             </div>
             <div class="flow-parts">
@@ -310,7 +313,7 @@
         </article>
       }
     </div>
-    <h2 class="catalog-list-title">{{ de ? 'Weitere dokumentierte Abläufe & Prüfstände' : 'More documented workflows and tests' }}</h2>
+    <h2 class="catalog-list-title">{{ de ? 'Weitere Workflows' : 'More workflows' }}</h2>
     <div class="stitch-catalog-list">
       @for (entry of catalogueRest; track entry.item.id; let i = $index) {
         <article class="catalog-row" [class.no-thumbnail]="!entry.item.preview && !isEditorialArtwork(entry.item.cover?.image?.src)" [hidden]="!matchesCategory(entry.category) || (catalogueFilter() === 'all' && i >= 4 && !catalogueExpanded())" [id]="entry.item.id" [attr.data-category]="entry.category">
@@ -355,6 +358,7 @@
       <div class="container section-layout">
         <ng-template #sectionBody>
         <div class="section-content">
+          @if (!isSupportingSection(section.id) || section.eyebrow || section.intro) {
           <div class="section-head" >
             @if (section.eyebrow) {
               <p class="eyebrow">{{ section.eyebrow }}</p>
@@ -362,11 +366,12 @@
             @if (isHome && (section.id === 'zusammenarbeit' || section.id === 'working-together')) {
               <span class="anchor-alias" [id]="page.lang === 'de' ? 'einstieg' : 'starting-point'"></span>
             }
-            <h2>{{ section.heading }}</h2>
+            @if (!isSupportingSection(section.id)) { <h2>{{ section.heading }}</h2> }
             @if (section.intro) {
               <p class="section-intro">{{ section.intro }}</p>
             }
           </div>
+          }
 
           @if (section.layout === 'profile') {
             <figure class="profile-portrait">
@@ -640,7 +645,7 @@
         </div>
         </ng-template>
         @if (isSupportingSection(section.id)) {
-          <details class="supporting-details"><summary>{{ section.heading }}</summary><ng-container *ngTemplateOutlet="sectionBody" /></details>
+          <details class="supporting-details"><summary><h2 class="supporting-heading">{{ section.heading }}</h2></summary><ng-container *ngTemplateOutlet="sectionBody" /></details>
         } @else { <ng-container *ngTemplateOutlet="sectionBody" /> }
       </div>
     </section>
@@ -650,10 +655,10 @@
   @if (page.faq) {
     <section class="section faq-section" [class.compact-faq]="isCommercial || isAngular || isMistralCases" [id]="page.faq.id">
       <div class="container">
-        <ng-template #faqBody><div class="section-head">
+        <ng-template #faqBody>@if ((!isCommercial && !isAngular && !isMistralCases) || page.faq.eyebrow) { <div class="section-head">
           @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }
-          <h2 [attr.id]="isAccounting ? 'faq-title' : null">{{ page.faq.heading }}</h2>
-        </div>
+          @if (!isCommercial && !isAngular && !isMistralCases) { <h2 [attr.id]="isAccounting ? 'faq-title' : null">{{ page.faq.heading }}</h2> }
+        </div> }
         <div class="faq-list">
           @for (item of page.faq.items; track item.question) {
             <details [attr.id]="isAccounting && $first ? 'umfang' : null">
@@ -662,7 +667,7 @@
             </details>
           }
         </div></ng-template>
-        @if (isCommercial || isAngular || isMistralCases) { <details class="supporting-details"><summary>{{ page.faq.heading }}</summary><ng-container *ngTemplateOutlet="faqBody" /></details> } @else { <ng-container *ngTemplateOutlet="faqBody" /> }
+        @if (isCommercial || isAngular || isMistralCases) { <details class="supporting-details"><summary><h2 class="supporting-heading">{{ page.faq.heading }}</h2></summary><ng-container *ngTemplateOutlet="faqBody" /></details> } @else { <ng-container *ngTemplateOutlet="faqBody" /> }
       </div>
     </section>
   }

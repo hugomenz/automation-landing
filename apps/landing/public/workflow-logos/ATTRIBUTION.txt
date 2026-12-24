@@ -4,3 +4,9 @@ Foundation resource license: CC BY-SA (documentation), GNU GPL v3+ (code).
 https://github.com/Dolibarr/dolibarr-foundation/blob/94a59f472e56a2561e83985eb6cf9bb76cdc58e8/README.md
 Trademark: https://wiki.dolibarr.org/index.php/Rules_to_use_the_brand_name_%22Dolibarr%22
 Used only to identify the tested ERP; no partnership, affiliation or endorsement implied.
+
+Angular icon — Angular Press Kit, original black SVG (icon_angular.svg), unchanged.
+Source: https://angular.dev/press-kit
+Asset: https://drive.google.com/file/d/1NoCZIMFMP2xPTbjQ_WA8ZpH6mKUIuNcT/view
+License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Used solely to identify the framework, not as endorsement or partnership.

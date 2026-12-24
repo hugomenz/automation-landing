@@ -98,7 +98,7 @@ const examples: readonly MistralCase[] = [
     id: 'knowledge-search', deSlug: 'wissenssuche', level: 'intermediate', feature: 'Mistral Embed',
     source: 'https://docs.mistral.ai/studio/search',
     de: {
-      headline: 'Servicehandbuch mit Mistral Embed durchsuchen',
+      headline: 'Servicehandbuch nach Fundstellen durchsuchen',
       stages: [
         ['Frage und Handbuch'], ['Mistral Embed'], ['Ähnlichkeit berechnen'], ['Treffer gegen Schwelle prüfen'], ['Zitat und Fundstelle', 'Kein Treffer'],
       ],
@@ -107,7 +107,7 @@ const examples: readonly MistralCase[] = [
       action: 'Suchtest öffnen',
     },
     en: {
-      headline: 'Search a service handbook with Mistral Embed',
+      headline: 'Search a service handbook for sources',
       stages: [
         ['Question and handbook passages'], ['Mistral Embed'], ['Score similarity'], ['Check the score against the threshold'], ['Quote and section', 'No match'],
       ],
@@ -120,7 +120,7 @@ const examples: readonly MistralCase[] = [
     id: 'order-tool', deSlug: 'auftragsstatus', level: 'intermediate', feature: 'Function calling',
     source: 'https://docs.mistral.ai/inference/conversations/function-calling',
     de: {
-      headline: 'Auftragsstatus mit Function Calling abfragen',
+      headline: 'Auftragsstatus für eine Abfrage bereitstellen',
       stages: [
         ['Musterauftrag SO-18'], ['Tool-Aufruf anfordern'], ['Werkzeug und Auftrags-ID prüfen'], ['Testdatensatz lesen', 'Fremde ID abweisen'], ['Packstatus anzeigen'],
       ],
@@ -129,7 +129,7 @@ const examples: readonly MistralCase[] = [
       action: 'Tool-Test öffnen',
     },
     en: {
-      headline: 'Look up an order with function calling',
+      headline: 'Prepare an order status lookup',
       stages: [
         ['Sample order SO-18'], ['Request a tool call'], ['Check tool and order ID'], ['Read sample record', 'Reject other order IDs'], ['Return packing status'],
       ],
@@ -142,7 +142,7 @@ const examples: readonly MistralCase[] = [
     id: 'batch-review', deSlug: 'ticket-stapel', level: 'intermediate', feature: 'Batch API',
     source: 'https://docs.mistral.ai/inference/batch-processing',
     de: {
-      headline: 'Tickets mit der Mistral Batch API abgleichen',
+      headline: 'Ticket-Ergebnisse im Stapel abgleichen',
       stages: [
         ['Drei Testtickets'], ['Batch mit Ticket-IDs einreichen'], ['Batch-Beleg zurückgeben'], ['Ergebnisse nach ID abgleichen'], ['Fertig', 'Fehlt', 'Fehlgeschlagen'],
       ],
@@ -151,7 +151,7 @@ const examples: readonly MistralCase[] = [
       action: 'Batch-Test öffnen',
     },
     en: {
-      headline: 'Reconcile tickets with the Mistral Batch API',
+      headline: 'Reconcile ticket results in batches',
       stages: [
         ['Three sample tickets'], ['Submit batch with ticket IDs'], ['Return batch receipt'], ['Reconcile rows by ID'], ['Complete', 'Missing', 'Failed'],
       ],
@@ -173,7 +173,7 @@ const examples: readonly MistralCase[] = [
       action: 'Agententest öffnen',
     },
     en: {
-      headline: 'Use an AI agent to draft support replies',
+      headline: 'Prepare support reply drafts',
       stages: [
         ['Support ticket'], ['Check category'], ['Delivery: read order data', 'Other: send to review'], ['Draft from order data', 'No draft: hand off'], ['Support reviews'],
       ],

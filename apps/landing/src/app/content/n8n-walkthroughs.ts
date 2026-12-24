@@ -83,8 +83,8 @@ export const N8N_WALKTHROUGHS = {
   'receipt-journal': {
     de: {
       steps: [
-        ['Anhang aus Telegram holen', 'Der Eingang prüft den erlaubten Testchat. n8n holt den Anhang und prüft die Dateisignatur, bevor das Bild an den Leser geht.'],
-        ['Bild lesen und Felder prüfen', 'Ein KI-Modell liest die sichtbaren Angaben. „Extraktion prüfen“ kontrolliert die Rückgabe. Ein Lieferschein ohne Preis bleibt ohne Betrag.'],
+        ['Telegram-Eingang separat prüfen', 'Ein Testbot empfing ein Belegfoto. Der durchgängige Weg vom Eingang bis zur Journalablage wurde nicht geprüft.'],
+        ['Felder im separaten Journaltest prüfen', 'Die Musterrechnung und der Lieferschein wurden im Journal separat geprüft. Ein Lieferschein ohne Preis bleibt ohne Betrag.'],
         ['Belegjournal bestätigen lassen', 'n8n sendet den Eintrag mit einem stabilen Schlüssel an das Testjournal. Erst die Antwort des Journals bestätigt die Ablage. Das Team prüft die Werte am Original.'],
       ],
       run: 'n8n Cloud und privates Belegjournal · Läufe 50 und 51 vom 7. Dezember 2026.',
@@ -95,8 +95,8 @@ export const N8N_WALKTHROUGHS = {
     },
     en: {
       steps: [
-        ['Get the Telegram attachment', 'The intake checks the allowed test chat. n8n fetches the attachment and checks its file signature before passing the image to the reader.'],
-        ['Read the image and check fields', 'An AI model reads the visible fields. The extraction check validates the response. A delivery note without a price keeps its amount blank.'],
+        ['Check Telegram intake separately', 'A test bot received a document photo. The complete path from intake to journal storage was not tested.'],
+        ['Check fields in the separate journal test', 'The sample invoice and delivery note were checked in the journal separately. A delivery note without a price keeps its amount blank.'],
         ['Confirm delivery to the journal', 'n8n sends the entry to the test journal with a stable key. The journal response confirms storage. The reviewer compares the fields with the original.'],
       ],
       run: 'n8n Cloud and a private receipt journal · Runs 50 and 51 on 7 December 2026.',

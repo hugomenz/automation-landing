@@ -107,15 +107,15 @@ const workflows: readonly WorkflowCase[] = [
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 },
     de: {
-      title: 'Belegfotos aus Telegram im Journal erfassen',
-      cover: ['Belegfoto aus Telegram', 'ins Journal.'],
-      result: 'Ein Telegram-Testbot nimmt Belegfotos entgegen. Die ausgelesenen Werte stehen im Belegjournal zur Prüfung bereit.',
+      title: 'Telegram-Eingang und Belegjournal prüfen',
+      cover: ['Telegram-Eingang', 'und Belegjournal.'],
+      result: 'Zwei getrennte Tests: Ein Telegram-Testbot empfing ein Belegfoto; Musterbelege wurden separat im Journal erfasst. Kein durchgängiger Telegram-Workflow geprüft.',
       action: 'Belegjournal ansehen',
     },
     en: {
-      title: 'Read receipt photos from Telegram into a journal',
-      cover: ['Telegram receipt photo', 'into the journal.'],
-      result: 'A Telegram test bot receives receipt photos. The extracted fields appear in the receipt journal for review.',
+      title: 'Check Telegram intake and the receipt journal',
+      cover: ['Telegram intake', 'and receipt journal.'],
+      result: 'Two separate tests: a Telegram test bot received a document photo; sample documents were recorded in the journal separately. No end-to-end Telegram workflow was tested.',
       action: 'See the receipt journal',
     },
   },
@@ -180,7 +180,8 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   const paths = workflow.id === 'e-invoice' ? PAGE_PAIRS.eInvoice : N8N_WORKFLOW_PATHS[workflow.id];
   return {
     id: workflow.id,
-    label: workflow.id === 'retry-repair' ? (lang === 'de' ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : workflow.status,
+    label: workflow.id === 'retry-repair' ? (lang === 'de' ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : workflow.id === 'hubspot' ? (lang === 'de' ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed')
+    : workflow.status === 'Built and testable' ? (lang === 'de' ? 'Getestet' : 'Tested') : (lang === 'de' ? 'Testkonto' : 'Test account'),
     title: copy.title,
     body: copy.result,
     cover: {
@@ -325,7 +326,7 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
         : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
         ? (de ? 'Archivierter Testlauf' : 'Archived test run')
-        : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : workflow.status,
+        : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : (de ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed'),
       overview: overviewFor(id, lang),
       steps: walkthrough.steps,
       use: WORKFLOW_USE[id][lang],

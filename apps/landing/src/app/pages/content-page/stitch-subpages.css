@@ -135,6 +135,7 @@
 .supporting-details,.compact-disclosure>details{border:1px solid var(--border);border-radius:5px;background:white;padding:8px 14px;}
 .supporting-details>summary,.compact-disclosure>details>summary{cursor:pointer;min-height:44px;align-content:center;font-weight:500;}
 .supporting-details[open]>.section-content{padding-top:12px;}
+.supporting-details>summary .supporting-heading{display:inline;font:inherit;line-height:inherit;margin:0;color:inherit;}
 .compact-disclosure{padding-block:8px;}
 .compact-disclosure .container{padding-inline:0;}
 .accounting-limit>div{background:#f0f1ee;border:1px solid var(--border);padding:16px;border-radius:6px;margin-block:16px;}

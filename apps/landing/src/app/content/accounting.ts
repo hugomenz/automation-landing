@@ -12,7 +12,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
   const path = PAGE_PAIRS.accounting[index];
   const title = de ? 'Vorbereitende Buchhaltung & Belegkontrolle.' : 'Preliminary accounting and document checks.';
   const action = {
-    ...contactAction(lang, 'process-automation', de ? 'Prüfpilot besprechen' : 'Discuss a pilot'),
+    ...contactAction(lang, 'process-automation', de ? 'Belegprüfung besprechen' : 'Discuss invoice checks'),
     contactFormVariant: 'invoice-review' as const,
   };
   const studio = studioInvoiceCard(lang);
@@ -43,14 +43,14 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     ],
     hero: {
       h1: title,
-      lead: de ? 'Ich automatisiere die technische Vorprüfung von Belegen, Bestellabgleichen und Freigaben. Ihr Team legt die Regeln fest. Keine Steuerberatung, keine blinde Vollbuchung.'
-        : 'I automate technical checks of documents, order matches and approvals. Your team sets the rules. No tax advice or unattended posting.',
+      lead: de ? 'Ich automatisiere die Vorprüfung von Belegen, Bestellabgleichen und Freigaben. Ihr Team legt Regeln und Freigaben fest. Buchungsanbindungen prüfen wir gesondert. Ich biete keine Steuerberatung an.'
+        : 'I automate checks of documents, order matches and approvals. Your team sets rules and approvals. We review posting connections separately. I do not provide tax advice.',
       primaryCta: action,
       secondaryCta: invoice,
     },
     sections: [
       {
-        id: 'pruefung', heading: de ? 'Geprüfte Abläufe & klare Systemgrenzen' : 'Tested workflows and system boundaries',
+        id: 'pruefung', heading: de ? 'Belege, Rechnungen und Freigaben' : 'Documents, invoices and approvals',
         intro: de ? 'Belege erfassen, Rechnungen prüfen, Freigaben vorbereiten sowie Buchung und Storno im Testsystem nachvollziehen.' : 'Capture documents, review invoices, prepare approvals and verify posting and reversal in a test system.',
         layout: 'cards', initialItems: 4,
         items: [
