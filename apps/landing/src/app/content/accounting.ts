@@ -56,7 +56,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         id: 'pruefung', heading: de ? 'Beispiele mit Testdaten' : 'Examples with test data',
         layout: 'cards', initialItems: 3,
         items: [
-          match,
+          { ...match, previewArea: { x: 785, y: 330, width: 332 } },
           { ...fava, previewArea: { x: 181, y: 103, width: 395 } },
           studio,
           {

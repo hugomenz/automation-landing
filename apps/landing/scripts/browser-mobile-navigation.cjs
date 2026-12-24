@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs');
 const dist=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolve(process.argv[3]||'qa-mobile');
-const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
+const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jfif':'image/jpeg','.woff2':'font/woff2'};
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
  let name=new URL(req.url,'http://127.0.0.1').pathname;if(name.endsWith('/'))name+='index.html';
@@ -39,6 +39,7 @@ const viewports=[[320,720],[390,844],[768,1024],[1366,900]];
    const jump=async id=>{await page.locator('.header-sections').click();await page.locator('.header-section-menu a[href$="#'+id+'"]').click();await page.waitForFunction(id=>location.hash==='#'+id,id);await page.waitForFunction(id=>document.querySelector('.header-sections').dataset.current===id,id);};
    await open(home);
    await page.locator('#examples .case-preview').first().evaluate(img=>img.decode());
+   if(width>760) await page.locator('.hero-portrait img').evaluate(async img=>{await img.decode(); if(!img.naturalWidth) throw Error('Portrait failed to decode');});
    assert.equal(await page.locator('#examples .case-cover').count(),3);
    assert.equal(await page.locator('.platform-band nav a').count(),7);
    assert.equal(await page.locator('#examples .case-result').first().innerText(),lang==='de'?'+15 € Abweichung · nicht gebucht':'+15 € discrepancy · not posted');

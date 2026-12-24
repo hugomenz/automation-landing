@@ -59,6 +59,7 @@ function home(lang: PageLanguage): PageDefinition {
         heading: de ? 'Getestete Abläufe' : 'Tested examples',
         items: [
           { ...invoice, cover: { ...invoice.cover!, title: de ? ['Rechnungen', 'prüfen'] : ['Check', 'invoices'] },
+            previewArea: { x: 785, y: 330, width: 332 },
             previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
             contactLink: { ...contactAction(lang, 'process-automation', de ? 'Ähnlichen Ablauf besprechen' : 'Discuss a similar workflow'), contactFormVariant: 'invoice-review' } },
           { ...dolibarrCard(lang), cover: { ...dolibarrCard(lang).cover!, title: de ? ['Aufträge ins ERP', 'übertragen'] : ['Send orders', 'to ERP'] },
