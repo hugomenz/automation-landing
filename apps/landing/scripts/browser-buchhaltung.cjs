@@ -294,8 +294,8 @@ const checkContrast = async page => {
         const boxLead=await lead.boundingBox();
         assert(boxLead.y>=0 && boxLead.y+boxLead.height<=height);
         assert(await lead.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
-        const original=page.locator('.workflow-original');
-        await original.locator('img').evaluate(img=>img.decode());
+        const original=page.locator('.flow-intro .btn');
+        await page.locator('.flow-parts details[open] img').evaluate(img=>img.decode());
         await shot('invoice');
         await inspectOriginal(original,null);
         assert.equal(await page.locator('.output-detail, .preview-crop').count(),0);
@@ -429,7 +429,7 @@ const checkContrast = async page => {
       const page=await browser.newPage({ viewport:{width:390,height:844},reducedMotion:'reduce' });
       await serveLocal(page,origin);
       await page.goto(origin+cases);
-      const paths=await page.locator('.case-cover').evaluateAll(links=>links.map(link=>link.pathname));
+      const paths=await page.locator('.case-cover, #mistral-local .item-card a[href]').evaluateAll(links=>links.map(link=>link.pathname));
       assert.equal(new Set(paths).size,24);
       for(const route of [...paths,ledger,lang==='de'?'/faelle/hubspot/freigabeaufgabe/':'/en/cases/hubspot/review-task/']) {
         await page.goto(origin+route);
@@ -449,7 +449,7 @@ const checkContrast = async page => {
         }
         await layout(page);
         if(await page.locator('.flow-parts').count()) {
-          assert(!(await page.locator('.flow-map').isVisible()));
+          assert.equal(await page.locator('.flow-map').isVisible(), await page.locator('.node-evidence').count() > 0);
           const hero=page.locator('.flow-parts details[open] img');
           assert(await hero.isVisible(),route);
           assert(await hero.evaluate(i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.015));

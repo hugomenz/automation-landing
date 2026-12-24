@@ -286,6 +286,27 @@ describe('workflow catalogue and evidence', () => {
     }
   });
 
+  it('shows original n8n node evidence in each archived cloud case', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const cards = getPageByKey(`cases-${lang}`).sections.find(({ id }) => id === 'cases')!.items!;
+      expect(cards).toHaveLength(7);
+      for (const card of cards) {
+        expect(card.preview).toBeTruthy();
+        const overview = pageByPath.get(card.link!.href as PagePath)!.workflowOverview!;
+        if (card.id === 'retry-repair') {
+          expect(overview.evidenceKind).toBe('local-check');
+          continue;
+        }
+        expect(overview.evidenceKind).toBe('n8n-editor');
+        if (!('image' in overview) || !overview.parts) throw new Error('missing editor evidence');
+        expect(overview.parts).toHaveLength(2);
+        expect(overview.parts[0].src).toMatch(/-nodes\.png$/);
+        expect(overview.parts[1].src).toMatch(/captures\//);
+        for (const part of overview.parts) expect(existsSync(new URL(`../../public${part.src}`, import.meta.url))).toBe(true);
+      }
+    }
+  });
+
   it('replays the eight local examples and checks the actual changes and repeat paths', () => {
     const script = fileURLToPath(new URL('../../../../examples/power-automate/replay.mjs', import.meta.url));
     const actual = JSON.parse(execFileSync(process.execPath, [script], { encoding: 'utf8' }));
@@ -338,7 +359,8 @@ describe('workflow catalogue and evidence', () => {
       expect(reviews.captures).toBeUndefined();
       const paths = new Set<string>();
       for (const card of cards) {
-        expect(card.label).toBe('Mocked adapter');
+        expect(card.label).toMatch(/Konnektor-Simulation|connector simulation/);
+        expect(card.preview?.src).toMatch(/-part-01\.png$/);
         expect(card.cover?.platform?.name).toBe('Microsoft Power Automate');
         for (const asset of [card.cover?.image.src, card.cover?.platform?.src]) {
           expect(existsSync(new URL(`../../public${asset}`, import.meta.url)), asset).toBe(true);
@@ -401,24 +423,28 @@ describe('workflow catalogue and evidence', () => {
       const collection = getPageByKey(`mistral-cases-${language}`);
       const catalogue = getPageByKey(`cases-${language}`);
       const items = collection.sections[0].items ?? [];
+      const local = collection.sections.find(({ id }) => id === 'local')?.items ?? [];
       expect(items).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-workflows')?.items);
-      expect(items).toHaveLength(8);
-      expect(new Set(items.map(({ cover }) => cover?.image.src)).size).toBe(8);
-      for (const item of items) {
+      expect(local).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-local')?.items);
+      expect(items).toHaveLength(2);
+      expect(local).toHaveLength(6);
+      for (const item of [...items, ...local]) {
         const detail = pageByPath.get(item.link?.href as PagePath)!;
-        expect(item.cover?.platform?.name).toBe('Mistral AI');
-        expect(existsSync(new URL(`../../public${item.cover?.image.src}`, import.meta.url))).toBe(true);
         const results = detail.sections.find(({ id }) => id === 'result');
         expect(results?.codeExample?.code).toContain('"result"');
         expect(results?.links?.some(({ href }) => /lab\.test\.mjs#L\d+-L\d+$/.test(href))).toBe(true);
-        const status = item.label?.split(' · ')[1];
-        expect(detail.hero.kicker).toContain(status);
-        if (status === 'Test-account integration') {
-          expect(results?.captures?.some(({ src }) => src.startsWith('/workflow-evidence/mistral-studio-'))).toBe(true);
+        expect(detail.hero.kicker).toContain(item.label);
+        const overview = detail.workflowOverview!;
+        if (item.preview) {
+          expect(item.preview.src).toMatch(/mistral-studio-/);
+          expect('image' in overview && overview.image.src).toBe(item.preview.src);
+          expect(item.label).toMatch(/manueller Test|manual test/);
+        } else {
+          expect(item.cover).toBeUndefined();
+          expect(overview.evidenceKind).toBe('local-check');
+          expect(item.label).toMatch(/In Vorbereitung|In preparation/);
         }
       }
-      expect(items.filter(({ label }) => label?.endsWith('Mocked adapter'))).toHaveLength(5);
-      expect(items.filter(({ label }) => label?.endsWith('Test-account integration'))).toHaveLength(2);
       expect(getPageLinks(getPageByKey(`github-copilot-${language}`)).some(({ href }) => href === collection.path)).toBe(true);
     }
   });

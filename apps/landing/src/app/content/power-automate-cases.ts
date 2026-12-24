@@ -42,7 +42,7 @@ const scenarios: readonly Scenario[] = [
     de: {
       title: 'Formularanfragen in Microsoft Lists erfassen',
       cover: ['Anfragen', 'aus Formularen.'],
-      summary: 'Eine Anfrage für ein Druckeretikett kommt zweimal an. Einer zweiten fehlt die Beschreibung. Nur ein Eintrag landet in Microsoft Lists.',
+      summary: 'Eine Anfrage für ein Druckeretikett kommt zweimal an. Einer zweiten fehlt die Beschreibung. Im lokalen Test bleibt ein Listeneintrag übrig.',
       steps: [
         ['Antworten manuell abrufen', 'Die Abfrage liest in Forms zuerst Antwort 1, dann 2 und noch einmal 1. So lässt sich eine Wiederholung prüfen.'],
         ['Beschreibung prüfen', 'Nach dem Entfernen von Leerzeichen müssen Titel und Beschreibung ausgefüllt sein. Sonst endet die Prüfung vor dem Eintrag.'],
@@ -62,7 +62,7 @@ const scenarios: readonly Scenario[] = [
     en: {
       title: 'Capture form requests in Microsoft Lists',
       cover: ['Capture', 'form requests.'],
-      summary: 'A printer label request comes in twice. A second request has no details. Only one item reaches Microsoft Lists.',
+      summary: 'A printer label request comes in twice. A second request has no details. The local test leaves one list entry.',
       steps: [
         ['Read three responses manually', 'Look up Forms responses 1, 2 and 1 again. Using the same ID twice lets us check the repeat path.'],
         ['Check the description', 'Trim the title and details. A blank field stops the request before it reaches Lists.'],
@@ -457,7 +457,9 @@ export function powerAutomateCards(lang: PageLanguage, featuredOnly = false): re
       id: `power-automate-${scenario.id}`,
       title: copy.title,
       body: copy.summary,
-      label: status,
+      label: lang === 'de' ? 'Designer-Aufnahme · lokale Konnektor-Simulation' : 'Designer capture · local connector simulation',
+      preview: expandedFlow(scenario.id, lang, copy.title).parts[0],
+      previewResult: lang === 'de' ? 'Designer · kein Live-Konnektortest' : 'Designer · no live connector test',
       cover: {
         title: copy.cover,
         image: { src: `/case-evidence/power-automate-${scenario.id}.webp`, width: 540, height: 720 },
@@ -479,7 +481,7 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
     platform: platform.name,
     paths: pathsFor(scenario),
     title: copy.title,
-    summary: copy.summary,
+    summary: copy.summary + (german ? ' Designer-Aufnahme; die Konnektoren wurden nur lokal simuliert.' : ' Designer capture; connectors were simulated locally only.'),
     status,
     feature: scenario.connectors,
     overview: {

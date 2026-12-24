@@ -82,6 +82,7 @@
                 @case ('n8n') { <img src="/workflow-logos/n8n.svg" width="240" height="96" alt="" /> }
                 @case ('Mistral Studio') { <img src="/workflow-logos/mistral.svg" width="676" height="450" alt="" /> }
                 @case ('Telegram') { <img src="/workflow-logos/telegram.svg" width="128" height="128" alt="" /> }
+                @case ('Dolibarr') { <img src="/workflow-logos/dolibarr.png" width="96" height="96" alt="" /> }
                 @case ('Power Automate') { <img src="/workflow-logos/power-automate.svg" width="96" height="96" alt="" /> }
               }
               {{ platform.label }}
@@ -100,7 +101,7 @@
     <div class="container">
       <figure class="workflow-overview" id="workflow">
         @if ('image' in overview && overview.parts) {
-          <div class="flow-designer">
+          <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor'">
             <a class="flow-map" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
               <img [src]="overview.image.src" [alt]="overview.image.alt"
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
@@ -108,10 +109,10 @@
             <div class="flow-intro">
               <h2>{{ page.lang === 'de' ? 'Flow im Detail' : 'Inside the flow' }}</h2>
               <p>{{ page.lang === 'de'
-                ? 'Der Flow startet manuell. Öffnen Sie die einzelnen Abschnitte, um die Aktionen zu lesen.'
-                : 'The flow starts manually. Expand a section to read its actions.' }}</p>
+                ? 'Öffnen Sie den Originalablauf und die Details der einzelnen Knoten.'
+                : 'Open the original flow and individual node details.' }}</p>
               <a class="btn btn-primary" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
-                {{ page.lang === 'de' ? 'Gesamten Flow öffnen' : 'Open full flow' }} (PNG)
+                {{ page.lang === 'de' ? 'Gesamten Flow öffnen' : 'Open full flow' }} ({{ overview.image.src.endsWith('.png') ? 'PNG' : 'WebP' }})
               </a>
             </div>
             <div class="flow-parts">
@@ -139,7 +140,7 @@
             <span>{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} <span aria-hidden="true">↗</span></span>
           </a>
         } @else {
-          <ol class="workflow-diagram">
+          <ol class="workflow-diagram" [class.local-check]="overview.evidenceKind === 'local-check'">
             @for (stage of overview.stages; track $index) {
               <li>
                 @for (node of stage; track node) {

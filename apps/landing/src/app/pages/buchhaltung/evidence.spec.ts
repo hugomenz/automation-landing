@@ -78,7 +78,7 @@ describe('accounting evidence', () => {
     for (const lang of ['de','en'] as const) {
       const catalogue = getPageByKey(`cases-${lang}`).sections.flatMap(section => section.items ?? []);
       const links = getPageByKey(`home-${lang}`).sections.find(section => section.id === 'examples')!.relatedWorkflows!;
-      expect(links).toHaveLength(10);
+      expect(links).toHaveLength(9);
       for (const link of links) expect(catalogue.find(item => item.id === link.id)?.link?.href).toBe(link.href);
     }
   });

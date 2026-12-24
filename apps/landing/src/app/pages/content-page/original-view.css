@@ -47,3 +47,8 @@
 @media (max-width: 520px) {
   .original-bar .mono { display: none; }
 }
+
+.node-evidence .flow-map { display: grid; grid-column: 1 / -1; position: static; grid-row: auto; }
+.node-evidence .flow-map img { width: auto; max-width: 100%; height: auto; }
+@container (max-width: 41.25rem) { .node-evidence .flow-map { margin-bottom: 16px; } }
+.workflow-diagram.local-check .workflow-node { border: 0; background: transparent; padding: 4px; }

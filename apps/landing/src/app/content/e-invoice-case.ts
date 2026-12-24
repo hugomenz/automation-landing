@@ -1,7 +1,7 @@
 import { XRECHNUNG_STEPS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
-import { n8nCaptures } from './workflow-captures';
+import { n8nCaptures, n8nNodeParts } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
 import { workflowSteps } from './workflow-walkthrough';
 import type { PageDefinition, PageLanguage } from './page.types';
@@ -57,6 +57,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
           ? 'n8n-Editor mit Testformular, Dateiformat-Weiche und den vollständigen Zweigen für PDF, UBL-XML, OCR und Fehler.'
           : 'n8n editor with the test form, file switch and the complete branches for PDF, UBL XML, OCR and errors.',
       },
+      evidenceKind: 'n8n-editor', parts: n8nNodeParts('e-invoice', lang), featuredPart: 1,
       caption: german ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor',
     },
     sections: [
