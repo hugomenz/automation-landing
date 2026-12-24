@@ -370,10 +370,11 @@ function casesPage(lang: PageLanguage): PageDefinition {
       { label: 'Workflows', path },
     ],
     hero: {
-      h1: title,
+      h1: de ? 'Praxisbeispiele' : 'Case studies',
       lead: de
         ? 'Was passiert mit dem Beleg, dem Entwurf oder dem zweiten Versuch? Die Beispiele zeigen den Ablauf und das geprüfte Ergebnis.'
         : 'What happens to the receipt, the draft order or the second attempt? Each example shows the workflow and the result checked.',
+
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
         { label: de ? 'Belege und Wiederholungen' : 'Documents and retries', href: '#cases' },

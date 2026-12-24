@@ -38,8 +38,8 @@ export class SeoService {
     this.updateProperty('og:description', page.seo.openGraph.description);
     this.updateProperty('og:url', canonical);
     this.updateProperty('og:image', image);
-    this.updateProperty('og:image:width', String(siteConfig.socialImage.width));
-    this.updateProperty('og:image:height', String(siteConfig.socialImage.height));
+    this.updateProperty('og:image:width', String(page.seo.openGraph.imageWidth ?? siteConfig.socialImage.width));
+    this.updateProperty('og:image:height', String(page.seo.openGraph.imageHeight ?? siteConfig.socialImage.height));
     this.updateProperty('og:image:alt', page.seo.openGraph.imageAlt);
     this.updateProperty('og:site_name', page.seo.openGraph.siteName);
     this.updateProperty('og:locale', page.seo.openGraph.locale);

@@ -1,10 +1,93 @@
+@if (isHome) {
+  <article class="page page-home stitch-home">
+    <div class="stitch-home-main">
+      <header class="page-hero">
+        <div class="container stitch-home-hero">
+          <div class="hero-copy">
+            <h1>{{ page.hero.h1 }}</h1>
+            <p class="hero-lead">{{ page.hero.lead }}</p>
+            <div class="hero-actions"><app-content-link [link]="page.hero.primaryCta!" variant="primary" /></div>
+          </div>
+          <div class="home-service-list" [id]="de ? 'leistungen' : 'services'">
+            <ul class="service-links">
+              @for (service of page.hero.services; track service.href; let i = $index) {
+                <li><strong>{{ service.label }}</strong><span class="desktop-service-copy">{{ serviceText[i][0] }}</span><span class="mobile-service-copy">{{ serviceText[i][1] }}</span></li>
+              }
+            </ul>
+            <a class="services-overview-link" [href]="pairs.services[langIndex]">{{ de ? 'Leistungen ansehen' : 'See services' }} →</a>
+          </div>
+        </div>
+      </header>
+      <section class="section stitch-home-proofs" id="examples" tabindex="-1">
+        <div class="container">
+          <h2>{{ page.sections[0].heading }}</h2><p class="proof-intro">{{ page.sections[0].intro }}</p>
+          <div class="home-case-list">
+            @for (item of page.sections[0].items; track item.id; let i = $index) {
+              <article class="stitch-evidence-card" [class.lead-case]="i === 0" [id]="item.id">
+                @if (item.id === 'repair-example') { <span id="retry-repair" class="anchor-alias"></span> }
+                <div class="proof-copy">
+                  <strong class="proof-result">{{ item.previewResult }}</strong>
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.body }}</p>
+                  <a class="text-link proof-action" [href]="item.link!.href">{{ item.link!.label }} →</a>
+                </div>
+                @if (item.preview; as picture) {
+                  <div class="proof-picture" [class.picture-cut]="i===0">
+                    @if (i===0) {
+                      <img src="/workflow-evidence/n8n-invoice-review-nodes.png" [alt]="picture.alt" width="332" height="150" loading="eager" />
+                    } @else {
+                      <img [src]="picture.src" [alt]="picture.alt" [width]="picture.width" [height]="picture.height" loading="eager" decoding="async" />
+                    }
+                  </div>
+                }
+              </article>
+            }
+          </div>
+          <a class="text-link all-cases-link" [href]="pairs.cases[langIndex]">{{ page.sections[0].links![0].label }} →</a>
+          @for (id of legacyHomeCases; track id) { <span [id]="id" class="anchor-alias" aria-hidden="true"></span> }
+        </div>
+      </section>
+      <aside class="platform-band stitch-platform" [attr.aria-label]="de ? 'Plattformen und Teststand' : 'Platforms and test status'">
+        <div class="container platform-layout">
+          <div>
+            <strong>{{ de ? 'Erprobt' : 'Tested' }}</strong>
+            <div class="platform-names">
+              <span><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</span>
+              <span><img src="/workflow-logos/dolibarr.png" alt="" width="20" height="20" />Dolibarr</span>
+              <span>Fava</span><span>Gmail <small>({{ de ? 'Testpostfach' : 'test inbox' }})</small></span>
+              <span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20" />Telegram <small>({{ de ? 'Testeingang' : 'test intake' }})</small></span>
+            </div>
+            <div class="manual-platforms" id="studio" tabindex="-1"><strong>UI-Tests:</strong><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</span><span>sevdesk</span></div>
+          </div>
+          <div>
+            <strong>{{ de ? 'Anbindung nach Projektprüfung' : 'Connection subject to project review' }}</strong>
+            <div class="platform-names pending-platforms"><span>WhatsApp</span><span>Google Drive</span><span>Slack</span><span>WISO MeinBüro</span><span>DATEV</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section class="section final-cta stitch-home-close" id="contact">
+      <span class="anchor-alias" id="contact-form" tabindex="-1"></span>
+      <div class="container">
+        <span class="anchor-alias" [id]="de ? 'zusammenarbeit' : 'working-together'"></span>
+        <span class="anchor-alias" [id]="de ? 'einstieg' : 'starting-point'"></span>
+        <div class="home-profile" [id]="de ? 'ueber-mich' : 'about-me'">
+          <img [src]="portrait.portraitSrc" [alt]="portrait.portraitAlt" width="80" height="80" decoding="async" loading="lazy" />
+          <div><h2>Hugo Martin</h2><p>{{ page.sections[2].paragraphs![0] }}</p><a class="text-link" [href]="pairs.about[langIndex]">{{ page.sections[2].links![0].label }} →</a></div>
+          <app-content-link [link]="page.finalCta.action" variant="primary" />
+        </div>
+      </div>
+    </section>
+  </article>
+} @else {
+
 <article
   class="page"
   [class.page-home]="isHome"
   [class.page-mcp]="isMcp"
   [class.page-cases]="isCases"
   [class.page-accounting]="isAccounting"
-  [class.page-workflow]="page.workflowOverview"
+  [class.page-workflow]="page.workflowOverview" [class.page-invoice-detail]="isInvoiceDetail" [class.page-commercial]="isCommercial" [class.page-angular]="isAngular" [class.page-services]="isServices" [class.page-contact]="directContact"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
 >
   @if (!isHome) {
@@ -12,16 +95,16 @@
   }
 
   <header class="page-hero">
-    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait">
+    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || isInvoiceDetail || isAccounting || isMistralCases">
       <div class="hero-copy">
-        @if (page.hero.kicker) {
+        @if (page.hero.kicker && !isAccounting && !isCommercial && !isAngular && !isServices && !directContact && !page.key.startsWith('about-')) {
           <p class="eyebrow">{{ page.hero.kicker }}</p>
         }
         <h1 [attr.id]="isAccounting ? 'beleg' : null">{{ page.hero.h1 }}</h1>
         @if (page.hero.lead) {
           <p class="hero-lead" [attr.id]="isAccounting ? 'weg' : null">{{ page.hero.lead }}</p>
         }
-        @if (!isHome && page.hero.sectionLinks; as links) {
+        @if (!isHome && !isCatalogue && page.hero.sectionLinks; as links) {
           <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
             @for (link of links; track link.href) {
               <a [href]="page.path + link.href">{{ link.label }}</a>
@@ -42,13 +125,13 @@
             }
           </nav>
         }
-        @if (page.hero.primaryCta || page.hero.secondaryCta) {
+        @if ((page.hero.primaryCta || page.hero.secondaryCta) && !isCatalogue && !isServices && !isAngular && !isCommercial && !page.key.startsWith('about-')) {
           <div class="hero-actions">
             @if (page.hero.primaryCta) {
-              <app-content-link [link]="page.hero.primaryCta" variant="primary" />
+              <app-content-link [link]="page.hero.primaryCta" [variant]="isAccounting ? 'text' : 'primary'" />
             }
             @if (page.hero.secondaryCta) {
-              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'text' : 'secondary'" />
+              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'primary' : 'secondary'" />
             }
           </div>
         }
@@ -56,6 +139,27 @@
           <p class="trust-line mono"><span aria-hidden="true">●</span>{{ page.hero.trustLine }}</p>
         }
       </div>
+
+        @if (isInvoiceDetail) {
+          <aside class="hero-result-panel">
+            <span class="catalog-metadata">{{ de ? 'Ergebnis im Testlauf (fiktive Belegdaten)' : 'Test result (fictional invoice data)' }}</span>
+            <strong class="proof-result">{{ de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted' }}</strong>
+            <dl><div><dt>{{ de ? 'Eingangsrechnung' : 'Incoming invoice' }}</dt><dd>610,00 €</dd></div><div><dt>{{ de ? 'Bestellung' : 'Order' }}</dt><dd>595,00 €</dd></div><div><dt>{{ de ? 'Freigabe' : 'Approval' }}</dt><dd>{{ de ? 'Team vor Buchung' : 'Team before posting' }}</dd></div></dl>
+          </aside>
+        }
+        @if (isAccounting) {
+          <aside class="hero-result-panel account-functions">
+            <span class="catalog-metadata">{{ de ? 'Kaufmännische Teilprozesse' : 'Accounting tasks' }}</span>
+            <ol>
+              @for (step of accountingTasks; track $index) {
+                <li><strong>{{ $index+1 }}. {{ step[0] }}</strong><span>{{ step[1] }}</span></li>
+              }
+            </ol>
+          </aside>
+        }
+        @if (isMistralCases) {
+          <aside class="hero-result-panel"><span class="catalog-metadata">{{ de ? 'Aktueller Prüfstand' : 'Current test status' }}</span><p>{{ de ? 'Die Mistral-Studio-Beispiele sind manuelle UI-Tests mit Musterbelegen. Keine autonom laufenden Produktiv-Agenten.' : 'The Mistral Studio examples are manual UI tests with sample documents. No autonomous production agents.' }}</p></aside>
+        }
 
       @if (page.hero.diagram) {
         <app-service-flow [diagram]="page.hero.diagram" />
@@ -74,11 +178,38 @@
     </div>
   </header>
 
-  @if (directContact) { <div class="container contact-inline" id="contact"><app-contact-dialog [inline]="true" /></div> }
+  @if (directContact) {
+    <div class="container contact-inline stitch-contact-grid" id="contact">
+      <app-contact-dialog [inline]="true" />
+      <aside class="contact-help" [id]="page.sections[0].id">
+        <h2>{{ page.sections[0].heading }}</h2>
+        <ol>@for (item of page.sections[0].items; track $index) { <li><strong>{{item.title}}</strong><p>{{item.body}}</p></li> }</ol>
+        <a class="text-link" [href]="pairs.cases[langIndex]">{{ page.sections[0].links![0].label }} →</a>
+      </aside>
+    </div>
+  }
 
+
+  @if (isInvoiceDetail) {
+    <section class="section invoice-evidence">
+      <div class="container">
+        <h2>{{ de ? 'Original-Ausschnitt: Ablauf im Test' : 'Original excerpt: tested workflow' }}</h2>
+        <p>{{ de ? 'Entscheidungszweig aus dem archivierten n8n-Testworkflow.' : 'Decision branch from the archived n8n test workflow.' }}</p>
+        <figure class="invoice-original">
+          <a class="workflow-original" [href]="invoiceBranch.src" (click)="showCapture($event, invoiceBranch)">
+            <img [src]="invoiceBranch.src" [alt]="invoiceBranch.alt" width="332" height="150" loading="eager" />
+            <span>{{ de ? 'Originalbild öffnen' : 'Open original image' }} ↗</span>
+          </a>
+          <figcaption>{{ de ? 'Kreditorenprüfung → Textvorschlag vorhanden? → Prüfkarte mit KI-Entwurf (manuelle Freigabe).' : 'Supplier check → draft available? → review card with AI draft (manual approval).' }}</figcaption>
+        </figure>
+      </div>
+    </section>
+  }
+
+  <ng-template #fullOverview>
   @if (page.workflowOverview; as overview) {
     <div class="container">
-      <figure class="workflow-overview" id="workflow">
+      <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
           <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor'">
             <a class="flow-map" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
@@ -147,10 +278,64 @@
     </div>
   }
 
-  @if (!directContact && !isHome && !isMcp && !isCases && !page.workflowOverview) {
-    <app-section-index [items]="sectionNavigation" [language]="page.lang" />
-  }
+  </ng-template>
+  @if (isInvoiceDetail) {
+    <div class="container compact-disclosure"><details><summary>{{ de ? 'Gesamten Workflow und Knoten öffnen' : 'Open complete workflow and nodes' }}</summary><ng-container *ngTemplateOutlet="fullOverview" /></details></div>
+  } @else { <ng-container *ngTemplateOutlet="fullOverview" /> }
 
+  @if (isCatalogue) {
+<section class="container catalogue-filter" [attr.aria-label]="de ? 'Praxisbeispiele filtern' : 'Filter case studies'">
+  @for (category of categories; track category.id) {
+    <button type="button" [attr.aria-pressed]="catalogueFilter() === category.id" (click)="catalogueFilter.set(category.id)">{{ de ? category.de : category.en }}</button>
+  }
+</section>
+<section class="section stitch-catalogue" id="cases">
+  <div class="container">
+    <div class="catalog-featured">
+      @for (entry of catalogueFeatured; track entry.item.id) {
+        <article class="stitch-evidence-card" [hidden]="!matchesCategory(entry.category)" [id]="entry.item.id" [attr.data-category]="entry.category">
+          @if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
+          <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span>
+          <strong class="proof-result">{{ entry.item.previewResult }}</strong>
+          <p>{{ entry.item.body }}</p>
+          @if (entry.item.preview; as photo) {
+            <div class="proof-picture" [class.picture-cut]="entry.item.id==='invoice-review'"><img [src]="entry.item.id === 'invoice-review' ? '/workflow-evidence/n8n-invoice-review-nodes.png' : photo.src" [alt]="photo.alt" [width]="entry.item.id === 'invoice-review' ? 332 : photo.width" [height]="entry.item.id === 'invoice-review' ? 150 : photo.height" /></div>
+          }
+          <a class="text-link" [href]="entry.item.link!.href">{{ entry.item.link!.label }} →</a>
+        </article>
+      }
+    </div>
+    <h2 class="catalog-list-title">{{ de ? 'Weitere dokumentierte Abläufe & Prüfstände' : 'More documented workflows and tests' }}</h2>
+    <div class="stitch-catalog-list">
+      @for (entry of catalogueRest; track entry.item.id; let i = $index) {
+        <article class="catalog-row" [class.no-thumbnail]="!entry.item.preview" [hidden]="!matchesCategory(entry.category) || (catalogueFilter() === 'all' && i >= 4 && !catalogueExpanded())" [id]="entry.item.id" [attr.data-category]="entry.category">
+          @if (entry.item.preview; as photo) {
+            <div class="catalog-thumbnail"><img [src]="photo.src" [alt]="photo.alt" [width]="photo.width" [height]="photo.height" loading="lazy" decoding="async" /></div>
+          }
+          <div class="catalog-row-copy">@if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
+          <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span>
+            <h3>{{ entry.item.title }}</h3><p>{{ entry.item.body }}</p>
+          </div>
+          <a class="text-link" [href]="entry.item.link!.href">{{ entry.item.link!.label }} →</a>
+        </article>
+      }
+    </div>
+    @if (catalogueFilter() === 'all') {
+      <button class="catalog-more text-link" type="button" [attr.aria-expanded]="catalogueExpanded()" (click)="catalogueExpanded.set(!catalogueExpanded())">{{ catalogueExpanded() ? (de ? 'Weniger Beispiele anzeigen' : 'Show fewer examples') : (de ? 'Weitere Beispiele anzeigen' : 'Show more examples') }}</button>
+    }
+    <div class="catalog-anchors" id="mistral-workflows" [hidden]="catalogueFilter() !== 'all' && catalogueFilter() !== 'communication'"><a class="text-link" [href]="pairs.mistralCases[langIndex]">{{ de ? 'Weitere Mistral-Studio-Tests' : 'More Mistral Studio tests' }} →</a><a class="text-link" [href]="pairs.mcpProjects[langIndex]">{{ de ? 'Lokale MCP-Tests' : 'Local MCP tests' }} →</a></div>
+
+    <div id="power-automate-workflows" class="catalog-archive">
+      <details class="section-code" data-designer-archive [hidden]="catalogueFilter() !== 'all'">
+        <summary>{{ de ? 'Archiv: Power-Automate-Designer (8 Übungen)' : 'Archive: Power Automate designer (8 exercises)' }}</summary>
+        <p>{{ de ? 'Acht Designerübungen mit fiktiven Daten und simulierten Verbindungen. Keine getestete Live-Anbindung.' : 'Eight designer exercises with sample data and simulated connections. No live connection was tested.' }}</p>
+        <ul class="archive-links">@for (item of catalogueArchive; track item.id) { @if (item.link) { <li [id]="item.id" tabindex="-1"><a [href]="item.link.href">{{ item.title }}</a></li> } }</ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+  } @else if (!directContact) {
   @for (section of page.sections; track section.id; let sectionIndex = $index) {
     <section
       class="section content-section"
@@ -158,10 +343,12 @@
       [class.section-profile]="section.layout === 'profile'"
       [class.section-contact]="section.layout === 'contact'"
       [id]="section.id"
+    [class.supporting-section]="isSupportingSection(section.id)"
     >
       <div class="container section-layout">
+        <ng-template #sectionBody>
         <div class="section-content">
-          <div class="section-head" [class.visually-hidden]="isAccounting && section.id === 'pruefung'">
+          <div class="section-head" >
             @if (section.eyebrow) {
               <p class="eyebrow">{{ section.eyebrow }}</p>
             }
@@ -440,14 +627,19 @@
             </nav>
           }
         </div>
+        </ng-template>
+        @if (isSupportingSection(section.id)) {
+          <details class="supporting-details"><summary>{{ section.heading }}</summary><ng-container *ngTemplateOutlet="sectionBody" /></details>
+        } @else { <ng-container *ngTemplateOutlet="sectionBody" /> }
       </div>
     </section>
   }
 
+  }
   @if (page.faq) {
-    <section class="section faq-section" [id]="page.faq.id">
+    <section class="section faq-section" [class.compact-faq]="isCommercial || isAngular || isMistralCases" [id]="page.faq.id">
       <div class="container">
-        <div class="section-head">
+        <ng-template #faqBody><div class="section-head">
           @if (page.faq.eyebrow) { <p class="eyebrow">{{ page.faq.eyebrow }}</p> }
           <h2 [attr.id]="isAccounting ? 'faq-title' : null">{{ page.faq.heading }}</h2>
         </div>
@@ -458,7 +650,8 @@
               <p>{{ item.answer }}</p>
             </details>
           }
-        </div>
+        </div></ng-template>
+        @if (isCommercial || isAngular || isMistralCases) { <details class="supporting-details"><summary>{{ page.faq.heading }}</summary><ng-container *ngTemplateOutlet="faqBody" /></details> } @else { <ng-container *ngTemplateOutlet="faqBody" /> }
       </div>
     </section>
   }
@@ -484,6 +677,7 @@
   }
 </article>
 
+}
 @if (isHome || isAccounting || isCases || page.workflowOverview) {
   <dialog class="original-view" #viewer (close)="dismissCapture()"
     [attr.aria-label]="page.lang === 'de' ? 'Aufnahme in Originalgröße' : 'Original size'">

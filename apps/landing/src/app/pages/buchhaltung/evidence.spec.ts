@@ -18,15 +18,15 @@ describe('accounting evidence', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
       const gallery = page.sections[0];
-      expect(gallery.initialItems).toBe(3);
+      expect(gallery.initialItems).toBe(4);
       const cards = gallery.items!;
       expect(cards.map(item => item.id)).toEqual([
-        'invoice-review', 'dolibarr-order', 'storno', 'studio', 'sevdesk', 'e-invoice',
+        'invoice-review', 'dolibarr-order', 'storno', 'sevdesk', 'studio', 'e-invoice',
       ]);
       const links = [...cards.filter(item => item.cover?.platform?.name === 'n8n').map(item => item.link!), ...gallery.relatedWorkflows!];
       expect(new Set(links.map(link => link.href)).size).toBe(6);
       expect(gallery.relatedWorkflows!.map(link => link.id)).toEqual(['invoice-intake','invoice-mail','webhook-replay','receipt-journal']);
-      expect(cards[3].link?.href).toMatch(/#invoice-ocr$/);
+      expect(cards[4].link?.href).toMatch(/#invoice-ocr$/);
       const ledger = getPageByKey(`workflow-fava-${lang}`);
       expect(cards[2].link?.href).toBe(ledger.path);
       expect(gallery.links?.[0].href).toMatch(/#power-automate-workflows$/);
@@ -42,14 +42,14 @@ describe('accounting evidence', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
       const detail = getPageByKey(`workflow-invoice-review-${lang}`);
-      const [match, order, ledger, studio] = page.sections[0].items!;
+      const [match, order, ledger, , studio] = page.sections[0].items!;
       expect(ledger.preview).toMatchObject({src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660});
       expect(studio.preview?.src).toBe('/workflow-evidence/mistral-studio-invoice.webp');
       expect(studio.body).toMatch(/manuellen|manual/);
       expect(order.link!.href).toBe(getPageByKey(`workflow-dolibarr-order-${lang}`).path);
       expect(order.preview?.src).toMatch(/dolibarr/);
       expect(match.preview).toMatchObject({ src: '/workflow-evidence/n8n-invoice-review.webp', width: 1117, height: 763 });
-      expect(match.previewResult).toMatch(/610\s€.*595\s€.*\+15\s€.*(nicht gebucht|not posted)/);
+      expect(match.previewResult).toMatch(/\+15\s€.*(nicht gebucht|not posted)/);
       expect(match.body).toContain('F-04');
       expect(detail.workflowOverview).toMatchObject({image: match.preview});
       expect(detail.sections.flatMap(section => section.captures ?? []).map(item => item.src)).toContain('/workflow-evidence/captures/review-fields.webp');
@@ -78,20 +78,20 @@ describe('accounting evidence', () => {
     for(const lang of ['de','en'] as const) {
       const home=getPageByKey(`home-${lang}`), section=home.sections[0];
       expect(section.relatedWorkflows).toBeUndefined();
-      expect(section.items?.[1].preview).toMatchObject({src:'/workflow-evidence/dolibarr-order-list.png',width:1280,height:315});
-      expect(section.items?.[1].previewArea).toEqual({x:0,y:0,width:480});
+      expect(section.items?.[1].preview).toMatchObject({src:'/workflow-evidence/dolibarr-order.png',width:1290,height:691});
+      expect(section.items?.[1].previewArea).toBeUndefined();
       expect(section.items?.[1].previewResult).not.toContain('170');
       expect(section.items?.map(i=>i.id)).toEqual(['invoice-review','dolibarr-order','repair-example']);
       for(const item of section.items!) { expect(item.contactLink).toBeUndefined(); expect(item.preview?.src).toBeTruthy(); expect(item.link?.href).not.toBe(item.preview?.src); }
     }
   });
-  it('keeps four different services and an agreed scope rather than two extra offers',()=>{
+  it('keeps five compact service rows and a clear scope',()=>{
     for(const lang of ['de','en'] as const){
       const home=getPageByKey(`home-${lang}`);
-      expect(home.hero.services?.length).toBe(4);
-      expect(home.hero.services?.[0].label).toBe('Workflows & n8n');
-      expect(home.hero.services?.[1].label).toBe(lang==='de'?'Buchhaltung & ERP':'Accounting & ERP');
-      expect(home.hero.lead).toMatch(/Buchhaltung.*Auftragsbearbeitung.*Freigaben|accounting.*order processing.*approvals/);
+      expect(home.hero.services?.length).toBe(5);
+      expect(home.hero.services?.[0].label).toBe(lang==='de'?'Workflow-Automatisierung':'Workflow automation');
+      expect(home.hero.services?.[1].label).toBe(lang==='de'?'Buchhaltungsautomatisierung':'Accounting automation');
+      expect(home.hero.lead).toMatch(/Rechnungen.*Aufträgen.*Anfragen|invoices.*orders.*requests/);
       expect(home.sections[1].paragraphs?.[0]).toMatch(/Umfang und Preis|scope and price/);
     }
   });
@@ -110,9 +110,10 @@ describe('accounting evidence', () => {
   it('uses an actual original, never a cover, for every accounting example', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
-      const cards = page.sections.flatMap(section => section.items ?? []);
+      const cards = page.sections[0].items!;
       expect(new Set(cards.map(item => item.preview?.src)).size).toBe(6);
-      expect(cards.filter(c => c.previewArea).map(c => c.id)).toEqual(['invoice-review','dolibarr-order','storno','studio','sevdesk']);
+      expect(cards.filter(c => c.previewArea).map(c => c.id)).toEqual(['invoice-review','studio']);
+      expect(page.sections.find(section=>section.id==='systemgrenzen')?.items?.length).toBe(2);
       for (const item of cards) {
         expect(item.preview?.src).toMatch(/^\/workflow-evidence\//);
         expect(item.preview?.src).not.toMatch(/review-calculation|ubl-validator|cover-|review-fields/);

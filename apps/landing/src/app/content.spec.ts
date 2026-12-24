@@ -423,10 +423,12 @@ describe('workflow catalogue and evidence', () => {
       const local = mistralWorkflowCards(language).filter(item => !item.preview);
       expect(collection.sections.some(({ id }) => id === 'local')).toBe(false);
       expect(catalogue.sections.some(({ id }) => id === 'mistral-local')).toBe(false);
-      expect(items).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-workflows')?.items);
-      expect(items).toHaveLength(2);
+      expect(items).toHaveLength(3);
+      expect(items[0]).toMatchObject({id: 'studio-invoice', preview: {src: '/workflow-evidence/mistral-studio-invoice.webp'}});
+      expect(items[0].link?.href).toMatch(/#invoice-ocr$/);
+      expect(items.slice(1).map(item=>item.id)).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-workflows')?.items?.map(item=>item.id));
       expect(local).toHaveLength(6);
-      for (const item of [...items, ...local]) {
+      for (const item of [...items.slice(1), ...local]) {
         const detail = pageByPath.get(item.link?.href as PagePath)!;
         const results = detail.sections.find(({ id }) => id === 'result');
         expect(results?.codeExample?.code).toContain('"result"');
@@ -472,8 +474,8 @@ describe('MCP projects', () => {
 describe('service positioning and contact intent', () => {
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Leistungen', 'Workflows', 'Buchhaltung', 'Über mich']],
-      ['en', ['Services', 'Workflows', 'Accounting', 'About']],
+      ['de', ['Leistungen', 'Praxisbeispiele', 'Kontakt']],
+      ['en', ['Services', 'Case studies', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
@@ -489,8 +491,9 @@ describe('service positioning and contact intent', () => {
 
       const accounting = getPageByKey(`buchhaltung-${lang}`);
       expect(home.hero.services?.map(link => link.href)).toEqual([
-        automation.path, accounting.path, getPageByKey(`github-copilot-${lang}`).path,
+        automation.path, accounting.path, getPageByKey(`mistral-cases-${lang}`).path,
         getPageByKey(`angular-development-${lang}`).path,
+        getPageByKey(`angular-development-${lang}`).path + '#navigation-qa',
       ]);
       expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
       expect(home.hero.sectionLinks).toBeUndefined();
@@ -504,7 +507,7 @@ describe('service positioning and contact intent', () => {
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));
         expect(destinations.has(cases.path), parent.key).toBe(true);
-        expect(destinations.has(getPageByKey(`github-copilot-${lang}`).path), parent.key).toBe(true);
+        expect(destinations.has(getPageByKey(parent === home ? `mistral-cases-${lang}` : `github-copilot-${lang}`).path), parent.key).toBe(true);
       }
     }
   });
@@ -550,7 +553,7 @@ describe('service positioning and contact intent', () => {
     for (const lang of ['de', 'en'] as const) {
       const about = indexableText(getPageByKey(`about-hugo-martin-${lang}` as PageKey));
       expect(about).toContain('UX Engineer');
-      expect(about).toContain('EPLAN');
+      expect(about).not.toContain('EPLAN');
       const angular = indexableText(getPageByKey(`angular-development-${lang}` as PageKey));
       expect(angular).toContain('Angular');
       expect(angular).toMatch(/Komponentenbibliothek|component librar/i);

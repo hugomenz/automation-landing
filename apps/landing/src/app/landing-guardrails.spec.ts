@@ -187,9 +187,9 @@ describe('interaction and accessibility guardrails', () => {
     expect(globalStyles).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
-  it('keeps an accessible current-section index on content pages', () => {
-    expect(contentPage).toContain('SectionIndexComponent');
-    expect(contentPageTemplate).toContain('<app-section-index');
+  it('uses conventional navigation without another scroll-spy menu', () => {
+    expect(contentPage).not.toContain('SectionIndexComponent');
+    expect(contentPageTemplate).not.toContain('<app-section-index');
     expect(sectionIndex).toContain('IntersectionObserver');
     expect(sectionIndex).toContain('activeHref');
     expect(sectionIndexTemplate).toContain('class="section-index"');

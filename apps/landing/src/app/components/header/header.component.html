@@ -1,84 +1,22 @@
-<a class="skip-link" [href]="pagePath() + '#content'">
-  {{ language() === 'de' ? 'Zum Inhalt springen' : 'Skip to content' }}
-</a>
-
-<header class="site-header" [class.is-open]="menuOpen()" [class.home-header]="home()" [class.has-context]="sectionMenu().length > 0">
+<a class="skip-link" [href]="pagePath() + '#content'">{{ language() === 'de' ? 'Zum Inhalt springen' : 'Skip to content' }}</a>
+<header class="site-header" [class.is-open]="menuOpen()">
   <div class="container header-inner">
     <a class="brand" [href]="copy().homePath" [attr.aria-label]="copy().brandLabel" (click)="closeMenu()">
-      <img class="brand-mark" src="/hugo-martin-m.svg" alt="" width="36" height="36" />
-      <span class="brand-copy">
-        <strong>Hugo Martin</strong>
-        <span>{{ activeSection() === 'content' ? subtitle() : activeSectionLabel() }}</span>
-      </span>
+      <img class="brand-mark" src="/hugo-martin-m.svg" alt="" width="34" height="34" />
+      <span class="brand-copy"><strong>MENZ</strong><span>Hugo Martin <span class="desktop-brand-caption">· {{ language() === 'de' ? 'Prozessautomatisierung' : 'Process automation' }}</span></span></span>
     </a>
-
-    @if (sectionMenu().length && !home()) {
-      <button #sectionToggle type="button" class="header-sections" [attr.data-current]="activeSection()"
-        [attr.aria-label]="(language() === 'de' ? 'Abschnitt: ' : 'Section: ') + activeSectionLabel()"
-        [attr.aria-expanded]="sectionOpen()" aria-controls="page-sections" (click)="toggleSections()" (keydown)="sectionKeys($event)">
-        <span>{{ activeSectionLabel() }}</span><span aria-hidden="true">▾</span>
-      </button>
-      <nav id="page-sections" class="header-section-menu" [class.is-open]="sectionOpen()"
-        [attr.aria-label]="language() === 'de' ? 'Inhaltsverzeichnis' : 'On-page navigation'" (keydown)="sectionKeys($event)">
-        @for (section of sectionMenu(); track section.id) {
-          <a [href]="pagePath() + '#' + section.id" [attr.aria-current]="activeSection() === section.id ? 'location' : null"
-            (click)="navigateSection($event, section.id)">{{ section.label }}</a>
-        }
-      </nav>
-      <button type="button" class="nav-cta quick-contact" (click)="openContactForm($event)">{{ language() === 'de' ? 'Kontakt' : 'Contact' }}</button>
-    }
-
-    <button
-      #navToggle
-      type="button"
-      class="nav-toggle"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="primary-nav"
-      [attr.data-current]="home() ? activeSection() : null" [attr.aria-label]="copy().menuLabel + (home() ? ': ' + activeSectionLabel() : '')"
-      (click)="toggleMenu()"
-    >
-      @if (home()) {
-        <span>{{ language() === 'de' ? 'Menü' : 'Menu' }} · {{ activeSectionLabel() }}</span><span aria-hidden="true">▾</span>
-      } @else { <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span> }
+    <button #navToggle type="button" class="nav-toggle" [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-nav" [attr.aria-label]="copy().menuLabel" (click)="toggleMenu()">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
     </button>
-
-    @if (home()) { <button type="button" class="nav-cta quick-contact" (click)="openContactForm($event)">{{ copy().cta }}</button> }
-    <div class="header-actions" id="primary-nav">
-      @if (home()) { <span class="menu-group-title">Website</span> }
-      <nav class="nav-links"  [attr.aria-label]="copy().navigationLabel">
-        @for (item of navigation(); track item.pageKey) {
-          <a
-            [href]="item.href"
-            [class.is-active]="sectionKey() === item.pageKey"
-            [attr.aria-current]="pageKey() === item.pageKey ? 'page' : null"
-            (click)="closeMenu()"
-          >{{ item.label }}</a>
-        }
-      </nav>
-
-      <div class="header-controls">
-        <a
-          class="language-link"
-          [href]="languagePath()"
-          [attr.aria-label]="copy().languageLabel"
-          [attr.hreflang]="language() === 'de' ? 'en' : 'de-DE'"
-          [attr.lang]="language() === 'de' ? 'en' : 'de'"
-          (click)="closeMenu()"
-        >{{ copy().languageText }}</a>
-        <button type="button" class="nav-cta desktop-contact" data-cta="service-contact-header" (click)="openContactForm($event)">
-          {{ copy().cta }}
-        </button>
-      </div>
-      @if (home()) {
-        <nav class="home-section-list" [attr.aria-label]="language() === 'de' ? 'Auf dieser Seite' : 'On this page'">
-          <span class="menu-group-title">{{ language() === 'de' ? 'Auf dieser Seite' : 'On this page' }}</span>
-          @for (section of sectionMenu(); track section.id) {
-            @if (section.id !== 'contact') {
-              <a [href]="pagePath() + '#' + section.id" [attr.aria-current]="activeSection() === section.id ? 'location' : null" (click)="navigateSection($event, section.id)">{{ section.label }}</a>
-            }
-          }
-        </nav>
+    <nav id="primary-nav" class="header-actions" [attr.aria-label]="copy().navigationLabel">
+      @for (item of navigation(); track item.pageKey) {
+        <a [href]="item.href" [class.is-active]="sectionKey() === item.pageKey"
+          [attr.aria-current]="pageKey() === item.pageKey ? 'page' : null" (click)="closeMenu()">{{ item.label }}</a>
       }
-    </div>
+      <a class="language-link" [href]="languagePath()" [attr.aria-label]="copy().languageLabel"
+        [attr.hreflang]="language() === 'de' ? 'en' : 'de-DE'"
+        [attr.lang]="language() === 'de' ? 'en' : 'de'" (click)="closeMenu()">{{ copy().languageText }}</a>
+    </nav>
   </div>
 </header>

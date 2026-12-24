@@ -8,16 +8,16 @@
   --surface: #ffffff;
   --surface-2: #eef3f5;
   --elevated: #ffffff;
-  --border: #c6d3dc;
-  --border-muted: #d7e1e6;
+  --border: #d5d8dc;
+  --border-muted: #d5d8dc;
 
   --text: #1d2b36;
-  --text-secondary: #4c5e6a;
+  --text-secondary: #43474b;
   --text-muted: #596c78;
 
   --accent: #245b82;
   --accent-bright: #245b82;
-  --accent-action: #163a56;
+  --accent-action: #1d2b36;
   --accent-action-hover: #0d2c43;
   --on-accent: #ffffff;
   --accent-soft: #eaf1f5;
@@ -25,7 +25,7 @@
   --accent-glow: transparent;
   --accent-ring: #d3e4ef;
 
-  --accent-warm: #dcc678;
+  --accent-warm: #e4c74d;
   --accent-warm-text: #77591b;
   --accent-warm-soft: #f6f0db;
   --accent-warm-border: #d5c482;
@@ -45,7 +45,7 @@
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --maxw: 1120px;
+  --maxw: 1040px;
   --radius: 10px;
   --radius-sm: 8px;
   --shadow: 0 16px 36px rgba(29, 43, 54, 0.08);
@@ -308,3 +308,5 @@ svg {
     transition-duration: 0.001ms !important;
   }
 }
+
+@media (max-width:760px){.stitch-home-close app-content-link .btn,.final-cta-action app-content-link .btn{width:100%;justify-content:center;}}

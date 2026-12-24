@@ -46,14 +46,17 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
   );
   const social = detail.platform === 'Mistral AI'
     ? { imagePath: '/og-mistral.png', imageAlt: detail.title } as const
-    : {};
+    : (detail.platform === 'Dolibarr' || detail.platform === 'Beancount / Fava') && 'image' in detail.overview
+      ? { imagePath: detail.overview.image.src, imageAlt: detail.overview.image.alt } : {};
+  const proofDimensions = (detail.platform === 'Dolibarr' || detail.platform === 'Beancount / Fava') && 'image' in detail.overview
+    ? { imageWidth: detail.overview.image.width, imageHeight: detail.overview.image.height } : {};
   const gallery = allWorkflowsLink(lang);
   return {
     key: `workflow-${detail.id}-${lang}`,
     path,
     lang,
     locale: de ? 'de_DE' : 'en_GB',
-    seo: { ...seo, openGraph: { ...seo.openGraph, ...social }, twitter: { ...seo.twitter, ...social } },
+    seo: { ...seo, openGraph: { ...seo.openGraph, ...social, ...proofDimensions }, twitter: { ...seo.twitter, ...social } },
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
       { label: 'Workflows', path: PAGE_PAIRS.cases[index] },
