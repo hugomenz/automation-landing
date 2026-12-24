@@ -84,7 +84,7 @@
 .flow-map img { width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
 .flow-intro { align-self: end; }
 .flow-intro h2 { font-size: 1.5rem; }
-.flow-intro p { margin: 8px 0 16px; max-width: 48ch; color: var(--text-secondary); }
+.flow-intro h2 + .btn { margin-top: 12px; }
 .flow-intro .btn { max-width: 100%; text-align: center; }
 .flow-parts { border-top: 1px solid var(--border); }
 .flow-parts summary { min-height: 48px; padding-block: 14px; }

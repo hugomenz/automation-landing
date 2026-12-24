@@ -23,8 +23,8 @@ function home(lang: PageLanguage): PageDefinition {
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
       h1: de ? 'Geschäftsprozesse automatisieren.' : 'Automate business processes.',
-      lead: de ? 'Weniger manuelle Arbeit bei Rechnungen, Aufträgen und Anfragen. Ich verbinde Ihre Systeme und entwickle und teste passende Webanwendungen.'
-        : 'Less manual work with invoices, orders and requests. I connect your systems and develop and test suitable web applications.',
+      lead: de ? 'Rechnungen, Aufträge und Anfragen mit weniger Handarbeit. Ich verbinde bestehende Systeme und entwickle Webanwendungen.'
+        : 'Less manual work with invoices, orders and requests. I connect existing systems and build web applications.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: action,
       services: [
@@ -39,7 +39,6 @@ function home(lang: PageLanguage): PageDefinition {
       {
         id: 'examples',
         heading: de ? 'Praxisbeispiele' : 'Case studies',
-        intro: de ? 'Mit Testdaten geprüft · Titelbilder: Illustrationen' : 'Checked with sample data · illustrative covers',
         items: [
           { ...dolibarrCard(lang), previewArea: undefined,
             title: de ? 'Kundenaufträge ohne Dubletten ins ERP übernehmen' : 'Transfer customer orders to ERP without duplicates',
@@ -53,9 +52,9 @@ function home(lang: PageLanguage): PageDefinition {
             body: de ? 'n8n las Rechnungsnummer, EUR und 595,00 € brutto aus der Musterrechnung. Dieselbe Datei bestand separat die KoSIT-Prüfung; keine Buchung.' : 'n8n read the invoice number, EUR and 595.00 € gross from the sample invoice. The same file passed separate KoSIT validation; no posting.',
             link: { label: de ? 'E-Rechnungs-Test ansehen' : 'See the e-invoice test', href: PAGE_PAIRS.eInvoice[index] },
           },
-          { id: 'journal-delivery-home', title: de ? 'Lieferscheine aus Belegfotos erfassen' : 'Capture delivery notes from document photos',
+          { id: 'journal-delivery-home', title: de ? 'Lieferscheine im Belegjournal prüfen' : 'Review delivery notes in the journal',
             label: de ? 'Telegram / n8n · getrennte Testschritte' : 'Telegram / n8n · separate test steps',
-            cover: { title: de ? ['Lieferscheine', 'aus Belegfotos erfassen'] : ['Capture delivery notes', 'from document photos'], platformName: 'n8n / Telegram', image: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 } },
+            cover: { title: de ? ['Lieferscheine', 'im Belegjournal prüfen'] : ['Review delivery notes', 'in the receipt journal'], platformName: 'n8n / Telegram', image: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 } },
             preview: n8nCaptures('receipt-journal',lang)[1],
             previewResult: de ? 'LS-DEMO-27 · ohne Preisangabe' : 'LS-DEMO-27 · no amount',
             body: de ? 'Der Lieferschein erscheint ohne Preis im privaten Testjournal. Telegram-Eingang und Journal wurden getrennt getestet.' : 'The delivery note appears without an amount in the private test journal. Telegram intake and the journal were tested separately.',

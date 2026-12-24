@@ -57,7 +57,7 @@ export const WORKFLOW_USE = {
       integration: 'Beschreiben Sie den vorgesehenen Eingang, die Dokumenttypen und die Pflichtfelder für Ihre Sichtprüfung. Eine fiktive Rechnung und ein Lieferschein zeigen die unterschiedlichen Felder.',
     },
     en: {
-      situation: 'A team shares document photos through a designated Telegram intake. The extracted fields appear next to the original in the journal so staff can review invoices and delivery notes in the same place.',
+      situation: 'A team shares document photos through a designated Telegram intake. The goal is to show extracted fields next to the original in the journal so staff can review invoices and delivery notes in the same place.',
       finalStep: ['Open the journal item for review', 'The test shows the document number and original in the private journal. An invoice also shows the extracted amount. The delivery note can be reviewed with the price field empty. Its journal status tells the team what to check next.'],
       integration: 'Tell me the intended intake, document types and the fields reviewers need. One fictitious invoice and one delivery note illustrate the differences.',
     },

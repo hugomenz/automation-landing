@@ -49,11 +49,11 @@ export const ANGULAR_DEVELOPMENT_DE = {
     },
     {
       id: 'ergebnis',
-      heading: 'Öffentlicher Prüfnachweis: PR42 CI',
+      heading: 'Automatisierte Tests der MENZ-Website',
       intro: 'Prüfung der eigenen MENZ-Website mit GitHub Actions, kein Kundenprojekt.',
       items: [
         { title: '81 Tests bestanden', body: 'Automatisierte Tests aus dem öffentlichen CI-Lauf.' },
-        { title: '16 DE-/EN- & Viewport-Prüfungen', body: 'Acht feste Breiten: 320, 360, 390, 430, 768, 1024, 1366 und 1920 px. Sprache, Routen und Darstellung ohne Überlauf geprüft; keine physischen Geräte und kein echter Formularversand.' },
+        { title: '16 Sprach- und Bildschirmbreitenprüfungen', body: 'Acht feste Breiten: 320, 360, 390, 430, 768, 1024, 1366 und 1920 px. Sprache, Routen und Darstellung ohne Überlauf geprüft; keine physischen Geräte und kein echter Formularversand.' },
       ],
       links: [{ label: 'CI-Lauf PR42 auf GitHub ansehen', href: 'https://github.com/hugomenz/automation-landing/actions/runs/51535508884', external: true }],
       layout: 'list',
@@ -134,17 +134,17 @@ export const GITHUB_COPILOT_DE = {
     { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/' },
   ],
   hero: {
-    h1: 'KI-Vorbereitung mit menschlicher Kontrolle.',
-    lead: 'KI kann Eingänge und Anhänge vorsortieren oder Antwort-Entwürfe vorbereiten. Werkzeugrechte und Freigabe durch Ihr Team werden vor der Umsetzung festgelegt.',
+    h1: 'Anfragen und Dokumente mit KI vorbereiten.',
+    lead: 'KI kann Anfragen und Anhänge vorsortieren und Antwortentwürfe vorbereiten. Rechte und Freigaben legen wir mit Ihrem Team fest.',
     primaryCta: contactAction('de', 'copilot'),
     secondaryCta: { label: 'Leistungsumfang ansehen', href: '#umfang' },
   },
   sections: [
     {
       id: 'umfang',
-      heading: 'Aktueller Prüfstand',
+      heading: 'Was getestet wurde',
       items: [
-        { title: 'Mistral Studio · manuelle UI-Tests', body: 'Musterrechnung und Lieferschein auslesen sowie Audio transkribieren. Keine autonom laufende Produktiv-Agenten und keine API-Verbindung.', link: { label: 'Originalaufnahmen ansehen', href: PAGE_PAIRS.mistralCases[0] } },
+        { title: 'Mistral Studio · manuelle UI-Tests', body: 'Musterrechnung und Lieferschein auslesen sowie Audio transkribieren. Keine autonom laufenden Produktiv-Agenten und keine API-Verbindung.', link: { label: 'Originalaufnahmen ansehen', href: PAGE_PAIRS.mistralCases[0] } },
         { title: 'Drei lokale MCP-Projekte', body: 'Nach Handbuchabschnitten suchen, Daten abgleichen und eine Freigabe protokollieren. Erprobte, lokal ausführbare Tests mit Testdaten.', link: { label: 'Drei MCP-Projekte ansehen', href: PAGE_PAIRS.mcpProjects[0] } },
         { title: 'Skills und Agenten-Orchestrierung', body: 'Wiederkehrende Aufgaben und Zuständigkeiten beschreiben. Welche Werkzeuge ein Agent nutzen darf, hängt vom Projekt ab.' },
       ],
@@ -158,7 +158,8 @@ export const GITHUB_COPILOT_DE = {
     },
     {
       id: 'projektbeispiel',
-      heading: 'Zielarchitektur · nicht vollständig integriert',
+      heading: 'Geplanter Ablauf',
+      intro: 'Noch nicht vollständig integriert.',
       items: [
         { title: 'Quelle', body: 'Eingang oder Anhang.' },
         { title: 'Entscheidung', body: 'Vorsortierung und Entwurf.' },
@@ -244,7 +245,7 @@ export const PROCESS_AUTOMATION_DE = {
     },
     {
       id: 'praxis',
-      heading: 'Geprüfter Testlauf · Dolibarr ERP (lokal)',
+      heading: 'Auftragsentwurf im ERP anlegen',
       intro: '2 Übermittlungen · 1 Entwurf',
       paragraphs: ['Dieselbe angenommene Testbestellung wurde zweimal nacheinander übergeben. Im lokalen ERP blieb exakt ein Auftragsentwurf mit zwei Positionen und 170,00 € netto erhalten. Kein Versand, keine Zahlung oder Buchung; keine gleichzeitigen Anfragen.'],
       evidence: {
@@ -264,7 +265,8 @@ export const PROCESS_AUTOMATION_DE = {
     },
     {
       id: 'ablaeufe',
-      heading: 'Mögliche Aufgaben nach Projektprüfung',
+      heading: 'Weitere Einsatzmöglichkeiten',
+      intro: 'Anbindung im Projekt klären.',
       items: [
         { title: 'Reklamationen & Support-Eingänge', body: 'Meldungen nach Thema vorsortieren und mit Auftragsbezug zur Bearbeitung vorlegen.' },
         { title: 'Anhänge & Lieferscheine ablegen', body: 'PDF-Anhänge einheitlich benennen und dem passenden Vorgang zuordnen.' },

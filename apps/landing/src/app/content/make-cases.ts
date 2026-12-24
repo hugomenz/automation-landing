@@ -169,7 +169,7 @@ export const MAKE_WORKFLOW_PAGES = cases.flatMap(({ id, de, en }) =>
       overview: {
         image: { ...evidence[id].canvas, alt: copy.canvasAlt },
         evidenceKind: 'make-editor',
-        caption: lang === 'de' ? 'Originalaufnahme aus dem Make-Szenario, zugeschnitten. Zum Vergrößern öffnen.' : 'Cropped original Make scenario capture. Open to enlarge.',
+        caption: lang === 'de' ? 'Originalaufnahme aus dem Make-Szenario, zugeschnitten.' : 'Cropped original Make scenario capture.',
         parts: evidence[id].parts.map((part, index) => ({
           ...part, alt: lang === 'de'
             ? (index === 0 ? 'Eingangsprüfung und Kontrollzweige' : 'KI-Prüfung und Make Data Store')

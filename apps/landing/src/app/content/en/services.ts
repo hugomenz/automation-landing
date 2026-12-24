@@ -49,7 +49,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
     },
     {
       id: 'deliverables',
-      heading: 'Public test evidence: PR42 CI',
+      heading: 'Automated tests of the MENZ website',
       intro: 'Tests of the MENZ website itself using GitHub Actions, not a client project.',
       items: [
         { title: '81 tests passed', body: 'Automated tests from the public CI run.' },
@@ -134,15 +134,15 @@ export const GITHUB_COPILOT_EN = {
     { label: 'AI agents & MCP', path: '/en/github-copilot/' },
   ],
   hero: {
-    h1: 'AI preparation with human control.',
-    lead: 'AI can sort incoming requests and attachments or prepare response drafts. We agree on tool permissions and review by your team before implementation.',
+    h1: 'Prepare requests and documents with AI.',
+    lead: 'AI can sort incoming requests and attachments and draft replies. We agree permissions and approvals with your team.',
     primaryCta: contactAction('en', 'copilot'),
     secondaryCta: { label: 'Explore the service', href: '#scope' },
   },
   sections: [
     {
       id: 'scope',
-      heading: 'Current test status',
+      heading: 'What was tested',
       items: [
         { title: 'Mistral Studio · manual UI tests', body: 'Read a sample invoice and delivery note, and transcribe audio. No autonomous production agent or API connection.', link: { label: 'See original screenshots', href: PAGE_PAIRS.mistralCases[1] } },
         { title: 'Three local MCP projects', body: 'Search handbook passages, compare data and record approval. Locally runnable tests using synthetic data.', link: { label: 'See three MCP projects', href: PAGE_PAIRS.mcpProjects[1] } },
@@ -158,7 +158,8 @@ export const GITHUB_COPILOT_EN = {
     },
     {
       id: 'project-example',
-      heading: 'Target architecture · not fully integrated',
+      heading: 'Proposed workflow',
+      intro: 'Not fully integrated.',
       items: [
         { title: 'Source', body: 'Incoming request or attachment.' },
         { title: 'Decision', body: 'Sorting and drafting.' },
@@ -244,7 +245,7 @@ export const PROCESS_AUTOMATION_EN = {
     },
     {
       id: 'examples',
-      heading: 'Verified test · Dolibarr ERP (local)',
+      heading: 'Create an ERP order draft',
       intro: '2 submissions · 1 draft',
       paragraphs: ['The same accepted sample order was submitted twice in sequence. One draft remained in the local ERP with two lines and a net amount of 170.00 €. No sending, payment or posting; no concurrent requests.'],
       evidence: {
@@ -264,7 +265,8 @@ export const PROCESS_AUTOMATION_EN = {
     },
     {
       id: 'workflows',
-      heading: 'Possible tasks after project review',
+      heading: 'Further use cases',
+      intro: 'Connections to be agreed for each project.',
       items: [
         { title: 'Complaints & support requests', body: 'Sort messages by topic and provide the related order for review.' },
         { title: 'Attachments & delivery notes', body: 'Name PDF attachments consistently and link them to the appropriate record.' },

@@ -94,7 +94,7 @@ describe('accounting evidence', () => {
       expect(home.hero.services?.length).toBe(5);
       expect(home.hero.services?.[0].label).toBe(lang==='de'?'Workflow-Automatisierung':'Workflow automation');
       expect(home.hero.services?.[1].label).toBe(lang==='de'?'Buchhaltungsautomatisierung':'Accounting automation');
-      expect(home.hero.lead).toMatch(/Rechnungen.*Aufträgen.*Anfragen|invoices.*orders.*requests/);
+      expect(home.hero.lead).toMatch(/Rechnungen.*Aufträgen?.*Anfragen|invoices.*orders.*requests/);
       expect(home.sections[1].paragraphs?.[0]).toMatch(/Umfang und Preis|scope and price/);
     }
   });

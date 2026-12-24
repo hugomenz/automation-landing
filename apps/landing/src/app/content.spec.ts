@@ -476,6 +476,25 @@ describe('MCP projects', () => {
 });
 
 describe('service positioning and contact intent', () => {
+  it('keeps commercial examples concise without removing the scope of actual evidence', () => {
+    for (const language of ['de', 'en'] as const) {
+      const home = getPageByKey(`home-${language}`);
+      const examples = home.sections.find(section => section.id === 'examples')!;
+      expect(examples.intro).toBeUndefined();
+      expect(examples.items).toHaveLength(3);
+      const journal = getPageByKey(`workflow-receipt-journal-${language}`);
+      expect(journal.hero.lead).toMatch(/Kein durchgängiger Telegram-Workflow geprüft|No end-to-end Telegram workflow was tested/);
+      expect(journal.seo.description).toMatch(/Kein durchgängiger Telegram-Workflow geprüft|No end-to-end Telegram workflow was tested/);
+      const crm = getPageByKey(`workflow-hubspot-${language}`);
+      expect(crm.hero.kicker).toMatch(/Testansicht · keine ausgeführte Aufgabe|Test preview · no task executed/);
+      for (const id of ['knowledge-search', 'batch-review', 'order-tool'] as const) {
+        const local = getPageByKey(`workflow-${id}-${language}`);
+        expect(local.hero.h1).not.toMatch(/Mistral Embed|Mistral Batch API|Function Calling|function calling/);
+        expect(local.hero.lead).toMatch(/ohne Mistral-Verbindung|without a Mistral connection/);
+      }
+    }
+  });
+
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
       ['de', ['Leistungen', 'Praxisbeispiele', 'Kontakt']],

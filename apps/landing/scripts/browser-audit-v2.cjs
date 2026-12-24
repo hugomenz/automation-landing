@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {chromium}=require('playwright-core');
 const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolve(process.argv[3]||'qa-audit'),before=process.argv[4]==='before';
-const defaultWidths=[320,360,390,430,768,1024,1366,1920];
+const defaultWidths=[320,360,390,430,768,1024,1366,1440,1920];
 const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
 assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
 const shots=new Set([320,390,768,1366,1440]),results=[];
@@ -67,6 +67,8 @@ const routePairs=[
  ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
  ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
+ ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
+ ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
  ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
  ['power-automate','/faelle/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
  ['about','/ueber-hugo-martin/','/en/about/'],
@@ -147,7 +149,7 @@ const visibleControls=()=>{
     const link=pg.locator('.stitch-catalogue a[href="'+invoiceDetail+'"]:visible');
     await link.waitFor({state:'visible'});await link.click();await pg.waitForURL(origin+invoiceDetail);
   };
-  const deepView=width===390||width===1366||width===1440;
+  const deepView=width===390||width===1366;
   const checkImages=async scope=>{
     for(const img of await scope.locator('img:visible').all()){
       const src=await img.getAttribute('src');
@@ -202,6 +204,11 @@ const visibleControls=()=>{
     });
     assert.equal(result.h1FirstWordRects,1,'first word must not be split by responsive heading width');
     assert.doesNotMatch(await page.locator('.page-hero').innerText(),/Stuttgart.{0,12}remote/i);
+    assert.deepEqual(await page.locator('.home-technologies li').allTextContents(),['n8n','Make','Mistral Studio','Angular','Playwright'],'visible technology names without fabricated logos');
+    assert.equal(await page.locator('.home-technologies a,.home-technologies button').count(),0,'technology strip is static');
+    assert.equal(await page.locator('#examples .proof-intro').count(),0,'no design/test-data housekeeping subtitle');
+    assert(await page.locator('.stitch-platform .platform-names').first().getByText('Make',{exact:true}).isVisible(),'Make belongs in the tested tier');
+    await checkImages(page.locator('.home-technologies'));
     assert.equal(await page.locator('.service-links li').count(),5);
     assert.equal(await page.locator('.service-links a,.service-links button').count(),0,'static capability list');
     assert.equal(await page.locator('.services-overview-link').getAttribute('href'),services);
@@ -518,6 +525,28 @@ const visibleControls=()=>{
         }
       } finally {await duplicateTab.close();}
       result.contact='locally intercepted: stale 202 isolated; 503 retained; 202 cleared; duplicate and third acceptance blocked';await shot('contact-inline');
+    }
+    // Every canonical route at compact mobile, common mobile and desktop sizes.
+    // Keep visual artifacts limited to the representative family screenshots above.
+    if([320,390,1440].includes(width)){
+      const entries=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<url>\s*([\s\S]*?)<\/url>/g)].map(([,block])=>({
+        canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
+        alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
+      }));
+      assert.equal(entries.length,80,'candidate canonical inventory');
+      assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
+      result.sitemapRoutes=[];
+      for(const entry of entries){
+        const route=new URL(entry.canonical).pathname;
+        if(route.startsWith('/en/')!==!de)continue;
+        await open(route);
+        await checkLayout('sitemap '+route);
+        const seo=await page.evaluate(()=>({canonical:[...document.querySelectorAll('head link[rel=canonical]')].map(e=>e.href),alternate:[...document.querySelectorAll('head link[rel=alternate][hreflang]')].map(e=>e.hreflang+':'+e.href).sort()}));
+        assert.deepEqual(seo.canonical,[entry.canonical],'canonical '+route);
+        assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
+        result.sitemapRoutes.push(route);
+      }
+      assert.equal(result.sitemapRoutes.length,de?41:39,'candidate locale inventory (German-only routes)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
