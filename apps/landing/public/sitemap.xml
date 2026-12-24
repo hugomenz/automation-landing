@@ -526,4 +526,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/customer-order/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/kundenauftrag/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/make/bestellungen-pruefen/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/bestellungen-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/order-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/bestellungen-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/make/order-review/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/bestellungen-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/order-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/bestellungen-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/invoice-data-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/make/invoice-data-review/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/invoice-data-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/" />
+  </url>
 </urlset>

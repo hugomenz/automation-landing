@@ -1,0 +1,222 @@
+{
+  "make-order-review": {
+    "canvas": {
+      "src": "/workflow-evidence/make/order-canvas.png",
+      "width": 1970,
+      "height": 440,
+      "sha256": "1bce7fb83f2751d9009fad828ea85440765fcbe94711644881541d5b33043292",
+      "sourceSha256": "0d87188ccf3226d9e7f43df909760487dce646849576617f36b0385b4c56f6ee",
+      "sourceCrop": [
+        0,
+        0,
+        1970,
+        440
+      ]
+    },
+    "parts": [
+      {
+        "src": "/workflow-evidence/make/order-nodes-intake.png",
+        "width": 970,
+        "height": 440,
+        "sha256": "932c1c2931964ad3cdb32b85732ae5e80cfdb57de6adc79cb7a4d1a971e125ad",
+        "sourceSha256": "0d87188ccf3226d9e7f43df909760487dce646849576617f36b0385b4c56f6ee",
+        "sourceCrop": [
+          0,
+          0,
+          970,
+          440
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/order-nodes-review.png",
+        "width": 1045,
+        "height": 440,
+        "sha256": "c33229c578a2991767dae20391b918e7fdf4ee6e2f841ffb598627b70595d777",
+        "sourceSha256": "0d87188ccf3226d9e7f43df909760487dce646849576617f36b0385b4c56f6ee",
+        "sourceCrop": [
+          925,
+          0,
+          1970,
+          440
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "src": "/workflow-evidence/make/order-execution.png",
+        "width": 295,
+        "height": 629,
+        "sha256": "22a0920ddb9c9bc9a52737fbb08f07f71c1eb07ec032f91b5cab457396c387a2",
+        "sourceSha256": "b214dd7c2b45441922d59b1ec60cd678870a0df9080270c4a1e4f2fc80785b6a",
+        "sourceCrop": [
+          1743,
+          405,
+          2038,
+          1034
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/order-classification.png",
+        "width": 525,
+        "height": 271,
+        "sha256": "b5c9e811a20798bdf76102cce9ff1a30a0039928717c84581b71ec71c5eede2d",
+        "sourceSha256": "cd0c606bc65700a2c0293569b6a9558d194fbca191ae05338c8aae801d2a0181",
+        "sourceCrop": [
+          978,
+          352,
+          1503,
+          623
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/order-cross-check.png",
+        "width": 523,
+        "height": 269,
+        "sha256": "7ff81b17f88679a059f8c578ea65c9ca762bf6616a649fbccbd299f3a7e50dd1",
+        "sourceSha256": "e4ddffb7e32b7fa7a7261b5046e25214ad369071ef1b86c61f706de823e1b7c3",
+        "sourceCrop": [
+          1169,
+          352,
+          1692,
+          621
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/order-readback.png",
+        "width": 1756,
+        "height": 99,
+        "sha256": "cc3986d16709fec01d864d55330efb44b4f832d9f6c5a8d2cc24d72c85af7079",
+        "sourceSha256": "5b0479a5d67ba80574f03fc48a673d88d545a6cb016bba15020c23e4bf744214",
+        "sourceCrop": [
+          274,
+          402,
+          2030,
+          501
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/order-negative.png",
+        "width": 525,
+        "height": 185,
+        "sha256": "8ac00b40aaae34951632e358fe5228a53cab0c9fab451325090b4bb0cf15e894",
+        "sourceSha256": "b375614372c429111ee0ccbfc0de09f821d66bfd71f9eea2de3ca76d537ed199",
+        "sourceCrop": [
+          1104,
+          168,
+          1629,
+          353
+        ]
+      }
+    ]
+  },
+  "make-document-review": {
+    "canvas": {
+      "src": "/workflow-evidence/make/document-canvas.png",
+      "width": 1832,
+      "height": 466,
+      "sha256": "7c69c536382efa5c3810e3e5397808301f20f8eba88fe39bd8d3ec0e1bef2769",
+      "sourceSha256": "230d35cd192ff1b8b0afc48fc8f6f250e0bcb65162d3fc38551b44947b5bd597",
+      "sourceCrop": [
+        144,
+        265,
+        1976,
+        731
+      ]
+    },
+    "parts": [
+      {
+        "src": "/workflow-evidence/make/document-nodes-intake.png",
+        "width": 1007,
+        "height": 466,
+        "sha256": "492531c1bd737320671e129280df65f42fb67506651029d8f830997384011e47",
+        "sourceSha256": "230d35cd192ff1b8b0afc48fc8f6f250e0bcb65162d3fc38551b44947b5bd597",
+        "sourceCrop": [
+          144,
+          265,
+          1151,
+          731
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/document-nodes-review.png",
+        "width": 930,
+        "height": 466,
+        "sha256": "7af3b76822c7052387daff2ec0c0c9d81c928e1c5e7170b3cdadd1141cb5d791",
+        "sourceSha256": "230d35cd192ff1b8b0afc48fc8f6f250e0bcb65162d3fc38551b44947b5bd597",
+        "sourceCrop": [
+          1046,
+          265,
+          1976,
+          731
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "src": "/workflow-evidence/make/document-execution.png",
+        "width": 303,
+        "height": 284,
+        "sha256": "1c312f94fb8c94659bda17b3c5d752fd78daf24100788f447efe6a0fac51d716",
+        "sourceSha256": "c6d393c0c8d028a004742360f2eb867a7cbf6263a324427ac4b9a429480e76ee",
+        "sourceCrop": [
+          1744,
+          420,
+          2047,
+          704
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/document-agent.png",
+        "width": 526,
+        "height": 309,
+        "sha256": "1850f94aae686531001666ab97f8920fd9aa3e3e7662ce1160c977737f4397b1",
+        "sourceSha256": "c9062da4f4e1fc6f7e07119a632e9a0d3400518e67b24e61269baa7671e169b5",
+        "sourceCrop": [
+          1276,
+          300,
+          1802,
+          609
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/document-readback.png",
+        "width": 1756,
+        "height": 195,
+        "sha256": "712ad28faad044d629fe44740a4281c722af52c50a8315701e80a2025c3e07ee",
+        "sourceSha256": "5b0479a5d67ba80574f03fc48a673d88d545a6cb016bba15020c23e4bf744214",
+        "sourceCrop": [
+          274,
+          504,
+          2030,
+          699
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/document-negative.png",
+        "width": 1832,
+        "height": 466,
+        "sha256": "abf8fc95c0202f697bbbef8d31c3121c4b40c92820dae4df657b1c698bc4fee1",
+        "sourceSha256": "dbfb6a6d457053fecdeaf42438a3c8e0b418553cabef7b56f8c1a3aff6348298",
+        "sourceCrop": [
+          144,
+          265,
+          1976,
+          731
+        ]
+      },
+      {
+        "src": "/workflow-evidence/make/document-duplicate.png",
+        "width": 523,
+        "height": 195,
+        "sha256": "5c5aa856d30bc510945ac635ad59af2afb8d7b9fd34844725538ca1ff865bff4",
+        "sourceSha256": "2ee9e8a540c2e6d1f52de3fe0664241d709a9d885cf5eb6c12fb1bb490d783dc",
+        "sourceCrop": [
+          1392,
+          147,
+          1915,
+          342
+        ]
+      }
+    ]
+  }
+}
