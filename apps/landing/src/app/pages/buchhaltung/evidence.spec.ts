@@ -88,9 +88,9 @@ describe('accounting evidence', () => {
       const home = getPageByKey(`home-${lang}`);
       expect(home.hero.h1).toBe(lang === 'de' ? 'Geschäftsprozesse automatisieren' : 'Automate business processes');
       expect(home.hero.h1.length).toBeLessThan(45);
-      expect(home.hero.services?.[0].label).toBe(lang === 'de' ? 'Prüfpilot Buchhaltung' : 'Accounting pilot');
+      expect(home.hero.services?.[0].label).toBe(lang === 'de' ? 'Buchhaltung & ERP' : 'Accounting & ERP');
       expect(home.hero.services?.[2].label).toBe(lang === 'de' ? 'n8n reparieren' : 'Repair n8n');
-      expect(home.hero.lead).toMatch(/Buchhaltung.*Auftragsbearbeitung.*Freigabe.*kaufmännische|accounting.*order processing.*approvals/);
+      expect(home.hero.lead).toMatch(/Buchhaltung.*Auftragsbearbeitung.*Freigaben|accounting.*order processing.*approvals/);
       expect(home.seo.title).toMatch(/Workflow.*(Buchhaltung|accounting)/);
       expect(home.sections.find(section => section.layout === 'comparison')!.items?.map(item => item.link?.contactFormVariant)).toEqual(['invoice-review', 'n8n-repair']);
       expect(home.sections.find(section => section.layout === 'comparison')!.items?.[0].body).toMatch(/Prüfprotokoll|report/);

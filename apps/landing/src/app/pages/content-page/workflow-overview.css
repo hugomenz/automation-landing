@@ -156,7 +156,7 @@
   overflow-wrap: anywhere;
 }
 .workflow-diagram > li:last-child .workflow-node { border-left-color: #dcc678; }
-.item-card[id] { scroll-margin-top: var(--header-offset); }
+.item-card[id] { scroll-margin-top: 0; }
 .section-evidence a { display: inline-block; max-width: 100%; }
 
 @media (max-width: 660px) {

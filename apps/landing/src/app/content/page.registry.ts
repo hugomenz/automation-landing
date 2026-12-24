@@ -189,6 +189,7 @@ export function getPageLinks(page: PageDefinition): readonly ContentLink[] {
       if (item.link) {
         links.push(item.link);
       }
+      if (item.contactLink) links.push(item.contactLink);
     }
   }
 

@@ -278,10 +278,10 @@
                               loading="lazy" decoding="async" />
                           }
                           <div class="case-cover-identity">
-                            <span class="case-cover-brand">
+                            @if (!isHome) { <span class="case-cover-brand">
                               <img src="/hugo-martin-m.svg" alt="" width="24" height="24" />
                               Hugo Martin
-                            </span>
+                            </span> }
                             @if (brand) {
                               <span class="case-cover-platform">
                                 @if (item.cover.platform; as platform) {
@@ -320,6 +320,9 @@
                             }
                           } @else {
                             <span class="item-label mono">{{ item.label }}</span>
+                          }
+                          @if (item.contactLink; as contact) {
+                            <app-content-link [link]="contact" />
                           }
                         </div>
                       } @else {
@@ -412,6 +415,7 @@
             <details class="case-index">
               <summary>{{ page.lang === 'de' ? 'Weitere Workflows nach Aufgabe' : 'More workflows by task' }}</summary>
               <ul>
+                @if (isHome) { <li><a id="studio" [href]="page.hero.platforms![1].href">{{ page.lang === 'de' ? 'Rechnung in Mistral Studio auslesen' : 'Read an invoice in Mistral Studio' }}</a></li> }
                 @for (link of workflows; track link.id) {
                   <li><a [id]="link.id" [href]="link.href">{{ link.label }}</a></li>
                 }

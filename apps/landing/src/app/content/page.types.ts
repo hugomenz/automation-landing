@@ -136,6 +136,7 @@ export interface PageHero {
 }
 
 export interface SectionItem {
+  readonly contactLink?: ContentLink;
   readonly id?: string;
   readonly title?: string;
   readonly body?: string;
