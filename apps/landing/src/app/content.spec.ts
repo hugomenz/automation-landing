@@ -33,6 +33,8 @@ const REQUIRED_PATHS = [
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
   '/faelle/mistral/',
+  '/faelle/make/bestellungen-pruefen/',
+  '/faelle/make/rechnungsdaten-pruefen/',
   '/en/',
   '/en/services/',
   '/en/angular-development/',
@@ -47,6 +49,8 @@ const REQUIRED_PATHS = [
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
   '/en/cases/mistral/',
+  '/en/cases/make/order-review/',
+  '/en/cases/make/invoice-data-review/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -160,7 +164,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(74);
+    expect(translated).toHaveLength(78);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -247,12 +251,12 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 18 published cases to a walkthrough, results and distinct proof captures', () => {
+  it('links all 20 published cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(18);
+      expect(new Set(destinations).size).toBe(20);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -497,7 +501,7 @@ describe('service positioning and contact intent', () => {
       ]);
       expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
       expect(home.hero.sectionLinks).toBeUndefined();
-      expect(cases.sections.map(s=>s.id)).toEqual(expect.arrayContaining(['cases','mistral-workflows',POWER_AUTOMATE_SECTION]));
+      expect(cases.sections.map(s=>s.id)).toEqual(expect.arrayContaining(['cases','make-workflows','mistral-workflows',POWER_AUTOMATE_SECTION]));
       const examples = home.sections.find(section => section.id === 'examples')!;
       expect(examples.items?.map(item => item.id)).toEqual(['dolibarr-order', 'e-invoice-home', 'journal-delivery-home']);
       expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-receipt-journal-${lang}`).path)).toBe(true);

@@ -1,4 +1,5 @@
 import { dolibarrCard } from './dolibarr';
+import { makeWorkflowCards } from './make-cases';
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
@@ -388,6 +389,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: de ? 'Belege verarbeiten und Wiederholungen prüfen' : 'Process documents and check retries',
         intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Der Reparaturtest lief lokal, ohne Editor-Aufnahme.' : 'Six archived editor captures from n8n Cloud. The repair test ran locally, without an editor capture.',
         items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokales Prüfprotokoll · kein Editor' : 'Local test record · no editor' } : selectedWorkflow(workflow.id, lang)),
+        layout: 'cards',
+      },
+      {
+        id: 'make-workflows',
+        heading: de ? 'Bestellungen und Rechnungsdaten in Make prüfen' : 'Check orders and invoice data in Make',
+        items: makeWorkflowCards(lang),
         layout: 'cards',
       },
       {
