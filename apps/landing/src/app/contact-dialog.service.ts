@@ -3,6 +3,9 @@ import { inject, Injectable, signal } from '@angular/core';
 
 import type { ContactContext, ContactFormVariant } from './content/page.types';
 
+import { DraftBook, resolveTopic, type ContactTopic } from './contact-intent';
+import { PageLocaleService } from './core/page-locale.service';
+
 interface ContactDialogOptions {
   readonly restoreFocusTo?: HTMLElement | null;
   readonly formVariant?: ContactFormVariant;
@@ -13,11 +16,18 @@ export class ContactDialogService {
   private readonly document = inject(DOCUMENT);
   private previouslyFocusedElement: HTMLElement | null = null;
 
+  private readonly locale = inject(PageLocaleService);
+  readonly drafts = new DraftBook();
   readonly isOpen = signal(false);
-  readonly context = signal<ContactContext>('general');
-  readonly formVariant = signal<ContactFormVariant | undefined>(undefined);
+  readonly topic = signal<ContactTopic>('general');
+  readonly pendingTopic = signal<ContactTopic | null>(null);
 
-  open(context: ContactContext = 'general', options: ContactDialogOptions = {}): void {
+  open(context?: ContactContext, options: ContactDialogOptions = {}): void {
+    if (this.locale.pageKey()?.startsWith('contact-')) {
+      const field = this.document.getElementById('contact-dialog-title');
+      field?.scrollIntoView({block:'start'}); field?.focus({preventScroll:true});
+      return;
+    }
     if (!this.isOpen()) {
       const activeElement = this.document.activeElement;
       this.previouslyFocusedElement =
@@ -25,8 +35,7 @@ export class ContactDialogService {
         (activeElement && 'focus' in activeElement ? (activeElement as HTMLElement) : null);
     }
 
-    this.context.set(context);
-    this.formVariant.set(options.formVariant);
+    this.topic.set(resolveTopic(this.locale.pageKey(),context,options.formVariant));
     this.isOpen.set(true);
   }
 

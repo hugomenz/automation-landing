@@ -348,8 +348,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.cases[index];
   const title = de
-    ? 'Workflows mit n8n, Dolibarr, Mistral und Power Automate'
-    : 'Workflows with n8n, Dolibarr, Mistral and Power Automate';
+    ? 'Workflows für Rechnungen, Belege und Aufträge'
+    : 'Workflows for invoices, receipts and orders';
   return {
     key: de ? 'cases-de' : 'cases-en',
     path,
@@ -360,8 +360,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       path,
       `${title} | Hugo Martin`,
       de
-        ? 'Workflows für Auftragsbearbeitung, E-Rechnung, OCR und KI-Agenten. Sehen Sie Testfälle mit Dolibarr, n8n, Mistral und Power Automate.'
-        : 'Workflows for order processing, e-invoicing, OCR and AI agents. See test cases with Dolibarr, n8n, Mistral and Power Automate.',
+        ? 'Eine Rechnungsabweichung prüfen, einen Auftrag in Dolibarr erfassen und doppelte Einträge bei n8n-Wiederholungen vermeiden. Beispiele mit Originalaufnahmen.'
+        : 'Check an invoice discrepancy, create an order in Dolibarr and avoid duplicate records on an n8n retry. Examples with original captures.',
       PAGE_PAIRS.cases,
     ),
     header: pageHeader(lang, PAGE_PAIRS.cases[1 - index], 'process-automation'),
@@ -372,20 +372,19 @@ function casesPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: title,
       lead: de
-        ? 'Kundenaufträge, E-Rechnung, Belege, KI-Agenten und Microsoft 365. Jede Seite zeigt den Ablauf und den Stand der Prüfung.'
-        : 'Customer orders, e-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
+        ? 'Was passiert mit dem Beleg, dem Entwurf oder dem zweiten Versuch? Die Beispiele zeigen den Ablauf und das geprüfte Ergebnis.'
+        : 'What happens to the receipt, the draft order or the second attempt? Each example shows the workflow and the result checked.',
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
-        { label: 'n8n Workflows', href: '#cases' },
-        { label: 'Dolibarr', href: '#dolibarr' },
-        { label: 'Mistral Workflows', href: '#mistral-workflows' },
-        { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
+        { label: de ? 'Belege und Wiederholungen' : 'Documents and retries', href: '#cases' },
+        { label: de ? 'Aufträge' : 'Orders', href: '#dolibarr' },
+        { label: de ? 'Dokumente auslesen' : 'Read documents', href: '#mistral-workflows' },
       ],
     },
     sections: [
       {
         id: 'cases',
-        heading: 'n8n Workflows',
+        heading: de ? 'Belege verarbeiten und Wiederholungen prüfen' : 'Process documents and check retries',
         intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Der Reparaturtest lief lokal, ohne Editor-Aufnahme.' : 'Six archived editor captures from n8n Cloud. The repair test ran locally, without an editor capture.',
         items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokales Prüfprotokoll · kein Editor' : 'Local test record · no editor' } : selectedWorkflow(workflow.id, lang)),
         layout: 'cards',
@@ -398,16 +397,17 @@ function casesPage(lang: PageLanguage): PageDefinition {
       },
       {
         id: 'mistral-workflows',
-        heading: de ? 'Mistral Studio · geprüfte Beispiele' : 'Mistral Studio · checked examples',
+        heading: de ? 'Dokumente in Mistral Studio auslesen' : 'Read documents in Mistral Studio',
+        intro: de ? 'Zwei manuelle Studio-Tests. Keine API-Anbindung.' : 'Two manual Studio tests. No API connection.',
         items: mistralWorkflowCards(lang, true),
         layout: 'cards',
       },
       {
         id: POWER_AUTOMATE_SECTION,
-        heading: 'Power Automate Workflows',
+        heading: de ? 'Archiv: Power-Automate-Designer' : 'Archive: Power Automate designer',
         intro: de
-          ? 'Öffnen Sie einen der acht Flows im Ganzen oder sehen Sie sich einzelne Schritte an. Die Aufnahmen zeigen Übungen mit fiktiven Daten. Die lokalen Tests simulieren die Microsoft-Verbindungen.'
-          : 'Open any of the eight flows in full or inspect individual steps. The screenshots show practice flows with fictional data. The separate local tests simulate the Microsoft connectors.',
+          ? 'Acht Designerübungen mit fiktiven Daten und simulierten Microsoft-Verbindungen. Keine getestete Live-Anbindung.'
+          : 'Eight designer exercises with sample data and simulated Microsoft connectors. No live connection was tested.',
         items: powerAutomateCards(lang),
         layout: 'cards',
       },

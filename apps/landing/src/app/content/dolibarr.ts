@@ -9,6 +9,10 @@ const orderAlt = (de: boolean) => de
   ? 'Dolibarr: Testauftrag MENZ-PO-001, zwei Positionen, 170,00 € netto und Status Entwurf.'
   : 'Dolibarr: sample order MENZ-PO-001, two lines, 170.00 € net, draft status.';
 
+export function dolibarrListPreview(lang: PageLanguage) {
+  return {...LIST, alt: lang==='de' ? 'Dolibarr-Auftragsliste: Kundenaufträge (1), Referenz MENZ-PO-001.' : 'Dolibarr order list: one customer order, reference MENZ-PO-001.'};
+}
+
 export function dolibarrCard(lang: PageLanguage): SectionItem {
   const de = lang === 'de';
   return {

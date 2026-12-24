@@ -25,6 +25,11 @@ export const ANGULAR_DEVELOPMENT_EN = {
     secondaryCta: { label: 'Explore Menz UI', href: '#design-systems' },
   },
   sections: [
+    { id: 'navigation-qa', layout: 'text',
+      heading: 'Navigation tested with Playwright',
+      paragraphs: ['Eight checks in Microsoft Edge: German and English at 320, 390, 768 and 1366 pixels. They covered scrolling, Back, keyboard navigation and focus after closing the contact dialog. No physical devices or form submission were tested.'],
+      links: [{ label: 'Read the test script', href: 'https://github.com/hugomenz/automation-landing/blob/4f590c97b99a4518818a296f64ab04000652d446/apps/landing/scripts/browser-mobile-navigation.cjs#L45-L91', external: true }],
+    },
     {
       id: 'design-systems',
       navigationLabel: 'Menz UI',

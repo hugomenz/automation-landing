@@ -107,7 +107,7 @@ export function contactAction(
   label?: string,
 ): ContentLink {
   return {
-    label: label ?? (lang === 'de' ? 'Projekt besprechen' : 'Discuss your project'),
+    label: label ?? (lang === 'de' ? 'Kontakt' : 'Contact'),
     href: '#contact-form',
     contactContext: context,
     dataCta: `contact-${context}-${lang}`,

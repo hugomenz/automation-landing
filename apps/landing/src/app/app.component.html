@@ -1,11 +1,11 @@
 <div class="app-shell" id="top">
-  <app-header />
+  <app-header [attr.inert]="contact.isOpen() ? '' : null" />
 
-  <main id="content" tabindex="-1">
+  <main [attr.inert]="contact.isOpen() ? '' : null" id="content" tabindex="-1">
     <router-outlet />
   </main>
 
-  <app-site-footer />
+  <app-site-footer [attr.inert]="contact.isOpen() ? '' : null" />
   <app-snackbar-container />
   <app-contact-dialog />
 </div>

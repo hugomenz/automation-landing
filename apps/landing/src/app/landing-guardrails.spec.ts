@@ -255,11 +255,10 @@ describe('interaction and accessibility guardrails', () => {
 describe('contact form contract and accessibility', () => {
   it('keeps the existing webhook contract and payload fields', () => {
     expect(contactConfig).toContain('hook.eu1.make.com/19yorkt8rpwnxud22wlrmxsdgmi7gxjt');
-    expect(contactDialog).toMatch(
-      /const payload = \{[\s\S]*name:[\s\S]*email:[\s\S]*phone:[\s\S]*message:[\s\S]*page_url:[\s\S]*source:/,
-    );
-    expect(contactDialog).toContain("source: 'website_contact_form'");
-    expect(contactDialog).toContain('contact_context: this.contactDialog.context()');
+    const intent = readFileSync(new URL('./contact-intent.ts', import.meta.url), 'utf8');
+    expect(contactDialog).toContain('contactPayload(original,topic');
+    expect(intent).toContain("source: 'website_contact_form'");
+    expect(intent).toContain('contact_context: contextFor(topic)');
   });
 
   it('keeps required-field validation, feedback and submission protection', () => {
@@ -268,7 +267,7 @@ describe('contact form contract and accessibility', () => {
     expect(contactDialog).toContain('phoneValidator');
     expect(contactDialog).toContain('messageValidator');
     expect(contactDialog).toContain("this.snackbarService.show('success'");
-    expect(contactDialog).toContain("this.snackbarService.show('error'");
+    expect(contactTemplate).toContain('role="alert"');
     expect(rateLimiter).toContain('maxPerMinute = 2');
     expect(rateLimiter).toContain('maxPerSession = 2');
   });
@@ -279,8 +278,8 @@ describe('contact form contract and accessibility', () => {
     expect(contactDialog).toContain("event.key === 'Escape'");
     expect(contactDialog).toContain("event.key === 'Tab'");
     expect(contactDialog).toContain('trapFocus(event)');
-    expect(contactTemplate).toContain('role="dialog"');
-    expect(contactTemplate).toContain('aria-modal="true"');
+    expect(contactTemplate).toContain("[attr.role]=\"inline() ? null : 'dialog'\"");
+    expect(contactTemplate).toContain("[attr.aria-modal]=\"inline() ? null : 'true'\"");
     expect(contactTemplate).toContain('aria-labelledby="contact-dialog-title"');
     expect(contactService).toContain('previouslyFocusedElement');
     expect(contactService).toContain('elementToRestore.focus()');

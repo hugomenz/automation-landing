@@ -182,3 +182,15 @@
   .header-section-menu a[aria-current="location"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
   .quick-contact { display: inline-flex; padding-inline: 8px; min-width: 68px; flex: 0 0 auto; }
 }
+
+.home-section-list, .menu-group-title { display: none; }
+@media (max-width: 1080px) {
+  .home-header .nav-toggle { display:flex; flex:1 1 0; width:auto; min-width:0; max-width:20rem; flex-direction:row; justify-content:space-between; align-items:center; color:var(--text); font:600 .85rem/1.2 var(--sans); border-color:var(--text-secondary); }
+  .home-header .nav-toggle span:first-child { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+  .home-header .desktop-contact { display:none; }
+  .home-header .header-actions { gap:3px; }
+  .home-section-list { display:grid; }
+  .home-section-list a { display:flex; align-items:center; min-height:44px; }
+  .home-section-list a[aria-current="location"] { color:var(--accent); font-weight:600; }
+  .menu-group-title { display:block; font-size:.8rem; color:var(--text-secondary); margin-top:10px; }
+}

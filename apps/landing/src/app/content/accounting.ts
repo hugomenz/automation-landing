@@ -1,9 +1,8 @@
+import { dolibarrCard } from './dolibarr';
 import { accountingCards, studioInvoiceCard } from './case-gallery';
 import { contactAction, PAGE_PAIRS, pageFooter, pageHeader, pageSeo } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
 import { favaCard } from './fava';
-import { expandedFlow } from './power-automate-designer';
-import { powerAutomateCards } from './power-automate-cases';
 import { accountingNotes } from './test-notes';
 import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 
@@ -18,14 +17,12 @@ function accountingPage(lang: PageLanguage): PageDefinition {
   };
   const studio = studioInvoiceCard(lang);
   const fava = favaCard(lang);
-  const reconciliation = powerAutomateCards(lang).find(item => item.id === 'power-automate-reconciliation')!;
   const [match, xml, ...otherChecks] = accountingCards(lang);
   const expense = {
     src: '/workflow-evidence/sevdesk-entwurf.jpg' as const, width: 1250, height: 250,
     alt: de ? 'sevdesk zeigt den Testbeleg 23456 als Entwurf. 68,76 € sind offen. Die Lieferantenzuordnung „Muster“ steht noch aus.'
       : 'sevdesk shows test expense 23456 as a draft with 68.76 € outstanding. The provisional supplier “Muster” needs review.',
   };
-  const designer = expandedFlow('reconciliation', lang, reconciliation.title!);
   const invoice = {
     label: de ? '15 € Abweichung ansehen' : 'See the 15 € discrepancy',
     href: N8N_WORKFLOW_PATHS['invoice-review'][index],
@@ -57,15 +54,9 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         layout: 'cards', initialItems: 3,
         items: [
           { ...match, previewArea: { x: 785, y: 330, width: 332 } },
+          dolibarrCard(lang),
           { ...fava, previewArea: { x: 181, y: 103, width: 395 } },
           studio,
-          {
-            ...reconciliation, preview: designer.parts[0],
-            cover: { ...reconciliation.cover!, title: de ? ['Excel-Listen', 'abgleichen.'] : ['Compare', 'Excel tables.'] },
-            body: de ? 'Excel-Abgleich im Power-Automate-Designer. Im lokalen Test waren die Konnektoren simuliert.'
-              : 'Excel comparison in the Power Automate designer. The local test used simulated connectors.',
-            link: { ...reconciliation.link!, label: de ? 'Designer ansehen' : 'View designer' },
-          },
           {
             id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
             body: de ? 'Testbeleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
@@ -76,6 +67,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
           },
           xml,
         ],
+        links: [{ label: de ? 'Power Automate: Designerarchiv, kein Live-Konnektor' : 'Power Automate: designer archive, no live connector', href: PAGE_PAIRS.cases[index]+'#power-automate-workflows' }],
         relatedWorkflows: otherChecks.map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
         testNotes: accountingNotes(lang),
       },

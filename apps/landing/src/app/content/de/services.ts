@@ -25,6 +25,11 @@ export const ANGULAR_DEVELOPMENT_DE = {
     secondaryCta: { label: 'Menz UI ansehen', href: '#designsysteme' },
   },
   sections: [
+    { id: 'navigation-qa', layout: 'text',
+      heading: 'Navigation mit Playwright prüfen',
+      paragraphs: ['Acht Tests in Microsoft Edge: Deutsch und Englisch bei 320, 390, 768 und 1366 Pixeln. Geprüft wurden Scrollposition, Zurück-Navigation, Tastatur und Fokus nach dem Schließen des Kontaktfensters. Kein Test auf physischen Geräten, kein Versand des Formulars.'],
+      links: [{ label: 'Testskript ansehen', href: 'https://github.com/hugomenz/automation-landing/blob/4f590c97b99a4518818a296f64ab04000652d446/apps/landing/scripts/browser-mobile-navigation.cjs#L45-L91', external: true }],
+    },
     {
       id: 'designsysteme',
       navigationLabel: 'Menz UI',
@@ -298,6 +303,7 @@ export const PROCESS_AUTOMATION_DE = {
       id: 'praxis',
       heading: 'Workflows im Test und KI-Agenten',
       items: [
+        { title: 'n8n-Workflow reparieren', body: 'Drei HTTP-Versuche, ein Datensatz: So prüfe ich Wiederholungen im lokalen Test.', link: { label: 'Zum Reparaturtest', href: '/n8n-beratung-stuttgart/' } },
         {
           title: 'E-Rechnung, Belege und CRM',
           body: 'Sehen Sie, wie n8n eine XRechnung ausliest, doppelte Einträge bei einem Neuversuch vermeidet oder eine CRM-Aufgabe zur Prüfung vorbereitet. Die Beispiele enthalten die Ausgabe der Tests.',

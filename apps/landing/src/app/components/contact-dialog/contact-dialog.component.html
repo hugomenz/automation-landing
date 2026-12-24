@@ -1,108 +1,58 @@
-@if (contactDialog.isOpen()) {
-  <div class="contact-dialog-backdrop" (click)="close()">
-    <section
-      #dialog
-      class="contact-dialog"
-      role="dialog"
-      tabindex="-1"
-      aria-modal="true"
-      aria-labelledby="contact-dialog-title"
-      aria-describedby="contact-dialog-description contact-dialog-confidentiality"
-      (click)="$event.stopPropagation()"
-    >
-      <button
-        type="button"
-        class="contact-dialog-close"
-        [attr.aria-label]="copy().closeLabel"
-        (click)="close()"
-      >
-        <span aria-hidden="true">×</span>
-      </button>
-
-      <p class="eyebrow">{{ copy().eyebrow }}</p>
-      <h2 id="contact-dialog-title">{{ copy().title }}</h2>
+@if (active()) {
+  <div [class.contact-dialog-backdrop]="!inline()" (click)="!inline() && close()">
+    <section #dialog class="contact-dialog" [class.embedded]="inline()" [attr.role]="inline() ? null : 'dialog'" tabindex="-1"
+      [attr.aria-modal]="inline() ? null : 'true'" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-description contact-dialog-confidentiality"
+      (click)="$event.stopPropagation()">
+      @if(!inline()){
+        <button type="button" class="contact-dialog-close" [attr.aria-label]="copy().closeLabel" (click)="close()">×</button>
+      }
+      <h2 id="contact-dialog-title" tabindex="-1">{{ copy().title }}</h2>
       <p class="contact-dialog-body" id="contact-dialog-description">{{ copy().body }}</p>
-      <p class="contact-confidentiality" id="contact-dialog-confidentiality">
-        {{ copy().confidentiality }}
-      </p>
-
-      <form [formGroup]="form" (ngSubmit)="submit()" class="contact-form" novalidate>
-        <label class="contact-field">
-          <span class="contact-label mono">{{ copy().name }} *</span>
-          <input
-            #nameInput
-            type="text"
-            class="contact-input"
-            formControlName="name"
-            autocomplete="name"
-            required
-            [class.contact-input-error]="submitted() && form.controls.name.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.name.invalid"
-          />
-        </label>
-
-        <label class="contact-field">
-          <span class="contact-label mono">{{ copy().email }} *</span>
-          <input
-            type="email"
-            class="contact-input"
-            formControlName="email"
-            autocomplete="email"
-            required
-            [class.contact-input-error]="submitted() && form.controls.email.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.email.invalid"
-          />
-        </label>
-
-        <label class="contact-field contact-field-full">
-          <span class="contact-label mono">{{ copy().phone }}</span>
-          <input
-            type="tel"
-            class="contact-input"
-            formControlName="phone"
-            autocomplete="tel"
-            [class.contact-input-error]="submitted() && form.controls.phone.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.phone.invalid"
-          />
-        </label>
-
-        <label class="contact-field contact-field-full">
-          <span class="contact-label mono">{{ copy().message }} *</span>
-          <textarea
-            class="contact-input contact-textarea"
-            formControlName="message"
-            rows="7"
-            required
-            [placeholder]="copy().messagePlaceholder"
-            [class.contact-input-error]="submitted() && form.controls.message.invalid"
-            [attr.aria-invalid]="submitted() && form.controls.message.invalid"
-          ></textarea>
-          <div class="contact-field-footer">
-            <span class="contact-character-count">{{ messageLength() }}/1000 {{ copy().messageHint }}</span>
+      <form [id]="inline() ? 'contact-form' : 'contact-dialog-form'"  [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label class="contact-field topic-field">
+            <span class="contact-label">{{ de() ? 'Thema' : 'Topic' }}</span>
+            <select class="contact-input" [attr.data-topic]="contactDialog.topic()" (change)="changeTopic($any($event.target).value)">
+              @for(t of topics; track t) { <option [value]="t" [selected]="t === contactDialog.topic()">{{ topicLabel(t) }}</option> }
+            </select>
+          </label>
+        <fieldset class="contact-form" [disabled]="isSending()">
+          <label class="contact-field">
+            <span class="contact-label">{{ copy().name }} *</span>
+            <input type="text" class="contact-input" formControlName="name" autocomplete="name" required
+              [attr.aria-invalid]="submitted() && form.controls.name.invalid" [attr.aria-describedby]="submitted() && form.controls.name.invalid ? 'name-error' : null">
+            @if(submitted() && form.controls.name.invalid) { <span class="contact-error" id="name-error">{{ copy().nameRequired }}</span> }
+          </label>
+          <label class="contact-field">
+            <span class="contact-label">{{ copy().email }} *</span>
+            <input type="email" class="contact-input" formControlName="email" autocomplete="email" required
+              [attr.aria-invalid]="submitted() && form.controls.email.invalid" [attr.aria-describedby]="submitted() && form.controls.email.invalid ? 'email-error' : null">
+            @if(submitted() && form.controls.email.invalid) { <span class="contact-error" id="email-error">{{ form.controls.email.hasError('required') ? copy().emailRequired : copy().emailInvalid }}</span> }
+          </label>
+          <label class="contact-field contact-field-full">
+            <span class="contact-label">{{ copy().phone }}</span>
+            <input type="tel" class="contact-input" formControlName="phone" autocomplete="tel" [attr.aria-invalid]="submitted() && form.controls.phone.invalid" [attr.aria-describedby]="submitted() && form.controls.phone.invalid ? 'phone-error' : null">
+            @if(submitted() && form.controls.phone.invalid) { <span class="contact-error" id="phone-error">{{ copy().phoneInvalid }}</span> }
+          </label>
+          <div class="contact-field contact-field-full">
+            <label for="contact-message" class="contact-label">{{ copy().message }} *</label>
+            <textarea id="contact-message" class="contact-input contact-textarea" formControlName="message" rows="4" required minlength="20" maxlength="1000"
+              [placeholder]="copy().messagePlaceholder" [attr.aria-invalid]="submitted() && form.controls.message.invalid" [attr.aria-describedby]="submitted() && form.controls.message.invalid ? 'message-limit message-error' : 'message-limit'"></textarea>
+            <div class="contact-field-footer"><span id="message-limit">{{ de() ? '20 bis 1000 Zeichen' : '20 to 1000 characters' }}</span><span class="contact-character-count">{{ messageLength() }}/1000</span></div>
+            @if(submitted() && form.controls.message.invalid) {
+              <span class="contact-error" id="message-error">{{ form.controls.message.hasError('required') ? copy().messageRequired : form.controls.message.hasError('messageTooLong') ? copy().messageTooLong : copy().messageTooShort }}</span>
+            }
           </div>
-        </label>
-
-        @if (errors().length > 0) {
-          <div class="contact-errors contact-field-full" role="alert">
-            <p class="contact-errors-title">{{ copy().errorSummary }}</p>
-            <ul class="contact-errors-list">
-              @for (error of errors(); track error) {
-                <li>{{ error }}</li>
-              }
-            </ul>
+          <p class="contact-field-full" id="contact-dialog-confidentiality">{{ copy().confidentiality }}</p>
+          @if(errors().length) { <div class="contact-errors contact-field-full" role="alert"><p>{{ copy().errorSummary }}</p><ul>@for(error of errors(); track error){ <li>{{ error }}</li> }</ul></div> }
+          @if(status()==='error') { <p class="contact-errors contact-field-full" role="alert">{{ failure() }}</p> }
+          @if(status()==='success') { <p class="contact-field-full" role="status">{{ copy().success }}</p> }
+          <div class="contact-actions contact-field-full">
+            <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ isSending() ? copy().sending : copy().submit }}</button>
+            @if (form.dirty || messageLength() || form.controls.name.value || form.controls.email.value || form.controls.phone.value) {
+              <button type="button" class="discard" (click)="discard()">{{ de() ? 'Entwurf verwerfen' : 'Discard draft' }}</button>
+            }
           </div>
-        }
-
-        @if (status() === 'error') {
-          <p class="contact-errors contact-field-full" role="alert">{{ copy().error }}</p>
-        }
-
-        <div class="contact-actions contact-field-full">
-          <button type="submit" class="btn btn-primary" [disabled]="isSending()">
-            {{ isSending() ? copy().sending : copy().submit }}
-          </button>
-          <p class="contact-powered mono">{{ copy().protection }}</p>
-        </div>
+        </fieldset>
       </form>
     </section>
   </div>

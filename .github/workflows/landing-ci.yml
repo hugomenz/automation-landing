@@ -64,6 +64,57 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  audit-ux:
+    # Browser evidence only; no deploy credentials, publishing or third-party POST.
+    if: github.event_name == 'pull_request' && github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/landing/package-lock.json
+      - name: Build and verify the actual base and proposed pages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
+          npm --prefix apps/landing ci
+          npm --prefix "$RUNNER_TEMP/base/apps/landing" ci
+          npm --prefix "$RUNNER_TEMP/base/apps/landing" run build
+          npm --prefix apps/landing run build
+          npm --prefix apps/landing run verify:prerender
+      - name: Check both languages in the runner's installed Chrome
+        run: |
+          set -euo pipefail
+          npm --prefix "$RUNNER_TEMP/browser-qa" install --ignore-scripts --no-save --no-audit --fund=false playwright-core@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
+          export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable)"
+          export FONT_CACHE="$RUNNER_TEMP/plex"
+          mkdir -p "$FONT_CACHE" "$RUNNER_TEMP/ux-evidence"
+          node apps/landing/scripts/cache-qa-fonts.cjs apps/landing/dist/landing/browser "$RUNNER_TEMP/base/apps/landing/dist/landing/browser"
+          "$CHROME_BIN" --version | tee "$RUNNER_TEMP/ux-evidence/browser.txt"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/ux-evidence/head.txt"
+          node apps/landing/scripts/browser-audit-v2.cjs "$RUNNER_TEMP/base/apps/landing/dist/landing/browser" "$RUNNER_TEMP/ux-evidence/before" before
+          node apps/landing/scripts/browser-audit-v2.cjs apps/landing/dist/landing/browser "$RUNNER_TEMP/ux-evidence/after"
+      - name: Keep actual screenshots and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ux-before-after-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ux-evidence/
+          retention-days: 7
+          if-no-files-found: warn
+
   mcp-examples:
     runs-on: ubuntu-latest
     defaults:
