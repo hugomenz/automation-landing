@@ -61,7 +61,13 @@ export class HeaderComponent {
     if (key?.startsWith('workflow-')) return `cases-${this.language()}`;
     return key ? PARENT_SECTION[key] ?? key : null;
   });
-  readonly navigation = computed(() => PRIMARY_NAVIGATION[this.language()]);
+  readonly home = computed(() => this.pageKey()?.startsWith('home-') ?? false);
+  readonly navigation = computed(() => {
+    const items = PRIMARY_NAVIGATION[this.language()];
+    if (!this.home()) return items;
+    return items.filter(item => !item.pageKey.startsWith('buchhaltung-')).map(item =>
+      item.pageKey.startsWith('cases-') ? {...item, label: this.language() === 'de' ? 'Beispiele' : 'Examples'} : item);
+  });
   readonly sectionMenu = computed(() => {
     const key = this.pageKey();
     if (!key || !/^(home-|cases-|buchhaltung-|workflow-)/.test(key)) return [];
@@ -70,7 +76,7 @@ export class HeaderComponent {
     const start = { id: 'content', label: key.startsWith('home-') ? (de ? 'Startseite' : 'Home') : (de ? 'Übersicht' : 'Overview') };
     let sections = page.sections.map(section => ({id: section.id, label: section.navigationLabel ?? section.heading}));
     if (key.startsWith('home-')) {
-      sections = [{ id: 'examples', label: de ? 'Beispiele' : 'Examples' }, { id: de ? 'zusammenarbeit' : 'working-together', label: de ? 'Angebot' : 'Services' }, { id: de ? 'ueber-mich' : 'about-me', label: de ? 'Über mich' : 'About' }];
+      sections = [{id: de ? 'leistungen' : 'services', label:de ? 'Leistungen' : 'Services'}, { id: 'examples', label: de ? 'Beispiele' : 'Examples' }, { id: de ? 'zusammenarbeit' : 'working-together', label: de ? 'Zusammenarbeit' : 'Working together' }, { id: de ? 'ueber-mich' : 'about-me', label: de ? 'Über mich' : 'About' }];
     } else if (key.startsWith('cases-')) {
       sections = page.hero.sectionLinks!.map(link => ({id: link.href.slice(1), label: link.label.replace(' Workflows', '')}));
     } else if (key.startsWith('buchhaltung-')) {
@@ -128,7 +134,7 @@ export class HeaderComponent {
   navigateSection(event: MouseEvent, id: string): void {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
     event.preventDefault();
-    this.sectionOpen.set(false);
+    this.closeMenu();
     if (!this.sectionMenu().some(item => item.id === id)) return;
     const target = this.document.getElementById(id);
     const view = this.document.defaultView;
@@ -157,7 +163,7 @@ export class HeaderComponent {
               : 'English version',
           languageText: 'EN',
           homePath: '/',
-          cta: 'Projekt besprechen',
+          cta: 'Kontakt',
         }
       : {
           brandLabel: 'Hugo Martin: English home',
@@ -166,7 +172,7 @@ export class HeaderComponent {
           languageLabel: 'Deutsche Version',
           languageText: 'DE',
           homePath: '/en/',
-          cta: 'Discuss a project',
+          cta: 'Contact',
         },
   );
 
@@ -204,7 +210,7 @@ export class HeaderComponent {
     const clicked = event.currentTarget as HTMLElement;
     const restoreFocusTo = this.menuOpen() && !clicked.classList.contains('quick-contact') ? this.navToggle()?.nativeElement : clicked;
     this.closeMenu();
-    this.contactDialog.open('general', { restoreFocusTo });
+    this.contactDialog.open(undefined, { restoreFocusTo });
   }
 
   @HostListener('document:keydown.escape')

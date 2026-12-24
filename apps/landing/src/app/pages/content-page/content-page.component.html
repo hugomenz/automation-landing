@@ -72,30 +72,9 @@
         </figure>
       }
     </div>
-    @if (page.hero.platforms; as platforms) {
-      <div class="platform-band">
-        <nav class="container" [attr.aria-label]="page.lang === 'de' ? 'Beispiele nach Plattform' : 'Examples by platform'">
-          <span>{{ page.lang === 'de' ? 'Getestete Beispiele' : 'Tested examples' }}</span>
-          @for (platform of platforms; track platform.href) {
-            <a [href]="platform.href">
-              @switch (platform.label) {
-                @case ('n8n') { <img src="/workflow-logos/n8n.svg" width="240" height="96" alt="" /> }
-                @case ('Mistral Studio') { <img src="/workflow-logos/mistral.svg" width="676" height="450" alt="" /> }
-                @case ('Telegram') { <img src="/workflow-logos/telegram.svg" width="128" height="128" alt="" /> }
-                @case ('Dolibarr') { <img src="/workflow-logos/dolibarr.png" width="96" height="96" alt="" /> }
-                @case ('Power Automate') { <img src="/workflow-logos/power-automate.svg" width="96" height="96" alt="" /> }
-              }
-              {{ platform.label }}
-            </a>
-          }
-        </nav>
-        <p class="container channel-options">
-          <span>{{ page.lang === 'de' ? 'Mögliche Kanäle' : 'Optional channels' }} <strong>WhatsApp, Slack</strong></span>
-          <span>{{ page.lang === 'de' ? 'In Vorbereitung' : 'In preparation' }} <strong>WISO MeinBüro</strong></span>
-        </p>
-      </div>
-    }
   </header>
+
+  @if (directContact) { <div class="container contact-inline" id="contact"><app-contact-dialog [inline]="true" /></div> }
 
   @if (page.workflowOverview; as overview) {
     <div class="container">
@@ -168,7 +147,7 @@
     </div>
   }
 
-  @if (!isHome && !isMcp && !isCases && !page.workflowOverview) {
+  @if (!directContact && !isHome && !isMcp && !isCases && !page.workflowOverview) {
     <app-section-index [items]="sectionNavigation" [language]="page.lang" />
   }
 
@@ -185,6 +164,9 @@
           <div class="section-head" [class.visually-hidden]="isAccounting && section.id === 'pruefung'">
             @if (section.eyebrow) {
               <p class="eyebrow">{{ section.eyebrow }}</p>
+            }
+            @if (isHome && (section.id === 'zusammenarbeit' || section.id === 'working-together')) {
+              <span class="anchor-alias" [id]="page.lang === 'de' ? 'einstieg' : 'starting-point'"></span>
             }
             <h2>{{ section.heading }}</h2>
             @if (section.intro) {
@@ -243,7 +225,9 @@
           }
 
           @if (section.items) {
-            @if (section.ordered) {
+            @if (section.id === 'power-automate-workflows') {
+              <ul class="archive-links">@for(item of section.items; track item.id){ @if(item.link){ <li><a [href]="item.link.href">{{item.title}}</a></li> } }</ul>
+            } @else if (section.ordered) {
               <ol class="item-grid step-grid order-ledger">
                 @for (item of section.items; track $index) {
                   <li class="item-card" [attr.id]="item.id">
@@ -264,6 +248,7 @@
                 <div class="item-grid" [class.list-layout]="section.layout === 'list'" [class.card-layout]="section.layout === 'cards'" [class.offers]="isHome && section.layout === 'comparison'">
                   @for (item of items; track $index) {
                     <article class="item-card" [class.with-preview]="item.preview" [attr.id]="item.id">
+                      @if (isHome && item.id === 'repair-example') { <span class="anchor-alias" id="retry-repair"></span> }
                       @if (item.cover && item.link) {
                         @let brand = item.cover.platformName ?? item.cover.platform?.name;
                         <a
@@ -312,7 +297,7 @@
                         <div class="case-cover-summary">
                           <p>{{ item.body }}</p>
                           @if (item.preview; as picture) {
-                            @if (item.link.href !== picture.src) {
+                            @if (!isHome && item.link.href !== picture.src) {
                               <a class="capture-link" [href]="picture.src" (click)="showCapture($event, picture)"
                                 [attr.aria-label]="(page.lang === 'de' ? 'Originalaufnahme öffnen. ' : 'Open screenshot. ') + picture.alt">
                                 {{ page.lang === 'de' ? 'Originalaufnahme' : 'Original screenshot' }}
@@ -392,30 +377,29 @@
             </details>
           }
 
-          @if (isHome && section.layout === 'comparison') {
-            <details class="case-index" [id]="page.lang === 'de' ? 'fragen' : 'questions'">
-              <summary>{{ page.lang === 'de' ? 'Was brauche ich für das erste Gespräch?' : 'What should I bring to the first call?' }}</summary>
-              <p>{{ page.lang === 'de'
-                ? 'Ein Beispiel genügt. Wir klären, wo der Ablauf stockt und welche Systeme beteiligt sind. Vor dem Auftrag vereinbaren wir Kosten und Verfügbarkeit.'
-                : 'One example is enough. We identify where the process gets stuck and which systems are involved. We agree on costs and availability before work starts.' }}</p>
-            </details>
-          }
           @if (section.callout) {
             <aside class="callout"><p>{{ section.callout }}</p></aside>
           }
 
           @if (isHome && section.id === 'examples') {
-            <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Workflows nach Plattform' : 'Workflows by platform'">
-              @for (link of page.hero.sectionLinks; track link.href) {
-                <a [href]="link.href" [attr.id]="$first ? null : link.href.split('#')[1]">{{ link.label }}</a>
-              }
-            </nav>
+            <aside class="platform-band" [attr.aria-label]="page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status'">
+              <h3>{{ page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status' }}</h3>
+              <dl class="platform-rows">
+                <dt>{{ page.lang === 'de' ? 'Im Ablauf getestet' : 'Workflow tests' }}</dt>
+                <dd><span><img src="/workflow-logos/n8n.svg" alt="" width="40" height="16">n8n</span><span><img src="/workflow-logos/dolibarr.png" alt="" width="20" height="20">Dolibarr</span><span>Fava / Beancount</span><span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20">{{page.lang === 'de' ? 'Telegram-Testeingang' : 'Telegram test intake'}}</span></dd>
+                <dt id="studio" tabindex="-1">{{ page.lang === 'de' ? 'Manuell getestet' : 'Manual tests' }}</dt>
+                <dd><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16">Mistral Studio</span><span>sevdesk</span></dd>
+                <dt>{{ page.lang === 'de' ? 'Nur Designeraufnahme' : 'Designer capture only' }}</dt>
+                <dd><span><img src="/workflow-logos/power-automate.svg" alt="" width="16" height="16">Power Automate</span></dd>
+                <dt>{{ page.lang === 'de' ? 'Anbindung nicht getestet' : 'Connection not tested' }}</dt><dd>WISO MeinBüro · DATEV</dd>
+                <dt>{{ page.lang === 'de' ? 'Mögliche Kanäle' : 'Possible channels' }}</dt><dd>WhatsApp · Slack</dd>
+              </dl>
+            </aside>
           }
           @if (section.relatedWorkflows; as workflows) {
             <details class="case-index">
               <summary>{{ page.lang === 'de' ? 'Weitere Workflows nach Aufgabe' : 'More workflows by task' }}</summary>
               <ul>
-                @if (isHome) { <li><a id="studio" [href]="page.hero.platforms![1].href">{{ page.lang === 'de' ? 'Rechnung in Mistral Studio auslesen' : 'Read an invoice in Mistral Studio' }}</a></li> }
                 @for (link of workflows; track link.id) {
                   <li><a [id]="link.id" [href]="link.href">{{ link.label }}</a></li>
                 }
@@ -475,7 +459,9 @@
     </section>
   }
 
+  @if (!directContact) {
   <section class="section final-cta" id="contact">
+    <span id="contact-form" class="anchor-alias" tabindex="-1"></span>
     <div class="container final-cta-inner">
       <div>
         @if (page.finalCta.eyebrow) { <p class="eyebrow">{{ page.finalCta.eyebrow }}</p> }
@@ -488,6 +474,7 @@
       </div>
     </div>
   </section>
+  }
   @if (isHome) {
     <p class="container brand-credit" lang="en">Slack is a trademark and service mark of Slack Technologies, Inc., registered in the U.S. and in other countries. Copyright 2023 Slack Technologies, LLC.</p>
   }

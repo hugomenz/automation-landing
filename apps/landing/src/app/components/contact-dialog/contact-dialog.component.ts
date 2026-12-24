@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
+  afterNextRender, input, untracked, ChangeDetectionStrategy,
   Component,
   computed,
   effect,
@@ -21,6 +21,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { validTopic, contextFor, contactPayload, messageLengthOk, emptyDraft, TOPICS, type ContactTopic } from '../../contact-intent';
 import { CONTACT_FORM_WEBHOOK_URL } from '../../contact-form.config';
 import { ContactDialogService } from '../../contact-dialog.service';
 import {
@@ -46,10 +47,8 @@ const phoneValidator: ValidatorFn = (control: AbstractControl): ValidationErrors
 
 const messageValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   if (!control.value) return null;
-  const length = String(control.value).length;
-  if (length < 20) return { messageTooShort: true };
-  if (length > 1000) return { messageTooLong: true };
-  return null;
+  const value = String(control.value);
+  return messageLengthOk(value) ? null : value.length > 1000 ? {messageTooLong: true} : {messageTooShort: true};
 };
 
 const GENERAL_CONTACT_COPY = {
@@ -75,9 +74,9 @@ const GENERAL_CONTACT_COPY = {
     messageTooShort: 'Mindestens 20 Zeichen erforderlich.',
     messageTooLong: 'Maximal 1000 Zeichen erlaubt.',
     errorSummary: 'Bitte korrigieren Sie die folgenden Fehler:',
-    submit: 'Projekt besprechen',
+    submit: 'Anfrage senden',
     sending: 'Wird gesendet …',
-    success: 'Danke. Ihre Anfrage wurde gesendet.',
+    success: 'Anfrage zur Verarbeitung übermittelt.',
     error: 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut.',
     missingWebhook: 'Das Formular ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.',
     rateMinute: 'Sie können höchstens zwei Nachrichten pro Minute senden.',
@@ -107,9 +106,9 @@ const GENERAL_CONTACT_COPY = {
     messageTooShort: 'At least 20 characters are required.',
     messageTooLong: 'A maximum of 1000 characters is allowed.',
     errorSummary: 'Please correct the following errors:',
-    submit: 'Discuss your project',
+    submit: 'Send enquiry',
     sending: 'Sending …',
-    success: 'Thank you. Your request has been sent.',
+    success: 'Enquiry submitted for processing.',
     error: 'Sending failed. Please try again.',
     missingWebhook: 'The form is currently unavailable. Please try again later.',
     rateMinute: 'You can send at most two messages per minute.',
@@ -250,14 +249,29 @@ export class ContactDialogComponent implements OnDestroy {
 
   protected readonly contactDialog = inject(ContactDialogService);
   private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
-  private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
+  readonly inline = input(false);
+  readonly active = computed(() => this.inline() || (this.contactDialog.isOpen() && !this.pageLocale.pageKey()?.startsWith('contact-')));
+  readonly topics = TOPICS;
+  readonly de = computed(() => this.pageLocale.language() === 'de');
+  readonly topicLabel = (t:ContactTopic) => ({
+    general: this.de()?'Allgemeine Anfrage':'General enquiry', 'process-automation':this.de()?'Prozessautomatisierung':'Workflow automation',
+    'invoice-review':this.de()?'Rechnungsprüfung':'Invoice review','n8n-repair':this.de()?'n8n-Reparatur':'n8n repair',
+    'erp-order':this.de()?'ERP-Auftrag':'ERP order', angular:'Angular & Playwright',copilot:this.de()?'KI-Agenten':'AI agents'
+  })[t];
+  private activeTopic: ContactTopic | null = null;
+  private activation = 0;
+  readonly failure = signal('');
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  protected changeTopic(value: string) { this.contactDialog.topic.set(validTopic(value)); }
+  readonly busy = computed(() => this.contactDialog.pendingTopic() !== null);
+  readonly isSending = computed(() => this.contactDialog.pendingTopic() === this.contactDialog.topic());
 
   readonly copy = computed(() => {
     const language = this.pageLocale.language();
-    if (this.contactDialog.formVariant() === 'invoice-review') {
+    if (this.contactDialog.topic() === 'invoice-review') {
       return INVOICE_REVIEW_CONTACT_COPY[language];
     }
-    if (this.contactDialog.formVariant() === 'n8n-repair') {
+    if (this.contactDialog.topic() === 'n8n-repair') {
       return N8N_REPAIR_CONTACT_COPY[language];
     }
 
@@ -268,15 +282,17 @@ export class ContactDialogComponent implements OnDestroy {
       'process-automation': PROCESS_AUTOMATION_CONTACT_COPY,
     } as const;
 
-    return copyByContext[this.contactDialog.context()][language];
+    if(this.contactDialog.topic() === 'erp-order'){
+      return {...PROCESS_AUTOMATION_CONTACT_COPY[language],title:language === 'de' ? 'Was soll im ERP ankommen?' : 'What should arrive in your ERP?'};
+    }
+    return copyByContext[contextFor(this.contactDialog.topic())][language];
   });
-  readonly isSending = signal(false);
   readonly status = signal<ContactFormStatus>('idle');
   readonly submitted = signal(false);
 
   readonly form = new FormGroup({
     name: new FormControl('', {
-      validators: [Validators.required],
+      validators: [Validators.required, Validators.pattern(/\S/)],
       nonNullable: true,
     }),
     email: new FormControl('', {
@@ -313,7 +329,7 @@ export class ContactDialogComponent implements OnDestroy {
     const phone = this.form.controls.phone;
     const message = this.form.controls.message;
 
-    if (name.hasError('required')) errors.push(this.copy().nameRequired);
+    if (name.invalid) errors.push(this.copy().nameRequired);
     if (email.hasError('required')) {
       errors.push(this.copy().emailRequired);
     } else if (email.hasError('invalidEmail')) {
@@ -336,23 +352,35 @@ export class ContactDialogComponent implements OnDestroy {
   });
 
   constructor() {
+    this.form.valueChanges.subscribe(() => {
+      if (this.activeTopic !== null) this.contactDialog.drafts.put(this.activeTopic,this.form.getRawValue());
+    });
+    afterNextRender(() => {
+      if (this.inline()) this.changeTopic(new URL(this.document.location.href).searchParams.get('topic') ?? 'general');
+    });
     effect(() => {
-      const isOpen = this.contactDialog.isOpen();
-      this.document.body.style.overflow = isOpen ? 'hidden' : '';
-
-      if (isOpen) {
-        setTimeout(() => this.nameInput()?.nativeElement.focus(), 0);
-      }
+      const active=this.active(), inline=this.inline(), topic=this.contactDialog.topic();
+      untracked(() => {
+        if (!inline) this.document.body.style.overflow = active ? 'hidden' : '';
+        if(!active) { this.activation++; this.activeTopic=null; return; }
+        if(this.activeTopic===topic) return;
+        const opening=this.activeTopic===null;
+        this.activation++;
+        this.activeTopic=null;
+        this.form.reset(this.contactDialog.drafts.get(topic));
+        this.activeTopic=topic;
+        this.submitted.set(false); this.status.set('idle'); this.failure.set('');
+        if(opening && !inline) setTimeout(()=>{if(this.active()) this.host.nativeElement.querySelector<HTMLElement>('#contact-dialog-title')?.focus();},0);
+      });
     });
   }
-
   ngOnDestroy(): void {
-    this.document.body.style.overflow = '';
+    this.activation++;
+    if (!this.inline()) this.document.body.style.overflow='';
   }
-
   @HostListener('document:keydown', ['$event'])
   handleDocumentKeydown(event: KeyboardEvent): void {
-    if (!this.contactDialog.isOpen()) return;
+    if (this.inline() || !this.active()) return;
 
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -363,66 +391,47 @@ export class ContactDialogComponent implements OnDestroy {
     if (event.key === 'Tab') this.trapFocus(event);
   }
 
-  close(): void {
-    this.contactDialog.close();
-    this.submitted.set(false);
-    this.form.reset();
-    this.status.set('idle');
+  close(): void { this.contactDialog.close(); }
+  discard(): void {
+    if (this.isSending() || this.activeTopic===null) return;
+    this.form.reset(emptyDraft());
+    this.contactDialog.drafts.discard(this.activeTopic);
+    this.submitted.set(false); this.status.set('idle'); this.failure.set('');
   }
-
   async submit(): Promise<void> {
+    if (this.busy() || !this.active() || this.activeTopic===null) return;
     this.submitted.set(true);
     this.form.markAllAsTouched();
-
-    if (!this.canSubmit()) return;
-
-    const rateLimit = this.rateLimiter.canSubmit();
-    if (!rateLimit.allowed) {
-      this.snackbarService.show('error', this.rateLimitMessage(rateLimit.reason));
+    if (!this.form.valid) {
+      setTimeout(()=>this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),0);
       return;
     }
-
-    if (!CONTACT_FORM_WEBHOOK_URL.trim()) {
-      this.snackbarService.show('error', this.copy().missingWebhook);
-      return;
-    }
-
-    const formValue = this.form.getRawValue();
-    const payload = {
-      name: formValue.name.trim(),
-      email: formValue.email.trim(),
-      phone: formValue.phone.trim(),
-      message: formValue.message.trim(),
-      page_url: window.location.href,
-      source: 'website_contact_form',
-      contact_context: this.contactDialog.context(),
-    };
-
-    this.status.set('idle');
-    this.isSending.set(true);
-
+    const topic=this.activeTopic, generation=this.activation, original=this.form.getRawValue();
+    const rateLimit=this.rateLimiter.canSubmit();
+    if (!rateLimit.allowed) { this.failure.set(this.rateLimitMessage(rateLimit.reason)); this.status.set('error'); return; }
+    if (!CONTACT_FORM_WEBHOOK_URL.trim()) { this.failure.set(this.copy().missingWebhook); this.status.set('error'); return; }
+    const token=this.contactDialog.drafts.begin();
+    if (!token) return;
+    const payload=contactPayload(original,topic,this.document.location.href,this.pageLocale.pagePath());
+    this.status.set('idle'); this.contactDialog.pendingTopic.set(topic);
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
     try {
-      const response = await fetch(CONTACT_FORM_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      const response=await fetch(CONTACT_FORM_WEBHOOK_URL,{
+        method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal
       });
-
-      if (!response.ok) throw new Error(`Contact webhook returned ${response.status}`);
-
+      if (!response.ok) throw new Error('Enquiry not accepted');
       this.rateLimiter.recordSubmission();
-      this.snackbarService.show('success', this.copy().success);
-      this.status.set('success');
-      this.submitted.set(false);
-      this.form.reset();
-      setTimeout(() => this.close(), 300);
+      this.contactDialog.drafts.accepted(topic,original,token);
+      if (this.active() && this.activation===generation && this.activeTopic===topic) {
+        this.activeTopic=null; this.form.reset(); this.activeTopic=topic;
+        this.status.set('success'); this.submitted.set(false);
+        this.snackbarService.show('success',this.copy().success);
+      }
     } catch {
-      this.status.set('error');
-    } finally {
-      this.isSending.set(false);
-    }
+      if(this.active() && this.activation===generation) {this.failure.set(this.copy().error); this.status.set('error');}
+    } finally { clearTimeout(timer); this.contactDialog.drafts.finish(token); this.contactDialog.pendingTopic.set(null); }
   }
-
   private rateLimitMessage(reason?: RateLimitReason): string {
     return reason === 'session' ? this.copy().rateSession : this.copy().rateMinute;
   }

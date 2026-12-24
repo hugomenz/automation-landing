@@ -376,16 +376,16 @@ function casesPage(lang: PageLanguage): PageDefinition {
         : 'Customer orders, e-invoicing, receipts, AI agents and Microsoft 365. Each page shows the workflow and the status of its checks.',
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
-        { label: 'n8n Workflows', href: '#cases' },
-        { label: 'Dolibarr', href: '#dolibarr' },
-        { label: 'Mistral Workflows', href: '#mistral-workflows' },
-        { label: 'Power Automate Workflows', href: `#${POWER_AUTOMATE_SECTION}` },
+        { label: de ? 'Belege und Wiederholungen' : 'Documents and retries', href: '#cases' },
+        { label: de ? 'Aufträge' : 'Orders', href: '#dolibarr' },
+        { label: de ? 'Dokumente auslesen' : 'Read documents', href: '#mistral-workflows' },
+        { label: de ? 'Designerarchiv' : 'Designer archive', href: `#${POWER_AUTOMATE_SECTION}` },
       ],
     },
     sections: [
       {
         id: 'cases',
-        heading: 'n8n Workflows',
+        heading: de ? 'Belege verarbeiten und Wiederholungen prüfen' : 'Process documents and check retries',
         intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Der Reparaturtest lief lokal, ohne Editor-Aufnahme.' : 'Six archived editor captures from n8n Cloud. The repair test ran locally, without an editor capture.',
         items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokales Prüfprotokoll · kein Editor' : 'Local test record · no editor' } : selectedWorkflow(workflow.id, lang)),
         layout: 'cards',
@@ -398,13 +398,14 @@ function casesPage(lang: PageLanguage): PageDefinition {
       },
       {
         id: 'mistral-workflows',
-        heading: de ? 'Mistral Studio · geprüfte Beispiele' : 'Mistral Studio · checked examples',
+        heading: de ? 'Dokumente in Mistral Studio auslesen' : 'Read documents in Mistral Studio',
+        intro: de ? 'Zwei manuelle Studio-Tests. Keine API-Anbindung.' : 'Two manual Studio tests. No API connection.',
         items: mistralWorkflowCards(lang, true),
         layout: 'cards',
       },
       {
         id: POWER_AUTOMATE_SECTION,
-        heading: 'Power Automate Workflows',
+        heading: de ? 'Archiv: Power-Automate-Designer' : 'Archive: Power Automate designer',
         intro: de
           ? 'Öffnen Sie einen der acht Flows im Ganzen oder sehen Sie sich einzelne Schritte an. Die Aufnahmen zeigen Übungen mit fiktiven Daten. Die lokalen Tests simulieren die Microsoft-Verbindungen.'
           : 'Open any of the eight flows in full or inspect individual steps. The screenshots show practice flows with fictional data. The separate local tests simulate the Microsoft connectors.',

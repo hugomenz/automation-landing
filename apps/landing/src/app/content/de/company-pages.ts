@@ -106,66 +106,8 @@ export const CONTACT_DE = {
     { label: 'Startseite', path: '/' },
     { label: 'Kontakt', path: '/kontakt/' },
   ],
-  hero: {
-    kicker: 'Kontakt · Projektanfrage',
-    h1: 'Wobei kann ich Sie technisch unterstützen?',
-    lead: 'Beschreiben Sie Ihren Workflow, Ihre Agenten-Aufgabe oder das Angular-Feature, das Sie umsetzen möchten. Vorhandene Tools und das gewünschte Ergebnis helfen beim Einstieg.',
-    primaryCta: contactAction('de', 'general', 'Anfrage schreiben'),
-    trustLine: 'Direkter Kontakt mit Hugo Martin · Stuttgart und remote',
-  },
-  sections: [
-    {
-      id: 'ihre-anfrage',
-      heading: 'Diese Informationen helfen beim Einstieg',
-      intro: 'Eine kurze Beschreibung genügt. Hilfreich sind:',
-      points: [
-        'Die Aufgabe und das Ergebnis, das Sie erreichen möchten.',
-        'Die Anwendung, das Repository oder die Tools, mit denen Sie arbeiten.',
-        'Was bereits vorhanden ist und wo Sie Unterstützung brauchen.',
-        'Ein gewünschter Zeitraum und wichtige Rahmenbedingungen.',
-      ],
-      layout: 'list',
-    },
-    {
-      id: 'thema',
-      heading: 'Worum geht es in Ihrem Projekt?',
-      items: [
-        {
-          title: 'KI-Agenten und MCP',
-          body: 'MCP- und API-Anbindungen, eigene Skills, Agenten-Orchestrierung und GitHub Copilot.',
-          link: contactAction('de', 'copilot', 'Agenten-Aufgabe besprechen'),
-        },
-        {
-          title: 'Prozessautomatisierung',
-          body: 'Abläufe zwischen Formularen, E-Mail, CRM und weiteren Systemen verbinden.',
-          link: contactAction('de', 'process-automation', 'Ablauf besprechen'),
-        },
-        {
-          title: 'Angular-Entwicklung',
-          body: 'Architektur, Komponentenbibliotheken, Formulare und API-Anbindungen.',
-          link: contactAction('de', 'angular', 'Angular-Aufgabe besprechen'),
-        },
-      ],
-      layout: 'list',
-    },
-    {
-      id: 'naechster-schritt',
-      heading: 'So geht es nach Ihrer Anfrage weiter',
-      paragraphs: [
-        'Ich prüfe Ihre Beschreibung und melde mich, um offene Fragen und die technische Ausgangslage zu klären. Danach können wir einen passenden Projektumfang vereinbaren.',
-        'Ich arbeite nebenberuflich. Verfügbarkeit, Kosten, Termine und die Übergabe stimmen wir vor einer Beauftragung ab.',
-      ],
-      links: [
-        { label: 'Mehr über meinen Hintergrund', href: '/ueber-hugo-martin/' },
-        {
-          label: 'Mein LinkedIn-Profil',
-          href: 'https://www.linkedin.com/in/hugomartin-menz/',
-          external: true,
-        },
-      ],
-      layout: 'text',
-    },
-  ],
+  hero: { h1: 'Kontakt zu Hugo Martin', lead: 'Beschreiben Sie Ihren Ablauf und was sich ändern soll.' },
+  sections: [],
   finalCta: {
     heading: 'Beschreiben Sie Ihre Aufgabe',
     body: 'Sie brauchen noch keine fertige Spezifikation. Ein konkretes Problem und etwas Kontext reichen für den ersten Austausch.',

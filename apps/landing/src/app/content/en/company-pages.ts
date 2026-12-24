@@ -106,66 +106,8 @@ export const CONTACT_EN = {
     { label: 'Home', path: '/en/' },
     { label: 'Contact', path: '/en/contact/' },
   ],
-  hero: {
-    kicker: 'Contact · Project enquiry',
-    h1: 'What technical task do you need help with?',
-    lead: 'Describe the workflow, agent task or Angular feature you want to implement. Share which tools you already use and the result you need.',
-    primaryCta: contactAction('en', 'general', 'Send an enquiry'),
-    trustLine: 'Direct contact with Hugo Martin · Stuttgart and remote',
-  },
-  sections: [
-    {
-      id: 'your-enquiry',
-      heading: 'Useful information to get started',
-      intro: 'A short description is enough. It helps to include:',
-      points: [
-        'The task and the result you want to achieve.',
-        'The application, repository or tools you work with.',
-        'What is already in place and where you need support.',
-        'Your preferred timing and any important constraints.',
-      ],
-      layout: 'list',
-    },
-    {
-      id: 'topic',
-      heading: 'What is your project about?',
-      items: [
-        {
-          title: 'AI agents and MCP',
-          body: 'MCP and API connections, custom skills, agent orchestration and GitHub Copilot.',
-          link: contactAction('en', 'copilot', 'Discuss an agent task'),
-        },
-        {
-          title: 'Process automation',
-          body: 'Connect workflows across forms, email, CRM and other systems.',
-          link: contactAction('en', 'process-automation', 'Discuss a workflow'),
-        },
-        {
-          title: 'Angular development',
-          body: 'Applications, component libraries, internal tools and API connections.',
-          link: contactAction('en', 'angular', 'Discuss an Angular task'),
-        },
-      ],
-      layout: 'list',
-    },
-    {
-      id: 'next-step',
-      heading: 'What happens after your enquiry',
-      paragraphs: [
-        'I review your description and get in touch to clarify open questions and the technical starting point. We can then agree on a suitable project scope.',
-        'I work alongside my main role. We agree on availability, cost, timing and handover before you commission the work.',
-      ],
-      links: [
-        { label: 'More about my background', href: '/en/about/' },
-        {
-          label: 'My LinkedIn profile',
-          href: 'https://www.linkedin.com/in/hugomartin-menz/',
-          external: true,
-        },
-      ],
-      layout: 'text',
-    },
-  ],
+  hero: { h1: 'Contact Hugo Martin', lead: 'Tell me about your workflow and what needs to change.' },
+  sections: [],
   finalCta: {
     heading: 'Tell me about your task',
     body: 'You do not need a finished specification. A specific problem and some context are enough for an initial discussion.',

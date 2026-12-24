@@ -11,6 +11,7 @@ import { SeoService } from '../../core/seo.service';
 import { BreadcrumbsComponent } from '../../shared/breadcrumbs/breadcrumbs.component';
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
 import { ServiceFlowComponent } from '../../shared/service-flow/service-flow.component';
+import { ContactDialogComponent } from '../../components/contact-dialog/contact-dialog.component';
 import { siteConfig } from '../../site.config';
 
 @Component({
@@ -18,7 +19,7 @@ import { siteConfig } from '../../site.config';
   host: { '(window:hashchange)': 'revealLinkedTest()' },
   standalone: true,
   imports: [
-    NgTemplateOutlet,
+    NgTemplateOutlet, ContactDialogComponent,
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
@@ -38,6 +39,7 @@ export class ContentPageComponent {
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
+  readonly directContact = this.page.key.startsWith('contact-');
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
   readonly isAccounting = this.page.key.startsWith('buchhaltung-');
   readonly isCases = this.isAccounting || this.page.key.startsWith('cases-') || this.isMistralCases;

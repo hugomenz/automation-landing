@@ -35,7 +35,7 @@ export type PageKey =
   | `workflow-${string}-${PageLanguage}`;
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
-export type ContactFormVariant = 'n8n-repair' | 'invoice-review';
+export type ContactFormVariant = 'n8n-repair' | 'invoice-review' | 'erp-order' | 'angular' | 'copilot';
 
 export type SchemaKind =
   | 'BreadcrumbList'

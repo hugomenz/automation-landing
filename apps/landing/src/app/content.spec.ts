@@ -489,14 +489,12 @@ describe('service positioning and contact intent', () => {
 
       const accounting = getPageByKey(`buchhaltung-${lang}`);
       expect(home.hero.services?.map(link => link.href)).toEqual([
-        accounting.path, getPageByKey(`github-copilot-${lang}`).path,
-        lang === 'de' ? '/n8n-beratung-stuttgart/' : '/en/process-automation/#n8n-repair-test',
+        automation.path, accounting.path, getPageByKey(`github-copilot-${lang}`).path,
         getPageByKey(`angular-development-${lang}`).path,
       ]);
       expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
-      expect(home.hero.sectionLinks?.map(link => link.href)).toEqual(
-        ['cases', 'mistral-workflows', POWER_AUTOMATE_SECTION].map(id => cases.path + '#' + id),
-      );
+      expect(home.hero.sectionLinks).toBeUndefined();
+      expect(cases.sections.map(s=>s.id)).toEqual(expect.arrayContaining(['cases','mistral-workflows',POWER_AUTOMATE_SECTION]));
       const examples = home.sections.find(section => section.id === 'examples')!;
       expect(examples.items?.map(item => item.id)).toEqual(['invoice-review', 'dolibarr-order', 'repair-example']);
       expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-retry-repair-${lang}`).path)).toBe(true);

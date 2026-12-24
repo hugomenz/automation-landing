@@ -1,10 +1,8 @@
 import { siteConfig } from '../site.config';
 import { dolibarrCard } from './dolibarr';
-import { accountingCards, homeWorkflowCards } from './case-gallery';
-import { mistralWorkflowCards } from './mistral-cases';
-import { POWER_AUTOMATE_SECTION, powerAutomateCards } from './power-automate-cases';
+import { homeWorkflowCards } from './case-gallery';
 import { n8nCaptures } from './workflow-captures';
-import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
+import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
 
@@ -13,9 +11,8 @@ function home(lang: PageLanguage): PageDefinition {
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.home[index];
   const catalogue = PAGE_PAIRS.cases[index];
-  const [invoice, studio] = homeWorkflowCards(lang);
-  const designer = powerAutomateCards(lang).find(card => card.id === 'power-automate-reconciliation')!;
-  const action = contactAction(lang, 'general', de ? 'Ablauf besprechen' : 'Discuss a workflow');
+  const [invoice] = homeWorkflowCards(lang);
+  const action = contactAction(lang, 'general', de ? 'Kontakt' : 'Contact');
   return {
     key: de ? 'home-de' : 'home-en',
     path, lang, locale: de ? 'de_DE' : 'en_GB',
@@ -28,29 +25,16 @@ function home(lang: PageLanguage): PageDefinition {
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
       h1: de ? 'Geschäftsprozesse automatisieren' : 'Automate business processes',
-      lead: de ? 'Weniger manuelle Arbeit in Buchhaltung, Auftragsbearbeitung und Freigaben. Ich verbinde Ihre Systeme mit n8n, APIs und KI.'
-        : 'Less manual work in accounting, order processing and approvals. I connect your systems with n8n, APIs and AI.',
+      kicker: de ? 'Hugo Martin · Stuttgart und remote' : 'Hugo Martin · Stuttgart and remote',
+      lead: de ? 'Ich verbinde Ihre Systeme und automatisiere Abläufe in Buchhaltung, Auftragsbearbeitung und Freigaben.'
+        : 'I connect your systems and automate work in accounting, order processing and approvals.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: action,
       services: [
+        { label: 'Workflows & n8n', href: PAGE_PAIRS.automation[index] },
         { label: de ? 'Buchhaltung & ERP' : 'Accounting & ERP', href: PAGE_PAIRS.accounting[index] },
         { label: de ? 'KI-Agenten' : 'AI agents', href: PAGE_PAIRS.copilot[index] },
-        { label: de ? 'n8n reparieren' : 'Repair n8n', href: de ? '/n8n-beratung-stuttgart/' : PAGE_PAIRS.automation[1] + '#n8n-repair-test' },
         { label: 'Angular & Playwright', href: PAGE_PAIRS.angular[index] },
-      ],
-      platforms: [
-        { label: 'n8n', href: invoice.link!.href },
-        { label: 'Mistral Studio', href: studio.link!.href },
-        { label: 'Power Automate', href: designer.link!.href },
-        { label: 'sevdesk', href: PAGE_PAIRS.accounting[index] + '#sevdesk' },
-        { label: 'Fava / Beancount', href: PAGE_PAIRS.fava[index] },
-        { label: 'Telegram', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
-        { label: 'Dolibarr', href: PAGE_PAIRS.dolibarr[index] },
-      ],
-      sectionLinks: [
-        { label: 'n8n', href: catalogue + '#cases' },
-        { label: 'Mistral', href: catalogue + '#mistral-workflows' },
-        { label: 'Power Automate', href: catalogue + '#' + POWER_AUTOMATE_SECTION },
       ],
     },
     sections: [
@@ -61,54 +45,28 @@ function home(lang: PageLanguage): PageDefinition {
           { ...invoice, cover: { ...invoice.cover!, title: de ? ['Rechnungen', 'prüfen'] : ['Check', 'invoices'] },
             previewArea: { x: 785, y: 330, width: 332 },
             previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
-            contactLink: { ...contactAction(lang, 'process-automation', de ? 'Ähnlichen Ablauf besprechen' : 'Discuss a similar workflow'), contactFormVariant: 'invoice-review' } },
+            body: de ? 'n8n markiert die Abweichung zur Bestellung. Ein Mensch entscheidet über die Freigabe.' : 'n8n flags the difference from the order. A person decides whether to approve.' },
           { ...dolibarrCard(lang), cover: { ...dolibarrCard(lang).cover!, title: de ? ['Aufträge ins ERP', 'übertragen'] : ['Send orders', 'to ERP'] },
-            contactLink: contactAction(lang, 'process-automation', de ? 'Ähnlichen Ablauf besprechen' : 'Discuss a similar workflow') },
+            previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
+            body: de ? 'Dieselbe Bestellung zweimal nacheinander übertragen. Im lokalen ERP blieb ein Entwurf.' : 'The same order was submitted twice in sequence. One draft remained in the local ERP.' },
           { id: 'repair-example', title: de ? 'n8n-Fehler beheben' : 'Fix n8n errors', label: de ? 'Lokaler Test · keine Editor-Aufnahme' : 'Local test · no editor capture',
             cover: { ...invoice.cover!, title: de ? ['n8n-Fehler', 'beheben'] : ['Fix n8n', 'errors'], image: n8nCaptures('retry-repair',lang)[3] },
             preview: n8nCaptures('retry-repair',lang)[3],
             previewResult: de ? '3 HTTP-Versuche → 1 Datensatz' : '3 HTTP attempts → 1 record',
             body: de ? 'Lokaler Reparaturtest · Prüfprotokoll, keine Editor-Aufnahme.' : 'Local repair test · test record, no editor capture.',
             link: { label: de ? 'Reparaturtest ansehen' : 'See the repair test', href: N8N_WORKFLOW_PATHS['retry-repair'][index] },
-            contactLink: { ...contactAction(lang, 'process-automation', de ? 'Ähnlichen Fehler besprechen' : 'Discuss a similar error'), contactFormVariant: 'n8n-repair' } },
-        ], layout: 'cards', links: [allWorkflowsLink(lang)],
-        relatedWorkflows: [
-          ...accountingCards(lang).filter(item => ['e-invoice', 'invoice-mail', 'receipt-journal', 'webhook-replay'].includes(item.id!)),
-          ...mistralWorkflowCards(lang, true),
-          ...powerAutomateCards(lang, true),
-        ].map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
+          },
+        ], layout: 'cards', links: [{ label: de ? 'Alle Beispiele ansehen' : 'View all examples', href: catalogue }],
       },
       {
-        id: de ? 'zusammenarbeit' : 'working-together',
-        heading: de ? 'So starten wir' : 'How we start',
-        intro: de ? 'Umfang und Preis vereinbaren wir vorab.' : 'We agree on scope and price before work starts.',
-        layout: 'comparison',
-        items: [
-          {
-            id: de ? 'einstieg' : 'starting-point',
-            title: de ? 'Rechnungsprozess prüfen' : 'Test an invoice workflow',
-            body: de ? 'Ich teste eine passende Rechnung und eine Abweichung. Sie erhalten das Prüfprotokoll mit Belegnummer, Soll und Ist. Ihr Team entscheidet über die Freigabe.'
-              : 'I test a matching invoice and an exception. You get a report with the reference, expected amount and actual amount. Your team decides what to approve.',
-            link: { ...contactAction(lang, 'process-automation', de ? 'Prüfpilot besprechen' : 'Discuss a pilot'), contactFormVariant: 'invoice-review' },
-          },
-          {
-            id: 'retry-repair', title: de ? 'n8n-Workflow reparieren' : 'Repair an n8n workflow',
-            body: de ? 'Ich behebe den Fehler und prüfe mit Ihrer Freigabe, was nach einem zweiten Versuch ankommt. Sie erhalten die Korrektur und eine Anleitung zum Zurücksetzen.'
-              : 'I fix the error and, with your permission, check the destination after a retry. I hand over the change and instructions for rolling it back.',
-            link: { ...contactAction(lang, 'process-automation', de ? 'Fehler beschreiben' : 'Describe the error'), contactFormVariant: 'n8n-repair' },
-          },
-        ],
+        id: de ? 'zusammenarbeit' : 'working-together', layout: 'text',
+        heading: de ? 'So arbeiten wir zusammen' : 'How we work together',
+        paragraphs: [de ? 'Wir legen Umfang und Preis vorab fest. Ich teste den Ablauf an einem vereinbarten Beispiel. Sie bekommen das Ergebnis und eine Anleitung für Ihr Team.'
+          : 'We agree on the scope and price first. I test the workflow on an example we choose together. You get the result and instructions for your team.'],
       },
       {
-        id: de ? 'ueber-mich' : 'about-me', layout: 'text',
-        heading: 'Hugo Martin · Stuttgart',
-        paragraphs: [de ? 'Ich bin UX Engineer bei EPLAN und arbeite an einer Angular-Komponentenbibliothek. Ihre Projekte betreue ich persönlich und nebenberuflich, in Stuttgart oder remote.'
-          : 'I work as a UX Engineer at EPLAN on an Angular component library. I take on independent projects part-time, in Stuttgart and remotely. You work directly with me.'],
-        links: [
-          { label: de ? 'Mehr über mich' : 'More about me', href: PAGE_PAIRS.about[index] },
-          ...(de ? [{ label: 'Zusammenarbeit in Stuttgart', href: '/standorte/stuttgart/' }] : []),
-          { label: de ? 'Alle Leistungen' : 'All services', href: PAGE_PAIRS.services[index] },
-        ],
+        id: de ? 'ueber-mich' : 'about-me', layout: 'text', heading: 'Hugo Martin',
+        paragraphs: [de ? 'Ich betreue Ihre Projekte persönlich und nebenberuflich, in Stuttgart oder remote.' : 'I work with you directly on a part-time basis, in Stuttgart or remotely.'],
       },
     ],
     finalCta: {

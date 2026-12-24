@@ -245,3 +245,15 @@
     padding-block: 10px;
   }
 }
+
+.contact-dialog.embedded { margin: 0 0 48px; box-shadow:none; }
+.contact-dialog h2 { padding-inline-end: 32px; }
+.contact-dialog #contact-dialog-title { scroll-margin-block-start:var(--header-offset,90px); }
+fieldset.contact-form { min-inline-size:0; border:0; padding:0; }
+.contact-input,.contact-dialog-close { border:1px solid #718398; }
+.contact-input[aria-invalid="true"] { border-color:var(--error-text); }
+.contact-field-footer,.contact-character-count,.contact-field-full > .contact-label { color:var(--text-secondary); }
+.contact-form .discard { border:0; padding:4px 0; min-height:44px; background:transparent; color:var(--text-secondary); text-decoration:underline; cursor:pointer; }
+.contact-dialog select.contact-input { color:var(--text); background:var(--surface); }
+
+.topic-field {margin-top:16px;}
