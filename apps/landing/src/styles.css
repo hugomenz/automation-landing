@@ -160,7 +160,7 @@ svg {
 
 .section {
   padding-block: clamp(64px, 9vw, 116px);
-  scroll-margin-top: var(--header-offset);
+  scroll-margin-top: 0;
   border-top: 1px solid var(--border-muted);
   position: relative;
 }

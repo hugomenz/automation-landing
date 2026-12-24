@@ -162,3 +162,21 @@ export function mistralCaptures(id: keyof typeof mistral, lang: PageLanguage): r
 export function mistralInvoiceCapture(lang: PageLanguage): PageEvidence {
   return capture(studioInvoice, lang);
 }
+
+
+// Native-pixel crops from existing archived n8n editor captures, followed by
+// unchanged original node-output captures. No generated workflow screenshots.
+const nodeParts = {
+  'e-invoice': ['n8n-xrechnung-nodes', 506, 105, 'Dateiformat und Verarbeitungszweige', 'File format and processing branches', 'xrechnung-fields'],
+  'invoice-mail': ['n8n-gmail-nodes', 510, 185, 'Gmail-Suche und IF-Zweige', 'Gmail search and IF branches', 'gmail-json'],
+  'invoice-intake': ['n8n-invoice-intake-nodes', 480, 255, 'Prüfzweige im Registerabgleich', 'Register matching branches', 'intake-duplicate'],
+  'invoice-review': ['n8n-invoice-review-nodes', 332, 150, 'KI-Knoten und Prüfzweig', 'AI node and review branch', 'review-fields'],
+  'receipt-journal': ['n8n-belegjournal-nodes', 505, 167, 'Auslesen und Journal-Übergabe', 'Extraction and journal handoff', 'telegram-run51'],
+  'webhook-replay': ['n8n-replay-nodes', 462, 261, 'Prüfung und Speichern im grünen Lauf', 'Validation and storage in the green run', 'replay-upsert'],
+} as const;
+
+export function n8nNodeParts(id: keyof typeof nodeParts, lang: PageLanguage) {
+  const [name, width, height, german, english, asset] = nodeParts[id];
+  const output = n8nCaptures(id, lang).find(c => c.src.endsWith('/' + asset + '.webp'))!;
+  return [{ src: `/workflow-evidence/${name}.png` as const, width, height, alt: lang === 'de' ? german : english }, output];
+}

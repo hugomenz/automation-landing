@@ -294,8 +294,8 @@ const checkContrast = async page => {
         const boxLead=await lead.boundingBox();
         assert(boxLead.y>=0 && boxLead.y+boxLead.height<=height);
         assert(await lead.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
-        const original=page.locator('.workflow-original');
-        await original.locator('img').evaluate(img=>img.decode());
+        const original=page.locator('.flow-intro .btn');
+        await page.locator('.flow-parts details[open] img').evaluate(img=>img.decode());
         await shot('invoice');
         await inspectOriginal(original,null);
         assert.equal(await page.locator('.output-detail, .preview-crop').count(),0);
@@ -333,9 +333,11 @@ const checkContrast = async page => {
         assert.match(await page.locator('#result').innerText(),/ID 1/);
         assert.match(await page.locator('#result').innerText(),/170|0 Aufträge|0 orders/);
         assert.match(await page.locator('#screenshots').innerText(),/noch nicht geprüft|has not yet been tested/);
-        await original.locator('img').evaluate(img=>img.decode());
+        const dolibarrOriginal=page.locator('.workflow-overview .workflow-original[href="/workflow-evidence/dolibarr-order.png"]');
+        assert.equal(await dolibarrOriginal.count(),1);
+        await dolibarrOriginal.locator('img').evaluate(img=>img.decode());
         await shot('dolibarr-detail');
-        await inspectOriginal(original,null);
+        await inspectOriginal(dolibarrOriginal,null);
         const orderAPI=page.locator('.section-evidence a[href$="dolibarr-order-api.png"]');
         await orderAPI.scrollIntoViewIfNeeded();
         await orderAPI.locator('img').evaluate(img=>img.decode());
@@ -430,7 +432,9 @@ const checkContrast = async page => {
       await serveLocal(page,origin);
       await page.goto(origin+cases);
       const paths=await page.locator('.case-cover').evaluateAll(links=>links.map(link=>link.pathname));
-      assert.equal(new Set(paths).size,24);
+      assert.equal(new Set(paths).size,18);
+      const localSlugs=lang==='de'?['ticket-vorsortieren','wissenssuche','auftragsstatus','ticket-stapel','support-agent','freigabe']:['ticket-triage','knowledge-search','order-tool','batch-review','support-agent','approval-workflow'];
+      paths.push(...localSlugs.map(slug=>(lang==='de'?'/faelle/mistral/':'/en/cases/mistral/')+slug+'/'));
       for(const route of [...paths,ledger,lang==='de'?'/faelle/hubspot/freigabeaufgabe/':'/en/cases/hubspot/review-task/']) {
         await page.goto(origin+route);
         const images=await page.locator('.workflow-overview img, .section-evidence img').evaluateAll(async imgs=>
@@ -449,7 +453,7 @@ const checkContrast = async page => {
         }
         await layout(page);
         if(await page.locator('.flow-parts').count()) {
-          assert(!(await page.locator('.flow-map').isVisible()));
+          assert.equal(await page.locator('.flow-map').isVisible(), await page.locator('.node-evidence').count() > 0);
           const hero=page.locator('.flow-parts details[open] img');
           assert(await hero.isVisible(),route);
           assert(await hero.evaluate(i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.015));

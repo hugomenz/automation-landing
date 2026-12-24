@@ -136,6 +136,7 @@ export interface PageHero {
 }
 
 export interface SectionItem {
+  readonly contactLink?: ContentLink;
   readonly id?: string;
   readonly title?: string;
   readonly body?: string;
@@ -237,6 +238,7 @@ export interface PageFooterCopy {
 export type WorkflowOverview = {
   readonly caption: string;
   readonly resultLinkLabel?: string;
+  readonly evidenceKind?: 'n8n-editor' | 'local-check';
 } & (
   | { readonly image: PageImage; readonly parts?: readonly PageImage[]; readonly featuredPart?: number }
   | { readonly stages: readonly (readonly string[])[] }

@@ -31,7 +31,7 @@ for (const [lang, home, gallery, path] of [
   const homeIds = [...front.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
   assert.equal(new Set(homeIds).size, homeIds.length);
   for (const id of ['examples', 'mistral-workflows', 'power-automate-workflows', 'e-invoice', 'invoice-mail',
-    'receipt-journal', 'delivery-note-ocr', 'support-agent', 'approval-workflow', 'power-automate-form-intake',
+    'receipt-journal', 'delivery-note-ocr', 'field-audio', 'power-automate-form-intake',
     'power-automate-attachment-intake', 'power-automate-reconciliation', lang === 'de' ? 'fragen' : 'questions']) {
     assert(homeIds.includes(id), id);
   }

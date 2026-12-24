@@ -46,8 +46,8 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     ],
     hero: {
       h1: title,
-      lead: de ? 'Ich gleiche Rechnungen mit Bestellungen ab und automatisiere Buchungen nach Ihren freigegebenen Regeln.'
-        : 'I match invoices to orders and automate posting under the rules your team approves.',
+      lead: de ? 'Im Prüfpiloten gleiche ich Rechnungen mit Bestellungen ab. Sie erhalten ein Prüfprotokoll. Buchungen nach Ihren freigegebenen Regeln.'
+        : 'The pilot matches invoices to orders and delivers a test report. Posting follows the rules your team approves.',
       primaryCta: action,
       secondaryCta: invoice,
     },
@@ -56,7 +56,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         id: 'pruefung', heading: de ? 'Beispiele mit Testdaten' : 'Examples with test data',
         layout: 'cards', initialItems: 3,
         items: [
-          match,
+          { ...match, previewArea: { x: 785, y: 330, width: 332 } },
           { ...fava, previewArea: { x: 181, y: 103, width: 395 } },
           studio,
           {

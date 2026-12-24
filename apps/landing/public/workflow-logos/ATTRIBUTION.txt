@@ -1,0 +1,6 @@
+Dolibarr logo — Dolibarr Foundation, unchanged 96x96 colour PNG.
+Source: https://github.com/Dolibarr/dolibarr-foundation/blob/94a59f472e56a2561e83985eb6cf9bb76cdc58e8/logo-cliparts/dolibarr_96x96_color.png
+Foundation resource license: CC BY-SA (documentation), GNU GPL v3+ (code).
+https://github.com/Dolibarr/dolibarr-foundation/blob/94a59f472e56a2561e83985eb6cf9bb76cdc58e8/README.md
+Trademark: https://wiki.dolibarr.org/index.php/Rules_to_use_the_brand_name_%22Dolibarr%22
+Used only to identify the tested ERP; no partnership, affiliation or endorsement implied.

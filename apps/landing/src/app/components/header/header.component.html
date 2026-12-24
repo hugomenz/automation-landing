@@ -2,15 +2,31 @@
   {{ language() === 'de' ? 'Zum Inhalt springen' : 'Skip to content' }}
 </a>
 
-<header class="site-header" [class.is-open]="menuOpen()">
+<header class="site-header" [class.is-open]="menuOpen()" [class.has-context]="sectionMenu().length > 0">
   <div class="container header-inner">
     <a class="brand" [href]="copy().homePath" [attr.aria-label]="copy().brandLabel" (click)="closeMenu()">
       <img class="brand-mark" src="/hugo-martin-m.svg" alt="" width="36" height="36" />
       <span class="brand-copy">
         <strong>Hugo Martin</strong>
-        <span>{{ subtitle() }}</span>
+        <span>{{ activeSection() === 'content' ? subtitle() : activeSectionLabel() }}</span>
       </span>
     </a>
+
+    @if (sectionMenu().length) {
+      <button #sectionToggle type="button" class="header-sections" [attr.data-current]="activeSection()"
+        [attr.aria-label]="(language() === 'de' ? 'Abschnitt: ' : 'Section: ') + activeSectionLabel()"
+        [attr.aria-expanded]="sectionOpen()" aria-controls="page-sections" (click)="toggleSections()" (keydown)="sectionKeys($event)">
+        <span>{{ activeSectionLabel() }}</span><span aria-hidden="true">▾</span>
+      </button>
+      <nav id="page-sections" class="header-section-menu" [class.is-open]="sectionOpen()"
+        [attr.aria-label]="language() === 'de' ? 'Inhaltsverzeichnis' : 'On-page navigation'" (keydown)="sectionKeys($event)">
+        @for (section of sectionMenu(); track section.id) {
+          <a [href]="pagePath() + '#' + section.id" [attr.aria-current]="activeSection() === section.id ? 'location' : null"
+            (click)="navigateSection($event, section.id)">{{ section.label }}</a>
+        }
+      </nav>
+      <button type="button" class="nav-cta quick-contact" (click)="openContactForm($event)">{{ language() === 'de' ? 'Kontakt' : 'Contact' }}</button>
+    }
 
     <button
       #navToggle
@@ -46,7 +62,7 @@
           [attr.lang]="language() === 'de' ? 'en' : 'de'"
           (click)="closeMenu()"
         >{{ copy().languageText }}</a>
-        <button type="button" class="nav-cta" data-cta="service-contact-header" (click)="openContactForm()">
+        <button type="button" class="nav-cta" data-cta="service-contact-header" (click)="openContactForm($event)">
           {{ copy().cta }}
         </button>
       </div>

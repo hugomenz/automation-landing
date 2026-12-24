@@ -178,7 +178,8 @@ describe('interaction and accessibility guardrails', () => {
     expect(globalStyles).toMatch(/--header-offset:\s*\d+px;/);
     expect(globalStyles).toMatch(/html\s*\{[^}]*scroll-behavior:\s*auto;/);
     expect(globalStyles).toContain('scroll-padding-top: var(--header-offset);');
-    expect(globalStyles).toContain('scroll-margin-top: var(--header-offset);');
+    expect(globalStyles).toContain('scroll-margin-top: 0;');
+    expect(headerSource).toContain('getBoundingClientRect().bottom + 8');
   });
 
   it('preserves visible focus and reduced-motion handling', () => {

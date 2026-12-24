@@ -220,26 +220,38 @@ function mistralPaths(entry: MistralCase): readonly [PagePath, PagePath] {
   return [`/faelle/mistral/${entry.deSlug}/`, `/en/cases/mistral/${entry.id}/`];
 }
 
-function mistralStatus(entry: MistralCase): string {
-  return entry.id === 'delivery-note-ocr' || entry.id === 'field-audio'
-    ? 'Test-account integration'
-    : proof[entry.id].status;
+function studioTest(entry: MistralCase): boolean {
+  return entry.id === 'delivery-note-ocr' || entry.id === 'field-audio';
+}
+
+function mistralStatus(entry: MistralCase, lang: PageLanguage): string {
+  const de = lang === 'de';
+  return studioTest(entry)
+    ? (de ? 'Studio · manueller Test, keine API' : 'Studio · manual test, no API')
+    : entry.id === 'approval-workflow'
+      ? (de ? 'In Vorbereitung · lokaler SQLite-Test' : 'In preparation · local SQLite test')
+      : (de ? 'In Vorbereitung · simulierte Antworten' : 'In preparation · simulated responses');
 }
 
 export function mistralWorkflowCards(lang: PageLanguage, featured = false): readonly SectionItem[] {
-  const featuredIds = ['delivery-note-ocr', 'support-agent', 'approval-workflow'] as const;
-  const selection = featured ? featuredIds.map((id) => examples.find((entry) => entry.id === id)!) : examples;
+  const selection = featured ? examples.filter(studioTest) : examples;
+  const de = lang === 'de';
   return selection.map((entry) => ({
     id: entry.id,
     title: entry[lang].headline,
-    label: `${levels[entry.level][lang]} · ${mistralStatus(entry)}`,
-    body: entry[lang].outcome,
-    cover: {
-      title: entry[lang].title,
-      image: { src: `/case-evidence/mistral-${entry.id}.webp`, width: 540, height: 720 },
-      platform,
-    },
-    link: { label: entry[lang].action, href: mistralPaths(entry)[lang === 'de' ? 0 : 1] },
+    label: mistralStatus(entry, lang),
+    body: studioTest(entry) ? (de ? 'Manuell in Mistral Studio geprüft. Keine API-Verbindung.' : 'Manually checked in Mistral Studio. No API connection.')
+      : (de ? 'Lokaler Logiktest. Eine Verbindung zu Mistral steht noch aus.' : 'Local logic test. A Mistral connection has not yet been tested.'),
+    ...(studioTest(entry) && {
+      preview: mistralCaptures(entry.id, lang)[0],
+      previewResult: de ? 'Studio · manueller Test' : 'Studio · manual test',
+      cover: {
+        title: entry[lang].title,
+        image: { src: `/case-evidence/mistral-${entry.id}.webp` as const, width: 540, height: 720 },
+        platform,
+      },
+    }),
+    link: { label: entry[lang].action, href: mistralPaths(entry)[de ? 0 : 1] },
   }));
 }
 
@@ -262,7 +274,9 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
   const walkthrough = MISTRAL_WALKTHROUGHS[entry.id][lang];
   const result: PageSection = {
     ...workflowChecks(lang, walkthrough),
-    captures: mistralCaptures(entry.id, lang),
+    captures: mistralCaptures(entry.id, lang).map((capture, index) => studioTest(entry) && index === 0 ? capture : {
+      ...capture, caption: (de ? 'Lokaler Test · ' : 'Local test · ') + capture.caption,
+    }),
     codeExample: {
       label: de ? 'Lokale Testausgabe' : 'Local test output',
       code: JSON.stringify(proof[entry.id], null, 2),
@@ -287,14 +301,17 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
     platform: 'Mistral AI',
     paths: mistralPaths(entry),
     title: copy.headline,
-    summary: copy.outcome,
-    status: mistralStatus(entry),
+    summary: studioTest(entry) ? (de ? `Manueller Test in Mistral Studio, ohne API. ${copy.outcome}` : `Manual test in Mistral Studio, without an API. ${copy.outcome}`) : (de ? `Lokaler Logiktest ohne Mistral-Verbindung. ${copy.outcome}` : `Local logic test without a Mistral connection. ${copy.outcome}`),
+    status: mistralStatus(entry, lang),
     feature: entry.feature,
     steps: walkthrough.steps,
     use: WORKFLOW_USE[entry.id][lang],
-    overview: {
-      stages: copy.stages,
-      caption: de ? 'Workflow vom Eingang bis zur Ausgabe · Diagramm zum lokalen Quellcode' : 'Workflow from input to output · Diagram of the local source code',
+    overview: studioTest(entry) ? {
+      image: mistralCaptures(entry.id, lang)[0],
+      caption: de ? 'Originalaufnahme aus Mistral Studio · manuelle Eingabe und Ausgabe, kein API-Workflow' : 'Original Mistral Studio capture · manual input and output, not an API workflow',
+    } : {
+      stages: copy.stages, evidenceKind: 'local-check',
+      caption: de ? 'Lokale Ablaufbeschreibung · keine Aufnahme eines Mistral-Workflows' : 'Local workflow description · not a Mistral workflow capture',
     },
     sections: [result, ...(entry.id === 'delivery-note-ocr' ? studioOcrEvidence(lang) : [])],
   });
@@ -309,14 +326,14 @@ function mistralPage(lang: PageLanguage): PageDefinition {
   const index = german ? 0 : 1;
   const path = PAGE_PAIRS.mistralCases[index];
   const alternate = PAGE_PAIRS.mistralCases[1 - index];
-  const heading = german ? 'Mistral AI Workflows und Agenten' : 'Mistral AI Workflows and Agents';
+  const heading = german ? 'Mistral Studio: OCR und Transkription' : 'Mistral Studio: OCR and transcription';
   const seo = pageSeo(
     lang,
     path,
-    german ? 'Mistral AI für Workflows und KI-Agenten | Hugo Martin' : 'Mistral AI Workflows and Agents | Hugo Martin',
+    german ? 'Mistral Studio: OCR und Transkription | Hugo Martin' : 'Mistral Studio: OCR and transcription | Hugo Martin',
     german
-      ? 'Acht Mistral-AI-Beispiele aus Stuttgart zu OCR, Voxtral, Wissenssuche, KI-Agenten und Workflow-Freigaben. Mit lokalen Tests und Quellcode.'
-      : 'Eight Mistral AI workflow examples from Stuttgart covering OCR, Voxtral, knowledge search, agents and human approvals, with local tests and source code.',
+      ? 'Zwei manuelle Tests in Mistral Studio: Lieferschein und Rechnung per OCR auslesen, eine Sprachnotiz mit Voxtral transkribieren. Originalaufnahmen.'
+      : 'Two manual tests in Mistral Studio: read delivery notes and invoices with OCR, and transcribe a voice note with Voxtral. Original captures.',
     PAGE_PAIRS.mistralCases,
   );
   const social = { imagePath: '/og-mistral.png', imageAlt: heading } as const;
@@ -336,13 +353,13 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: heading,
       lead: german
-        ? 'Acht Beispiele für Texte, Dokumente, Audio und Agenten. Mit lokalen Tests sowie OCR- und Sprachaufnahmen aus Mistral Studio.'
-        : 'Eight examples for text, documents, audio and agents, with local checks and captures of OCR and transcription in Mistral Studio.',
-      secondaryCta: { label: german ? 'Quellcode und Testanleitung' : 'Source code and test guide', href: codeUrl, external: true },
+        ? 'Zwei manuelle Tests in Mistral Studio mit Originalaufnahmen: Dokumente auslesen und Audio transkribieren. Keine API-Verbindung.'
+        : 'Two manual tests in Mistral Studio with original captures: read documents and transcribe audio. No API connection.',
+      secondaryCta: { label: german ? 'Originalaufnahmen ansehen' : 'See original captures', href: path + '#cases' },
     },
     sections: [
       {
-        id: 'cases', heading: 'Mistral Workflows', items: mistralWorkflowCards(lang),
+        id: 'cases', heading: german ? 'In Mistral Studio geprüft' : 'Checked in Mistral Studio', items: mistralWorkflowCards(lang, true),
         links: [allWorkflowsLink(lang)], layout: 'cards',
       },
       {
@@ -368,11 +385,11 @@ function mistralPage(lang: PageLanguage): PageDefinition {
       items: german ? [
         { question: 'Können Mistral und n8n zusammenarbeiten?', answer: 'Ja. n8n kann Eingänge und Übergaben steuern. Mistral kann über die API Text auslesen, klassifizieren oder eine Antwort vorbereiten. Der Ablauf prüft die Rückgabe, bevor etwas weitergegeben wird.' },
         { question: 'Was trennt einen Agenten von einem Workflow?', answer: 'Ein Agent wählt innerhalb seiner Berechtigungen Werkzeuge für eine Aufgabe. Ein Workflow folgt festgelegten Schritten, Regeln und Freigaben. Ein Workflow kann einen Agenten als eigenen Schritt aufrufen.' },
-        { question: 'Welche Tests kann ich sofort wiederholen?', answer: 'Alle acht lokalen Läufe lassen sich mit Beispieldaten wiederholen. Für Modellaufrufe und verwaltete Ausführungen braucht der Workspace die jeweilige API- oder Studio-Berechtigung.' },
+        { question: 'Welche Tests kann ich sofort wiederholen?', answer: 'Die zwei manuellen Tests können mit einem passenden Testkonto in Mistral Studio wiederholt werden. API-Verbindungen waren nicht Teil dieser Tests.' },
       ] : [
         { question: 'Can Mistral and n8n work together?', answer: 'Yes. n8n can coordinate inputs and handoffs. Mistral can extract text, classify content or draft a response through its API. The workflow validates the result before passing it on.' },
         { question: 'What is the difference between an agent and a workflow?', answer: 'An agent selects tools within its permissions to complete a task. A workflow follows defined steps, rules and approvals. A workflow can call an agent as one of its steps.' },
-        { question: 'Which tests can I repeat today?', answer: 'All eight local runs can be repeated with sample data. Model calls and managed executions require the corresponding API or Studio access in the workspace.' },
+        { question: 'Which tests can I repeat today?', answer: 'The two manual tests can be repeated with an appropriate Mistral Studio test account. API connections were not part of these tests.' },
       ],
     },
     finalCta: {

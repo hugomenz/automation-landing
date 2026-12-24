@@ -2,9 +2,9 @@ import { dolibarrCard } from './dolibarr';
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
-import { POWER_AUTOMATE_SECTION, powerAutomateCards, supportDesigns } from './power-automate-cases';
+import { POWER_AUTOMATE_SECTION, powerAutomateCards } from './power-automate-cases';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
-import { mistralInvoiceCapture, n8nCaptures } from './workflow-captures';
+import { mistralInvoiceCapture, n8nCaptures, n8nNodeParts } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
 import { workflowChecks } from './workflow-walkthrough';
 import type { PageDefinition, PageImage, PageLanguage, SectionItem, WorkflowOverview } from './page.types';
@@ -90,13 +90,13 @@ const workflows: readonly WorkflowCase[] = [
     de: {
       title: 'Rechnung und Leistung abgleichen',
       cover: ['Rechnungen', 'abgleichen.'],
-      result: 'Regeln vergleichen Beträge. Bei einer Abweichung formuliert GPT-6 Luna einen Entwurf für die Rückfrage.',
+      result: 'Regeln vergleichen Beträge. Bei einer Abweichung formuliert ein KI-Modell einen Entwurf für die Rückfrage.',
       action: 'Rechnungsprüfung ansehen',
     },
     en: {
       title: 'Match invoices to work delivered',
       cover: ['Match invoices', 'to orders.'],
-      result: 'Rules compare the amounts. When they differ, GPT-6 Luna drafts a question for the reviewer.',
+      result: 'Rules compare the amounts. When they differ, an AI model drafts a question for the reviewer.',
       action: 'See the invoice review',
     },
   },
@@ -179,7 +179,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   const paths = workflow.id === 'e-invoice' ? PAGE_PAIRS.eInvoice : N8N_WORKFLOW_PATHS[workflow.id];
   return {
     id: workflow.id,
-    label: workflow.status,
+    label: workflow.id === 'retry-repair' ? (lang === 'de' ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : workflow.status,
     title: copy.title,
     body: copy.result,
     cover: {
@@ -287,9 +287,10 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
   const de = lang === 'de';
   if (id === 'retry-repair') {
     return {
+      evidenceKind: 'local-check',
       caption: de
-        ? 'Diagramm zum Reparaturtest in n8n 2.50.7 nach der Korrektur'
-        : 'Diagram of the corrected flow in the n8n 2.50.7 repair test',
+        ? 'Lokaler Reparaturtest in n8n 2.50.7 · Ablaufbeschreibung, keine Editor-Aufnahme'
+        : 'Local repair test in n8n 2.50.7 · workflow description, no editor capture',
       stages: de
         ? [['Testauftrag O-123'], ['n8n · HTTP-Anfrage mit Idempotency-Key'], ['Empfänger · SQLite'], ['503 → gleicher Schlüssel beim Retry', '200 → gespeicherten Beleg zurückgeben']]
         : [['Sample order O-123'], ['n8n · HTTP request with Idempotency-Key'], ['Receiver · SQLite'], ['503 → retry with the same key', '200 → return the saved receipt']],
@@ -300,7 +301,9 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
     : id === 'webhook-replay'
       ? (de ? 'Vollständiger Workflow in n8n Cloud · Ausführung 41' : 'Complete workflow in n8n Cloud · Execution 41')
       : (de ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor');
-  return { image: { ...canvasImages[id], alt: canvasLabels[id][lang] }, caption };
+  const image = { ...canvasImages[id], alt: canvasLabels[id][lang] };
+  if (id === 'hubspot') return { image, caption };
+  return { image, caption, evidenceKind: 'n8n-editor', parts: n8nNodeParts(id, lang), featuredPart: 1 };
 }
 
 export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
@@ -320,7 +323,8 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
           : 'Test invoice F-04 totals 610 € instead of 595 €. n8n flags a +15 € difference. AI drafts a question. No entry was posted.')
         : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
-        ? (de ? 'Archivierter Testlauf' : 'Archived test run') : workflow.status,
+        ? (de ? 'Archivierter Testlauf' : 'Archived test run')
+        : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : workflow.status,
       overview: overviewFor(id, lang),
       steps: walkthrough.steps,
       use: WORKFLOW_USE[id][lang],
@@ -382,7 +386,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       {
         id: 'cases',
         heading: 'n8n Workflows',
-        items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflowCard(workflow, lang)),
+        intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Der Reparaturtest lief lokal, ohne Editor-Aufnahme.' : 'Six archived editor captures from n8n Cloud. The repair test ran locally, without an editor capture.',
+        items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokales Prüfprotokoll · kein Editor' : 'Local test record · no editor' } : selectedWorkflow(workflow.id, lang)),
         layout: 'cards',
       },
       {
@@ -393,8 +398,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       },
       {
         id: 'mistral-workflows',
-        heading: 'Mistral Workflows',
-        items: mistralWorkflowCards(lang),
+        heading: de ? 'Mistral Studio · geprüfte Beispiele' : 'Mistral Studio · checked examples',
+        items: mistralWorkflowCards(lang, true),
         layout: 'cards',
       },
       {
@@ -406,7 +411,6 @@ function casesPage(lang: PageLanguage): PageDefinition {
         items: powerAutomateCards(lang),
         layout: 'cards',
       },
-      supportDesigns(lang),
     ],
     finalCta: {
       heading: de ? 'Welchen Workflow möchten Sie prüfen?' : 'Which workflow would you like to review?',
