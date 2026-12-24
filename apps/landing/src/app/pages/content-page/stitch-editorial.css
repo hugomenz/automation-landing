@@ -56,6 +56,7 @@
 .home-technologies{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;list-style:none;padding:0;margin:20px 0 0;color:#43474b;font-size:.875rem;font-weight:500;line-height:1.4;}
 .home-technologies li{display:inline-flex;align-items:center;gap:5px;max-width:100%;}
 .home-technologies img{object-fit:contain;flex:none;}
+@media (max-width:480px){.home-technologies{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);justify-items:start;gap:8px 10px;}}
 .home-case-list,.catalog-featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
 .stitch-evidence-card {background:#fff;border:1px solid var(--border);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:24px;min-width:0; }
 .stitch-evidence-card[hidden],.catalog-row[hidden],.catalog-anchors[hidden],details[hidden] {display:none!important;}
@@ -101,7 +102,7 @@
 .catalog-archive{margin-top:20px;}
 .text-only-preview{font-weight:500;color:#43474b;}
 
-.manual-platforms img{background:#1d2b36;border-radius:3px;padding:2px;box-sizing:content-box;}
+.manual-platforms img,.home-technologies img[src$="/mistral.svg"]{background:#1d2b36;border-radius:3px;padding:2px;box-sizing:content-box;}
 
 /* Exact visual excerpt from the unchanged 1290 × 691 Dolibarr original (x660, y60, 620 × 250). Full original opens on the detail page. */
 .stitch-home .proof-picture.picture-order{position:relative;display:block;aspect-ratio:620/250;overflow:hidden;overflow:clip;}
