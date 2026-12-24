@@ -24,6 +24,35 @@ const originalEvidence={
  'captures/journal-invoice.webp':'f018f5a83693609f93e13008c6691232a375d9216c629fc0cd4b10851441cf1d',
  'captures/xrechnung-result.webp':'4a9dfeac755ccb037fd5c586e6a27ca83a3830be8a4fd678d5f59328bc8cf52b',
 };
+// Editorial artwork is not a platform screenshot. Pin originals independently from evidence.
+const originalCovers={
+ 'cover-crm-task.webp':'99e599c8d38dc7f3e7da6ff7a7396c971bd4e35a39d1e79bdcf7a20139d09560',
+ 'cover-document.webp':'3cf653266ada6ac4ca7e51afde24ef003a2ee69aa1559f3f84ebb5c81324dc7d',
+ 'cover-duplicate-invoices.webp':'c2dc10f09eaa1f926c87e77079e417f9e54a71ce2debeb16da0eb3fd0cc7fc47',
+ 'cover-filing.webp':'2c2d1b4bf6048c70093ded363cb29d9c0945094615774c71b533bc07e106970c',
+ 'cover-invoice-inbox.webp':'9d2f5515d75a1a109d4a8e7f0ec1b45a67044f3b2ee5a08352031db647dedbfd',
+ 'cover-invoice-reconciliation.webp':'b6833a93bb40c1d65bb722b1ac2f363ac667ee137e73eae761e829de8b766278',
+ 'cover-order-replay.webp':'519dc97cbe10f6d887be2c5c93bcbf3a895bf2d6f28164a2d7c20838cbf80ef1',
+ 'cover-receipt-journal.webp':'c7633d3f6b3a0ae498cd0325a1f55cea44b8c4a31dd4a704c1e711319a6c1958',
+ 'cover-workflow-retry.webp':'0bd3123b7223d71391b2a74e7b9c58f454ca43f29177be8e42b956641763c239',
+ 'cover-xrechnung.webp':'c2aa28aaa248fd6a8be9ab78b283da1ef945a6ccc102bfc14d0d2d05abdcb4b2',
+ 'mistral-approval-workflow.webp':'ed0c734dd4df3827b77281bc061d335a15a3ad30b3b90e8befcdca6b538239db',
+ 'mistral-batch-review.webp':'339d4db179c864c3276c5a58b6e45dde7b655db5e7cf25f1380fa561a70af28a',
+ 'mistral-delivery-note-ocr.webp':'d8a0fc71784b56e9352f948907a193a2c09d6609f4bcb85edbca38bd2a3e1273',
+ 'mistral-field-audio.webp':'f71beac6f5de8a656603bb54d150314b210b49d125b15b98593c83a1007a8af8',
+ 'mistral-knowledge-search.webp':'c7c64ca2b6b9b37fe91cb91f51dd0589e25b3628849dcf06e67fc77983f61527',
+ 'mistral-order-tool.webp':'3fdbc2b88ca816d883ba91f168dddfede6fb44c550aeca2f4021b2fa4950544c',
+ 'mistral-support-agent.webp':'8b88c4e7f1e94b85223ea177fb8c184e84a0fdbd69462492982da8dd1395519f',
+ 'mistral-ticket-triage.webp':'e4b2825e898e3d8cc5d034f4ade7d23d287841ccb4a0f758cea869cc5afe246c',
+ 'power-automate-attachment-intake.webp':'176ec98fdc58387669ca58b452f58962a4e308ca660062971ff5724de9f8d8a6',
+ 'power-automate-document-routing.webp':'944e27d1f37550b90e1b3afc8589018b585e6cc2a09c6a83cec954fd2dc43233',
+ 'power-automate-duplicate-recovery.webp':'8527cf02ab543c36593bd3a41330f6b5eaab946d27702299a65ba29751eddf8c',
+ 'power-automate-form-intake.webp':'549a45ee3cc41e7d3c2cc292d232931a8256df96725324593080552d2b28604c',
+ 'power-automate-operations-summary.webp':'11cdf61d0eedc3024d42ad5cad61617508c903c8948be0e1cf82820995529e1e',
+ 'power-automate-overdue-tasks.webp':'fad2709e095c7ac66325ad59c78e90d56bbed29791b35ae3995e1ebbb523dae4',
+ 'power-automate-reconciliation.webp':'7cbfb5d0312ffb634f78910545b12b1956fa850f2522cdef1dc45588f016b693',
+ 'power-automate-review-queue.webp':'b63ff457fd819c706eff14ebf3f0506ce82c158c09288553d140e4aef3624cbf',
+};
 const routePairs=[
  ['services','/leistungen/','/en/services/'],
  ['catalogue','/faelle/','/en/cases/'],
@@ -48,6 +77,10 @@ fs.mkdirSync(out,{recursive:true});
 if(!before) for(const [name,expected] of Object.entries(originalEvidence)){
  const data=fs.readFileSync(path.join(root,'workflow-evidence',name));
  assert.equal(createHash('sha256').update(data).digest('hex'),expected,'original evidence changed: '+name);
+}
+if(!before) for(const [name,expected] of Object.entries(originalCovers)){
+ const data=fs.readFileSync(path.join(root,'case-evidence',name));
+ assert.equal(createHash('sha256').update(data).digest('hex'),expected,'original editorial cover changed: '+name);
 }
 const server=http.createServer((req,res)=>{
  let f=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);if(f.endsWith('/'))f+='index.html';f=path.resolve(root,'.'+f);
@@ -121,6 +154,11 @@ const visibleControls=()=>{
     assert.equal(await page.locator('html').getAttribute('lang'),lang,label+' html lang');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,label+' horizontal overflow');
     assert.equal(await page.locator('app-header .header-sections, app-header .home-section-list, app-section-index:visible').count(),0,label+' unexpected scroll-index');
+    const coverContrast=await page.locator('.brand-cover h3:visible,.brand-cover h3 span:visible,.brand-cover .brand-platform:visible').evaluateAll(elements=>{
+      const luminance=css=>{const values=css.match(/[\d.]+/g).slice(0,3).map(v=>{const x=Number(v)/255;return x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4;});return 0.2126*values[0]+0.7152*values[1]+0.0722*values[2];};
+      return elements.map(e=>{const fg=luminance(getComputedStyle(e).color),bg=luminance(getComputedStyle(e.closest('.brand-cover')).backgroundColor);return {text:e.textContent.trim(),ratio:(Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)};});
+    });
+    for(const text of coverContrast)assert(text.ratio>=4.5,label+' editorial cover contrast '+text.ratio.toFixed(2)+' : '+text.text);
   };
   const shot=async label=>{if(shots.has(width))await page.screenshot({path:path.join(out,lang+'-'+width+'-'+label+'.png'),animations:'disabled'});};
   try{
@@ -150,19 +188,37 @@ const visibleControls=()=>{
       assert.equal(await card.locator('a,button').count(),1,'one link per proof');
       assert.equal(await card.locator('.proof-result').count(),1,'result before proof');
     }
-    const cardSources=await cards.locator('img').evaluateAll(imgs=>imgs.map(e=>e.getAttribute('src')));
     assert.deepEqual(await cards.evaluateAll(els=>els.map(e=>e.id)),['dolibarr-order','e-invoice-home','journal-delivery-home'],'ordered diverse featured cases');
-    assert.deepEqual(cardSources,[
+    const coverImages=cards.locator('img[src^="/case-evidence/cover-"]');
+    assert.deepEqual(await coverImages.evaluateAll(imgs=>imgs.map(e=>e.getAttribute('src'))),[
+      '/case-evidence/cover-order-replay.webp','/case-evidence/cover-xrechnung.webp','/case-evidence/cover-receipt-journal.webp'
+    ],'original editorial covers, in case order');
+    await checkImages(page.locator('#examples'));
+    for(const cover of await coverImages.all())assert.equal(await cover.getAttribute('alt'),'','decorative cover must not read as actual evidence');
+    assert.deepEqual(await coverImages.evaluateAll(imgs=>imgs.map(e=>[e.naturalWidth,e.naturalHeight])),[[540,720],[540,720],[540,720]],'original artwork dimensions');
+    assert.doesNotMatch(await page.locator('#examples').innerText(),/\+15\s*[\u20ac]/,'removed invoice discrepancy from homepage');
+    const proofImages=cards.locator('.proof-picture img');
+    assert.deepEqual(await proofImages.evaluateAll(imgs=>imgs.map(e=>e.getAttribute('src'))),[
       '/workflow-evidence/dolibarr-order.png','/workflow-evidence/captures/xrechnung-result.webp',
       '/workflow-evidence/captures/journal-delivery.webp'
     ],'authentic home proof assets');
-    await checkImages(page.locator('#examples'));
-    assert.doesNotMatch(await page.locator('#examples').innerText(),/\+15\s*[\u20ac]/,'removed invoice discrepancy from homepage');
-    assert.deepEqual(await cards.locator('img').evaluateAll(imgs=>imgs.map(e=>[e.naturalWidth,e.naturalHeight])),[[1290,691],[403,343],[336,310]],'authentic proof intrinsic dimensions');
-    if(width<=760) for(const card of await cards.all()){
-      const resultBox=await card.locator('.proof-result').boundingBox(), pictureBox=await card.locator('.proof-picture').boundingBox();
-      assert(resultBox.y < pictureBox.y,'mobile proof result must appear before the screenshot');
+    for(const card of await cards.all()){
+      const disclosure=card.locator('details.home-proof-disclosure'),summary=disclosure.locator('summary');
+      assert.equal(await disclosure.count(),1,'separate native evidence disclosure');
+      assert.equal(await disclosure.evaluate(e=>e.open),false,'editorial card defaults compact');
+      assert(!await card.locator('.proof-picture').isVisible(),'original hidden until evidence is requested');
+      await summary.focus();await summary.press('Enter');
+      await disclosure.evaluate(e=>new Promise((resolve,reject)=>{if(e.open)return resolve();e.addEventListener('toggle',()=>resolve(),{once:true});setTimeout(()=>reject(new Error('proof did not open')),1500);}));
+      assert(await card.locator('.proof-picture').isVisible(),'actual evidence opens by keyboard');
+      await checkImages(card);
+      if(width<=760){
+        const resultBox=await card.locator('.proof-result').boundingBox(), pictureBox=await card.locator('.proof-picture').boundingBox();
+        assert(resultBox.y < pictureBox.y,'mobile proof result must appear before the screenshot');
+      }
+      if(shots.has(width)){await card.scrollIntoViewIfNeeded();await card.screenshot({path:path.join(out,lang+'-'+width+'-proof-'+await card.getAttribute('id')+'.png'),animations:'disabled'});}
+      await summary.press('Enter');assert.equal(await disclosure.evaluate(e=>e.open),false,'proof closes with keyboard');
     }
+    assert.deepEqual(await proofImages.evaluateAll(imgs=>imgs.map(e=>[e.naturalWidth,e.naturalHeight])),[[1290,691],[403,343],[336,310]],'authentic proof intrinsic dimensions');
 
     const dolibarr=page.locator('#examples #dolibarr-order');
     if(shots.has(width)){await dolibarr.scrollIntoViewIfNeeded();await dolibarr.screenshot({path:path.join(out,lang+'-'+width+'-order.png'),animations:'disabled'});}
@@ -178,7 +234,7 @@ const visibleControls=()=>{
     assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
     for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
     await band.scrollIntoViewIfNeeded();await shot('platforms');
-    if(deepView){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
+    if(deepView){await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
 
     assert.equal(await nav.locator('a').count(),4,'one conventional navigation');
     assert.deepEqual(await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),[services,catalogue,contactPath,counterpart]);
@@ -236,6 +292,33 @@ const visibleControls=()=>{
       await more.focus();await more.press('Enter');await waitRows(initialRows);
       assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
       await checkImages(page.locator('.stitch-catalogue'));
+      // All n8n cases recover their original color artwork; each points to its own detailed evidence.
+      const catalogueCovers={
+        'invoice-review':'cover-invoice-reconciliation.webp','dolibarr-order':'cover-order-replay.webp',
+        'retry-repair':'cover-workflow-retry.webp','receipt-journal':'cover-receipt-journal.webp',
+        'e-invoice':'cover-xrechnung.webp','invoice-mail':'cover-invoice-inbox.webp',
+        'invoice-intake':'cover-duplicate-invoices.webp','webhook-replay':'cover-order-replay.webp',
+      };
+      for(const [id,file] of Object.entries(catalogueCovers)){
+        const row=page.locator('.stitch-catalogue article#'+id),cover=row.locator('.brand-cover-art');
+        assert.equal(await cover.count(),1,'one specific editorial cover: '+id);
+        assert.equal(await cover.getAttribute('src'),'/case-evidence/'+file,'correct original cover: '+id);
+        assert.equal(await cover.getAttribute('alt'),'','decorative cover: '+id);
+        assert.equal(await row.locator('a[href]').count(),1,'case links to its evidence: '+id);
+        assert(await row.locator('a[href]').getAttribute('href'),'detail link missing: '+id);
+      }
+      for(const card of await page.locator('.catalog-featured article').all()){
+        const original=card.locator('details.catalog-proof-disclosure'),summary=original.locator('summary');
+        assert.equal(await original.count(),1,'separate evidence on catalogue featured card');
+        assert.equal(await original.evaluate(e=>e.open),false,'catalogue stays compact');
+        await summary.focus();await summary.press('Enter');
+        assert.equal(await original.evaluate(e=>e.open),true,'catalogue evidence opens by keyboard');
+        await checkImages(card);
+        const img=original.locator('.proof-picture img');
+        const expected=(await card.getAttribute('id'))==='invoice-review'?'/workflow-evidence/n8n-invoice-review-nodes.png':'/workflow-evidence/dolibarr-order.png';
+        assert.equal(await img.getAttribute('src'),expected,'catalogue actual evidence');
+        await summary.press('Enter');assert.equal(await original.evaluate(e=>e.open),false);
+      }
       await more.press('Enter');await waitRows(6);assert.equal(await more.getAttribute('aria-expanded'),'false');
       assert.equal(await filters.count(),categories.length);
       assert.equal(await filters.first().getAttribute('aria-pressed'),'true');

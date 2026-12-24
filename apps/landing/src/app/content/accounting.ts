@@ -65,7 +65,6 @@ function accountingPage(lang: PageLanguage): PageDefinition {
             body: de ? 'Lokaler API-Test mit zwei aufeinanderfolgenden Übergaben. Ein Auftragsentwurf mit zwei Positionen bleibt erhalten; keine Buchung oder Zahlung.' : 'Local API test with two sequential submissions. One order draft with two lines remains; no posting or payment.',
           },
           { ...fava, previewArea: undefined, previewResult: de ? 'Buchung und Storno · lokales Testbuch' : 'Posting and reversal · local test ledger',
-            cover: { ...fava.cover!, image: fava.preview! },
           },
           {
             id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
@@ -74,7 +73,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
             body: de ? 'Testbeleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
               : 'Saved test receipt 23456 manually as a draft. 68.76 € outstanding. Supplier “Muster” needs review. No API, posting or payment.',
             preview: expense,
-            cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: expense },
+            cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: { src: '/case-evidence/cover-document.webp', width: 448, height: 546 } },
             link: { label: de ? 'Entwurf ansehen' : 'View draft', href: expense.src, download: true },
           },
           studio,

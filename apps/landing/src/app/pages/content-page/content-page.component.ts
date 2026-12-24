@@ -28,7 +28,7 @@ import { siteConfig } from '../../site.config';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css', './home-evidence.css', './stitch-editorial.css', './stitch-v4.css', './stitch-subpages.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css', './home-evidence.css', './stitch-editorial.css', './stitch-v4.css', './stitch-subpages.css', './stitch-covers.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
@@ -129,6 +129,8 @@ export class ContentPageComponent {
     if (this.isServices || this.page.key.startsWith('about-')) return ['zusammenarbeit','working-together'].includes(id);
     return false;
   }
+
+  isEditorialArtwork(src: string | undefined): boolean { return !!src && /^\/case-evidence\/(?:cover-|mistral-|power-automate-).*\.webp$/.test(src); }
 
   readonly legacyHomeCases=LEGACY_HOME_CASES;
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';

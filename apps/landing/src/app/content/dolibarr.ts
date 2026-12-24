@@ -25,7 +25,7 @@ export function dolibarrCard(lang: PageLanguage): SectionItem {
     cover: {
       platformName: 'Dolibarr',
       title: de ? ['Kundenauftrag', 'erfassen.'] : ['Enter a', 'customer order.'],
-      image: ORDER,
+      image: { src: "/case-evidence/cover-order-replay.webp", width: 540, height: 720 },
     },
     preview: { ...ORDER, alt: orderAlt(de) },
     previewArea: { x: 660, y: 100, width: 620 },

@@ -39,7 +39,7 @@ function home(lang: PageLanguage): PageDefinition {
       {
         id: 'examples',
         heading: de ? 'Praxisbeispiele' : 'Case studies',
-        intro: de ? 'Mit Testdaten geprüft' : 'Checked with sample data',
+        intro: de ? 'Mit Testdaten geprüft · Titelbilder: Illustrationen' : 'Checked with sample data · illustrative covers',
         items: [
           { ...dolibarrCard(lang), previewArea: undefined,
             title: de ? 'Kundenaufträge ohne Dubletten ins ERP übernehmen' : 'Transfer customer orders to ERP without duplicates',
@@ -47,6 +47,7 @@ function home(lang: PageLanguage): PageDefinition {
             body: de ? 'Testbestellung zweimal nacheinander gesendet. Ein ERP-Entwurf (2 Positionen, 170,00 € netto), nicht freigegeben.' : 'Sample order submitted twice in succession. One ERP draft (2 lines, 170.00 € net), not approved.' },
           { id: 'e-invoice-home', title: de ? 'E-Rechnungen auslesen und prüfen' : 'Read and validate e-invoices',
             label: de ? 'n8n · separate KoSIT-Prüfung' : 'n8n · separate KoSIT validation',
+            cover: { title: de ? ['E-Rechnungen', 'auslesen und prüfen'] : ['Read and validate', 'e-invoices'], platformName: 'n8n', image: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 } },
             preview: n8nCaptures('e-invoice',lang)[1],
             previewResult: de ? '3 UBL-Felder gelesen · KoSIT separat bestanden' : '3 UBL fields read · separate KoSIT validation passed',
             body: de ? 'n8n las Rechnungsnummer, EUR und 595,00 € brutto aus der Musterrechnung. Dieselbe Datei bestand separat die KoSIT-Prüfung; keine Buchung.' : 'n8n read the invoice number, EUR and 595.00 € gross from the sample invoice. The same file passed separate KoSIT validation; no posting.',
@@ -54,6 +55,7 @@ function home(lang: PageLanguage): PageDefinition {
           },
           { id: 'journal-delivery-home', title: de ? 'Lieferscheine aus Belegfotos erfassen' : 'Capture delivery notes from document photos',
             label: de ? 'Telegram / n8n · getrennte Testschritte' : 'Telegram / n8n · separate test steps',
+            cover: { title: de ? ['Lieferscheine', 'aus Belegfotos erfassen'] : ['Capture delivery notes', 'from document photos'], platformName: 'n8n / Telegram', image: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 } },
             preview: n8nCaptures('receipt-journal',lang)[1],
             previewResult: de ? 'LS-DEMO-27 · ohne Preisangabe' : 'LS-DEMO-27 · no amount',
             body: de ? 'Der Lieferschein erscheint ohne Preis im privaten Testjournal. Telegram-Eingang und Journal wurden getrennt getestet.' : 'The delivery note appears without an amount in the private test journal. Telegram intake and the journal were tested separately.',

@@ -337,7 +337,7 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     preview: invoiceCapture,
     previewArea: { x: 630, y: 0, width: 630 },
     previewResult: german ? 'INV-2026-0142 · JSON-Ausgabe' : 'INV-2026-0142 · JSON output',
-    cover: { title: german ? ['Musterrechnung', 'auslesen.'] : ['Read a', 'sample invoice.'], image: invoiceCapture, platform },
+    cover: { title: german ? ['Musterrechnung', 'auslesen.'] : ['Read a', 'sample invoice.'], image: { src: '/case-evidence/cover-document.webp', width: 448, height: 546 }, platform },
     link: { label: german ? 'OCR-Ausgabe ansehen' : 'See OCR output', href: delivery.link!.href + '#invoice-ocr' },
   };
   const deliveryCapture = mistralCaptures('delivery-note-ocr', lang)[0];
@@ -347,7 +347,7 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     preview: deliveryCapture,
     previewArea: { x: 642, y: 155, width: 650 },
     previewResult: german ? 'LS-017 · 5 Kartons' : 'LS-017 · 5 boxes',
-    cover: { ...delivery.cover!, image: deliveryCapture },
+    cover: delivery.cover,
   };
   const audioCapture = mistralCaptures('field-audio', lang)[0];
   const audioCard: SectionItem = {
@@ -355,7 +355,7 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     body: german ? 'Voxtral transkribiert zwei Sätze der synthetischen Datei field-memo.wav. Manueller UI-Test, keine API-Verbindung.' : 'Voxtral transcribes two sentences from synthetic field-memo.wav. Manual UI test, no API connection.',
     preview: audioCapture,
     previewResult: german ? 'Zwei Sätze transkribiert' : 'Two sentences transcribed',
-    cover: { ...audio.cover!, image: audioCapture },
+    cover: audio.cover,
   };
   const seo = pageSeo(
     lang,

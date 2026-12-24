@@ -23,19 +23,26 @@
           <h2>{{ page.sections[0].heading }}</h2><p class="proof-intro">{{ page.sections[0].intro }}</p>
           <div class="home-case-list">
             @for (item of page.sections[0].items; track item.id; let i = $index) {
-              <article class="stitch-evidence-card" [class.lead-case]="i === 0" [id]="item.id">
-
-                <div class="proof-copy">
-                  <strong class="proof-result">{{ item.previewResult }}</strong>
-                  <h3>{{ item.title }}</h3>
-                  <p>{{ item.body }}</p>
-                  <a class="text-link proof-action" [href]="item.link!.href">{{ item.link!.label }} →</a>
-                </div>
-                @if (item.preview; as picture) {
-                  <div class="proof-picture" [class.picture-order]="item.id === 'dolibarr-order'">
-                    <img [src]="picture.src" [alt]="picture.alt" [width]="picture.width" [height]="picture.height" loading="eager" decoding="async" />
+              <article class="stitch-evidence-card has-editorial-cover" [class.lead-case]="i === 0" [id]="item.id">
+                @if (item.cover; as cover) {
+                  <div class="brand-cover">
+                    <img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="eager" />
+                    <div class="brand-cover-copy"><span class="brand-platform">{{ cover.platformName ?? cover.platform?.name }}</span><h3>{{ item.title }}</h3></div>
                   </div>
                 }
+                <div class="proof-copy">
+                  <strong class="proof-result">{{ item.previewResult }}</strong>
+                  <p>{{ item.body }}</p>
+                  @if (item.preview; as picture) {
+                    <details class="home-proof-disclosure proof-disclosure">
+                      <summary>{{ de ? 'Originalaufnahme ansehen' : 'See original screenshot' }}</summary>
+                      <div class="proof-picture" [class.picture-order]="item.id === 'dolibarr-order'">
+                        <img [src]="picture.src" [alt]="picture.alt" [width]="picture.width" [height]="picture.height" loading="eager" decoding="async" />
+                      </div>
+                    </details>
+                  }
+                  <a class="text-link proof-action" [href]="item.link!.href">{{ item.link!.label }} →</a>
+                </div>
               </article>
             }
           </div>
@@ -291,11 +298,13 @@
       @for (entry of catalogueFeatured; track entry.item.id) {
         <article class="stitch-evidence-card" [hidden]="!matchesCategory(entry.category)" [id]="entry.item.id" [attr.data-category]="entry.category">
           @if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
-          <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span>
+          @if (isEditorialArtwork(entry.item.cover?.image?.src) && entry.item.cover; as cover) {
+            <div class="brand-cover"><img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="lazy" /><div class="brand-cover-copy"><span class="brand-platform">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span><h3>{{ entry.item.title }}</h3></div></div>
+          } @else { <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span> }
           <strong class="proof-result">{{ entry.item.previewResult }}</strong>
           <p>{{ entry.item.body }}</p>
           @if (entry.item.preview; as photo) {
-            <div class="proof-picture" [class.picture-cut]="entry.item.id==='invoice-review'"><img [src]="entry.item.id === 'invoice-review' ? '/workflow-evidence/n8n-invoice-review-nodes.png' : photo.src" [alt]="photo.alt" [width]="entry.item.id === 'invoice-review' ? 332 : photo.width" [height]="entry.item.id === 'invoice-review' ? 150 : photo.height" /></div>
+            <details class="catalog-proof-disclosure proof-disclosure"><summary>{{ de ? 'Originalaufnahme ansehen' : 'See original screenshot' }}</summary><div class="proof-picture" [class.picture-cut]="entry.item.id==='invoice-review'"><img [src]="entry.item.id === 'invoice-review' ? '/workflow-evidence/n8n-invoice-review-nodes.png' : photo.src" [alt]="photo.alt" [width]="entry.item.id === 'invoice-review' ? 332 : photo.width" [height]="entry.item.id === 'invoice-review' ? 150 : photo.height" /></div></details>
           }
           <a class="text-link" [href]="entry.item.link!.href">{{ entry.item.link!.label }} →</a>
         </article>
@@ -304,8 +313,10 @@
     <h2 class="catalog-list-title">{{ de ? 'Weitere dokumentierte Abläufe & Prüfstände' : 'More documented workflows and tests' }}</h2>
     <div class="stitch-catalog-list">
       @for (entry of catalogueRest; track entry.item.id; let i = $index) {
-        <article class="catalog-row" [class.no-thumbnail]="!entry.item.preview" [hidden]="!matchesCategory(entry.category) || (catalogueFilter() === 'all' && i >= 4 && !catalogueExpanded())" [id]="entry.item.id" [attr.data-category]="entry.category">
-          @if (entry.item.preview; as photo) {
+        <article class="catalog-row" [class.no-thumbnail]="!entry.item.preview && !isEditorialArtwork(entry.item.cover?.image?.src)" [hidden]="!matchesCategory(entry.category) || (catalogueFilter() === 'all' && i >= 4 && !catalogueExpanded())" [id]="entry.item.id" [attr.data-category]="entry.category">
+          @if (isEditorialArtwork(entry.item.cover?.image?.src) && entry.item.cover; as cover) {
+            <div class="catalog-thumbnail catalog-art-thumbnail"><img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="lazy" decoding="async" /></div>
+          } @else if (entry.item.preview; as photo) {
             <div class="catalog-thumbnail"><img [src]="photo.src" [alt]="photo.alt" [width]="photo.width" [height]="photo.height" loading="lazy" decoding="async" /></div>
           }
           <div class="catalog-row-copy">@if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
@@ -438,11 +449,14 @@
                       @if (item.cover && item.link) {
                         @let brand = item.cover.platformName ?? item.cover.platform?.name;
                         <a
-                          class="case-cover"
+                          class="case-cover" [class.has-editorial-cover]="isEditorialArtwork(item.cover.image.src)"
                           (click)="item.preview && item.preview.src === item.link.href ? showCapture($event, item.preview) : null"
                           [href]="item.link.href"
                           [attr.aria-label]="(brand ? item.link.label + ' · ' + item.title + ' · ' + brand : item.link.label) + (item.previewResult ? ' · ' + item.previewResult : '')"
                         >
+                          @if (isEditorialArtwork(item.cover.image.src)) {
+                            <div class="brand-cover"><img class="brand-cover-art" [src]="item.cover.image.src" alt="" [width]="item.cover.image.width" [height]="item.cover.image.height" loading="lazy" /><div class="brand-cover-copy"><span class="brand-platform">{{ brand }}</span><h3 [attr.id]="isAccounting && item.id === 'storno' ? 'fava' : isAccounting && item.id === 'invoice-review' ? 'n8n' : null">{{ item.cover.title[0] }} {{ item.cover.title[1] }}</h3></div></div>
+                          } @else {
                           @if (!item.preview) {
                             <img class="case-cover-photo" [src]="item.cover.image.src" alt=""
                               [width]="item.cover.image.width" [height]="item.cover.image.height"
@@ -465,6 +479,7 @@
                           <h3 [attr.id]="isAccounting && item.id === 'storno' ? 'fava' : isAccounting && item.id === 'invoice-review' ? 'n8n' : null">
                             {{ item.cover.title[0] }} <span>{{ item.cover.title[1] }}</span>
                           </h3>
+                          }
                           @if (item.preview; as picture) {
                             <div class="case-frame">
                               @if (item.previewResult) { <span class="case-result">{{ item.previewResult }}</span> }
