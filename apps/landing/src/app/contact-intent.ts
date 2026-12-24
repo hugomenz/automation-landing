@@ -35,6 +35,8 @@ export function contactPayload(draft: ContactDraft, topic: ContactTopic, locatio
     ...(variantFor(topic) ? { contact_variant: variantFor(topic) } : {}) };
 }
 export const messageLengthOk = (value:string) => value.trim().length >= 20 && value.length <= 1000;
+export const sameDraft = (a: ContactDraft, b: ContactDraft) =>
+  a.name===b.name && a.email===b.email && a.phone===b.phone && a.message===b.message;
 export class DraftBook {
   private drafts = new Map<ContactTopic,ContactDraft>();
   private pending: symbol | null = null;
@@ -43,9 +45,9 @@ export class DraftBook {
   discard(topic:ContactTopic) { this.drafts.delete(topic); }
   begin():symbol|null { if (this.pending) return null; return this.pending = Symbol(); }
   accepted(topic:ContactTopic, original:ContactDraft, token:symbol) {
-    if (this.pending !== token) return;
-    const latest=this.get(topic);
-    if ((Object.keys(latest) as (keyof ContactDraft)[]).every(k=>latest[k]===original[k])) this.discard(topic);
+    if (this.pending !== token || !sameDraft(this.get(topic),original)) return false;
+    this.discard(topic);
+    return true;
   }
   finish(token:symbol) { if (this.pending===token) this.pending=null; }
 }

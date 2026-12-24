@@ -77,9 +77,12 @@ const visibleControls=()=>{
     if(width===390||width===1366){
       await open(home+'#studio');assert(await page.locator('#studio').isVisible());
       const catalogue=de?'/faelle/':'/en/cases/';
+      await open(catalogue);assert.equal(await page.locator('[data-designer-archive]').evaluate(e=>e.open),false);
+      assert.equal(await page.locator('[data-designer-archive] a:visible').count(),0);
       for(const id of ['cases','dolibarr','mistral-workflows','power-automate-workflows']){
         await open(catalogue+'#'+id);assert(await page.locator('#'+id).isVisible());
       }
+      assert.equal(await page.locator('[data-designer-archive] a:visible').count(),8);
       if(width===390) {
         const accounting=de?'/faelle/buchhaltung/':'/en/cases/accounting/';
         await open(accounting);const sections=page.locator('.header-sections');
@@ -88,6 +91,26 @@ const visibleControls=()=>{
         await sections.click();await page.locator('.header-section-menu a[href$="#fragen"]').click();
         await page.waitForFunction(()=>location.hash==='#fragen');
         await open(accounting+'#datev');assert(await page.locator('#datev').isVisible());
+      }
+      // Verify the actual case entry points, not just the topic picker.
+      await open(home);
+      const proofPaths=await page.locator('#examples article .case-cover').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+      for(const [idx,expectedTopic] of [[1,'erp-order'],[2,'n8n-repair']]) {
+        await open(proofPaths[idx]);
+        for(const entry of [page.locator('app-header .quick-contact:visible,app-header .desktop-contact:visible').first(),page.locator('.final-cta button').first()]){
+          await entry.click();const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
+          await page.keyboard.press('Escape');
+        }
+      }
+      if(width===390) {
+        const ids=['e-invoice','invoice-mail','receipt-journal','webhook-replay','delivery-note-ocr','field-audio','power-automate-form-intake','power-automate-attachment-intake','power-automate-reconciliation'];
+        const resolved=[];
+        for(const id of ids){
+          await open(home+'#'+id);await page.waitForFunction(h=>location.pathname!==h,home);
+          const target=page.url();resolved.push(target);await page.reload();assert.equal(page.url(),target);
+          if(id.startsWith('power-automate-')){const link=page.locator('#'+id+' a');assert(await link.isVisible());assert.match(await link.getAttribute('href'),/power-automate/);}
+        }
+        assert.equal(new Set(resolved).size,ids.length);
       }
       // Resolve the detail from the real link (German slug is not assumed).
       await open(home);await page.locator('#examples article').first().locator('a').click();
@@ -106,7 +129,12 @@ const visibleControls=()=>{
       const deferred=new Promise(resolve=>{finishOld=resolve;});
       respond=async r=>{await deferred;return r.fulfill({status:202,body:'local-test'});};
       await form.locator('[type=submit]').click();await page.waitForFunction(()=>document.querySelector('[role=dialog] fieldset').disabled);
-      await page.keyboard.press('Escape');await trigger.click();await select.selectOption('n8n-repair');
+      await page.locator('[role=dialog] .contact-dialog-close').focus();await page.keyboard.press('Shift+Tab');
+      assert(await select.evaluate(e=>document.activeElement===e),'pending Shift+Tab ends on enabled topic selector');
+      await page.keyboard.press('Tab');assert(await page.locator('[role=dialog] .contact-dialog-close').evaluate(e=>document.activeElement===e),'pending Tab wraps to close');
+      assert(await page.locator('main').evaluate(e=>e.inert),'modal background inert');
+      await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);assert(await trigger.evaluate(e=>document.activeElement===e));
+      await trigger.click();await select.selectOption('n8n-repair');
       const retained='A different n8n draft while the old request is pending.';
       await msg.fill(retained);assert(await form.locator('[type=submit]').isDisabled());await msg.focus();
       finishOld();await page.waitForFunction(()=>!document.querySelector('[role=dialog] [type=submit]').disabled);
@@ -130,6 +158,35 @@ const visibleControls=()=>{
       await note.fill('Test process only, third accepted submission is not allowed.');
       await send.click();await inline.locator('[role=alert]').last().waitFor();assert.equal(intercepted.length,3);
       assert.equal(await note.inputValue(),'Test process only, third accepted submission is not allowed.');
+      // Independent tab = clean session quota. Verify reopen and topic-switch-back while pending.
+      const duplicateTab=await ctx.newPage();duplicateTab.setDefaultTimeout(7500);
+      try {
+        if(width===390&&de){
+          await duplicateTab.goto(origin+'/kontakt/');const cs=duplicateTab.locator('.contact-dialog.embedded');
+          await cs.locator('[formcontrolname=name]').fill('QA');await cs.locator('[formcontrolname=email]').fill('qa@example.invalid');
+          await cs.locator('textarea').fill('Timeout test for a local service only.');
+          let releaseTimeout;const held=new Promise(resolve=>{releaseTimeout=resolve;});respond=async r=>{await held;await r.abort().catch(()=>{});};
+          await duplicateTab.clock.install();await cs.locator('[type=submit]').click();await duplicateTab.waitForFunction(()=>document.querySelector('fieldset').disabled);
+          await duplicateTab.clock.fastForward(15100);await cs.getByRole('alert').waitFor();
+          assert.match(await cs.getByRole('alert').textContent(),/Keine Bestätigung/);assert.match(await cs.locator('textarea').inputValue(),/Timeout test/);
+          releaseTimeout();await duplicateTab.clock.resume();
+        }
+        await duplicateTab.goto(origin+home);await duplicateTab.locator('#examples article').first().locator('a').click();
+        const entry=duplicateTab.locator('app-header .quick-contact:visible,app-header .desktop-contact:visible').first();
+        const dialog=duplicateTab.locator('[role=dialog]'),topicPicker=dialog.locator('select'),note2=dialog.locator('textarea'),submit2=dialog.locator('[type=submit]');
+        for(const switchBack of [false,true]) {
+          await entry.click();await dialog.locator('[formcontrolname=name]').fill('QA');await dialog.locator('[formcontrolname=email]').fill('qa@example.invalid');
+          const msg2='One invoice request in an isolated browser test.';await note2.fill(msg2);
+          let release;const delay=new Promise(resolve=>{release=resolve;});respond=async r=>{await delay;return r.fulfill({status:202,body:'local-test'});};
+          const previous=intercepted.length;await submit2.click();await duplicateTab.waitForFunction(()=>document.querySelector('[role=dialog] fieldset').disabled);
+          await duplicateTab.keyboard.press('Escape');await entry.click();
+          if(switchBack){await topicPicker.selectOption('erp-order');await topicPicker.selectOption('invoice-review');}
+          assert.equal(await note2.inputValue(),msg2);await topicPicker.focus();release();
+          await dialog.locator('[role=status]').waitFor();assert.equal(await note2.inputValue(),'');assert.equal(await topicPicker.inputValue(),'invoice-review');
+          assert(await topicPicker.evaluate(e=>document.activeElement===e));await submit2.click();assert.equal(intercepted.length,previous+1);
+          await duplicateTab.keyboard.press('Escape');
+        }
+      } finally {await duplicateTab.close();}
       result.contact='locally intercepted: stale 202 isolated; 503 retained; 202 cleared; duplicate and third acceptance blocked';await shot('contact-inline');
     }
     if(width===1366){
@@ -140,7 +197,7 @@ const visibleControls=()=>{
     assert.deepEqual(errors,[],'client error');
    }
    passed++;console.log('PASS',lang,width,result.controls);
-  }catch(e){result.error=String(e);console.error('FAIL',lang,width,String(e));await page.screenshot({path:path.join(out,lang+'-'+width+'-failure.png')}).catch(()=>{});}
+  }catch(e){result.error=String(e);console.error('FAIL',lang,width,e.stack||String(e));await page.screenshot({path:path.join(out,lang+'-'+width+'-failure.png')}).catch(()=>{});}
   finally{results.push(result);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));await ctx.close();}
  }
  console.log(passed+'/'+results.length,browser.version());if(passed!==results.length)process.exitCode=1;

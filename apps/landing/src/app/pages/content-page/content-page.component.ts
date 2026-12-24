@@ -5,6 +5,7 @@ import {
   SectionIndexComponent,
   SectionNavigationItem,
 } from '../../components/section-index/section-index.component';
+import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-home-cases';
 import { getPageByKey } from '../../content/page.registry';
 import { PageImage, PageKey } from '../../content/page.types';
 import { SeoService } from '../../core/seo.service';
@@ -38,6 +39,7 @@ export class ContentPageComponent {
   protected readonly openedImage = signal<PageImage | null>(null);
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
+  readonly legacyHomeCases=LEGACY_HOME_CASES;
   readonly isHome = this.page.path === '/' || this.page.path === '/en/';
   readonly directContact = this.page.key.startsWith('contact-');
   readonly isMistralCases = this.page.key.startsWith('mistral-cases-');
@@ -69,7 +71,7 @@ export class ContentPageComponent {
 
   constructor() {
     this.seo.applyPage(this.page);
-    if (this.isHome || this.isAccounting) {
+    if (this.isHome || this.isCases) {
       afterNextRender(() => this.revealLinkedTest());
     }
   }
@@ -96,12 +98,15 @@ export class ContentPageComponent {
 
   // Retain direct links in browsers that leave a fragment inside closed details hidden.
   protected revealLinkedTest(): void {
-    if ((!this.isHome && !this.isAccounting) || !location.hash) return;
-    const target = document.getElementById(location.hash.slice(1));
-    const disclosure = target?.closest('details');
+    if ((!this.isHome && !this.isCases) || !location.hash) return;
+    const id=location.hash.slice(1);
+    const destination=this.isHome ? legacyHomeDestination(this.page.lang,id) : null;
+    if(destination){location.replace(destination);return;}
+    const target = document.getElementById(id);
+    const disclosure = target?.closest('details') ?? (target?.id === 'power-automate-workflows' ? target.querySelector<HTMLDetailsElement>('[data-designer-archive]') : null);
     if (!target || !disclosure) return;
     disclosure.open = true;
-    const focusTarget = target === disclosure ? disclosure.querySelector('summary') : target;
+    const focusTarget = target === disclosure || target.id === 'power-automate-workflows' ? disclosure.querySelector('summary') : target;
     focusTarget?.focus({ preventScroll: true });
     target.scrollIntoView({ block: 'start' });
   }

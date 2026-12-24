@@ -11,8 +11,8 @@
       <form [id]="inline() ? 'contact-form' : 'contact-dialog-form'"  [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <label class="contact-field topic-field">
             <span class="contact-label">{{ de() ? 'Thema' : 'Topic' }}</span>
-            <select class="contact-input" [value]="contactDialog.topic()" (change)="changeTopic($any($event.target).value)">
-              @for(t of topics; track t) { <option [value]="t">{{ topicLabel(t) }}</option> }
+            <select class="contact-input" [attr.data-topic]="contactDialog.topic()" (change)="changeTopic($any($event.target).value)">
+              @for(t of topics; track t) { <option [value]="t" [selected]="t === contactDialog.topic()">{{ topicLabel(t) }}</option> }
             </select>
           </label>
         <fieldset class="contact-form" [disabled]="isSending()">

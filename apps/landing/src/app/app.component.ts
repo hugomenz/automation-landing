@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ContactDialogService } from './contact-dialog.service';
 import { RouterOutlet } from '@angular/router';
 import { ContactDialogComponent } from './components/contact-dialog/contact-dialog.component';
 import { HeaderComponent } from './components/header/header.component';
@@ -19,4 +20,4 @@ import { SnackbarContainerComponent } from './components/snackbar-container/snac
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent {}
+export class AppComponent { protected readonly contact = inject(ContactDialogService); }

@@ -257,3 +257,7 @@ fieldset.contact-form { min-inline-size:0; border:0; padding:0; }
 .contact-dialog select.contact-input { color:var(--text); background:var(--surface); }
 
 .topic-field {margin-top:16px;}
+
+@media (max-width:640px) {
+  .contact-dialog h2 {max-width:none; font-size:clamp(1.35rem,5.7vw,1.65rem); line-height:1.2; hyphens:auto;}
+}

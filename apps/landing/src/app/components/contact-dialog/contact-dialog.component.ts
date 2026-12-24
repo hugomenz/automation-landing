@@ -21,7 +21,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { validTopic, contextFor, contactPayload, messageLengthOk, emptyDraft, TOPICS, type ContactTopic } from '../../contact-intent';
+import { validTopic, contextFor, contactPayload, sameDraft, messageLengthOk, emptyDraft, TOPICS, type ContactTopic } from '../../contact-intent';
 import { CONTACT_FORM_WEBHOOK_URL } from '../../contact-form.config';
 import { ContactDialogService } from '../../contact-dialog.service';
 import {
@@ -197,7 +197,7 @@ const INVOICE_REVIEW_CONTACT_COPY = {
   de: {
     ...PROCESS_AUTOMATION_CONTACT_COPY.de,
     eyebrow: 'Rechnungsabgleich',
-    title: 'Wo hakt die Rechnungsprüfung?',
+    title: 'Wo stockt die Prüfung?',
     body: 'Welche Angaben vergleichen Sie und wer klärt Abweichungen?',
     messagePlaceholder: 'Beschreiben Sie den Ablauf mit Beispieldaten. Bitte keine echten Belegdaten eingeben.',
   },
@@ -259,7 +259,6 @@ export class ContactDialogComponent implements OnDestroy {
     'erp-order':this.de()?'ERP-Auftrag':'ERP order', angular:'Angular & Playwright',copilot:this.de()?'KI-Agenten':'AI agents'
   })[t];
   private activeTopic: ContactTopic | null = null;
-  private activation = 0;
   readonly failure = signal('');
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   protected changeTopic(value: string) { this.contactDialog.topic.set(validTopic(value)); }
@@ -362,10 +361,9 @@ export class ContactDialogComponent implements OnDestroy {
       const active=this.active(), inline=this.inline(), topic=this.contactDialog.topic();
       untracked(() => {
         if (!inline) this.document.body.style.overflow = active ? 'hidden' : '';
-        if(!active) { this.activation++; this.activeTopic=null; return; }
+        if(!active) { this.activeTopic=null; return; }
         if(this.activeTopic===topic) return;
         const opening=this.activeTopic===null;
-        this.activation++;
         this.activeTopic=null;
         this.form.reset(this.contactDialog.drafts.get(topic));
         this.activeTopic=topic;
@@ -375,7 +373,6 @@ export class ContactDialogComponent implements OnDestroy {
     });
   }
   ngOnDestroy(): void {
-    this.activation++;
     if (!this.inline()) this.document.body.style.overflow='';
   }
   @HostListener('document:keydown', ['$event'])
@@ -406,7 +403,7 @@ export class ContactDialogComponent implements OnDestroy {
       setTimeout(()=>this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),0);
       return;
     }
-    const topic=this.activeTopic, generation=this.activation, original=this.form.getRawValue();
+    const topic=this.activeTopic, original=this.form.getRawValue();
     const rateLimit=this.rateLimiter.canSubmit();
     if (!rateLimit.allowed) { this.failure.set(this.rateLimitMessage(rateLimit.reason)); this.status.set('error'); return; }
     if (!CONTACT_FORM_WEBHOOK_URL.trim()) { this.failure.set(this.copy().missingWebhook); this.status.set('error'); return; }
@@ -416,20 +413,29 @@ export class ContactDialogComponent implements OnDestroy {
     this.status.set('idle'); this.contactDialog.pendingTopic.set(topic);
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),15000);
+    let httpStatus: number | null = null;
     try {
       const response=await fetch(CONTACT_FORM_WEBHOOK_URL,{
         method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal
       });
-      if (!response.ok) throw new Error('Enquiry not accepted');
+      if (!response.ok) {httpStatus=response.status;throw new Error('Contact endpoint returned an error');}
       this.rateLimiter.recordSubmission();
-      this.contactDialog.drafts.accepted(topic,original,token);
-      if (this.active() && this.activation===generation && this.activeTopic===topic) {
+      const cleared=this.contactDialog.drafts.accepted(topic,original,token);
+      // A reopened form for exactly this submission must not offer to send it again.
+      // Do not touch the active focus or an unrelated/newer draft.
+      if (cleared && this.active() && this.contactDialog.topic()===topic &&
+          this.activeTopic===topic && sameDraft(this.form.getRawValue(),original)) {
         this.activeTopic=null; this.form.reset(); this.activeTopic=topic;
         this.status.set('success'); this.submitted.set(false);
         this.snackbarService.show('success',this.copy().success);
       }
     } catch {
-      if(this.active() && this.activation===generation) {this.failure.set(this.copy().error); this.status.set('error');}
+      if(this.active() && this.activeTopic===topic && sameDraft(this.form.getRawValue(),original)) {
+        this.failure.set(httpStatus !== null
+          ? (this.de() ? 'Der Dienst meldet einen Fehler (HTTP ' + httpStatus + '). Ihr Entwurf bleibt erhalten.' : 'The service returned an error (HTTP ' + httpStatus + '). Your draft is still here.')
+          : (this.de() ? 'Keine Bestätigung erhalten. Prüfen Sie vor einem erneuten Versand, ob Ihre Anfrage angekommen ist. Ihr Entwurf bleibt erhalten.' : 'No confirmation received. Check whether your enquiry arrived before sending again. Your draft is still here.'));
+        this.status.set('error');
+      }
     } finally { clearTimeout(timer); this.contactDialog.drafts.finish(token); this.contactDialog.pendingTopic.set(null); }
   }
   private rateLimitMessage(reason?: RateLimitReason): string {
@@ -442,10 +448,11 @@ export class ContactDialogComponent implements OnDestroy {
 
     const focusableElements = Array.from(
       dialog.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
       ),
     ).filter(
-      (element) => !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true',
+      (element) => !element.matches(':disabled') && !element.closest('[hidden],[inert],[aria-hidden="true"]') &&
+        element.getClientRects().length > 0 && this.document.defaultView?.getComputedStyle(element).visibility !== 'hidden',
     );
 
     if (focusableElements.length === 0) {

@@ -35,8 +35,17 @@ describe('in-memory per-topic drafts',()=>{
     d.put('angular',a);d.put('erp-order',b);const first=d.begin()!;expect(d.begin()).toBeNull();d.finish(first);
     expect(d.get('angular')).toEqual(a);
     const second=d.begin()!;d.accepted('angular',a,first);expect(d.get('angular')).toEqual(a);
-    d.put('angular',b);d.accepted('angular',a,second);expect(d.get('angular')).toEqual(b);
-    d.put('angular',a);d.accepted('angular',a,second);expect(d.get('angular')).toEqual(emptyDraft());
+    d.put('angular',b);expect(d.accepted('angular',a,second)).toBe(false);expect(d.get('angular')).toEqual(b);
+    d.put('angular',a);expect(d.accepted('angular',a,second)).toBe(true);expect(d.get('angular')).toEqual(emptyDraft());
     expect(d.get('erp-order')).toEqual(b);d.finish(second);expect(d.begin()).not.toBeNull();
   });
+});
+
+import { LEGACY_HOME_CASES, legacyHomeDestination } from './content/legacy-home-cases';
+import {getPageByKey} from './content/page.registry';
+it.each(['de','en'] as const)('maps nine former shortcuts in %s without nine homepage controls',lang=>{
+  const targets=LEGACY_HOME_CASES.map(id=>legacyHomeDestination(lang,id));
+  expect(targets).not.toContain(null);expect(new Set(targets).size).toBe(9);
+  expect(targets.slice(-3).every(url=>url!.startsWith(getPageByKey(`cases-${lang}`).path+'#power-automate-'))).toBe(true);
+  expect(legacyHomeDestination(lang,'javascript:alert(1)')).toBeNull();
 });

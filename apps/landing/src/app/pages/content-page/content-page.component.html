@@ -226,7 +226,10 @@
 
           @if (section.items) {
             @if (section.id === 'power-automate-workflows') {
-              <ul class="archive-links">@for(item of section.items; track item.id){ @if(item.link){ <li><a [href]="item.link.href">{{item.title}}</a></li> } }</ul>
+              <details class="section-code" data-designer-archive>
+                <summary>{{ page.lang === 'de' ? 'Acht Designerübungen öffnen' : 'Open eight designer exercises' }}</summary>
+                <ul class="archive-links">@for(item of section.items; track item.id){ @if(item.link){ <li [id]="item.id" tabindex="-1"><a [href]="item.link.href">{{item.title}}</a></li> } }</ul>
+              </details>
             } @else if (section.ordered) {
               <ol class="item-grid step-grid order-ledger">
                 @for (item of section.items; track $index) {
@@ -382,7 +385,8 @@
           }
 
           @if (isHome && section.id === 'examples') {
-            <aside class="platform-band" [attr.aria-label]="page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status'">
+            @for (id of legacyHomeCases; track id) { <span [id]="id" class="anchor-alias" aria-hidden="true"></span> }
+            <aside class="platform-band"  [attr.aria-label]="page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status'">
               <h3>{{ page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status' }}</h3>
               <dl class="platform-rows">
                 <dt>{{ page.lang === 'de' ? 'Im Ablauf getestet' : 'Workflow tests' }}</dt>
