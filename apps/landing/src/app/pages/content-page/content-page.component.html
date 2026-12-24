@@ -214,7 +214,7 @@
     <div class="container">
       <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
-          <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor'">
+          <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
             <a class="flow-map" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
               <img [src]="overview.image.src" [alt]="overview.image.alt"
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />

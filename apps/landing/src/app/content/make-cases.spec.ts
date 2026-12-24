@@ -15,6 +15,7 @@ describe('Make Cloud test evidence', () => {
         const page = MAKE_WORKFLOW_PAGES.find(page => page.path === path)!;
         expect(page.hero.kicker).toContain('Make');
         expect(page.workflowOverview).toHaveProperty('image', item.preview);
+        expect(page.workflowOverview?.evidenceKind).toBe('make-editor');
         expect(page.sections.find(section => section.id === 'result')?.captures?.length).toBeGreaterThanOrEqual(5);
         expect(page.sections.find(section => section.id === 'result')?.items?.length).toBe(3);
       }

@@ -39,7 +39,7 @@ const cases: readonly MakeCase[] = [
       summary: 'Zwei KI-Agenten prüfen strukturierte Bestelldaten in Make. Ein Testauftrag landet zur manuellen Prüfung im Data Store. Duplikate und Konflikte werden abgefangen.',
       result: '1 gespeicherter Prüffall · 4 weitere Eingaben ohne Eintrag',
       steps: [
-        ['Eingabe absichern', 'Make prüft die strukturierten Eingabedaten und prüft, ob die Vorgangs-ID bereits gespeichert ist. Doppelte, widersprüchliche, verdächtige oder ungültige Daten gelangen nicht in die Prüfablage.'],
+        ['Eingabe absichern', 'Make validiert die strukturierten Eingabedaten und prüft, ob die Vorgangs-ID bereits gespeichert ist. Doppelte, widersprüchliche, verdächtige oder ungültige Daten gelangen nicht in die Prüfablage.'],
         ['Bestellung einordnen', 'Der erste KI-Agent erkennt die Bestellung und liefert die Referenz und eine Begründung.'],
         ['Zuordnung gegenprüfen', 'Der zweite KI-Agent überprüft die Zuordnung. Im Test liefert er MATCH.'],
       ],
@@ -63,7 +63,7 @@ const cases: readonly MakeCase[] = [
       summary: 'Two AI agents check structured order data in Make. A test order is queued for manual review in the Data Store. Duplicate and conflicting inputs are blocked.',
       result: '1 record queued · 4 additional inputs without a write',
       steps: [
-        ['Check the input', 'Make checks the structured input and checks whether the event ID is already recorded. Duplicate, conflicting, suspicious or invalid inputs do not reach the review store.'],
+        ['Check the input', 'Make validates the structured input and checks whether the event ID is already recorded. Duplicate, conflicting, suspicious or invalid inputs do not reach the review store.'],
         ['Classify the order', 'The first AI agent recognizes the order and returns the reference and an explanation.'],
         ['Cross-check the classification', 'The second AI agent checks the classification, returning MATCH in the test.'],
       ],
@@ -168,6 +168,7 @@ export const MAKE_WORKFLOW_PAGES = cases.flatMap(({ id, de, en }) =>
       status: lang === 'de' ? 'Cloud-Test mit fiktiven Daten' : 'Cloud test with fictional data',
       overview: {
         image: { ...evidence[id].canvas, alt: copy.canvasAlt },
+        evidenceKind: 'make-editor',
         caption: lang === 'de' ? 'Originalaufnahme aus dem Make-Szenario, zugeschnitten. Zum Vergrößern öffnen.' : 'Cropped original Make scenario capture. Open to enlarge.',
         parts: evidence[id].parts.map((part, index) => ({
           ...part, alt: lang === 'de'
