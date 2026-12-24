@@ -103,16 +103,26 @@ const visibleControls=()=>{
  for (const de of [true,false].filter(de=>!process.env.QA_LANGS||process.env.QA_LANGS.split(',').includes(de?'de':'en'))) for(const width of widths) {
   const lang=de?'de':'en',home=de?'/':'/en/',height=width<440?(width===320?720:844):width<1000?1024:900;
   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});const page=await ctx.newPage();page.setDefaultTimeout(7500);
-  const errors=[];const intercepted=[];let respond;
+  const errors=[];const intercepted=[];const localFontRequests=new Set(),localFontResponses=new Set(),externalFontRequests=new Set();let respond;
   page.on('pageerror',e=>errors.push(String(e)));
+  page.on('response',response=>{const url=new URL(response.url());if(url.origin===origin&&url.pathname.startsWith('/fonts/ibm-plex/')&&response.status()===200&&url.pathname.endsWith('.woff2'))localFontResponses.add(url.pathname);});
   await ctx.route('**/*',async r=>{
     const req=r.request(),url=new URL(req.url());
+    if(url.origin!==origin&&(req.resourceType()==='font'||['fonts.googleapis.com','fonts.gstatic.com'].includes(url.hostname)))externalFontRequests.add(url.origin+url.pathname);
     if(req.method()==='POST' && url.hostname==='hook.eu1.make.com'){
       const payload=req.postDataJSON();intercepted.push(payload);
       if(!respond) return r.abort();
       return respond(r);
     }
-    if(req.method()==='GET' && url.hostname==='fonts.gstatic.com' && process.env.FONT_CACHE){
+    if(req.method()==='GET' && req.resourceType()==='font' && url.origin===origin && url.pathname.startsWith('/fonts/ibm-plex/'))localFontRequests.add(url.pathname);
+    if(before && req.method()==='GET' && url.origin==='https://fonts.googleapis.com' && url.pathname==='/css2' && process.env.FONT_CACHE){
+      const families=url.searchParams.getAll('family');
+      if(families.length===2 && families.every(f=>/^IBM Plex (?:Sans|Mono):wght@[0-9;]+$/.test(f))){
+        const f=path.join(process.env.FONT_CACHE,'legacy-ibm-plex.css');
+        if(fs.existsSync(f))return r.fulfill({path:f,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'text/css'}});
+      }
+    }
+    if(before && req.method()==='GET' && url.hostname==='fonts.gstatic.com' && process.env.FONT_CACHE){
       const f=path.join(process.env.FONT_CACHE,path.basename(url.pathname));
       if(fs.existsSync(f))return r.fulfill({path:f,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'font/woff2'}});
     }
@@ -165,7 +175,20 @@ const visibleControls=()=>{
    await open(home);
    await page.evaluate(()=>document.fonts.ready);
    result.plexLoaded=await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family.includes('Plex Sans')&&f.status==='loaded'));
-   if(process.env.FONT_CACHE)assert(result.plexLoaded,'real IBM Plex Sans must load');
+   if(!before||process.env.FONT_CACHE)assert(result.plexLoaded,'real IBM Plex Sans must load');
+   if(!before){
+     assert(localFontRequests.size>0 && localFontResponses.size>0,'IBM Plex must load from the proposed site itself with HTTP 200');
+     // FontFaceSet alone can pass while fallback glyphs render. Ask Chromium for the actual H1 glyph provider.
+     const cdp=await ctx.newCDPSession(page);
+     await cdp.send('DOM.enable');await cdp.send('CSS.enable');
+     const {root:documentRoot}=await cdp.send('DOM.getDocument');
+     const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:documentRoot.nodeId,selector:'main h1'});
+     const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+     result.h1RenderedFonts=fonts;
+     assert(fonts.length>0&&fonts.every(f=>f.isCustomFont&&/IBM Plex Sans/i.test(f.familyName)&&f.glyphCount>0),'H1 must render genuine IBM Plex Sans glyphs, not an installed fallback: '+JSON.stringify(fonts));
+     await cdp.detach();
+     assert.equal(externalFontRequests.size,0,'candidate must not request external font resources');
+   }
    result.controls=(await page.evaluate(visibleControls)).length;
    result.overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
    await shot('home');await page.locator('#examples').evaluate(el=>el.scrollIntoView({block:'start'}));await shot('examples');
@@ -501,6 +524,7 @@ const visibleControls=()=>{
       await page.setViewportSize({width:Math.floor(width/2),height:450});await open(home);await page.addStyleTag({content:'html {font-size:200% !important}'});await page.waitForTimeout(100);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'enlarged text overflow');
     }
+    if(!before){assert.equal(externalFontRequests.size,0,'all tested candidate routes must not request external fonts');result.localFontResponses=[...localFontResponses];}
     assert.deepEqual(errors,[],'client error');
    }
    passed++;console.log('PASS',lang,width,result.controls);
