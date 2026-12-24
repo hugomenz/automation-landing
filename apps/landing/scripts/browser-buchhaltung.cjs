@@ -333,9 +333,11 @@ const checkContrast = async page => {
         assert.match(await page.locator('#result').innerText(),/ID 1/);
         assert.match(await page.locator('#result').innerText(),/170|0 Aufträge|0 orders/);
         assert.match(await page.locator('#screenshots').innerText(),/noch nicht geprüft|has not yet been tested/);
-        await original.locator('img').evaluate(img=>img.decode());
+        const dolibarrOriginal=page.locator('.workflow-overview .workflow-original[href="/workflow-evidence/dolibarr-order.png"]');
+        assert.equal(await dolibarrOriginal.count(),1);
+        await dolibarrOriginal.locator('img').evaluate(img=>img.decode());
         await shot('dolibarr-detail');
-        await inspectOriginal(original,null);
+        await inspectOriginal(dolibarrOriginal,null);
         const orderAPI=page.locator('.section-evidence a[href$="dolibarr-order-api.png"]');
         await orderAPI.scrollIntoViewIfNeeded();
         await orderAPI.locator('img').evaluate(img=>img.decode());
