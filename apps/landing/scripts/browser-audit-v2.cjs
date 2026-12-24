@@ -3,7 +3,10 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {chromium}=require('playwright-core');
 const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolve(process.argv[3]||'qa-audit'),before=process.argv[4]==='before';
-const widths=[320,360,390,430,768,1024,1366,1920].filter(w=>!process.env.QA_WIDTHS||process.env.QA_WIDTHS.split(',').includes(String(w))),shots=new Set([320,390,768,1366]),results=[];
+const defaultWidths=[320,360,390,430,768,1024,1366,1920];
+const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
+assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
+const shots=new Set([320,390,768,1366,1440]),results=[];
 assert(widths.length,'empty viewport matrix')
 // Exact SHA-256 from the PR42 originals: changing proof bytes requires updating this manifest
 // with verified source evidence, never replacing them with a generated UI look-alike.
@@ -17,6 +20,9 @@ const originalEvidence={
  'mistral-studio-delivery.webp':'7f127569106e19a5be6e6e902d68da27ce26dcceacd73165cf157e6ca7158950',
  'captures/retry-repeat.webp':'87412166001d88c6f7c6c782fa1b84796983371e84765b00b522e80633977cba',
  'captures/telegram-run51.webp':'3e5f43e9ad235b9c1bc9e9360ea3f55e01e151324ee5fcb29f4a38634dcbc834',
+ 'captures/journal-delivery.webp':'c06286093739e1e3db98dba9765de22d07f8c7f1d141b38dc7b479a075f8aab4',
+ 'captures/journal-invoice.webp':'f018f5a83693609f93e13008c6691232a375d9216c629fc0cd4b10851441cf1d',
+ 'captures/xrechnung-result.webp':'4a9dfeac755ccb037fd5c586e6a27ca83a3830be8a4fd678d5f59328bc8cf52b',
 };
 const routePairs=[
  ['services','/leistungen/','/en/services/'],
@@ -30,6 +36,7 @@ const routePairs=[
  ['e-invoice','/faelle/e-rechnung/','/en/cases/e-invoicing/'],
  ['invoice-review','/faelle/n8n/rechnungsabgleich/','/en/cases/n8n/invoice-review/'],
  ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
+ ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
  ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
  ['power-automate','/faelle/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
@@ -85,11 +92,19 @@ const visibleControls=()=>{
     if(response)assert.equal(response.status(),200,'expected local route: '+p);
   };
   const contactPath=de?'/kontakt/':'/en/contact/', catalogue=de?'/faelle/':'/en/cases/';
+  const invoiceDetail=de?'/faelle/n8n/rechnungsabgleich/':'/en/cases/n8n/invoice-review/';
   const services=de?'/leistungen/':'/en/services/', counterpart=de?'/en/':'/';
   const menu=page.locator('app-header .nav-toggle');
   const nav=page.locator('app-header #primary-nav');
   const contactTrigger=pg=>pg.locator('.final-cta button:visible').first();
-  const proofLinks=pg=>pg.locator('#examples .stitch-evidence-card a[href]');
+  const proofLink=(pg,id)=>pg.locator('#examples #'+id+' a[href]');
+  const openInvoiceFromCatalogue=async pg=>{
+    await pg.goto(origin+catalogue,{waitUntil:'networkidle'});
+    await pg.locator('.catalogue-filter button').nth(1).click();
+    const link=pg.locator('.stitch-catalogue a[href="'+invoiceDetail+'"]:visible');
+    await link.waitFor({state:'visible'});await link.click();await pg.waitForURL(origin+invoiceDetail);
+  };
+  const deepView=width===390||width===1366||width===1440;
   const checkImages=async scope=>{
     for(const img of await scope.locator('img:visible').all()){
       const src=await img.getAttribute('src');
@@ -136,11 +151,14 @@ const visibleControls=()=>{
       assert.equal(await card.locator('.proof-result').count(),1,'result before proof');
     }
     const cardSources=await cards.locator('img').evaluateAll(imgs=>imgs.map(e=>e.getAttribute('src')));
+    assert.deepEqual(await cards.evaluateAll(els=>els.map(e=>e.id)),['dolibarr-order','e-invoice-home','journal-delivery-home'],'ordered diverse featured cases');
     assert.deepEqual(cardSources,[
-      '/workflow-evidence/n8n-invoice-review-nodes.png','/workflow-evidence/dolibarr-order.png',
-      '/workflow-evidence/captures/retry-repeat.webp'
+      '/workflow-evidence/dolibarr-order.png','/workflow-evidence/captures/xrechnung-result.webp',
+      '/workflow-evidence/captures/journal-delivery.webp'
     ],'authentic home proof assets');
     await checkImages(page.locator('#examples'));
+    assert.doesNotMatch(await page.locator('#examples').innerText(),/\+15\s*[\u20ac]/,'removed invoice discrepancy from homepage');
+    assert.deepEqual(await cards.locator('img').evaluateAll(imgs=>imgs.map(e=>[e.naturalWidth,e.naturalHeight])),[[1290,691],[403,343],[336,310]],'authentic proof intrinsic dimensions');
     if(width<=760) for(const card of await cards.all()){
       const resultBox=await card.locator('.proof-result').boundingBox(), pictureBox=await card.locator('.proof-picture').boundingBox();
       assert(resultBox.y < pictureBox.y,'mobile proof result must appear before the screenshot');
@@ -160,7 +178,7 @@ const visibleControls=()=>{
     assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
     for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
     await band.scrollIntoViewIfNeeded();await shot('platforms');
-    if(width===390||width===1366){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
+    if(deepView){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
 
     assert.equal(await nav.locator('a').count(),4,'one conventional navigation');
     assert.deepEqual(await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),[services,catalogue,contactPath,counterpart]);
@@ -182,8 +200,8 @@ const visibleControls=()=>{
     const homeContact=page.locator('.hero-actions button');await homeContact.click();
     await page.locator('[role="dialog"]').waitFor();await page.waitForFunction(()=>document.activeElement?.id==='contact-dialog-title');
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);
-    assert(await homeContact.evaluate(e=>document.activeElement===e),'home CTA restores focus');
-    if(width===390||width===1366){
+    await page.waitForFunction(el=>document.activeElement===el,await homeContact.elementHandle());
+    if(deepView){
       await open(home+'#studio');assert(await page.locator('#studio').isVisible());
       // All of the substantive V4 template families, plus retained detail variants.
       result.families=[];
@@ -234,6 +252,7 @@ const visibleControls=()=>{
           assert(actual.length>0&&actual.length<initialRows,'filtered subset: '+category);
           assert(actual.every(c=>c===category),'wrong filter: '+category);
           assert.equal(actual.length,expected,'all matches of selected category');
+          if(category==='repair')assert.equal(await page.locator('.stitch-catalogue a[href="'+(de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/')+'"]:visible').count(),1,'retry repair remains discoverable in catalogue');
           assert(!await more.isVisible(),'no extra disclosure inside a filtered category');
         }
         assert(await filters.nth(i).evaluate(e=>document.activeElement===e),'filter keyboard focus retained');
@@ -258,12 +277,21 @@ const visibleControls=()=>{
       }
       // Verify contextual CTA entry points, not just the topic picker.
       await open(home);
-      const proofPaths=await proofLinks(page).evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-      for(const [idx,expectedTopic] of [[1,'erp-order'],[2,'n8n-repair']]) {
-        await open(proofPaths[idx]);
+      const proofPaths={
+        dolibarr:await proofLink(page,'dolibarr-order').getAttribute('href'),
+        invoice:invoiceDetail,
+        eInvoice:await proofLink(page,'e-invoice-home').getAttribute('href'),
+        journal:await proofLink(page,'journal-delivery-home').getAttribute('href'),
+        retry:de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/'
+      };
+      assert.equal(proofPaths.dolibarr,de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/');
+      assert.equal(proofPaths.eInvoice,de?'/faelle/e-rechnung/':'/en/cases/e-invoicing/');
+      assert.equal(proofPaths.journal,de?'/faelle/n8n/telegram-belegjournal/':'/en/cases/n8n/telegram-receipt-journal/');
+      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation']]) {
+        await open(url);
         const entry=contactTrigger(page);await entry.click();
         const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
-        await page.keyboard.press('Escape');await page.locator('[role=dialog]').waitFor({state:'hidden'});assert(await entry.evaluate(e=>document.activeElement===e));
+        await page.keyboard.press('Escape');await page.locator('[role=dialog]').waitFor({state:'hidden'});await page.waitForFunction(el=>document.activeElement===el,await entry.elementHandle());
       }
       if(width===390) {
         const ids=['e-invoice','invoice-mail','receipt-journal','webhook-replay','delivery-note-ocr','field-audio','power-automate-form-intake','power-automate-attachment-intake','power-automate-reconciliation'];
@@ -274,9 +302,14 @@ const visibleControls=()=>{
           if(id.startsWith('power-automate-')){const link=page.locator('#'+id+' a');assert(await link.isVisible());assert.match(await link.getAttribute('href'),/power-automate/);}
         }
         assert.equal(new Set(resolved).size,ids.length);
+        for(const [alias,target] of [['repair-example',proofPaths.retry],['retry-repair',proofPaths.retry],['invoice-review',proofPaths.invoice]]){
+          await open(home+'#'+alias);await page.waitForURL(origin+target);
+          assert.equal(new URL(page.url()).pathname,target,'retired home case alias '+alias);
+          await page.reload();assert.equal(new URL(page.url()).pathname,target);
+        }
       }
       // Legacy direct detail fragments must reopen native disclosure ancestors, not drop evidence.
-      for(const [proof,id] of [[proofPaths[0],'workflow'],[proofPaths[0],'steps'],[proofPaths[0],'result'],[proofPaths[1],'screenshots']]){
+      for(const [proof,id] of [[proofPaths.invoice,'workflow'],[proofPaths.invoice,'steps'],[proofPaths.invoice,'result'],[proofPaths.dolibarr,'screenshots']]){
         await open(proof+'#'+id);
         await page.waitForFunction(id=>{
           const el=document.getElementById(id);if(!el)return false;
@@ -296,7 +329,7 @@ const visibleControls=()=>{
         }
       }
       // Resolve the detail from the real link (German slug is not assumed).
-      await open(home);await proofLinks(page).first().click();
+      await openInvoiceFromCatalogue(page);
       const original=page.locator('.invoice-original .workflow-original:visible, .flow-intro .btn:visible, .workflow-original:visible').first();await original.click();await page.locator('dialog[open]').waitFor();await shot('original');
       await page.keyboard.press('Escape');await page.locator('dialog[open]').waitFor({state:'hidden'});assert(await original.evaluate(e=>document.activeElement===e));
       const trigger=contactTrigger(page);await trigger.click();
@@ -316,7 +349,7 @@ const visibleControls=()=>{
       assert(await select.evaluate(e=>document.activeElement===e),'pending Shift+Tab ends on enabled topic selector');
       await page.keyboard.press('Tab');assert(await page.locator('[role=dialog] .contact-dialog-close').evaluate(e=>document.activeElement===e),'pending Tab wraps to close');
       assert(await page.locator('main').evaluate(e=>e.inert),'modal background inert');
-      await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);assert(await trigger.evaluate(e=>document.activeElement===e));
+      await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);await page.waitForFunction(el=>document.activeElement===el,await trigger.elementHandle());
       await trigger.click();await select.selectOption('n8n-repair');
       const retained='A different n8n draft while the old request is pending.';
       await msg.fill(retained);assert(await form.locator('[type=submit]').isDisabled());await msg.focus();
@@ -362,7 +395,7 @@ const visibleControls=()=>{
           assert.match(await cs.getByRole('alert').textContent(),/Keine Bestätigung/);assert.match(await cs.locator('textarea').inputValue(),/Timeout test/);
           releaseTimeout();await duplicateTab.clock.resume();
         }
-        await duplicateTab.goto(origin+home);await proofLinks(duplicateTab).first().click();
+        await openInvoiceFromCatalogue(duplicateTab);
         const entry=contactTrigger(duplicateTab);
         const dialog=duplicateTab.locator('[role=dialog]'),topicPicker=dialog.locator('select'),note2=dialog.locator('textarea'),submit2=dialog.locator('[type=submit]');
         for(const switchBack of [false,true]) {
@@ -380,9 +413,9 @@ const visibleControls=()=>{
       } finally {await duplicateTab.close();}
       result.contact='locally intercepted: stale 202 isolated; 503 retained; 202 cleared; duplicate and third acceptance blocked';await shot('contact-inline');
     }
-    if(width===1366){
+    if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
-      await page.setViewportSize({width:683,height:450});await open(home);await page.addStyleTag({content:'html {font-size:200% !important}'});await page.waitForTimeout(100);
+      await page.setViewportSize({width:Math.floor(width/2),height:450});await open(home);await page.addStyleTag({content:'html {font-size:200% !important}'});await page.waitForTimeout(100);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'enlarged text overflow');
     }
     assert.deepEqual(errors,[],'client error');

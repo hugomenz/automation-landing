@@ -1,6 +1,5 @@
 import { siteConfig } from '../site.config';
 import { dolibarrCard } from './dolibarr';
-import { homeWorkflowCards } from './case-gallery';
 import { n8nCaptures } from './workflow-captures';
 import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
@@ -11,7 +10,6 @@ function home(lang: PageLanguage): PageDefinition {
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.home[index];
   const catalogue = PAGE_PAIRS.cases[index];
-  const [invoice] = homeWorkflowCards(lang);
   const action = contactAction(lang, 'general', de ? 'Projekt besprechen' : 'Discuss a project');
   return {
     key: de ? 'home-de' : 'home-en',
@@ -43,20 +41,23 @@ function home(lang: PageLanguage): PageDefinition {
         heading: de ? 'Praxisbeispiele' : 'Case studies',
         intro: de ? 'Mit Testdaten geprüft' : 'Checked with sample data',
         items: [
-          { ...invoice, title: de ? 'Rechnungen gegen Bestellung prüfen (n8n)' : 'Match invoices to orders (n8n)',
-            previewArea: { x: 785, y: 330, width: 332 },
-            previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
-            body: de ? 'Der Ablauf vergleicht die Eingangsrechnung mit der Bestellung und markiert Abweichungen vor der Buchung. Die Freigabe bleibt beim Team.' : 'The workflow matches the incoming invoice to its order and flags discrepancies before posting. The team retains approval.' },
           { ...dolibarrCard(lang), previewArea: undefined,
-            title: de ? 'Aufträge ins ERP übertragen (Dolibarr)' : 'Send orders to the ERP (Dolibarr)',
+            title: de ? 'Kundenaufträge ohne Dubletten ins ERP übernehmen' : 'Transfer customer orders to ERP without duplicates',
             previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
-            body: de ? 'Dieselbe Bestellung zweimal gesendet; im lokalen ERP blieb genau ein Entwurf ohne Duplikat.' : 'The same order was submitted twice. Exactly one draft remained in the local ERP.' },
-          { id: 'repair-example', title: de ? 'Workflow-Fehler bei Wiederholung beheben (n8n)' : 'Fix workflow retries (n8n)', label: de ? 'Lokaler Test · keine Editor-Aufnahme' : 'Local test · no editor capture',
-            cover: { ...invoice.cover!, title: de ? ['n8n-Fehler', 'beheben'] : ['Fix n8n', 'errors'], image: n8nCaptures('retry-repair',lang)[3] },
-            preview: n8nCaptures('retry-repair',lang)[3],
-            previewResult: de ? '3 HTTP-Versuche · 1 Datensatz' : '3 HTTP attempts · 1 record',
-            body: de ? 'Lokaler Reparaturtest mit Prüfprotokoll: Bei erneuten HTTP-Aufrufen bleibt der gespeicherte Datensatz eindeutig.' : 'Local repair test with a test record: repeated HTTP calls leave one unique stored record.',
-            link: { label: de ? 'Retry-Reparatur ansehen' : 'See the retry repair', href: N8N_WORKFLOW_PATHS['retry-repair'][index] },
+            body: de ? 'Testbestellung zweimal nacheinander gesendet. Ein ERP-Entwurf (2 Positionen, 170,00 € netto), nicht freigegeben.' : 'Sample order submitted twice in succession. One ERP draft (2 lines, 170.00 € net), not approved.' },
+          { id: 'e-invoice-home', title: de ? 'E-Rechnungen auslesen und prüfen' : 'Read and validate e-invoices',
+            label: de ? 'n8n · separate KoSIT-Prüfung' : 'n8n · separate KoSIT validation',
+            preview: n8nCaptures('e-invoice',lang)[1],
+            previewResult: de ? '3 UBL-Felder gelesen · KoSIT separat bestanden' : '3 UBL fields read · separate KoSIT validation passed',
+            body: de ? 'n8n las Rechnungsnummer, EUR und 595,00 € brutto aus der Musterrechnung. Dieselbe Datei bestand separat die KoSIT-Prüfung; keine Buchung.' : 'n8n read the invoice number, EUR and 595.00 € gross from the sample invoice. The same file passed separate KoSIT validation; no posting.',
+            link: { label: de ? 'E-Rechnungs-Test ansehen' : 'See the e-invoice test', href: PAGE_PAIRS.eInvoice[index] },
+          },
+          { id: 'journal-delivery-home', title: de ? 'Lieferscheine aus Belegfotos erfassen' : 'Capture delivery notes from document photos',
+            label: de ? 'Telegram / n8n · getrennte Testschritte' : 'Telegram / n8n · separate test steps',
+            preview: n8nCaptures('receipt-journal',lang)[1],
+            previewResult: de ? 'LS-DEMO-27 · ohne Preisangabe' : 'LS-DEMO-27 · no amount',
+            body: de ? 'Der Lieferschein erscheint ohne Preis im privaten Testjournal. Telegram-Eingang und Journal wurden getrennt getestet.' : 'The delivery note appears without an amount in the private test journal. Telegram intake and the journal were tested separately.',
+            link: { label: de ? 'Lieferschein-Test ansehen' : 'See the delivery note test', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
           },
         ], layout: 'cards', links: [{ label: de ? 'Alle Praxisbeispiele ansehen' : 'See all case studies', href: catalogue }],
       },

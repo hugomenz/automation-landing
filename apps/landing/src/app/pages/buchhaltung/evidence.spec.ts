@@ -78,10 +78,13 @@ describe('accounting evidence', () => {
     for(const lang of ['de','en'] as const) {
       const home=getPageByKey(`home-${lang}`), section=home.sections[0];
       expect(section.relatedWorkflows).toBeUndefined();
-      expect(section.items?.[1].preview).toMatchObject({src:'/workflow-evidence/dolibarr-order.png',width:1290,height:691});
-      expect(section.items?.[1].previewArea).toBeUndefined();
-      expect(section.items?.[1].previewResult).not.toContain('170');
-      expect(section.items?.map(i=>i.id)).toEqual(['invoice-review','dolibarr-order','repair-example']);
+      expect(section.items?.[0].preview).toMatchObject({src:'/workflow-evidence/dolibarr-order.png',width:1290,height:691});
+      expect(section.items?.[0].previewArea).toBeUndefined();
+      expect(section.items?.[0].body).toMatch(/170[,.]00/);
+      expect(section.items?.[1].preview?.src).toBe('/workflow-evidence/captures/xrechnung-result.webp');
+      expect(section.items?.[1].body).toMatch(/separat.*KoSIT/);
+      expect(section.items?.[2].preview).toMatchObject({src:'/workflow-evidence/captures/journal-delivery.webp',width:336,height:310});
+      expect(section.items?.map(i=>i.id)).toEqual(['dolibarr-order','e-invoice-home','journal-delivery-home']);
       for(const item of section.items!) { expect(item.contactLink).toBeUndefined(); expect(item.preview?.src).toBeTruthy(); expect(item.link?.href).not.toBe(item.preview?.src); }
     }
   });

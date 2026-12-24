@@ -499,8 +499,9 @@ describe('service positioning and contact intent', () => {
       expect(home.hero.sectionLinks).toBeUndefined();
       expect(cases.sections.map(s=>s.id)).toEqual(expect.arrayContaining(['cases','mistral-workflows',POWER_AUTOMATE_SECTION]));
       const examples = home.sections.find(section => section.id === 'examples')!;
-      expect(examples.items?.map(item => item.id)).toEqual(['invoice-review', 'dolibarr-order', 'repair-example']);
-      expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-retry-repair-${lang}`).path)).toBe(true);
+      expect(examples.items?.map(item => item.id)).toEqual(['dolibarr-order', 'e-invoice-home', 'journal-delivery-home']);
+      expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-receipt-journal-${lang}`).path)).toBe(true);
+      expect(getPageLinks(cases).some(link => link.href === getPageByKey(`workflow-retry-repair-${lang}`).path)).toBe(true);
       expect(examples.links?.map(link => link.href)).toContain(cases.path);
       expect(automation.sections.flatMap(section => section.items ?? []).some(i => i.link?.href === accounting.path)).toBe(true);
 

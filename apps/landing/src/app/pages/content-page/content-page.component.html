@@ -24,7 +24,7 @@
           <div class="home-case-list">
             @for (item of page.sections[0].items; track item.id; let i = $index) {
               <article class="stitch-evidence-card" [class.lead-case]="i === 0" [id]="item.id">
-                @if (item.id === 'repair-example') { <span id="retry-repair" class="anchor-alias"></span> }
+
                 <div class="proof-copy">
                   <strong class="proof-result">{{ item.previewResult }}</strong>
                   <h3>{{ item.title }}</h3>
@@ -32,12 +32,8 @@
                   <a class="text-link proof-action" [href]="item.link!.href">{{ item.link!.label }} →</a>
                 </div>
                 @if (item.preview; as picture) {
-                  <div class="proof-picture" [class.picture-cut]="i===0">
-                    @if (i===0) {
-                      <img src="/workflow-evidence/n8n-invoice-review-nodes.png" [alt]="picture.alt" width="332" height="150" loading="eager" />
-                    } @else {
-                      <img [src]="picture.src" [alt]="picture.alt" [width]="picture.width" [height]="picture.height" loading="eager" decoding="async" />
-                    }
+                  <div class="proof-picture" [class.picture-order]="item.id === 'dolibarr-order'">
+                    <img [src]="picture.src" [alt]="picture.alt" [width]="picture.width" [height]="picture.height" loading="eager" decoding="async" />
                   </div>
                 }
               </article>
