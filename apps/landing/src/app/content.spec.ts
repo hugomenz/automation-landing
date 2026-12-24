@@ -13,6 +13,7 @@ import {
 } from './content/page.registry';
 import type { PageDefinition, PageKey, PagePath } from './content/page.types';
 import { POWER_AUTOMATE_SECTION } from './content/power-automate-cases';
+import { mistralWorkflowCards } from './content/mistral-cases';
 import replay from './content/power-automate-proof.fixture.json';
 
 const REQUIRED_PATHS = [
@@ -246,12 +247,12 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 24 cases to a walkthrough, results and distinct proof captures', () => {
+  it('links all 18 published cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(24);
+      expect(new Set(destinations).size).toBe(18);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -352,11 +353,7 @@ describe('workflow catalogue and evidence', () => {
       expect(cards).toHaveLength(8);
       expect(new Set(cards.map(({ link }) => link?.href)).size).toBe(8);
       expect(new Set(cards.map(({ cover }) => cover?.image.src)).size).toBe(8);
-      const reviews = catalogue.sections.find(({ id }) => id === 'power-automate-reviews')!;
-      expect(reviews.eyebrow).toContain('Architecture only');
-      expect(reviews.columns?.map(({ heading }) => heading)).toEqual(['Support Channel Tracker', 'Sprint Support Rotation']);
-      expect(reviews.columns?.[1].intro).toContain('Support Engineer on Duty');
-      expect(reviews.captures).toBeUndefined();
+      expect(catalogue.sections.some(({ id }) => id === 'power-automate-reviews')).toBe(false);
       const paths = new Set<string>();
       for (const card of cards) {
         expect(card.label).toMatch(/Konnektor-Simulation|connector simulation/);
@@ -418,14 +415,15 @@ describe('workflow catalogue and evidence', () => {
     }
   });
 
-  it('shows all eight Mistral examples in both collections with platform and evidence labels', () => {
+  it('publishes only Mistral Studio tests and preserves six labelled historical local test routes', () => {
     for (const language of ['de', 'en'] as const) {
       const collection = getPageByKey(`mistral-cases-${language}`);
       const catalogue = getPageByKey(`cases-${language}`);
       const items = collection.sections[0].items ?? [];
-      const local = collection.sections.find(({ id }) => id === 'local')?.items ?? [];
+      const local = mistralWorkflowCards(language).filter(item => !item.preview);
+      expect(collection.sections.some(({ id }) => id === 'local')).toBe(false);
+      expect(catalogue.sections.some(({ id }) => id === 'mistral-local')).toBe(false);
       expect(items).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-workflows')?.items);
-      expect(local).toEqual(catalogue.sections.find(({ id }) => id === 'mistral-local')?.items);
       expect(items).toHaveLength(2);
       expect(local).toHaveLength(6);
       for (const item of [...items, ...local]) {

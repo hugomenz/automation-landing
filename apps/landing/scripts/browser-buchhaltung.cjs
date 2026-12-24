@@ -429,8 +429,10 @@ const checkContrast = async page => {
       const page=await browser.newPage({ viewport:{width:390,height:844},reducedMotion:'reduce' });
       await serveLocal(page,origin);
       await page.goto(origin+cases);
-      const paths=await page.locator('.case-cover, #mistral-local .item-card a[href]').evaluateAll(links=>links.map(link=>link.pathname));
-      assert.equal(new Set(paths).size,24);
+      const paths=await page.locator('.case-cover').evaluateAll(links=>links.map(link=>link.pathname));
+      assert.equal(new Set(paths).size,18);
+      const localSlugs=lang==='de'?['ticket-vorsortieren','wissenssuche','auftragsstatus','ticket-stapel','support-agent','freigabe']:['ticket-triage','knowledge-search','order-tool','batch-review','support-agent','approval-workflow'];
+      paths.push(...localSlugs.map(slug=>(lang==='de'?'/faelle/mistral/':'/en/cases/mistral/')+slug+'/'));
       for(const route of [...paths,ledger,lang==='de'?'/faelle/hubspot/freigabeaufgabe/':'/en/cases/hubspot/review-task/']) {
         await page.goto(origin+route);
         const images=await page.locator('.workflow-overview img, .section-evidence img').evaluateAll(async imgs=>

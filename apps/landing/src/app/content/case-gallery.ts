@@ -2,7 +2,7 @@ import { dolibarrCard } from './dolibarr';
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
-import { POWER_AUTOMATE_SECTION, powerAutomateCards, supportDesigns } from './power-automate-cases';
+import { POWER_AUTOMATE_SECTION, powerAutomateCards } from './power-automate-cases';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
 import { mistralInvoiceCapture, n8nCaptures, n8nNodeParts } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
@@ -403,13 +403,6 @@ function casesPage(lang: PageLanguage): PageDefinition {
         layout: 'cards',
       },
       {
-        id: 'mistral-local',
-        heading: de ? 'Mistral · in Vorbereitung' : 'Mistral · in preparation',
-        intro: de ? 'Lokale Tests der Fachlogik, noch ohne Live-Verbindung zu Mistral.' : 'Local business-logic tests, not yet connected to Mistral.',
-        items: mistralWorkflowCards(lang).filter(item => !item.preview),
-        layout: 'cards',
-      },
-      {
         id: POWER_AUTOMATE_SECTION,
         heading: 'Power Automate Workflows',
         intro: de
@@ -418,7 +411,6 @@ function casesPage(lang: PageLanguage): PageDefinition {
         items: powerAutomateCards(lang),
         layout: 'cards',
       },
-      supportDesigns(lang),
     ],
     finalCta: {
       heading: de ? 'Welchen Workflow möchten Sie prüfen?' : 'Which workflow would you like to review?',
