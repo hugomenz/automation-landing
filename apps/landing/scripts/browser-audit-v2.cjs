@@ -1,11 +1,87 @@
 // Locally served prerender output only. Contact traffic is intercepted before network I/O.
 // Run: CHROME_BIN=/path/to/chrome node scripts/browser-audit-v2.cjs dist/landing/browser /tmp/qa [before]
-const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {chromium}=require('playwright-core');
 const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolve(process.argv[3]||'qa-audit'),before=process.argv[4]==='before';
-const widths=[320,360,390,430,768,1024,1366,1920],shots=new Set([320,390,768,1366]),results=[];
+const defaultWidths=[320,360,390,430,768,1024,1366,1920];
+const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
+assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
+const shots=new Set([320,390,768,1366,1440]),results=[];
+assert(widths.length,'empty viewport matrix')
+// Exact SHA-256 from the PR42 originals: changing proof bytes requires updating this manifest
+// with verified source evidence, never replacing them with a generated UI look-alike.
+const originalEvidence={
+ 'n8n-invoice-review-nodes.png':'55f13ba0ec10db12b785e67622245f2caebefd80c6e2fb16dc7cecfbceb0fe14',
+ 'dolibarr-order.png':'eabe6ad89bc0eed74926500d564b9f35017b92e6780acc54ebc7b056ee553402',
+ 'dolibarr-order-list.png':'ce60adb73b97f1a29e471da8ba4dfd2e1c5e4bfcbc457234a942c665a135f6fd',
+ 'fava-journal.png':'f28bcd7b52128afa56713fefd21a4387490552f7cbebe91f5992f42e278aa9ee',
+ 'sevdesk-entwurf.jpg':'9a855d57ac46941ce759bfa24d54e0d618d1b9aabf6aa81215a29b253795b1b2',
+ 'mistral-studio-invoice.webp':'eae6d3a6aef90701e1b2f0515837e98a6bdc8e755495a926cbb5bc04886f0ccf',
+ 'mistral-studio-delivery.webp':'7f127569106e19a5be6e6e902d68da27ce26dcceacd73165cf157e6ca7158950',
+ 'captures/retry-repeat.webp':'87412166001d88c6f7c6c782fa1b84796983371e84765b00b522e80633977cba',
+ 'captures/telegram-run51.webp':'3e5f43e9ad235b9c1bc9e9360ea3f55e01e151324ee5fcb29f4a38634dcbc834',
+ 'captures/journal-delivery.webp':'c06286093739e1e3db98dba9765de22d07f8c7f1d141b38dc7b479a075f8aab4',
+ 'captures/journal-invoice.webp':'f018f5a83693609f93e13008c6691232a375d9216c629fc0cd4b10851441cf1d',
+ 'captures/xrechnung-result.webp':'4a9dfeac755ccb037fd5c586e6a27ca83a3830be8a4fd678d5f59328bc8cf52b',
+};
+// Editorial artwork is not a platform screenshot. Pin originals independently from evidence.
+const originalCovers={
+ 'cover-crm-task.webp':'99e599c8d38dc7f3e7da6ff7a7396c971bd4e35a39d1e79bdcf7a20139d09560',
+ 'cover-document.webp':'3cf653266ada6ac4ca7e51afde24ef003a2ee69aa1559f3f84ebb5c81324dc7d',
+ 'cover-duplicate-invoices.webp':'c2dc10f09eaa1f926c87e77079e417f9e54a71ce2debeb16da0eb3fd0cc7fc47',
+ 'cover-filing.webp':'2c2d1b4bf6048c70093ded363cb29d9c0945094615774c71b533bc07e106970c',
+ 'cover-invoice-inbox.webp':'9d2f5515d75a1a109d4a8e7f0ec1b45a67044f3b2ee5a08352031db647dedbfd',
+ 'cover-invoice-reconciliation.webp':'b6833a93bb40c1d65bb722b1ac2f363ac667ee137e73eae761e829de8b766278',
+ 'cover-order-replay.webp':'519dc97cbe10f6d887be2c5c93bcbf3a895bf2d6f28164a2d7c20838cbf80ef1',
+ 'cover-receipt-journal.webp':'c7633d3f6b3a0ae498cd0325a1f55cea44b8c4a31dd4a704c1e711319a6c1958',
+ 'cover-workflow-retry.webp':'0bd3123b7223d71391b2a74e7b9c58f454ca43f29177be8e42b956641763c239',
+ 'cover-xrechnung.webp':'c2aa28aaa248fd6a8be9ab78b283da1ef945a6ccc102bfc14d0d2d05abdcb4b2',
+ 'mistral-approval-workflow.webp':'ed0c734dd4df3827b77281bc061d335a15a3ad30b3b90e8befcdca6b538239db',
+ 'mistral-batch-review.webp':'339d4db179c864c3276c5a58b6e45dde7b655db5e7cf25f1380fa561a70af28a',
+ 'mistral-delivery-note-ocr.webp':'d8a0fc71784b56e9352f948907a193a2c09d6609f4bcb85edbca38bd2a3e1273',
+ 'mistral-field-audio.webp':'f71beac6f5de8a656603bb54d150314b210b49d125b15b98593c83a1007a8af8',
+ 'mistral-knowledge-search.webp':'c7c64ca2b6b9b37fe91cb91f51dd0589e25b3628849dcf06e67fc77983f61527',
+ 'mistral-order-tool.webp':'3fdbc2b88ca816d883ba91f168dddfede6fb44c550aeca2f4021b2fa4950544c',
+ 'mistral-support-agent.webp':'8b88c4e7f1e94b85223ea177fb8c184e84a0fdbd69462492982da8dd1395519f',
+ 'mistral-ticket-triage.webp':'e4b2825e898e3d8cc5d034f4ade7d23d287841ccb4a0f758cea869cc5afe246c',
+ 'power-automate-attachment-intake.webp':'176ec98fdc58387669ca58b452f58962a4e308ca660062971ff5724de9f8d8a6',
+ 'power-automate-document-routing.webp':'944e27d1f37550b90e1b3afc8589018b585e6cc2a09c6a83cec954fd2dc43233',
+ 'power-automate-duplicate-recovery.webp':'8527cf02ab543c36593bd3a41330f6b5eaab946d27702299a65ba29751eddf8c',
+ 'power-automate-form-intake.webp':'549a45ee3cc41e7d3c2cc292d232931a8256df96725324593080552d2b28604c',
+ 'power-automate-operations-summary.webp':'11cdf61d0eedc3024d42ad5cad61617508c903c8948be0e1cf82820995529e1e',
+ 'power-automate-overdue-tasks.webp':'fad2709e095c7ac66325ad59c78e90d56bbed29791b35ae3995e1ebbb523dae4',
+ 'power-automate-reconciliation.webp':'7cbfb5d0312ffb634f78910545b12b1956fa850f2522cdef1dc45588f016b693',
+ 'power-automate-review-queue.webp':'b63ff457fd819c706eff14ebf3f0506ce82c158c09288553d140e4aef3624cbf',
+};
+const routePairs=[
+ ['services','/leistungen/','/en/services/'],
+ ['catalogue','/faelle/','/en/cases/'],
+ ['accounting','/faelle/buchhaltung/','/en/cases/accounting/'],
+ ['process','/leistungen/prozessautomatisierung/','/en/process-automation/'],
+ ['mistral','/faelle/mistral/','/en/cases/mistral/'],
+ ['mcp','/faelle/mcp/','/en/cases/mcp/'],
+ ['angular-qa','/leistungen/angular-entwicklung/','/en/angular-development/'],
+ ['copilot','/leistungen/github-copilot/','/en/github-copilot/'],
+ ['e-invoice','/faelle/e-rechnung/','/en/cases/e-invoicing/'],
+ ['invoice-review','/faelle/n8n/rechnungsabgleich/','/en/cases/n8n/invoice-review/'],
+ ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
+ ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
+ ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
+ ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
+ ['power-automate','/faelle/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
+ ['about','/ueber-hugo-martin/','/en/about/'],
+ ['contact','/kontakt/','/en/contact/'],
+];
 const mime={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',json:'application/json',svg:'image/svg+xml',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',woff2:'font/woff2',txt:'text/plain'};
 fs.mkdirSync(out,{recursive:true});
+if(!before) for(const [name,expected] of Object.entries(originalEvidence)){
+ const data=fs.readFileSync(path.join(root,'workflow-evidence',name));
+ assert.equal(createHash('sha256').update(data).digest('hex'),expected,'original evidence changed: '+name);
+}
+if(!before) for(const [name,expected] of Object.entries(originalCovers)){
+ const data=fs.readFileSync(path.join(root,'case-evidence',name));
+ assert.equal(createHash('sha256').update(data).digest('hex'),expected,'original editorial cover changed: '+name);
+}
 const server=http.createServer((req,res)=>{
  let f=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);if(f.endsWith('/'))f+='index.html';f=path.resolve(root,'.'+f);
  if(req.method!=='GET'||!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return;}
@@ -24,19 +100,29 @@ const visibleControls=()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--disable-background-networking']});
  let passed=0;
  try{
- for (const de of [true,false]) for(const width of widths) {
+ for (const de of [true,false].filter(de=>!process.env.QA_LANGS||process.env.QA_LANGS.split(',').includes(de?'de':'en'))) for(const width of widths) {
   const lang=de?'de':'en',home=de?'/':'/en/',height=width<440?(width===320?720:844):width<1000?1024:900;
-  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const page=await ctx.newPage();page.setDefaultTimeout(7500);
-  const errors=[];const intercepted=[];let respond;
+  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});const page=await ctx.newPage();page.setDefaultTimeout(7500);
+  const errors=[];const intercepted=[];const localFontRequests=new Set(),localFontResponses=new Set(),externalFontRequests=new Set();let respond;
   page.on('pageerror',e=>errors.push(String(e)));
+  page.on('response',response=>{const url=new URL(response.url());if(url.origin===origin&&url.pathname.startsWith('/fonts/ibm-plex/')&&response.status()===200&&url.pathname.endsWith('.woff2'))localFontResponses.add(url.pathname);});
   await ctx.route('**/*',async r=>{
     const req=r.request(),url=new URL(req.url());
+    if(url.origin!==origin&&(req.resourceType()==='font'||['fonts.googleapis.com','fonts.gstatic.com'].includes(url.hostname)))externalFontRequests.add(url.origin+url.pathname);
     if(req.method()==='POST' && url.hostname==='hook.eu1.make.com'){
       const payload=req.postDataJSON();intercepted.push(payload);
       if(!respond) return r.abort();
       return respond(r);
     }
-    if(req.method()==='GET' && url.hostname==='fonts.gstatic.com' && process.env.FONT_CACHE){
+    if(req.method()==='GET' && req.resourceType()==='font' && url.origin===origin && url.pathname.startsWith('/fonts/ibm-plex/'))localFontRequests.add(url.pathname);
+    if(before && req.method()==='GET' && url.origin==='https://fonts.googleapis.com' && url.pathname==='/css2' && process.env.FONT_CACHE){
+      const families=url.searchParams.getAll('family');
+      if(families.length===2 && families.every(f=>/^IBM Plex (?:Sans|Mono):wght@[0-9;]+$/.test(f))){
+        const f=path.join(process.env.FONT_CACHE,'legacy-ibm-plex.css');
+        if(fs.existsSync(f))return r.fulfill({path:f,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'text/css'}});
+      }
+    }
+    if(before && req.method()==='GET' && url.hostname==='fonts.gstatic.com' && process.env.FONT_CACHE){
       const f=path.join(process.env.FONT_CACHE,path.basename(url.pathname));
       if(fs.existsSync(f))return r.fulfill({path:f,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'font/woff2'}});
     }
@@ -44,68 +130,274 @@ const visibleControls=()=>{
     return r.continue();
   });
   const result={lang,width,mode:before?'before':'after'};
-  const open=async p=>{await page.goto(origin+p,{waitUntil:'networkidle'});};
+  const open=async p=>{
+    const response=await page.goto(origin+p,{waitUntil:'networkidle'});
+    if(response)assert.equal(response.status(),200,'expected local route: '+p);
+  };
+  const contactPath=de?'/kontakt/':'/en/contact/', catalogue=de?'/faelle/':'/en/cases/';
+  const invoiceDetail=de?'/faelle/n8n/rechnungsabgleich/':'/en/cases/n8n/invoice-review/';
+  const services=de?'/leistungen/':'/en/services/', counterpart=de?'/en/':'/';
+  const menu=page.locator('app-header .nav-toggle');
+  const nav=page.locator('app-header #primary-nav');
+  const contactTrigger=pg=>pg.locator('.final-cta button:visible').first();
+  const proofLink=(pg,id)=>pg.locator('#examples #'+id+' a[href]');
+  const openInvoiceFromCatalogue=async pg=>{
+    await pg.goto(origin+catalogue,{waitUntil:'networkidle'});
+    await pg.locator('.catalogue-filter button').nth(1).click();
+    const link=pg.locator('.stitch-catalogue a[href="'+invoiceDetail+'"]:visible');
+    await link.waitFor({state:'visible'});await link.click();await pg.waitForURL(origin+invoiceDetail);
+  };
+  const deepView=width===390||width===1366||width===1440;
+  const checkImages=async scope=>{
+    for(const img of await scope.locator('img:visible').all()){
+      const src=await img.getAttribute('src');
+      assert(src && src.startsWith('/'),'image must use a local source: '+src);
+      assert.notEqual(await img.getAttribute('alt'),null,'image alt missing: '+src);
+      assert(Number(await img.getAttribute('width'))>0 && Number(await img.getAttribute('height'))>0,'intrinsic image dimensions missing: '+src);
+      await img.scrollIntoViewIfNeeded();
+      assert(await img.evaluate(async e=>{await e.decode();return e.naturalWidth>0&&e.naturalHeight>0;}),'image did not decode: '+src);
+    }
+  };
+  const checkLayout=async label=>{
+    assert.equal(await page.locator('main').count(),1,label+' main');
+    assert.equal(await page.locator('main h1').count(),1,label+' H1');
+    assert.equal(await page.locator('html').getAttribute('lang'),lang,label+' html lang');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,label+' horizontal overflow');
+    assert.equal(await page.locator('app-header .header-sections, app-header .home-section-list, app-section-index:visible').count(),0,label+' unexpected scroll-index');
+    const coverContrast=await page.locator('.brand-cover h3:visible,.brand-cover h3 span:visible,.brand-cover .brand-platform:visible').evaluateAll(elements=>{
+      const luminance=css=>{const values=css.match(/[\d.]+/g).slice(0,3).map(v=>{const x=Number(v)/255;return x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4;});return 0.2126*values[0]+0.7152*values[1]+0.0722*values[2];};
+      return elements.map(e=>{const fg=luminance(getComputedStyle(e).color),bg=luminance(getComputedStyle(e.closest('.brand-cover')).backgroundColor);return {text:e.textContent.trim(),ratio:(Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)};});
+    });
+    for(const text of coverContrast)assert(text.ratio>=4.5,label+' editorial cover contrast '+text.ratio.toFixed(2)+' : '+text.text);
+  };
   const shot=async label=>{if(shots.has(width))await page.screenshot({path:path.join(out,lang+'-'+width+'-'+label+'.png'),animations:'disabled'});};
   try{
    await open(home);
    await page.evaluate(()=>document.fonts.ready);
    result.plexLoaded=await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family.includes('Plex Sans')&&f.status==='loaded'));
-   if(process.env.FONT_CACHE)assert(result.plexLoaded,'real IBM Plex Sans must load');
+   if(!before||process.env.FONT_CACHE)assert(result.plexLoaded,'real IBM Plex Sans must load');
+   if(!before){
+     assert(localFontRequests.size>0 && localFontResponses.size>0,'IBM Plex must load from the proposed site itself with HTTP 200');
+     // FontFaceSet alone can pass while fallback glyphs render. Ask Chromium for the actual H1 glyph provider.
+     const cdp=await ctx.newCDPSession(page);
+     await cdp.send('DOM.enable');await cdp.send('CSS.enable');
+     const {root:documentRoot}=await cdp.send('DOM.getDocument');
+     const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:documentRoot.nodeId,selector:'main h1'});
+     const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+     result.h1RenderedFonts=fonts;
+     assert(fonts.length>0&&fonts.every(f=>f.isCustomFont&&/IBM Plex Sans/i.test(f.familyName)&&f.glyphCount>0),'H1 must render genuine IBM Plex Sans glyphs, not an installed fallback: '+JSON.stringify(fonts));
+     await cdp.detach();
+     assert.equal(externalFontRequests.size,0,'candidate must not request external font resources');
+   }
    result.controls=(await page.evaluate(visibleControls)).length;
    result.overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
    await shot('home');await page.locator('#examples').evaluate(el=>el.scrollIntoView({block:'start'}));await shot('examples');
    if(!before){
-    assert.equal(result.controls,width<=1080?13:16,'control budget');assert.equal(result.overflow,false,'horizontal overflow');
-    assert.equal(await page.locator('.service-links a').count(),4);assert.equal(await page.locator('#examples article').count(),3);
-    for(const card of await page.locator('#examples article').all())assert.equal(await card.locator('a,button').count(),1);
-    assert.equal(await page.locator('.platform-band a,.platform-band button').count(),0);
-    for(const img of await page.locator('#examples .case-preview').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
-    const dolibarr=page.locator('#examples #dolibarr-order'),crop=dolibarr.locator('.case-window'),img=crop.locator('img');
-    assert.match(await img.getAttribute('src'),/dolibarr-order-list.png$/);
-    const visibleArea=await crop.evaluate(el=>{const b=el.getBoundingClientRect(),im=el.querySelector('img').getBoundingClientRect();const scale=im.width/1280;return [(b.left-im.left)/scale,(b.right-im.left)/scale,(b.bottom-im.top)/scale];});
-    assert(visibleArea[0]<20 && visibleArea[1]>=329 && visibleArea[1]<950 && visibleArea[2]>=246,'original count and reference are inside crop');
-    if(shots.has(width)){await dolibarr.scrollIntoViewIfNeeded();await dolibarr.screenshot({path:path.join(out,lang+'-'+width+'-order.png'),animations:'disabled'});}
-    if(width<=1080){
-      const menu=page.locator('.home-header .nav-toggle');await menu.click();await page.keyboard.press('Escape');
-      assert(await menu.evaluate(e=>document.activeElement===e));await menu.click();
-      const together=de?'zusammenarbeit':'working-together';
-      await page.locator('.home-section-list a[href$="#examples"]').click();
-      await page.waitForFunction(()=>location.hash==='#examples'&&document.activeElement.id==='examples');
-      await menu.click();await page.locator('.home-section-list a[href$="#'+together+'"]').click();
-      await page.waitForFunction(id=>location.hash==='#'+id,together);
-      await page.goBack();await page.waitForFunction(()=>location.hash==='#examples');
-      await page.reload();await page.waitForFunction(()=>document.querySelector('.nav-toggle').dataset.current==='examples');
-      const pos=await page.locator('#examples').evaluate(e=>e.getBoundingClientRect().top-document.querySelector('app-header').getBoundingClientRect().bottom);assert(pos>=-2&&pos<=55,'anchor offset '+pos);
-      await page.locator('.quick-contact').click();await page.locator('[role="dialog"]').waitFor();await page.waitForFunction(()=>document.activeElement?.id==='contact-dialog-title');
-      await page.keyboard.press('Escape');await page.waitForFunction(()=>document.activeElement?.classList.contains('quick-contact'));
+    assert(result.controls<=(width<=760?13:16),'control budget: '+result.controls);
+    await checkLayout('home');
+    // Do not accept a broken compound word just because the page technically fits.
+    result.h1FirstWordRects=await page.locator('.stitch-home .hero-copy h1').evaluate(e=>{
+      const node=e.firstChild;const length=node.textContent.trim().split(/\s+/)[0].length;
+      const range=document.createRange();range.setStart(node,0);range.setEnd(node,length);return range.getClientRects().length;
+    });
+    assert.equal(result.h1FirstWordRects,1,'first word must not be split by responsive heading width');
+    assert.doesNotMatch(await page.locator('.page-hero').innerText(),/Stuttgart.{0,12}remote/i);
+    assert.equal(await page.locator('.service-links li').count(),5);
+    assert.equal(await page.locator('.service-links a,.service-links button').count(),0,'static capability list');
+    assert.equal(await page.locator('.services-overview-link').getAttribute('href'),services);
+    assert.equal(await page.locator('#examples .stitch-evidence-card').count(),3);
+    const cards=page.locator('#examples .stitch-evidence-card');
+    for(const card of await cards.all()){
+      assert.equal(await card.locator('a,button').count(),1,'one link per proof');
+      assert.equal(await card.locator('.proof-result').count(),1,'result before proof');
     }
-    if(width===390||width===1366){
+    assert.deepEqual(await cards.evaluateAll(els=>els.map(e=>e.id)),['dolibarr-order','e-invoice-home','journal-delivery-home'],'ordered diverse featured cases');
+    const coverImages=cards.locator('img[src^="/case-evidence/cover-"]');
+    assert.deepEqual(await coverImages.evaluateAll(imgs=>imgs.map(e=>e.getAttribute('src'))),[
+      '/case-evidence/cover-order-replay.webp','/case-evidence/cover-xrechnung.webp','/case-evidence/cover-receipt-journal.webp'
+    ],'original editorial covers, in case order');
+    await checkImages(page.locator('#examples'));
+    for(const cover of await coverImages.all())assert.equal(await cover.getAttribute('alt'),'','decorative cover must not read as actual evidence');
+    assert.deepEqual(await coverImages.evaluateAll(imgs=>imgs.map(e=>[e.naturalWidth,e.naturalHeight])),[[540,720],[540,720],[540,720]],'original artwork dimensions');
+    assert.doesNotMatch(await page.locator('#examples').innerText(),/\+15\s*[\u20ac]/,'removed invoice discrepancy from homepage');
+    const proofImages=cards.locator('.proof-picture img');
+    assert.deepEqual(await proofImages.evaluateAll(imgs=>imgs.map(e=>e.getAttribute('src'))),[
+      '/workflow-evidence/dolibarr-order.png','/workflow-evidence/captures/xrechnung-result.webp',
+      '/workflow-evidence/captures/journal-delivery.webp'
+    ],'authentic home proof assets');
+    for(const card of await cards.all()){
+      const disclosure=card.locator('details.home-proof-disclosure'),summary=disclosure.locator('summary');
+      assert.equal(await disclosure.count(),1,'separate native evidence disclosure');
+      assert.equal(await disclosure.evaluate(e=>e.open),false,'editorial card defaults compact');
+      assert(!await card.locator('.proof-picture').isVisible(),'original hidden until evidence is requested');
+      await summary.focus();await summary.press('Enter');
+      await disclosure.evaluate(e=>new Promise((resolve,reject)=>{if(e.open)return resolve();e.addEventListener('toggle',()=>resolve(),{once:true});setTimeout(()=>reject(new Error('proof did not open')),1500);}));
+      assert(await card.locator('.proof-picture').isVisible(),'actual evidence opens by keyboard');
+      await checkImages(card);
+      if(width<=760){
+        const resultBox=await card.locator('.proof-result').boundingBox(), pictureBox=await card.locator('.proof-picture').boundingBox();
+        assert(resultBox.y < pictureBox.y,'mobile proof result must appear before the screenshot');
+      }
+      if(shots.has(width)){await card.scrollIntoViewIfNeeded();await card.screenshot({path:path.join(out,lang+'-'+width+'-proof-'+await card.getAttribute('id')+'.png'),animations:'disabled'});}
+      await summary.press('Enter');assert.equal(await disclosure.evaluate(e=>e.open),false,'proof closes with keyboard');
+    }
+    assert.deepEqual(await proofImages.evaluateAll(imgs=>imgs.map(e=>[e.naturalWidth,e.naturalHeight])),[[1290,691],[403,343],[336,310]],'authentic proof intrinsic dimensions');
+
+    const dolibarr=page.locator('#examples #dolibarr-order');
+    if(shots.has(width)){await dolibarr.scrollIntoViewIfNeeded();await dolibarr.screenshot({path:path.join(out,lang+'-'+width+'-order.png'),animations:'disabled'});}
+    assert.equal(await page.locator('.platform-band a,.platform-band button').count(),0);
+    const band=page.locator('.platform-band');
+    const pending=band.locator('.pending-platforms');
+    const galleryBox=await page.locator('#examples').boundingBox(), bandBox=await band.boundingBox();
+    assert(width<=760 ? galleryBox.y<bandBox.y : bandBox.y<galleryBox.y,'platform placement according to mobile/desktop V4');
+
+    assert.deepEqual((await pending.locator(':scope > span').allTextContents()).map(s=>s.trim()),
+      ['WhatsApp','Google Drive','Slack','WISO MeinB\u00fcro','DATEV'],'named non-integrated platforms');
+    const tested=await band.locator('.platform-layout > div:first-child').innerText();
+    assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
+    for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
+    await band.scrollIntoViewIfNeeded();await shot('platforms');
+    if(deepView){await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
+
+    assert.equal(await nav.locator('a').count(),4,'one conventional navigation');
+    assert.deepEqual(await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),[services,catalogue,contactPath,counterpart]);
+    // Keyboard, ordinary mobile disclosure, real case route, Back and reload.
+    await open(home);
+    const skip=page.locator('app-header .skip-link');await page.keyboard.press('Tab');
+    assert(await skip.evaluate(e=>document.activeElement===e),'skip link is first focus');
+    await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash==='#content');
+    assert.equal(await page.evaluate(()=>document.activeElement?.id),'content');
+    if(await menu.isVisible()){
+      assert.equal(await menu.getAttribute('aria-expanded'),'false');assert(!await nav.isVisible());
+      await menu.focus();await menu.press('Enter');await nav.waitFor({state:'visible'});assert.equal(await menu.getAttribute('aria-expanded'),'true');
+      await page.keyboard.press('Escape');await nav.waitFor({state:'hidden'});assert(await menu.evaluate(e=>document.activeElement===e));assert.equal(await menu.getAttribute('aria-expanded'),'false');
+      await menu.click();
+    }
+    await nav.locator('a[href="'+catalogue+'"]').click();await page.waitForURL(origin+catalogue);
+    await page.goBack();await page.waitForFunction(p=>location.pathname===p,home);
+    await page.reload();assert.equal(new URL(page.url()).pathname,home);
+    const homeContact=page.locator('.hero-actions button');await homeContact.click();
+    await page.locator('[role="dialog"]').waitFor();await page.waitForFunction(()=>document.activeElement?.id==='contact-dialog-title');
+    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);
+    await page.waitForFunction(el=>document.activeElement===el,await homeContact.elementHandle());
+    if(deepView){
       await open(home+'#studio');assert(await page.locator('#studio').isVisible());
-      const catalogue=de?'/faelle/':'/en/cases/';
-      await open(catalogue);assert.equal(await page.locator('[data-designer-archive]').evaluate(e=>e.open),false);
+      // All of the substantive V4 template families, plus retained detail variants.
+      result.families=[];
+      for(const [label,dePath,enPath] of routePairs){
+        const destination=de?dePath:enPath;await open(destination);
+        await checkLayout(label);await shot('family-'+label);await checkImages(page.locator('main'));
+        if(['angular-qa','about'].includes(label))assert.doesNotMatch(await page.locator('.page-hero').innerText(),/EPLAN/i,label+' must not rely on employer');
+        if(label==='accounting')assert.doesNotMatch(await page.locator('main').innerText(),/ohne Risiko|risk.free/i,'no unqualified accounting guarantee');
+        if(label==='contact')assert.equal(await page.locator('main form').count(),1,'one inline contact form');
+
+        const langLink=page.locator('app-header .language-link');
+        assert.equal(await langLink.getAttribute('href'),de?enPath:dePath,label+' locale counterpart');
+        result.families.push(label);
+      }
+      // Prove the language switch travels to the counterpart, not the opposite homepage.
+      const langPath=de?'/en/cases/accounting/':'/faelle/buchhaltung/';
+      await open(de?'/faelle/buchhaltung/':'/en/cases/accounting/');
+      if(await menu.isVisible())await menu.click();
+      await page.locator('app-header .language-link').click();await page.waitForURL(origin+langPath);
+      assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
+      await open(catalogue);
+      const categories=['all','accounting','orders','communication','repair','software'];
+      const filters=page.locator('.catalogue-filter button');
+      const catalogueRows=page.locator('.stitch-catalogue article[data-category]');
+      const initialRows=await catalogueRows.count();assert(initialRows>6,'full case inventory');
+      assert.equal(await page.locator('.catalog-featured article:visible').count(),2,'two featured cases');
+      const more=page.locator('.catalog-more');
+      const visibleRows=()=>catalogueRows.filter({visible:true});
+      const waitRows=async count=>page.waitForFunction(n=>[...document.querySelectorAll('.stitch-catalogue article[data-category]')].filter(e=>e.checkVisibility({checkVisibilityCSS:true})).length===n,count);
+      assert.equal(await visibleRows().count(),6,'two featured and four more, not an endless catalogue');
+      assert.equal(await more.getAttribute('aria-expanded'),'false');
+      await more.focus();await more.press('Enter');await waitRows(initialRows);
+      assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
+      await checkImages(page.locator('.stitch-catalogue'));
+      // All n8n cases recover their original color artwork; each points to its own detailed evidence.
+      const catalogueCovers={
+        'invoice-review':'cover-invoice-reconciliation.webp','dolibarr-order':'cover-order-replay.webp',
+        'retry-repair':'cover-workflow-retry.webp','receipt-journal':'cover-receipt-journal.webp',
+        'e-invoice':'cover-xrechnung.webp','invoice-mail':'cover-invoice-inbox.webp',
+        'invoice-intake':'cover-duplicate-invoices.webp','webhook-replay':'cover-order-replay.webp',
+      };
+      for(const [id,file] of Object.entries(catalogueCovers)){
+        const row=page.locator('.stitch-catalogue article#'+id),cover=row.locator('.brand-cover-art');
+        assert.equal(await cover.count(),1,'one specific editorial cover: '+id);
+        assert.equal(await cover.getAttribute('src'),'/case-evidence/'+file,'correct original cover: '+id);
+        assert.equal(await cover.getAttribute('alt'),'','decorative cover: '+id);
+        assert.equal(await row.locator('a[href]').count(),1,'case links to its evidence: '+id);
+        assert(await row.locator('a[href]').getAttribute('href'),'detail link missing: '+id);
+      }
+      for(const card of await page.locator('.catalog-featured article').all()){
+        const original=card.locator('details.catalog-proof-disclosure'),summary=original.locator('summary');
+        assert.equal(await original.count(),1,'separate evidence on catalogue featured card');
+        assert.equal(await original.evaluate(e=>e.open),false,'catalogue stays compact');
+        await summary.focus();await summary.press('Enter');
+        assert.equal(await original.evaluate(e=>e.open),true,'catalogue evidence opens by keyboard');
+        await checkImages(card);
+        const img=original.locator('.proof-picture img');
+        const expected=(await card.getAttribute('id'))==='invoice-review'?'/workflow-evidence/n8n-invoice-review-nodes.png':'/workflow-evidence/dolibarr-order.png';
+        assert.equal(await img.getAttribute('src'),expected,'catalogue actual evidence');
+        await summary.press('Enter');assert.equal(await original.evaluate(e=>e.open),false);
+      }
+      await more.press('Enter');await waitRows(6);assert.equal(await more.getAttribute('aria-expanded'),'false');
+      assert.equal(await filters.count(),categories.length);
+      assert.equal(await filters.first().getAttribute('aria-pressed'),'true');
+      for(const [i,category] of categories.entries()){
+        await filters.nth(i).click();
+        await page.waitForFunction(i=>document.querySelectorAll('.catalogue-filter button')[i]?.getAttribute('aria-pressed')==='true',i);
+        assert.equal(await filters.nth(i).getAttribute('aria-pressed'),'true',category+' selected');
+        assert.equal(await page.locator('.catalogue-filter button[aria-pressed=true]').count(),1);
+        const expected=category==='all'?6:await catalogueRows.evaluateAll((els,c)=>els.filter(e=>e.dataset.category===c).length,category);
+        await waitRows(expected);
+        const actual=await visibleRows().evaluateAll(els=>els.map(e=>e.dataset.category));
+        if(category==='all')assert.equal(actual.length,6);
+        else{
+          assert(actual.length>0&&actual.length<initialRows,'filtered subset: '+category);
+          assert(actual.every(c=>c===category),'wrong filter: '+category);
+          assert.equal(actual.length,expected,'all matches of selected category');
+          if(category==='repair')assert.equal(await page.locator('.stitch-catalogue a[href="'+(de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/')+'"]:visible').count(),1,'retry repair remains discoverable in catalogue');
+          assert(!await more.isVisible(),'no extra disclosure inside a filtered category');
+        }
+        assert(await filters.nth(i).evaluate(e=>document.activeElement===e),'filter keyboard focus retained');
+      }
+      await filters.first().click();await page.waitForFunction(()=>document.querySelector('.catalogue-filter button')?.getAttribute('aria-pressed')==='true');await waitRows(6);
+      assert.equal(await page.locator('[data-designer-archive]').evaluate(e=>e.open),false);
       assert.equal(await page.locator('[data-designer-archive] a:visible').count(),0);
       for(const id of ['cases','dolibarr','mistral-workflows','power-automate-workflows']){
-        await open(catalogue+'#'+id);assert(await page.locator('#'+id).isVisible());
+        await open(catalogue+'#'+id);assert.equal(await page.locator('#'+id).count(),1,'legacy catalogue fragment '+id);
       }
       assert.equal(await page.locator('[data-designer-archive] a:visible').count(),8);
+      // A filtered-out historical hash link must bring the original target back.
+      await filters.last().click();await page.waitForFunction(()=>document.querySelector('.catalogue-filter button:last-child')?.getAttribute('aria-pressed')==='true');
+      await page.evaluate(()=>{location.hash='power-automate-form-intake';});
+      await page.waitForFunction(()=>document.querySelector('details[data-designer-archive]')?.open===true);
+      assert(await page.locator('#power-automate-form-intake a').isVisible());
       if(width===390) {
         const accounting=de?'/faelle/buchhaltung/':'/en/cases/accounting/';
-        await open(accounting);const sections=page.locator('.header-sections');
-        await sections.focus();await sections.press('ArrowDown');await page.waitForFunction(()=>document.activeElement?.matches('.header-section-menu a'));
-        await page.keyboard.press('Escape');assert(await sections.evaluate(e=>document.activeElement===e));
-        await sections.click();await page.locator('.header-section-menu a[href$="#fragen"]').click();
-        await page.waitForFunction(()=>location.hash==='#fragen');
-        await open(accounting+'#datev');assert(await page.locator('#datev').isVisible());
-      }
-      // Verify the actual case entry points, not just the topic picker.
-      await open(home);
-      const proofPaths=await page.locator('#examples article .case-cover').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-      for(const [idx,expectedTopic] of [[1,'erp-order'],[2,'n8n-repair']]) {
-        await open(proofPaths[idx]);
-        for(const entry of [page.locator('app-header .quick-contact:visible,app-header .desktop-contact:visible').first(),page.locator('.final-cta button').first()]){
-          await entry.click();const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
-          await page.keyboard.press('Escape');
+        for(const id of ['fragen','datev']){
+          await open(accounting+'#'+id);assert.equal(await page.locator('#'+id).count(),1,'legacy accounting fragment '+id);
         }
+      }
+      // Verify contextual CTA entry points, not just the topic picker.
+      await open(home);
+      const proofPaths={
+        dolibarr:await proofLink(page,'dolibarr-order').getAttribute('href'),
+        invoice:invoiceDetail,
+        eInvoice:await proofLink(page,'e-invoice-home').getAttribute('href'),
+        journal:await proofLink(page,'journal-delivery-home').getAttribute('href'),
+        retry:de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/'
+      };
+      assert.equal(proofPaths.dolibarr,de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/');
+      assert.equal(proofPaths.eInvoice,de?'/faelle/e-rechnung/':'/en/cases/e-invoicing/');
+      assert.equal(proofPaths.journal,de?'/faelle/n8n/telegram-belegjournal/':'/en/cases/n8n/telegram-receipt-journal/');
+      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation']]) {
+        await open(url);
+        const entry=contactTrigger(page);await entry.click();
+        const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
+        await page.keyboard.press('Escape');await page.locator('[role=dialog]').waitFor({state:'hidden'});await page.waitForFunction(el=>document.activeElement===el,await entry.elementHandle());
       }
       if(width===390) {
         const ids=['e-invoice','invoice-mail','receipt-journal','webhook-replay','delivery-note-ocr','field-audio','power-automate-form-intake','power-automate-attachment-intake','power-automate-reconciliation'];
@@ -116,12 +408,37 @@ const visibleControls=()=>{
           if(id.startsWith('power-automate-')){const link=page.locator('#'+id+' a');assert(await link.isVisible());assert.match(await link.getAttribute('href'),/power-automate/);}
         }
         assert.equal(new Set(resolved).size,ids.length);
+        for(const [alias,target] of [['repair-example',proofPaths.retry],['retry-repair',proofPaths.retry],['invoice-review',proofPaths.invoice]]){
+          await open(home+'#'+alias);await page.waitForURL(origin+target);
+          assert.equal(new URL(page.url()).pathname,target,'retired home case alias '+alias);
+          await page.reload();assert.equal(new URL(page.url()).pathname,target);
+        }
+      }
+      // Legacy direct detail fragments must reopen native disclosure ancestors, not drop evidence.
+      for(const [proof,id] of [[proofPaths.invoice,'workflow'],[proofPaths.invoice,'steps'],[proofPaths.invoice,'result'],[proofPaths.dolibarr,'screenshots']]){
+        await open(proof+'#'+id);
+        await page.waitForFunction(id=>{
+          const el=document.getElementById(id);if(!el)return false;
+          for(let d=el.closest('details');d;d=d.parentElement?.closest('details'))if(!d.open)return false;
+          const supporting=el.querySelector(':scope > .container > details.supporting-details');
+          if(supporting&&!supporting.open)return false;
+          return el.checkVisibility({checkVisibilityCSS:true});
+        },id);
+        assert(await page.locator('#'+id).isVisible(),'detail fragment reopened '+id);
+        if(id==='workflow'){
+          const full=page.locator('#workflow .flow-intro .btn:visible').first();
+          await full.click();const modal=page.locator('dialog[open]');await modal.waitFor();
+          const fullImage=modal.locator('img').first();await fullImage.evaluate(e=>e.decode());
+          assert(await fullImage.evaluate(e=>e.naturalWidth>332),'full original remains accessible, not just lead crop');
+          await shot('original-full');await page.keyboard.press('Escape');await modal.waitFor({state:'hidden'});
+          assert(await full.evaluate(e=>document.activeElement===e),'full original restores focus');
+        }
       }
       // Resolve the detail from the real link (German slug is not assumed).
-      await open(home);await page.locator('#examples article').first().locator('a').click();
-      const original=page.locator('.flow-intro .btn, .workflow-original').first();await original.click();await page.locator('dialog[open]').waitFor();await shot('original');
+      await openInvoiceFromCatalogue(page);
+      const original=page.locator('.invoice-original .workflow-original:visible, .flow-intro .btn:visible, .workflow-original:visible').first();await original.click();await page.locator('dialog[open]').waitFor();await shot('original');
       await page.keyboard.press('Escape');await page.locator('dialog[open]').waitFor({state:'hidden'});assert(await original.evaluate(e=>document.activeElement===e));
-      const trigger=page.locator('app-header .quick-contact:visible,app-header .desktop-contact:visible').first();await trigger.click();
+      const trigger=contactTrigger(page);await trigger.click();
       const form=page.locator('[role="dialog"] form'),select=form.locator('select'),msg=form.locator('textarea');
       assert.equal(await select.inputValue(),'invoice-review');
       await msg.fill('A local test draft stays in this tab.');await page.keyboard.press('Escape');await trigger.click();assert.equal(await msg.inputValue(),'A local test draft stays in this tab.');
@@ -138,7 +455,7 @@ const visibleControls=()=>{
       assert(await select.evaluate(e=>document.activeElement===e),'pending Shift+Tab ends on enabled topic selector');
       await page.keyboard.press('Tab');assert(await page.locator('[role=dialog] .contact-dialog-close').evaluate(e=>document.activeElement===e),'pending Tab wraps to close');
       assert(await page.locator('main').evaluate(e=>e.inert),'modal background inert');
-      await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);assert(await trigger.evaluate(e=>document.activeElement===e));
+      await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);await page.waitForFunction(el=>document.activeElement===el,await trigger.elementHandle());
       await trigger.click();await select.selectOption('n8n-repair');
       const retained='A different n8n draft while the old request is pending.';
       await msg.fill(retained);assert(await form.locator('[type=submit]').isDisabled());await msg.focus();
@@ -146,27 +463,33 @@ const visibleControls=()=>{
       assert.equal(await select.inputValue(),'n8n-repair');assert.equal(await msg.inputValue(),retained);
       assert(await msg.evaluate(e=>document.activeElement===e));assert.equal(await form.locator('[role=status]').count(),0);
       await page.keyboard.press('Escape');
-      await open((de?'/kontakt/':'/en/contact/')+'?topic=erp-order&unused=omit-this#private');
+      // Header's normal contact link navigates to the inline page (no modal).
+      if(await menu.isVisible())await menu.click();
+      await nav.locator('a[href="'+contactPath+'"]').click();await page.waitForURL(origin+contactPath);
+      assert.equal(await page.locator('[role="dialog"]').count(),0);
+      await open(contactPath+'?topic=erp-order&unused=omit-this#private');
       const inline=page.locator('.contact-dialog.embedded');assert.equal(await page.locator('form').count(),1);
-      const focusLink=page.locator('app-header .desktop-contact:visible,app-header .nav-cta:visible').first();
-      if(!await focusLink.count())await page.locator('app-header .nav-toggle').click();
-      await focusLink.click();assert.equal(await page.locator('[role="dialog"]').count(),0);
-      assert.equal(await page.evaluate(()=>document.activeElement?.id),'contact-dialog-title');
+      assert.equal(await page.locator('[role="dialog"]').count(),0);
       assert.equal(await inline.locator('select').inputValue(),'erp-order');
       await inline.locator('button[type=submit]').click();await page.waitForFunction(()=>document.activeElement?.getAttribute('formcontrolname')==='name');
-      await inline.locator('[formcontrolname=name]').fill('QA');await inline.locator('[formcontrolname=email]').fill('qa@example.invalid');
+      await inline.locator('[formcontrolname=name]').fill('QA');await inline.locator('[formcontrolname=email]').fill('not-an-email');
       const note=inline.locator('textarea'),send=inline.locator('[type=submit]');
+      await note.fill('short');await send.click();
+      await page.waitForFunction(()=>document.activeElement?.getAttribute('formcontrolname')==='email');
+      assert.equal(intercepted.length,1,'invalid enquiry must not reach network');
+      await inline.locator('[formcontrolname=email]').fill('qa@example.invalid');
       await note.fill('Test process only, no real data.');respond=r=>r.fulfill({status:503,body:'local-test'});
       await send.click();await inline.locator('[role=alert]').last().waitFor();assert.equal(await note.inputValue(),'Test process only, no real data.');
       respond=async r=>{await new Promise(r=>setTimeout(r,200));return r.fulfill({status:202,body:'local-test'});};
       await send.dblclick({force:true});await inline.locator('[role=status]').waitFor();assert.equal(intercepted.length,3);
       assert.equal(intercepted[2].page_url,origin+(de?'/kontakt/':'/en/contact/'));assert.equal(intercepted[2].contact_context,'process-automation');assert.equal(intercepted[2].contact_variant,'erp-order');
       assert.equal(await note.inputValue(),'');assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]).includes('qa@example.invalid')),false);
+      assert(!JSON.stringify(intercepted[2]).includes('omit-this')&&!JSON.stringify(intercepted[2]).includes('#private'),'query and hash must not leak');
       await note.fill('Test process only, third accepted submission is not allowed.');
       await send.click();await inline.locator('[role=alert]').last().waitFor();assert.equal(intercepted.length,3);
       assert.equal(await note.inputValue(),'Test process only, third accepted submission is not allowed.');
       // Independent tab = clean session quota. Verify reopen and topic-switch-back while pending.
-      const duplicateTab=await ctx.newPage();duplicateTab.setDefaultTimeout(7500);
+      const duplicateTab=await ctx.newPage();duplicateTab.setDefaultTimeout(7500);duplicateTab.on('pageerror',e=>errors.push(String(e)));
       try {
         if(width===390&&de){
           await duplicateTab.goto(origin+'/kontakt/');const cs=duplicateTab.locator('.contact-dialog.embedded');
@@ -178,8 +501,8 @@ const visibleControls=()=>{
           assert.match(await cs.getByRole('alert').textContent(),/Keine Bestätigung/);assert.match(await cs.locator('textarea').inputValue(),/Timeout test/);
           releaseTimeout();await duplicateTab.clock.resume();
         }
-        await duplicateTab.goto(origin+home);await duplicateTab.locator('#examples article').first().locator('a').click();
-        const entry=duplicateTab.locator('app-header .quick-contact:visible,app-header .desktop-contact:visible').first();
+        await openInvoiceFromCatalogue(duplicateTab);
+        const entry=contactTrigger(duplicateTab);
         const dialog=duplicateTab.locator('[role=dialog]'),topicPicker=dialog.locator('select'),note2=dialog.locator('textarea'),submit2=dialog.locator('[type=submit]');
         for(const switchBack of [false,true]) {
           await entry.click();await dialog.locator('[formcontrolname=name]').fill('QA');await dialog.locator('[formcontrolname=email]').fill('qa@example.invalid');
@@ -196,17 +519,18 @@ const visibleControls=()=>{
       } finally {await duplicateTab.close();}
       result.contact='locally intercepted: stale 202 isolated; 503 retained; 202 cleared; duplicate and third acceptance blocked';await shot('contact-inline');
     }
-    if(width===1366){
+    if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
-      await page.setViewportSize({width:683,height:450});await open(home);await page.addStyleTag({content:'html {font-size:200% !important}'});await page.waitForTimeout(100);
+      await page.setViewportSize({width:Math.floor(width/2),height:450});await open(home);await page.addStyleTag({content:'html {font-size:200% !important}'});await page.waitForTimeout(100);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'enlarged text overflow');
     }
+    if(!before){assert.equal(externalFontRequests.size,0,'all tested candidate routes must not request external fonts');result.localFontResponses=[...localFontResponses];}
     assert.deepEqual(errors,[],'client error');
    }
    passed++;console.log('PASS',lang,width,result.controls);
   }catch(e){result.error=String(e);console.error('FAIL',lang,width,e.stack||String(e));await page.screenshot({path:path.join(out,lang+'-'+width+'-failure.png')}).catch(()=>{});}
   finally{results.push(result);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));await ctx.close();}
  }
- console.log(passed+'/'+results.length,browser.version());if(passed!==results.length)process.exitCode=1;
+ console.log(passed+'/'+results.length,browser.version());if(results.length===0||passed!==results.length)process.exitCode=1;
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

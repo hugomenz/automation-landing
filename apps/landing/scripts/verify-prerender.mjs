@@ -7,6 +7,7 @@ const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = '/og-ai-services.png';
+const ORIGINAL_SOCIAL_IMAGES = new Map([['/faelle/buchhaltung/buchung-stornieren/','/workflow-evidence/fava-journal.png'],['/en/cases/accounting/reverse-entry/','/workflow-evidence/fava-journal.png'],['/faelle/dolibarr/kundenauftrag/','/workflow-evidence/dolibarr-order.png'],['/en/cases/dolibarr/customer-order/','/workflow-evidence/dolibarr-order.png']]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
 const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
@@ -30,7 +31,7 @@ const pages = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) =
     path: url.pathname,
     lang: url.pathname.startsWith('/en/') ? 'en' : 'de',
     canonical,
-    socialImage: MISTRAL_CASE_PATH.test(url.pathname) ? '/og-mistral.png' : SOCIAL_IMAGE_PATH,
+    socialImage: ORIGINAL_SOCIAL_IMAGES.get(url.pathname) ?? (MISTRAL_CASE_PATH.test(url.pathname) ? '/og-mistral.png' : SOCIAL_IMAGE_PATH),
     alternates,
   };
 });

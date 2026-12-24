@@ -1,0 +1,49 @@
+/* MENZ original editorial artwork. The actual screenshots remain separate evidence. */
+.brand-cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:150px;overflow:hidden;border-radius:6px;background:#07111f;color:#f7fbff;position:relative;isolation:isolate;}
+.brand-cover-art{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0;max-height:200px;object-fit:cover;object-position:center center;}
+.brand-cover-copy{grid-column:1;grid-row:1;padding:20px 14px;align-self:center;position:relative;z-index:1;min-width:0;}
+.brand-cover .brand-platform{color:#e4c74d;font-size:.78rem;font-weight:600;line-height:1.4;display:block;margin-bottom:8px;}
+.page .brand-cover h3,.page .case-cover .brand-cover h3,.page .stitch-evidence-card .brand-cover h3{color:#fff;font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.25;font-weight:600;margin:0;padding:0;max-width:none;width:auto;overflow-wrap:normal;word-break:normal;hyphens:auto;text-wrap:pretty;}
+.stitch-home .home-case-list .stitch-evidence-card.has-editorial-cover{padding:12px;gap:14px;align-items:start;grid-template-columns:minmax(0,1fr);}
+.stitch-home .home-case-list .has-editorial-cover .proof-copy{display:grid;gap:8px;padding:3px 4px;}
+.stitch-home .home-case-list .has-editorial-cover .proof-copy .proof-result,.stitch-home .home-case-list .has-editorial-cover .proof-copy p,.stitch-home .home-case-list .has-editorial-cover .proof-copy .proof-action{grid-row:auto;}
+.stitch-home .home-case-list .has-editorial-cover .proof-result{font-size:1.125rem;}
+.proof-disclosure{margin:2px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.proof-disclosure>summary{cursor:pointer;min-height:40px;line-height:1.4;display:list-item;padding:9px 0;font-size:.875rem;font-weight:500;}
+.proof-disclosure[open]{padding-bottom:10px;}
+.proof-disclosure .proof-picture{grid-column:auto!important;grid-row:auto!important;}
+.catalog-art-thumbnail{background:#07111f;}
+.catalog-art-thumbnail .brand-cover-art{height:100%;width:100%;max-height:100%;object-fit:cover;object-position:center;}
+.stitch-catalogue .catalog-featured .stitch-evidence-card{padding:12px;gap:12px;}
+.stitch-catalogue .catalog-featured .proof-disclosure .proof-picture{min-height:0;}
+.page:not(.stitch-home) .with-preview .case-cover.has-editorial-cover,.page .case-cover.has-editorial-cover{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:12px!important;background:#fff!important;}
+.page .case-cover.has-editorial-cover>.brand-cover,.page .case-cover.has-editorial-cover>.case-frame,.page .case-cover.has-editorial-cover>.case-cover-action{grid-column:1!important;grid-row:auto!important;}
+.page-accounting .case-cover.has-editorial-cover>.case-frame{display:flex!important;grid-template-columns:none!important;align-self:auto!important;}
+.page-accounting .case-cover.has-editorial-cover .case-window{height:110px!important;}
+.page-accounting #pruefung .case-cover.has-editorial-cover .case-result{padding-bottom:4px;}
+.page .case-cover.has-editorial-cover .case-window{min-height:70px;}
+.page .case-cover.has-editorial-cover::after{display:none;}
+@media(min-width:761px){
+ .stitch-home .home-case-list .stitch-evidence-card.lead-case.has-editorial-cover{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;padding:14px;}
+ .stitch-home .home-case-list .lead-case .brand-cover{min-height:195px;}
+ .stitch-home .home-case-list .lead-case .brand-cover-art{max-height:215px;}
+ .stitch-home .home-case-list .lead-case .proof-copy{grid-column:2;grid-row:1;}
+ .stitch-home .home-case-list .lead-case .proof-result{font-size:1.5rem;}
+ .page-accounting .case-cover.has-editorial-cover{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;}
+ .page-accounting .case-cover.has-editorial-cover>.brand-cover{grid-column:1!important;grid-row:1!important;}
+ .page-accounting .case-cover.has-editorial-cover>.case-frame{grid-column:2!important;grid-row:1!important;}
+ .page-accounting .case-cover.has-editorial-cover>.case-cover-action{grid-column:1/-1!important;}
+ .page-accounting .case-cover.has-editorial-cover .case-window{height:130px!important;}
+}
+@media(max-width:760px){
+ .brand-cover{min-height:140px;}
+ .brand-cover-art{max-height:155px;}
+ .brand-cover-copy{padding:14px 10px;}
+ .stitch-home .home-case-list .has-editorial-cover .proof-copy{padding:0 3px;}
+ .page-accounting .case-cover.has-editorial-cover .case-window{height:85px!important;}
+ .page-accounting .case-cover.has-editorial-cover .brand-cover{min-height:115px;}
+ .page-accounting .case-cover.has-editorial-cover .brand-cover-art{max-height:135px;}
+}
+
+/* Keep the original dark artwork masthead legible despite legacy white-card title rules. */
+.page .case-cover.has-editorial-cover .brand-cover h3,.page .case-cover.has-editorial-cover .brand-cover h3 span{color:#f7fbff!important;}

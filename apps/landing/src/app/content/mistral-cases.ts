@@ -327,13 +327,43 @@ function mistralPage(lang: PageLanguage): PageDefinition {
   const path = PAGE_PAIRS.mistralCases[index];
   const alternate = PAGE_PAIRS.mistralCases[1 - index];
   const heading = german ? 'Mistral Studio: OCR und Transkription' : 'Mistral Studio: OCR and transcription';
+  const [delivery, audio] = mistralWorkflowCards(lang, true);
+  const invoiceCapture = mistralInvoiceCapture(lang);
+  const invoice: SectionItem = {
+    id: 'studio-invoice',
+    title: german ? 'Musterrechnung als JSON' : 'Sample invoice as JSON',
+    label: german ? 'Studio · manueller UI-Test' : 'Studio · manual UI test',
+    body: german ? 'Mistral Studio erkennt die Rechnungsnummer INV-2026-0142 und zeigt Felder als JSON. Manuelle Verarbeitung eines Musterbelegs; keine API-Verbindung.' : 'Mistral Studio reads invoice INV-2026-0142 and shows fields as JSON. Manual processing of a sample invoice; no API connection.',
+    preview: invoiceCapture,
+    previewArea: { x: 630, y: 0, width: 630 },
+    previewResult: german ? 'INV-2026-0142 · JSON-Ausgabe' : 'INV-2026-0142 · JSON output',
+    cover: { title: german ? ['Musterrechnung', 'auslesen.'] : ['Read a', 'sample invoice.'], image: { src: '/case-evidence/cover-document.webp', width: 448, height: 546 }, platform },
+    link: { label: german ? 'OCR-Ausgabe ansehen' : 'See OCR output', href: delivery.link!.href + '#invoice-ocr' },
+  };
+  const deliveryCapture = mistralCaptures('delivery-note-ocr', lang)[0];
+  const deliveryCard: SectionItem = {
+    ...delivery,
+    body: german ? 'LS-017 und fünf Kartons erkannt. Manueller Studio-Test mit einem Musterbeleg, keine API-Verbindung.' : 'Recognised LS-017 and five boxes. Manual Studio test using a sample document, no API connection.',
+    preview: deliveryCapture,
+    previewArea: { x: 642, y: 155, width: 650 },
+    previewResult: german ? 'LS-017 · 5 Kartons' : 'LS-017 · 5 boxes',
+    cover: delivery.cover,
+  };
+  const audioCapture = mistralCaptures('field-audio', lang)[0];
+  const audioCard: SectionItem = {
+    ...audio,
+    body: german ? 'Voxtral transkribiert zwei Sätze der synthetischen Datei field-memo.wav. Manueller UI-Test, keine API-Verbindung.' : 'Voxtral transcribes two sentences from synthetic field-memo.wav. Manual UI test, no API connection.',
+    preview: audioCapture,
+    previewResult: german ? 'Zwei Sätze transkribiert' : 'Two sentences transcribed',
+    cover: audio.cover,
+  };
   const seo = pageSeo(
     lang,
     path,
     german ? 'Mistral Studio: OCR und Transkription | Hugo Martin' : 'Mistral Studio: OCR and transcription | Hugo Martin',
     german
-      ? 'Zwei manuelle Tests in Mistral Studio: Lieferschein und Rechnung per OCR auslesen, eine Sprachnotiz mit Voxtral transkribieren. Originalaufnahmen.'
-      : 'Two manual tests in Mistral Studio: read delivery notes and invoices with OCR, and transcribe a voice note with Voxtral. Original captures.',
+      ? 'Musterrechnung und Lieferschein mit Mistral Studio per OCR auslesen sowie eine Sprachnotiz transkribieren. Manuelle UI-Tests mit Originalaufnahmen, keine API.'
+      : 'Read sample invoices and delivery notes in Mistral Studio using OCR and transcribe a voice memo. Manual UI tests with original captures; no API.',
     PAGE_PAIRS.mistralCases,
   );
   const social = { imagePath: '/og-mistral.png', imageAlt: heading } as const;
@@ -347,21 +377,51 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: german ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
-      { label: 'Workflows', path: PAGE_PAIRS.cases[index] },
+      { label: german ? 'Praxisbeispiele' : 'Practical examples', path: PAGE_PAIRS.cases[index] },
       { label: 'Mistral AI', path },
     ],
     hero: {
-      h1: heading,
+      h1: german ? 'Dokumente mit KI vorbereiten und prüfen.' : 'Prepare and review documents with AI.',
       lead: german
-        ? 'Zwei manuelle Tests in Mistral Studio mit Originalaufnahmen: Dokumente auslesen und Audio transkribieren. Keine API-Verbindung.'
-        : 'Two manual tests in Mistral Studio with original captures: read documents and transcribe audio. No API connection.',
+        ? 'KI kann Dokumente vorsortieren und bearbeitbare Felder für die Prüfung vorbereiten. Hier sehen Sie manuelle Mistral-Studio-Tests; keine API-Verbindung und kein Produktiv-Agent.'
+        : 'AI can prepare document fields for review. These are manual Mistral Studio tests, without an API connection or production agent.',
       secondaryCta: { label: german ? 'Originalaufnahmen ansehen' : 'See original captures', href: path + '#cases' },
     },
     sections: [
       {
-        id: 'cases', heading: german ? 'In Mistral Studio geprüft' : 'Checked in Mistral Studio', items: mistralWorkflowCards(lang, true),
+        id: 'cases',
+        heading: german ? 'Musterbelege in Mistral Studio auslesen' : 'Read sample documents in Mistral Studio',
+        intro: german ? 'Originalaufnahmen der manuellen Eingabe und Ausgabe. Keine automatisierte API-Verarbeitung.' : 'Original captures of manual input and output. No automated API processing.',
+        items: [invoice, deliveryCard, audioCard],
+        initialItems: 2,
         links: [allWorkflowsLink(lang)], layout: 'cards',
       },
+      {
+        id: 'target-architecture',
+        heading: german ? 'Zielarchitektur – nicht vollständig integriert' : 'Target architecture – not fully integrated',
+        intro: german ? 'Erklärungsschema, keine Live-Ausführung. Ob API, feste Regeln oder MCP sinnvoll sind, hängt vom Projekt ab.' : 'Illustrative design, not a live run. The project determines whether an API, fixed rules or MCP is the right fit.',
+        items: german ? [
+          { title: 'Quelle', body: 'Eingang oder Anhang' },
+          { title: 'Entscheidung', body: 'Vorsortierung und Entwurf' },
+          { title: 'Freigabe', body: 'Prüfung durch das Team' },
+          { title: 'Zielsystem', body: 'Geplanter, protokollierter Schreibzugriff nach Freigabe' },
+        ] : [
+          { title: 'Source', body: 'Incoming request or attachment' },
+          { title: 'Decision', body: 'Triage and draft' },
+          { title: 'Approval', body: 'Human review' },
+          { title: 'Target system', body: 'Planned logged write access after approval' },
+        ],
+        ordered: true, layout: 'steps',
+        columns: german ? [
+          { heading: 'Wann MCP sinnvoll ist', points: ['Gezielter Zugriff auf definierte Werkzeuge.', 'Wenn API oder n8n-Regeln ausreichen, bleibt die einfachere Lösung.'] },
+          { heading: 'Prompt Injection & Kontrolle', points: ['Fremde E-Mails und PDF-Texte als Daten behandeln, nicht als Anweisungen.', 'Lese- und Schreibrechte trennen, Aktionen protokollieren und kritische Schritte vorab freigeben. Maßnahmen im Projekt testen.'] },
+        ] : [
+          { heading: 'When MCP is useful', points: ['Targeted access to defined tools.', 'If an API or n8n rule is sufficient, keep the simpler option.'] },
+          { heading: 'Prompt injection and control', points: ['Treat external email and PDF text as data rather than instructions.', 'Separate read and write permissions, log actions and require approval before critical steps. Test safeguards for each project.'] },
+        ],
+        links: [{ label: german ? 'Lokale MCP-Tests ansehen' : 'See local MCP tests', href: PAGE_PAIRS.mcpProjects[index] }],
+      },
+
       {
         id: 'platform',
         heading: german ? 'Mistral im Einsatz' : 'Where Mistral fits',
@@ -385,11 +445,11 @@ function mistralPage(lang: PageLanguage): PageDefinition {
       items: german ? [
         { question: 'Können Mistral und n8n zusammenarbeiten?', answer: 'Ja. n8n kann Eingänge und Übergaben steuern. Mistral kann über die API Text auslesen, klassifizieren oder eine Antwort vorbereiten. Der Ablauf prüft die Rückgabe, bevor etwas weitergegeben wird.' },
         { question: 'Was trennt einen Agenten von einem Workflow?', answer: 'Ein Agent wählt innerhalb seiner Berechtigungen Werkzeuge für eine Aufgabe. Ein Workflow folgt festgelegten Schritten, Regeln und Freigaben. Ein Workflow kann einen Agenten als eigenen Schritt aufrufen.' },
-        { question: 'Welche Tests kann ich sofort wiederholen?', answer: 'Die zwei manuellen Tests können mit einem passenden Testkonto in Mistral Studio wiederholt werden. API-Verbindungen waren nicht Teil dieser Tests.' },
+        { question: 'Welche Tests kann ich sofort wiederholen?', answer: 'Die manuellen Tests mit Musterrechnung, Lieferschein und Sprachnotiz können mit einem passenden Studio-Testkonto wiederholt werden. API-Verbindungen waren nicht Teil dieser Tests.' },
       ] : [
         { question: 'Can Mistral and n8n work together?', answer: 'Yes. n8n can coordinate inputs and handoffs. Mistral can extract text, classify content or draft a response through its API. The workflow validates the result before passing it on.' },
         { question: 'What is the difference between an agent and a workflow?', answer: 'An agent selects tools within its permissions to complete a task. A workflow follows defined steps, rules and approvals. A workflow can call an agent as one of its steps.' },
-        { question: 'Which tests can I repeat today?', answer: 'The two manual tests can be repeated with an appropriate Mistral Studio test account. API connections were not part of these tests.' },
+        { question: 'Which tests can I repeat today?', answer: 'The manual tests with the sample invoice, delivery note and voice memo can be repeated using an appropriate Studio test account. API connections were not part of these tests.' },
       ],
     },
     finalCta: {

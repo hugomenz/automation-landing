@@ -43,9 +43,12 @@ describe('in-memory per-topic drafts',()=>{
 
 import { LEGACY_HOME_CASES, legacyHomeDestination } from './content/legacy-home-cases';
 import {getPageByKey} from './content/page.registry';
-it.each(['de','en'] as const)('maps nine former shortcuts in %s without nine homepage controls',lang=>{
+it.each(['de','en'] as const)('maps former shortcuts in %s without homepage controls',lang=>{
   const targets=LEGACY_HOME_CASES.map(id=>legacyHomeDestination(lang,id));
-  expect(targets).not.toContain(null);expect(new Set(targets).size).toBe(9);
-  expect(targets.slice(-3).every(url=>url!.startsWith(getPageByKey(`cases-${lang}`).path+'#power-automate-'))).toBe(true);
+  expect(targets).not.toContain(null);expect(new Set(targets).size).toBe(11);
+  expect(legacyHomeDestination(lang,'repair-example')).toBe(getPageByKey(`workflow-retry-repair-${lang}`).path);
+  expect(legacyHomeDestination(lang,'retry-repair')).toBe(getPageByKey(`workflow-retry-repair-${lang}`).path);
+  expect(targets.slice(6,9).every(url=>url!.startsWith(getPageByKey(`cases-${lang}`).path+'#power-automate-'))).toBe(true);
+  expect(legacyHomeDestination(lang,'invoice-review')).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
   expect(legacyHomeDestination(lang,'javascript:alert(1)')).toBeNull();
 });

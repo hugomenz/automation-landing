@@ -1,6 +1,5 @@
 import { siteConfig } from '../site.config';
-import { dolibarrCard, dolibarrListPreview } from './dolibarr';
-import { homeWorkflowCards } from './case-gallery';
+import { dolibarrCard } from './dolibarr';
 import { n8nCaptures } from './workflow-captures';
 import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
@@ -11,8 +10,7 @@ function home(lang: PageLanguage): PageDefinition {
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.home[index];
   const catalogue = PAGE_PAIRS.cases[index];
-  const [invoice] = homeWorkflowCards(lang);
-  const action = contactAction(lang, 'general', de ? 'Kontakt' : 'Contact');
+  const action = contactAction(lang, 'general', de ? 'Projekt besprechen' : 'Discuss a project');
   return {
     key: de ? 'home-de' : 'home-en',
     path, lang, locale: de ? 'de_DE' : 'en_GB',
@@ -24,39 +22,46 @@ function home(lang: PageLanguage): PageDefinition {
     header: pageHeader(lang, PAGE_PAIRS.home[1 - index]),
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
-      h1: de ? 'Geschäftsprozesse automatisieren' : 'Automate business processes',
-      kicker: de ? 'Hugo Martin · Stuttgart und remote' : 'Hugo Martin · Stuttgart and remote',
-      lead: de ? 'Ich verbinde Ihre Systeme und automatisiere Abläufe in Buchhaltung, Auftragsbearbeitung und Freigaben.'
-        : 'I connect your systems and automate work in accounting, order processing and approvals.',
+      h1: de ? 'Geschäftsprozesse automatisieren.' : 'Automate business processes.',
+      lead: de ? 'Weniger manuelle Arbeit bei Rechnungen, Aufträgen und Anfragen. Ich verbinde Ihre Systeme und entwickle und teste passende Webanwendungen.'
+        : 'Less manual work with invoices, orders and requests. I connect your systems and develop and test suitable web applications.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: action,
       services: [
-        { label: 'Workflows & n8n', href: PAGE_PAIRS.automation[index] },
-        { label: de ? 'Buchhaltung & ERP' : 'Accounting & ERP', href: PAGE_PAIRS.accounting[index] },
-        { label: de ? 'KI-Agenten' : 'AI agents', href: PAGE_PAIRS.copilot[index] },
-        { label: 'Angular & Playwright', href: PAGE_PAIRS.angular[index] },
+        { label: de ? 'Workflow-Automatisierung' : 'Workflow automation', href: PAGE_PAIRS.automation[index] },
+        { label: de ? 'Buchhaltungsautomatisierung' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
+        { label: de ? 'KI-Agenten' : 'AI agents', href: PAGE_PAIRS.mistralCases[index] },
+        { label: 'Angular', href: PAGE_PAIRS.angular[index] },
+        { label: 'QA / Playwright', href: PAGE_PAIRS.angular[index] + '#navigation-qa' },
       ],
     },
     sections: [
       {
         id: 'examples',
-        heading: de ? 'Getestete Abläufe' : 'Tested examples',
+        heading: de ? 'Praxisbeispiele' : 'Case studies',
+        intro: de ? 'Mit Testdaten geprüft · Titelbilder: Illustrationen' : 'Checked with sample data · illustrative covers',
         items: [
-          { ...invoice, cover: { ...invoice.cover!, title: de ? ['Rechnungen', 'prüfen'] : ['Check', 'invoices'] },
-            previewArea: { x: 785, y: 330, width: 332 },
-            previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
-            body: de ? 'n8n markiert die Abweichung zur Bestellung. Ein Mensch entscheidet über die Freigabe.' : 'n8n flags the difference from the order. A person decides whether to approve.' },
-          { ...dolibarrCard(lang), preview: dolibarrListPreview(lang), previewArea: { x: 0, y: 0, width: 480 }, cover: { ...dolibarrCard(lang).cover!, title: de ? ['Aufträge ins ERP', 'übertragen'] : ['Send orders', 'to ERP'] },
+          { ...dolibarrCard(lang), previewArea: undefined,
+            title: de ? 'Kundenaufträge ohne Dubletten ins ERP übernehmen' : 'Transfer customer orders to ERP without duplicates',
             previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
-            body: de ? 'Dieselbe Bestellung zweimal nacheinander übertragen. Im lokalen ERP blieb ein Entwurf.' : 'The same order was submitted twice in sequence. One draft remained in the local ERP.' },
-          { id: 'repair-example', title: de ? 'n8n-Fehler beheben' : 'Fix n8n errors', label: de ? 'Lokaler Test · keine Editor-Aufnahme' : 'Local test · no editor capture',
-            cover: { ...invoice.cover!, title: de ? ['n8n-Fehler', 'beheben'] : ['Fix n8n', 'errors'], image: n8nCaptures('retry-repair',lang)[3] },
-            preview: n8nCaptures('retry-repair',lang)[3],
-            previewResult: de ? '3 HTTP-Versuche → 1 Datensatz' : '3 HTTP attempts → 1 record',
-            body: de ? 'Lokaler Reparaturtest · Prüfprotokoll, keine Editor-Aufnahme.' : 'Local repair test · test record, no editor capture.',
-            link: { label: de ? 'Reparaturtest ansehen' : 'See the repair test', href: N8N_WORKFLOW_PATHS['retry-repair'][index] },
+            body: de ? 'Testbestellung zweimal nacheinander gesendet. Ein ERP-Entwurf (2 Positionen, 170,00 € netto), nicht freigegeben.' : 'Sample order submitted twice in succession. One ERP draft (2 lines, 170.00 € net), not approved.' },
+          { id: 'e-invoice-home', title: de ? 'E-Rechnungen auslesen und prüfen' : 'Read and validate e-invoices',
+            label: de ? 'n8n · separate KoSIT-Prüfung' : 'n8n · separate KoSIT validation',
+            cover: { title: de ? ['E-Rechnungen', 'auslesen und prüfen'] : ['Read and validate', 'e-invoices'], platformName: 'n8n', image: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 } },
+            preview: n8nCaptures('e-invoice',lang)[1],
+            previewResult: de ? '3 UBL-Felder gelesen · KoSIT separat bestanden' : '3 UBL fields read · separate KoSIT validation passed',
+            body: de ? 'n8n las Rechnungsnummer, EUR und 595,00 € brutto aus der Musterrechnung. Dieselbe Datei bestand separat die KoSIT-Prüfung; keine Buchung.' : 'n8n read the invoice number, EUR and 595.00 € gross from the sample invoice. The same file passed separate KoSIT validation; no posting.',
+            link: { label: de ? 'E-Rechnungs-Test ansehen' : 'See the e-invoice test', href: PAGE_PAIRS.eInvoice[index] },
           },
-        ], layout: 'cards', links: [{ label: de ? 'Alle Beispiele ansehen' : 'View all examples', href: catalogue }],
+          { id: 'journal-delivery-home', title: de ? 'Lieferscheine aus Belegfotos erfassen' : 'Capture delivery notes from document photos',
+            label: de ? 'Telegram / n8n · getrennte Testschritte' : 'Telegram / n8n · separate test steps',
+            cover: { title: de ? ['Lieferscheine', 'aus Belegfotos erfassen'] : ['Capture delivery notes', 'from document photos'], platformName: 'n8n / Telegram', image: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 } },
+            preview: n8nCaptures('receipt-journal',lang)[1],
+            previewResult: de ? 'LS-DEMO-27 · ohne Preisangabe' : 'LS-DEMO-27 · no amount',
+            body: de ? 'Der Lieferschein erscheint ohne Preis im privaten Testjournal. Telegram-Eingang und Journal wurden getrennt getestet.' : 'The delivery note appears without an amount in the private test journal. Telegram intake and the journal were tested separately.',
+            link: { label: de ? 'Lieferschein-Test ansehen' : 'See the delivery note test', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
+          },
+        ], layout: 'cards', links: [{ label: de ? 'Alle Praxisbeispiele ansehen' : 'See all case studies', href: catalogue }],
       },
       {
         id: de ? 'zusammenarbeit' : 'working-together', layout: 'text',
@@ -66,14 +71,15 @@ function home(lang: PageLanguage): PageDefinition {
       },
       {
         id: de ? 'ueber-mich' : 'about-me', layout: 'text', heading: 'Hugo Martin',
-        paragraphs: [de ? 'Ich betreue Ihre Projekte persönlich und nebenberuflich, in Stuttgart oder remote.' : 'I work with you directly on a part-time basis, in Stuttgart or remotely.'],
+        paragraphs: [de ? 'Ich entwickle und teste Automatisierungen und Webanwendungen für mittelständische Betriebe: persönlich abgestimmt, mit klarem Umfang und nachvollziehbarer Übergabe.' : 'I develop and test automations and web applications for small and medium-sized businesses, with a clear scope and practical handover.'],
+        links: [{ label: de ? 'Mehr über Hugo Martin' : 'More about Hugo Martin', href: PAGE_PAIRS.about[index] }],
       },
     ],
     finalCta: {
       heading: de ? 'Ihr Projekt' : 'Your project',
       body: de ? 'Beschreiben Sie kurz die Aufgabe, die beteiligten Tools und das gewünschte Ergebnis.'
         : 'Tell me about the task, the tools you use and the result you need.',
-      action,
+      action: contactAction(lang, 'general', de ? 'Kontakt aufnehmen' : 'Get in touch'),
     },
     footer: pageFooter(lang),
     schemaKinds: ['Person', 'Organization', 'WebSite'],

@@ -5,8 +5,8 @@
 .breadcrumbs {
   border-bottom: 1px solid var(--border-muted);
   color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 0.76rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
 }
 
 ol {
@@ -14,8 +14,8 @@ ol {
   flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  min-height: 48px;
-  padding: 8px 0;
+  min-height: 36px;
+  padding: 4px 0;
   list-style: none;
 }
 

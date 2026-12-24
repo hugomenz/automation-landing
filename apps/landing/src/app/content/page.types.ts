@@ -61,6 +61,8 @@ export interface OpenGraphDefinition {
   readonly locale: PageLocale;
   readonly imagePath: PagePath | `/${string}`;
   readonly imageAlt: string;
+  readonly imageWidth?: number;
+  readonly imageHeight?: number;
   readonly siteName: 'Hugo Martin';
 }
 

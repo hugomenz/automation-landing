@@ -42,15 +42,13 @@ export const SITE_SUBTITLE: Record<PageLanguage, string> = {
 export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
   de: [
     { label: 'Leistungen', href: PAGE_PAIRS.services[0], pageKey: 'services-overview-de' },
-    { label: 'Workflows', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
-    { label: 'Buchhaltung', href: PAGE_PAIRS.accounting[0], pageKey: 'buchhaltung-de' },
-    { label: 'Über mich', href: PAGE_PAIRS.about[0], pageKey: 'about-hugo-martin-de' },
+    { label: 'Praxisbeispiele', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
+    { label: 'Kontakt', href: PAGE_PAIRS.contact[0], pageKey: 'contact-de' },
   ],
   en: [
     { label: 'Services', href: PAGE_PAIRS.services[1], pageKey: 'services-overview-en' },
-    { label: 'Workflows', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
-    { label: 'Accounting', href: PAGE_PAIRS.accounting[1], pageKey: 'buchhaltung-en' },
-    { label: 'About', href: PAGE_PAIRS.about[1], pageKey: 'about-hugo-martin-en' },
+    { label: 'Case studies', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
+    { label: 'Contact', href: PAGE_PAIRS.contact[1], pageKey: 'contact-en' },
   ],
 };
 

@@ -6,8 +6,8 @@
       @if(!inline()){
         <button type="button" class="contact-dialog-close" [attr.aria-label]="copy().closeLabel" (click)="close()">×</button>
       }
-      <h2 id="contact-dialog-title" tabindex="-1">{{ copy().title }}</h2>
-      <p class="contact-dialog-body" id="contact-dialog-description">{{ copy().body }}</p>
+      <h2 [class.visually-hidden]="inline()" id="contact-dialog-title" tabindex="-1">{{ copy().title }}</h2>
+      <p [class.visually-hidden]="inline()" class="contact-dialog-body" id="contact-dialog-description">{{ copy().body }}</p>
       <form [id]="inline() ? 'contact-form' : 'contact-dialog-form'"  [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <label class="contact-field topic-field">
             <span class="contact-label">{{ de() ? 'Thema' : 'Topic' }}</span>
@@ -42,6 +42,7 @@
               <span class="contact-error" id="message-error">{{ form.controls.message.hasError('required') ? copy().messageRequired : form.controls.message.hasError('messageTooLong') ? copy().messageTooLong : copy().messageTooShort }}</span>
             }
           </div>
+          @if (inline()) { <p class="contact-field-full mobile-contact-help">{{ de() ? 'Bitte nennen Sie Engpass, beteiligte Systeme und das gewünschte Ergebnis.' : 'Include the bottleneck, the systems involved and the desired result.' }}</p> }
           <p class="contact-field-full" id="contact-dialog-confidentiality">{{ copy().confidentiality }}</p>
           @if(errors().length) { <div class="contact-errors contact-field-full" role="alert"><p>{{ copy().errorSummary }}</p><ul>@for(error of errors(); track error){ <li>{{ error }}</li> }</ul></div> }
           @if(status()==='error') { <p class="contact-errors contact-field-full" role="alert">{{ failure() }}</p> }

@@ -10,7 +10,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
   const de = lang === 'de';
   const index = de ? 0 : 1;
   const path = PAGE_PAIRS.accounting[index];
-  const title = de ? 'Buchhaltung' : 'Accounting workflows';
+  const title = de ? 'Vorbereitende Buchhaltung & Belegkontrolle.' : 'Preliminary accounting and document checks.';
   const action = {
     ...contactAction(lang, 'process-automation', de ? 'Prüfpilot besprechen' : 'Discuss a pilot'),
     contactFormVariant: 'invoice-review' as const,
@@ -32,44 +32,68 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     path, lang,
     locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(lang, path, (de ? 'Buchhaltung automatisieren' : title) + ' | Hugo Martin',
-      de ? 'Rechnungen abgleichen, Dubletten erkennen und Buchungen nach Ihren Regeln umsetzen. Beispiele aus n8n, Mistral Studio und Fava mit Originalaufnahmen.'
-        : 'Match invoices, flag duplicates and implement your posting rules. Explore workflows with original screenshots from n8n, Mistral Studio and Fava.',
+      de ? 'Belege und Bestellungen vor der Freigabe prüfen, Dubletten melden und nachvollziehbare Testbuchungen zeigen. Originalaufnahmen aus n8n, Dolibarr, Fava und sevdesk.'
+        : 'Review documents against orders before approval, flag duplicates and verify test postings. Original screenshots from n8n, Dolibarr, Fava and sevdesk.',
       PAGE_PAIRS.accounting),
     header: pageHeader(lang, PAGE_PAIRS.accounting[1 - index], 'process-automation'),
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
-      { label: 'Workflows', path: PAGE_PAIRS.cases[index] },
+      { label: de ? 'Praxisbeispiele' : 'Practical examples', path: PAGE_PAIRS.cases[index] },
       { label: de ? 'Buchhaltung' : 'Accounting', path },
     ],
     hero: {
       h1: title,
-      lead: de ? 'Im Prüfpiloten gleiche ich Rechnungen mit Bestellungen ab. Sie erhalten ein Prüfprotokoll. Buchungen nach Ihren freigegebenen Regeln.'
-        : 'The pilot matches invoices to orders and delivers a test report. Posting follows the rules your team approves.',
+      lead: de ? 'Ich automatisiere die technische Vorprüfung von Belegen, Bestellabgleichen und Freigaben. Ihr Team legt die Regeln fest. Keine Steuerberatung, keine blinde Vollbuchung.'
+        : 'I automate technical checks of documents, order matches and approvals. Your team sets the rules. No tax advice or unattended posting.',
       primaryCta: action,
       secondaryCta: invoice,
     },
     sections: [
       {
-        id: 'pruefung', heading: de ? 'Beispiele mit Testdaten' : 'Examples with test data',
-        layout: 'cards', initialItems: 3,
+        id: 'pruefung', heading: de ? 'Geprüfte Abläufe & klare Systemgrenzen' : 'Tested workflows and system boundaries',
+        intro: de ? 'Belege erfassen, Rechnungen prüfen, Freigaben vorbereiten sowie Buchung und Storno im Testsystem nachvollziehen.' : 'Capture documents, review invoices, prepare approvals and verify posting and reversal in a test system.',
+        layout: 'cards', initialItems: 4,
         items: [
-          { ...match, previewArea: { x: 785, y: 330, width: 332 } },
-          dolibarrCard(lang),
-          { ...fava, previewArea: { x: 181, y: 103, width: 395 } },
-          studio,
+          {
+            ...match, previewArea: { x: 785, y: 330, width: 332 },
+            label: de ? 'n8n · Testdaten' : 'n8n · test data',
+            previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
+            body: de ? 'n8n erkennt die Preisabweichung bei Testrechnung F-04. Die Buchung bleibt aus; ein Mensch entscheidet über die Freigabe.' : 'n8n flags the price discrepancy in sample invoice F-04. No posting takes place; a person decides whether to approve.',
+          },
+          { ...dolibarrCard(lang), previewArea: undefined,
+            previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
+            body: de ? 'Lokaler API-Test mit zwei aufeinanderfolgenden Übergaben. Ein Auftragsentwurf mit zwei Positionen bleibt erhalten; keine Buchung oder Zahlung.' : 'Local API test with two sequential submissions. One order draft with two lines remains; no posting or payment.',
+          },
+          { ...fava, previewArea: undefined, previewResult: de ? 'Buchung und Storno · lokales Testbuch' : 'Posting and reversal · local test ledger',
+          },
           {
             id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
+            label: de ? 'sevdesk · manueller UI-Test' : 'sevdesk · manual UI test',
+            previewResult: de ? '68,76 € offen · manueller Entwurf' : '68.76 € outstanding · manual draft',
             body: de ? 'Testbeleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
               : 'Saved test receipt 23456 manually as a draft. 68.76 € outstanding. Supplier “Muster” needs review. No API, posting or payment.',
-            preview: expense, previewArea: { x: 24, y: 31, width: 404 },
-            cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: expense },
+            preview: expense,
+            cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: { src: '/case-evidence/cover-document.webp', width: 448, height: 546 } },
             link: { label: de ? 'Entwurf ansehen' : 'View draft', href: expense.src, download: true },
           },
+          studio,
           xml,
         ],
         links: [{ label: de ? 'Power Automate: Designerarchiv, kein Live-Konnektor' : 'Power Automate: designer archive, no live connector', href: PAGE_PAIRS.cases[index]+'#power-automate-workflows' }],
         relatedWorkflows: otherChecks.map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
         testNotes: accountingNotes(lang),
+      },
+      {
+        id: 'systemgrenzen',
+        heading: de ? 'DATEV und WISO MeinBüro' : 'DATEV and WISO MeinBüro',
+        layout: 'list',
+        items: de ? [
+          { title: 'DATEV · Formatprüfung', body: 'XML lokal gegen das DATEV-Schema v060 geprüft. Kein Import und keine Buchung in DATEV.' },
+          { title: 'WISO MeinBüro · nach Projektprüfung', body: 'Keine geprüfte Systemanbindung oder Buchung. Zugang und Schnittstelle müssen vor dem Einsatz geklärt werden.' },
+        ] : [
+          { title: 'DATEV · format validation', body: 'XML checked locally against DATEV schema v060. No import or posting in DATEV.' },
+          { title: 'WISO MeinBüro · after project review', body: 'No verified system connection or posting. Access and the interface need to be clarified before use.' },
+        ],
       },
     ],
     faq: {
@@ -77,7 +101,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
       heading: de ? 'Freigabe und Buchung' : 'Approval and posting',
       items: de ? [
         { question: 'Was gehört zum Auftrag?',
-          answer: 'Im Prüfpiloten testen wir einen passenden Beleg und eine Abweichung oder Dublette. Das Protokoll enthält die Belegreferenz, Sollwert und tatsächliches Ergebnis. Auf Wunsch automatisiere ich anschließend Buchungen nach Ihren freigegebenen Regeln.' },
+          answer: 'Im Prüfpiloten testen wir einen passenden Beleg und eine Abweichung oder Dublette. Das Protokoll enthält die Belegreferenz, Sollwert und tatsächliches Ergebnis. Eine Buchungsanbindung prüfen wir separat mit Ihren freigegebenen Regeln und einem autorisierten Testzugang.' },
         { question: 'Wer legt die Buchungsregeln fest?',
           answer: 'Ihr fachlich verantwortliches Team bestimmt Kontierung und Freigaben. Ich setze diese Vorgaben technisch um und prüfe die Ergebnisse mit Ihnen. Ich biete keine Steuerberatung an.' },
         { question: 'Was ist in DATEV getestet?',
@@ -86,7 +110,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
           answer: 'Wir vereinbaren den erwarteten Eintrag und prüfen ihn nach der Übergabe im Zielsystem. Dafür brauche ich einen autorisierten Zugang. Das Fava-Beispiel zeigt diesen Abgleich in einem lokalen Testbuch.' },
       ] : [
         { question: 'What does the work include?',
-          answer: 'The pilot covers a matching invoice and a discrepancy or duplicate. The report includes document references, expected values and actual results. I can then automate posting under your approved rules.' },
+          answer: 'The pilot covers a matching invoice and a discrepancy or duplicate. The report includes document references, expected values and actual results. A posting connection requires a separate review using your approved rules and authorised test access.' },
         { question: 'Who sets the posting rules?',
           answer: 'Your accounting team decides which accounts to use and who can approve transactions. I implement those rules and check the results with you. I do not provide tax advice.' },
         { question: 'What has been tested with DATEV?',
