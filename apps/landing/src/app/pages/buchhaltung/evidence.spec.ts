@@ -78,6 +78,9 @@ describe('accounting evidence', () => {
     for(const lang of ['de','en'] as const) {
       const home=getPageByKey(`home-${lang}`), section=home.sections[0];
       expect(section.relatedWorkflows).toBeUndefined();
+      expect(section.items?.[1].preview).toMatchObject({src:'/workflow-evidence/dolibarr-order-list.png',width:1280,height:315});
+      expect(section.items?.[1].previewArea).toEqual({x:0,y:0,width:480});
+      expect(section.items?.[1].previewResult).not.toContain('170');
       expect(section.items?.map(i=>i.id)).toEqual(['invoice-review','dolibarr-order','repair-example']);
       for(const item of section.items!) { expect(item.contactLink).toBeUndefined(); expect(item.preview?.src).toBeTruthy(); expect(item.link?.href).not.toBe(item.preview?.src); }
     }

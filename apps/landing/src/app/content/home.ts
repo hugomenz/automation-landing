@@ -1,5 +1,5 @@
 import { siteConfig } from '../site.config';
-import { dolibarrCard } from './dolibarr';
+import { dolibarrCard, dolibarrListPreview } from './dolibarr';
 import { homeWorkflowCards } from './case-gallery';
 import { n8nCaptures } from './workflow-captures';
 import { N8N_WORKFLOW_PATHS } from './workflow-detail';
@@ -46,7 +46,7 @@ function home(lang: PageLanguage): PageDefinition {
             previewArea: { x: 785, y: 330, width: 332 },
             previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
             body: de ? 'n8n markiert die Abweichung zur Bestellung. Ein Mensch entscheidet über die Freigabe.' : 'n8n flags the difference from the order. A person decides whether to approve.' },
-          { ...dolibarrCard(lang), cover: { ...dolibarrCard(lang).cover!, title: de ? ['Aufträge ins ERP', 'übertragen'] : ['Send orders', 'to ERP'] },
+          { ...dolibarrCard(lang), preview: dolibarrListPreview(lang), previewArea: { x: 0, y: 0, width: 480 }, cover: { ...dolibarrCard(lang).cover!, title: de ? ['Aufträge ins ERP', 'übertragen'] : ['Send orders', 'to ERP'] },
             previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
             body: de ? 'Dieselbe Bestellung zweimal nacheinander übertragen. Im lokalen ERP blieb ein Entwurf.' : 'The same order was submitted twice in sequence. One draft remained in the local ERP.' },
           { id: 'repair-example', title: de ? 'n8n-Fehler beheben' : 'Fix n8n errors', label: de ? 'Lokaler Test · keine Editor-Aufnahme' : 'Local test · no editor capture',

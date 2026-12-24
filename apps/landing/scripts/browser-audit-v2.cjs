@@ -60,6 +60,11 @@ const visibleControls=()=>{
     for(const card of await page.locator('#examples article').all())assert.equal(await card.locator('a,button').count(),1);
     assert.equal(await page.locator('.platform-band a,.platform-band button').count(),0);
     for(const img of await page.locator('#examples .case-preview').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
+    const dolibarr=page.locator('#examples #dolibarr-order'),crop=dolibarr.locator('.case-window'),img=crop.locator('img');
+    assert.match(await img.getAttribute('src'),/dolibarr-order-list.png$/);
+    const visibleArea=await crop.evaluate(el=>{const b=el.getBoundingClientRect(),im=el.querySelector('img').getBoundingClientRect();const scale=im.width/1280;return [(b.left-im.left)/scale,(b.right-im.left)/scale,(b.bottom-im.top)/scale];});
+    assert(visibleArea[0]<20 && visibleArea[1]>=329 && visibleArea[1]<950 && visibleArea[2]>=246,'original count and reference are inside crop');
+    if(shots.has(width)){await dolibarr.scrollIntoViewIfNeeded();await dolibarr.screenshot({path:path.join(out,lang+'-'+width+'-order.png'),animations:'disabled'});}
     if(width<=1080){
       const menu=page.locator('.home-header .nav-toggle');await menu.click();await page.keyboard.press('Escape');
       assert(await menu.evaluate(e=>document.activeElement===e));await menu.click();
@@ -144,7 +149,9 @@ const visibleControls=()=>{
       await open((de?'/kontakt/':'/en/contact/')+'?topic=erp-order&unused=omit-this#private');
       const inline=page.locator('.contact-dialog.embedded');assert.equal(await page.locator('form').count(),1);
       const focusLink=page.locator('app-header .desktop-contact:visible,app-header .nav-cta:visible').first();
-      if(await focusLink.count()) {await focusLink.click();assert.equal(await page.locator('[role="dialog"]').count(),0);}
+      if(!await focusLink.count())await page.locator('app-header .nav-toggle').click();
+      await focusLink.click();assert.equal(await page.locator('[role="dialog"]').count(),0);
+      assert.equal(await page.evaluate(()=>document.activeElement?.id),'contact-dialog-title');
       assert.equal(await inline.locator('select').inputValue(),'erp-order');
       await inline.locator('button[type=submit]').click();await page.waitForFunction(()=>document.activeElement?.getAttribute('formcontrolname')==='name');
       await inline.locator('[formcontrolname=name]').fill('QA');await inline.locator('[formcontrolname=email]').fill('qa@example.invalid');

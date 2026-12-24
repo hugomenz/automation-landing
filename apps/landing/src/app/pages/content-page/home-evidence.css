@@ -20,3 +20,7 @@
 .page-home .service-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:32rem; }
 .archive-links { display:grid; gap:4px; padding-left:1.2rem; }
 .archive-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
+
+/* Keep both the order count and its first row visible at every card width. */
+.page-home .case-frame:has(img[src$="dolibarr-order-list.png"]) {aspect-ratio:auto;}
+.page-home .case-window:has(img[src$="dolibarr-order-list.png"]) {flex:none;aspect-ratio:1.8;}
