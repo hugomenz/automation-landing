@@ -15,6 +15,7 @@ const originalEvidence={
  'dolibarr-order.png':'eabe6ad89bc0eed74926500d564b9f35017b92e6780acc54ebc7b056ee553402',
  'dolibarr-order-list.png':'ce60adb73b97f1a29e471da8ba4dfd2e1c5e4bfcbc457234a942c665a135f6fd',
  'fava-journal.png':'f28bcd7b52128afa56713fefd21a4387490552f7cbebe91f5992f42e278aa9ee',
+ 'wiso-buchungssaetze.jpg':'73638b0e726f574ac71a88af13ce09963f596ba25cf1b3c4e1a46e180f94e291',
  'sevdesk-entwurf.jpg':'9a855d57ac46941ce759bfa24d54e0d618d1b9aabf6aa81215a29b253795b1b2',
  'mistral-studio-invoice.webp':'eae6d3a6aef90701e1b2f0515837e98a6bdc8e755495a926cbb5bc04886f0ccf',
  'mistral-studio-delivery.webp':'7f127569106e19a5be6e6e902d68da27ce26dcceacd73165cf157e6ca7158950',
@@ -67,6 +68,7 @@ const routePairs=[
  ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
  ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
+ ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
  ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
  ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
  ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
@@ -259,7 +261,8 @@ const visibleControls=()=>{
     assert(width<=760 ? galleryBox.y<bandBox.y : bandBox.y<galleryBox.y,'platform placement according to mobile/desktop V4');
 
     assert.deepEqual((await pending.locator(':scope > span').allTextContents()).map(s=>s.trim()),
-      ['WhatsApp','Google Drive','Slack','WISO MeinB\u00fcro','DATEV'],'named non-integrated platforms');
+      ['WhatsApp','Google Drive','Slack','DATEV'],'named non-integrated platforms');
+    assert(await band.locator('.manual-platforms').getByText('WISO MeinBüro',{exact:true}).isVisible(),'WISO belongs to UI tests, not connected platforms');
     const tested=await band.locator('.platform-layout > div:first-child').innerText();
     assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
     for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
@@ -533,7 +536,8 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,80,'candidate canonical inventory');
+      assert.equal(entries.length,82,'candidate canonical inventory');
+      for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
       result.sitemapRoutes=[];
       for(const entry of entries){
@@ -546,7 +550,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?41:39,'candidate locale inventory (German-only routes)');
+      assert.equal(result.sitemapRoutes.length,de?42:40,'candidate locale inventory (German-only routes)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

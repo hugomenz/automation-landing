@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -29,6 +30,7 @@ const REQUIRED_PATHS = [
   '/faelle/',
   '/faelle/buchhaltung/',
   '/faelle/buchhaltung/buchung-stornieren/',
+  '/faelle/buchhaltung/wiso-buchungssaetze/',
   '/faelle/dolibarr/kundenauftrag/',
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
@@ -45,6 +47,7 @@ const REQUIRED_PATHS = [
   '/en/cases/',
   '/en/cases/accounting/',
   '/en/cases/accounting/reverse-entry/',
+  '/en/cases/accounting/wiso-posting-check/',
   '/en/cases/dolibarr/customer-order/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
@@ -164,7 +167,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(78);
+    expect(translated).toHaveLength(80);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -254,7 +257,7 @@ describe('workflow catalogue and evidence', () => {
   it('links all 20 published cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
-      const cards = catalogue.sections.flatMap(({ items }) => items ?? []);
+      const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
       expect(new Set(destinations).size).toBe(20);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
@@ -288,6 +291,32 @@ describe('workflow catalogue and evidence', () => {
           expect(overview.stages.length).toBeGreaterThanOrEqual(4);
         }
       }
+    }
+  });
+
+  it('shows WISO manual posting evidence without implying automated integration', () => {
+    const source = '/workflow-evidence/wiso-buchungssaetze.jpg';
+    const jpeg = readFileSync(new URL('../../public' + source, import.meta.url));
+    expect(createHash('sha256').update(jpeg).digest('hex')).toBe('73638b0e726f574ac71a88af13ce09963f596ba25cf1b3c4e1a46e180f94e291');
+    for (const lang of ['de', 'en'] as const) {
+      const accounting = getPageByKey(lang === 'de' ? 'buchhaltung-de' : 'buchhaltung-en');
+      const detail = getPageByKey(lang === 'de' ? 'workflow-wiso-de' : 'workflow-wiso-en');
+      const catalogue = getPageByKey(lang === 'de' ? 'cases-de' : 'cases-en');
+      const card = accounting.sections[0].items![3];
+      expect(card.id).toBe('wiso');
+      expect(card.link?.href).toBe(detail.path);
+      expect(card.preview).toMatchObject({ src: source, width: 2048, height: 320 });
+      expect(card.cover?.platformName).toBe('WISO MeinBüro');
+      expect(getPageLinks(catalogue).some(link => link.href === detail.path)).toBe(true);
+      expect(detail.workflowOverview).toMatchObject({ image: card.preview });
+      expect(detail.seo.title).not.toContain('Workflow');
+      expect(detail.hero.kicker).toMatch(/manueller UI-Test|manual UI test/i);
+      const text = JSON.stringify(detail);
+      for (const account of ['4930', '1576', '70010']) expect(text).toContain(account);
+      expect(text).toMatch(/kein API-Import|no API import/i);
+      expect(text).toMatch(/17[,.]85/);
+      expect(text).toMatch(/77[,.]11/);
+      expect(text).not.toMatch(/docs\.google|app\.meinbuero\.de|6086109|RG2024027/);
     }
   });
 

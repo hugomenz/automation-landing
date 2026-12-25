@@ -3,6 +3,7 @@ import { accountingCards, studioInvoiceCard } from './case-gallery';
 import { contactAction, PAGE_PAIRS, pageFooter, pageHeader, pageSeo } from './page.helpers';
 import type { PageDefinition, PageLanguage } from './page.types';
 import { favaCard } from './fava';
+import { wisoCard } from './wiso';
 import { accountingNotes } from './test-notes';
 import { N8N_WORKFLOW_PATHS } from './workflow-detail';
 
@@ -32,8 +33,8 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     path, lang,
     locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(lang, path, (de ? 'Buchhaltung automatisieren' : title) + ' | Hugo Martin',
-      de ? 'Belege und Bestellungen vor der Freigabe prüfen, Dubletten melden und nachvollziehbare Testbuchungen zeigen. Originalaufnahmen aus n8n, Dolibarr, Fava und sevdesk.'
-        : 'Review documents against orders before approval, flag duplicates and verify test postings. Original screenshots from n8n, Dolibarr, Fava and sevdesk.',
+      de ? 'Belege und Bestellungen vor der Freigabe prüfen, Dubletten melden und nachvollziehbare Testbuchungen zeigen. Originalaufnahmen aus n8n, Dolibarr, Fava und WISO MeinBüro.'
+        : 'Review documents against orders before approval, flag duplicates and verify test postings. Original screenshots from n8n, Dolibarr, Fava and WISO MeinBüro.',
       PAGE_PAIRS.accounting),
     header: pageHeader(lang, PAGE_PAIRS.accounting[1 - index], 'process-automation'),
     breadcrumbs: [
@@ -66,6 +67,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
           },
           { ...fava, previewArea: undefined, previewResult: de ? 'Buchung und Storno · lokales Testbuch' : 'Posting and reversal · local test ledger',
           },
+          wisoCard(lang),
           {
             id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
             label: de ? 'sevdesk · manueller UI-Test' : 'sevdesk · manual UI test',
@@ -89,10 +91,10 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         layout: 'list',
         items: de ? [
           { title: 'DATEV · Formatprüfung', body: 'XML lokal gegen das DATEV-Schema v060 geprüft. Kein Import und keine Buchung in DATEV.' },
-          { title: 'WISO MeinBüro · nach Projektprüfung', body: 'Keine geprüfte Systemanbindung oder Buchung. Zugang und Schnittstelle müssen vor dem Einsatz geklärt werden.' },
+          { title: 'WISO MeinBüro · manueller Test', body: 'Kein API-Import und keine automatisierte Übergabe geprüft.', link: { label: 'Buchungssätze ansehen', href: PAGE_PAIRS.wiso[index] } },
         ] : [
           { title: 'DATEV · format validation', body: 'XML checked locally against DATEV schema v060. No import or posting in DATEV.' },
-          { title: 'WISO MeinBüro · after project review', body: 'No verified system connection or posting. Access and the interface need to be clarified before use.' },
+          { title: 'WISO MeinBüro · manual test', body: 'No API import or automated handover has been tested.', link: { label: 'See the entries', href: PAGE_PAIRS.wiso[index] } },
         ],
       },
     ],
@@ -106,6 +108,8 @@ function accountingPage(lang: PageLanguage): PageDefinition {
           answer: 'Ihr fachlich verantwortliches Team bestimmt Kontierung und Freigaben. Ich setze diese Vorgaben technisch um und prüfe die Ergebnisse mit Ihnen. Ich biete keine Steuerberatung an.' },
         { question: 'Was ist in DATEV getestet?',
           answer: 'Ich habe das XML-Format lokal gegen das DATEV-Schema v060 geprüft. Ein Import oder eine Buchung in DATEV wurde dabei nicht getestet.' },
+        { question: 'Was wurde in WISO MeinBüro geprüft?',
+          answer: 'Eine Ausgabe über 17,85 € wurde im Demo-Mandanten manuell erfasst. Die Buchungsübersicht zeigt zwei Buchungssätze für Nettobetrag und Vorsteuer. Kein API-Import und keine automatisierte Übergabe.' },
         { question: 'Wie prüfen wir die Übergabe?',
           answer: 'Wir vereinbaren den erwarteten Eintrag und prüfen ihn nach der Übergabe im Zielsystem. Dafür brauche ich einen autorisierten Zugang. Das Fava-Beispiel zeigt diesen Abgleich in einem lokalen Testbuch.' },
       ] : [
@@ -115,6 +119,8 @@ function accountingPage(lang: PageLanguage): PageDefinition {
           answer: 'Your accounting team decides which accounts to use and who can approve transactions. I implement those rules and check the results with you. I do not provide tax advice.' },
         { question: 'What has been tested with DATEV?',
           answer: 'I checked the XML format locally against DATEV schema v060. The test did not cover importing or posting in DATEV.' },
+        { question: 'What was tested in WISO MeinBüro?',
+          answer: 'A 17.85 € expense was entered manually in the demo tenant. The ledger displays two entries for the net amount and input VAT. No API import or automated handover.' },
         { question: 'How do we verify the handover?',
           answer: 'We agree on the expected entry and read it back from the target system. That requires authorised access. The Fava example shows this check in a local test ledger.' },
       ],

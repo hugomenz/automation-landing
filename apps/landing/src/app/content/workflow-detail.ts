@@ -14,7 +14,8 @@ export const N8N_WORKFLOW_PATHS = {
 
 export interface WorkflowDetail {
   readonly id: string;
-  readonly platform: 'Dolibarr' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate' | 'Make';
+  readonly platform: 'Dolibarr' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate' | 'Make' | 'WISO MeinBüro';
+  readonly manualTest?: boolean;
   readonly paths: readonly [PagePath, PagePath];
   readonly title: string;
   readonly summary: string;
@@ -40,7 +41,7 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
   const seo = pageSeo(
     lang,
     path,
-    `${detail.title} | ${detail.platform} Workflow`,
+    detail.manualTest ? `${detail.platform}: ${detail.title} | Hugo Martin` : `${detail.title} | ${detail.platform} Workflow`,
     detail.summary,
     detail.paths,
   );
@@ -50,7 +51,7 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
       ? { imagePath: detail.overview.image.src, imageAlt: detail.overview.image.alt } : {};
   const proofDimensions = (detail.platform === 'Dolibarr' || detail.platform === 'Beancount / Fava') && 'image' in detail.overview
     ? { imageWidth: detail.overview.image.width, imageHeight: detail.overview.image.height } : {};
-  const gallery = allWorkflowsLink(lang);
+  const gallery = detail.manualTest ? { ...allWorkflowsLink(lang), label: de ? 'Alle Praxisbeispiele' : 'All case studies' } : allWorkflowsLink(lang);
   return {
     key: `workflow-${detail.id}-${lang}`,
     path,
@@ -59,8 +60,8 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     seo: { ...seo, openGraph: { ...seo.openGraph, ...social, ...proofDimensions }, twitter: { ...seo.twitter, ...social } },
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
-      { label: 'Workflows', path: PAGE_PAIRS.cases[index] },
-      ...(detail.id === 'fava'
+      { label: detail.manualTest ? (de ? 'Praxisbeispiele' : 'Case studies') : 'Workflows', path: PAGE_PAIRS.cases[index] },
+      ...(['fava', 'wiso'].includes(detail.id)
         ? [{ label: de ? 'Buchhaltung' : 'Accounting', path: PAGE_PAIRS.accounting[index] }]
         : []),
       { label: detail.title, path },
@@ -73,17 +74,17 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     },
     workflowOverview: detail.overview,
     sections: [
-      workflowSteps(lang, detail.steps, detail.use),
+      { ...workflowSteps(lang, detail.steps, detail.use), ...(detail.manualTest && { heading: de ? 'So wurde der Beleg geprüft' : 'How the expense was checked' }) },
       ...detail.sections.map((section, index) => index === detail.sections.length - 1
         ? { ...section, links: [...(section.links ?? []), gallery] }
         : section),
     ],
     finalCta: {
-      heading: de ? 'Workflow besprechen' : 'Discuss a workflow',
+      heading: detail.manualTest ? (de ? 'Belegprüfung besprechen' : 'Discuss document checks') : (de ? 'Workflow besprechen' : 'Discuss a workflow'),
       body: detail.use.integration,
       action: {
         ...contactAction(lang, 'process-automation'),
-        ...(detail.id === 'invoice-review' && { contactFormVariant: 'invoice-review' as const }),
+        ...((detail.id === 'invoice-review' || detail.id === 'wiso') && { contactFormVariant: 'invoice-review' as const }),
       },
     },
     footer: pageFooter(lang),
