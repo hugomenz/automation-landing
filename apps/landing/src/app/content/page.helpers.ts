@@ -22,6 +22,7 @@ export const PAGE_PAIRS = {
   cases: ['/faelle/', '/en/cases/'],
   dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],
   fava: ['/faelle/buchhaltung/buchung-stornieren/', '/en/cases/accounting/reverse-entry/'],
+  wiso: ['/faelle/buchhaltung/wiso-buchungssaetze/', '/en/cases/accounting/wiso-posting-check/'],
   accounting: ['/faelle/buchhaltung/', '/en/cases/accounting/'],
   eInvoice: ['/faelle/e-rechnung/', '/en/cases/e-invoicing/'],
   mcpProjects: ['/faelle/mcp/', '/en/cases/mcp/'],

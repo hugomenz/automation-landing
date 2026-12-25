@@ -67,11 +67,11 @@
               <span>Fava</span><span>Gmail <small>({{ de ? 'Testpostfach' : 'test inbox' }})</small></span>
               <span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20" />Telegram <small>({{ de ? 'Testeingang' : 'test intake' }})</small></span>
             </div>
-            <div class="manual-platforms" id="studio" tabindex="-1"><strong>UI-Tests:</strong><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</span><span>sevdesk</span></div>
+            <div class="manual-platforms" id="studio" tabindex="-1"><strong>UI-Tests:</strong><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</span><span>sevdesk</span><span>WISO MeinBüro</span></div>
           </div>
           <div>
             <strong>{{ de ? 'Anbindung nach Projektprüfung' : 'Connection subject to project review' }}</strong>
-            <div class="platform-names pending-platforms"><span>WhatsApp</span><span>Google Drive</span><span>Slack</span><span>WISO MeinBüro</span><span>DATEV</span></div>
+            <div class="platform-names pending-platforms"><span>WhatsApp</span><span>Google Drive</span><span>Slack</span><span>DATEV</span></div>
           </div>
         </div>
       </aside>
@@ -245,7 +245,7 @@
             </div>
           </div>
         } @else if ('image' in overview) {
-          <a class="workflow-original" [href]="overview.image.src" (click)="showCapture($event, overview.image)" [attr.aria-label]="page.lang === 'de' ? ('Workflow in Originalgröße öffnen. ' + overview.image.alt) : ('Open workflow at full size. ' + overview.image.alt)">
+          <a class="workflow-original" [href]="overview.image.src" (click)="showCapture($event, overview.image)" [attr.aria-label]="page.lang === 'de' ? ('Originalaufnahme in Originalgröße öffnen. ' + overview.image.alt) : ('Open screenshot at full size. ' + overview.image.alt)">
             <img
               [src]="overview.image.src"
               [alt]="overview.image.alt"

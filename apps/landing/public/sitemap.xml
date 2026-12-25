@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.hugomenz.de/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/" />
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/" />
@@ -108,28 +108,28 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/buchhaltung/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/buchhaltung/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/accounting/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/buchhaltung/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/cases/accounting/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/buchhaltung/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/accounting/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/buchhaltung/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/cases/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
@@ -553,5 +553,19 @@
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/invoice-data-review/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/rechnungsdaten-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/buchhaltung/wiso-buchungssaetze/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/buchhaltung/wiso-buchungssaetze/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/accounting/wiso-posting-check/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/buchhaltung/wiso-buchungssaetze/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/accounting/wiso-posting-check/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/buchhaltung/wiso-buchungssaetze/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/accounting/wiso-posting-check/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/buchhaltung/wiso-buchungssaetze/" />
   </url>
 </urlset>

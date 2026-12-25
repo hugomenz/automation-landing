@@ -21,12 +21,12 @@ describe('accounting evidence', () => {
       expect(gallery.initialItems).toBe(4);
       const cards = gallery.items!;
       expect(cards.map(item => item.id)).toEqual([
-        'invoice-review', 'dolibarr-order', 'storno', 'sevdesk', 'studio', 'e-invoice',
+        'invoice-review', 'dolibarr-order', 'storno', 'wiso', 'sevdesk', 'studio', 'e-invoice',
       ]);
       const links = [...cards.filter(item => item.cover?.platform?.name === 'n8n').map(item => item.link!), ...gallery.relatedWorkflows!];
       expect(new Set(links.map(link => link.href)).size).toBe(6);
       expect(gallery.relatedWorkflows!.map(link => link.id)).toEqual(['invoice-intake','invoice-mail','webhook-replay','receipt-journal']);
-      expect(cards[4].link?.href).toMatch(/#invoice-ocr$/);
+      expect(cards[5].link?.href).toMatch(/#invoice-ocr$/);
       const ledger = getPageByKey(`workflow-fava-${lang}`);
       expect(cards[2].link?.href).toBe(ledger.path);
       expect(gallery.links?.[0].href).toMatch(/#power-automate-workflows$/);
@@ -42,7 +42,7 @@ describe('accounting evidence', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
       const detail = getPageByKey(`workflow-invoice-review-${lang}`);
-      const [match, order, ledger, , studio] = page.sections[0].items!;
+      const [match, order, ledger, , , studio] = page.sections[0].items!;
       expect(ledger.preview).toMatchObject({src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660});
       expect(studio.preview?.src).toBe('/workflow-evidence/mistral-studio-invoice.webp');
       expect(studio.body).toMatch(/manuellen|manual/);
@@ -114,8 +114,8 @@ describe('accounting evidence', () => {
     for (const lang of ['de', 'en'] as const) {
       const page = getPageByKey(`buchhaltung-${lang}`);
       const cards = page.sections[0].items!;
-      expect(new Set(cards.map(item => item.preview?.src)).size).toBe(6);
-      expect(cards.filter(c => c.previewArea).map(c => c.id)).toEqual(['invoice-review','studio']);
+      expect(new Set(cards.map(item => item.preview?.src)).size).toBe(7);
+      expect(cards.filter(c => c.previewArea).map(c => c.id)).toEqual(['invoice-review','wiso','studio']);
       expect(page.sections.find(section=>section.id==='systemgrenzen')?.items?.length).toBe(2);
       for (const item of cards) {
         expect(item.preview?.src).toMatch(/^\/workflow-evidence\//);

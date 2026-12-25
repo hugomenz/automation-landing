@@ -1,3 +1,4 @@
+import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
 import { mistralWorkflowCards } from './mistral-cases';
@@ -403,6 +404,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: de ? 'Auftragsbearbeitung im ERP' : 'ERP order processing',
         layout: 'cards',
         items: [dolibarrCard(lang)],
+      },
+      {
+        id: 'wiso-manual',
+        heading: de ? 'WISO MeinBüro · Buchungssätze' : 'WISO MeinBüro · ledger entries',
+        items: [wisoCard(lang)],
+        layout: 'cards',
       },
       {
         id: 'mistral-workflows',
