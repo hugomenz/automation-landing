@@ -38,7 +38,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
     },
     { id: 'navigation-qa',
       heading: 'Reproducible QA with Playwright',
-      intro: 'Repeatable checks for critical user journeys instead of manual click-through tests before every release.',
+      intro: 'For an agreed user journey, you receive a repeatable Playwright test script with instructions to run it and documented results. If a test fails, we investigate the agreed journey using a trace or other failure evidence. We need an authorised test environment and the expected outcome.',
       items: [
         { title: 'Regression tests', body: 'Forms, routes, calculations and defined user journeys.' },
         { title: 'Fix and retest', body: 'Reproduce an error, fix it and run a test to check the correction.' },
@@ -50,7 +50,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
     {
       id: 'deliverables',
       heading: 'Automated tests of the MENZ website',
-      intro: 'Tests of the MENZ website itself using GitHub Actions, not a client project.',
+      intro: 'Historical PR42 CI run of the MENZ website itself, not a client project.',
       items: [
         { title: '81 tests passed', body: 'Automated tests from the public CI run.' },
         { title: '16 language and viewport checks', body: 'German and English at eight viewport widths: 320, 360, 390, 430, 768, 1024, 1366 and 1920 px. Checked routes and layout without overflow; no physical devices or live form delivery.' },
@@ -177,9 +177,10 @@ export const GITHUB_COPILOT_EN = {
       heading: 'When MCP is useful',
       paragraphs: [
         'MCP is one way to provide targeted access to defined tools and context. Where fixed rules, APIs or n8n are enough, they are the simpler choice.',
-        'External emails and PDFs can contain malicious instructions. We plan separate read and write permissions, logged actions and human approval; those controls need to be tested during the project.',
+        'External emails and PDFs can contain manipulative instructions. In the Make test with structured order data, a pattern check blocked a suspicious instruction before the AI call. No new record was created. We check email and PDF intake, permissions and approvals separately for your workflow.',
       ],
       links: [
+        { label: 'See the Make test result', href: '/en/cases/make/order-review/#result' },
         { label: 'My technical background', href: '/en/about/' },
         { label: 'All services', href: '/en/services/' },
       ],

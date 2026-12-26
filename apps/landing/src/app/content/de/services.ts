@@ -38,7 +38,7 @@ export const ANGULAR_DEVELOPMENT_DE = {
     },
     { id: 'navigation-qa',
       heading: 'Reproduzierbare QA mit Playwright',
-      intro: 'Wiederholbare Prüfungen für kritische Nutzerwege statt manueller Klick-Checks vor jeder Auslieferung.',
+      intro: 'Für einen abgegrenzten Nutzerweg erhalten Sie ein wiederholbares Playwright-Testskript mit Startanleitung und dokumentierten Ergebnissen. Bei einem Fehler prüfen wir den vereinbarten Ablauf anhand eines Traces oder Fehlernachweises. Dafür brauchen wir eine freigegebene Testumgebung und ein erwartetes Ergebnis.',
       items: [
         { title: 'Regressionstests', body: 'Formulare, Routen, Berechnungen und definierte Nutzerwege.' },
         { title: 'Fehlerreparatur', body: 'Fehler reproduzieren, gezielt beheben und mit einem Gegentest prüfen.' },
@@ -50,7 +50,7 @@ export const ANGULAR_DEVELOPMENT_DE = {
     {
       id: 'ergebnis',
       heading: 'Automatisierte Tests der MENZ-Website',
-      intro: 'Prüfung der eigenen MENZ-Website mit GitHub Actions, kein Kundenprojekt.',
+      intro: 'Historischer CI-Lauf PR42 der eigenen MENZ-Website, kein Kundenprojekt.',
       items: [
         { title: '81 Tests bestanden', body: 'Automatisierte Tests aus dem öffentlichen CI-Lauf.' },
         { title: '16 Sprach- und Bildschirmbreitenprüfungen', body: 'Acht feste Breiten: 320, 360, 390, 430, 768, 1024, 1366 und 1920 px. Sprache, Routen und Darstellung ohne Überlauf geprüft; keine physischen Geräte und kein echter Formularversand.' },
@@ -177,9 +177,10 @@ export const GITHUB_COPILOT_DE = {
       heading: 'Wann MCP sinnvoll ist',
       paragraphs: [
         'MCP ist eine Möglichkeit, gezielt auf definierte Werkzeuge und Kontext zuzugreifen. Wo feste Regeln, APIs oder n8n ausreichen, sind sie der einfachere Weg.',
-        'Fremde E-Mails und PDF-Texte können manipulative Anweisungen enthalten. Wir planen getrennte Lese- und Schreibrechte, protokollierte Aktionen und menschliche Freigaben; diese Kontrollen müssen im Projekt überprüft werden.',
+        'Fremde E-Mails und PDF-Texte können manipulative Anweisungen enthalten. Im Make-Test mit strukturierten Bestelldaten wurde eine verdächtige Anweisung per Musterprüfung vor dem KI-Aufruf abgefangen. Es entstand kein neuer Datensatz. E-Mail- und PDF-Eingang, Rechte und Freigaben prüfen wir für Ihren Ablauf separat.',
       ],
       links: [
+        { label: 'Make-Testergebnis ansehen', href: '/faelle/make/bestellungen-pruefen/#result' },
         { label: 'Mein technischer Hintergrund', href: '/ueber-hugo-martin/' },
         { label: 'Alle Leistungen', href: '/leistungen/' },
       ],
