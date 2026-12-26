@@ -217,8 +217,8 @@ export const PROCESS_AUTOMATION_DE = {
   seo: pageSeo(
     'de',
     '/leistungen/prozessautomatisierung/',
-    'Kaufmännische Geschäftsprozesse automatisieren | Hugo Martin',
-    'Angenommene Kundenaufträge ins ERP übertragen, wiederkehrende Büroabläufe verbinden und Freigaben vorbereiten. Dokumentierte Dolibarr- und n8n-Tests.',
+    'Auftragserfassung und Büroprozesse automatisieren | Hugo Martin',
+    'Kundenaufträge ins ERP übernehmen und Dubletten erkennen. Im lokalen Dolibarr-Test blieb nach zwei Übermittlungen derselben Bestellung ein Entwurf.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('de', PAGE_PAIRS.automation[1], 'process-automation'),
@@ -228,7 +228,7 @@ export const PROCESS_AUTOMATION_DE = {
   ],
   hero: {
     h1: 'Kaufmännische Abläufe automatisieren.',
-    lead: 'Vom bereits angenommenen Kundenauftrag bis zur internen Freigabe: Wiederkehrende Schritte vorbereiten, Entscheidungen und Versand bleiben bei Ihrem Team.',
+    lead: 'Ich automatisiere die Auftragserfassung bis zum Entwurf im ERP. Ihr Team entscheidet über Freigabe und Versand.',
     primaryCta: contactAction('de', 'process-automation'),
     secondaryCta: { label: 'Workflows ansehen', href: PAGE_PAIRS.cases[0] },
   },
@@ -245,9 +245,9 @@ export const PROCESS_AUTOMATION_DE = {
     },
     {
       id: 'praxis',
-      heading: 'Auftragsentwurf im ERP anlegen',
+      heading: 'Was passiert, wenn derselbe Auftrag zweimal eingeht?',
       intro: '2 Übermittlungen · 1 Entwurf',
-      paragraphs: ['Dieselbe angenommene Testbestellung wurde zweimal nacheinander übergeben. Im lokalen ERP blieb exakt ein Auftragsentwurf mit zwei Positionen und 170,00 € netto erhalten. Kein Versand, keine Zahlung oder Buchung; keine gleichzeitigen Anfragen.'],
+      paragraphs: ['Im lokalen Dolibarr-Test ging dieselbe Bestellung zweimal nacheinander ein. Es blieb ein Entwurf mit zwei Positionen und 170,00 € netto. Es wurde nichts versendet, bezahlt oder gebucht. Parallele Anfragen wurden nicht getestet.'],
       evidence: {
         src: '/workflow-evidence/dolibarr-order.png',
         width: 1290,
@@ -260,7 +260,7 @@ export const PROCESS_AUTOMATION_DE = {
         { title: 'Belege und E-Rechnungen', body: 'Rechnungen auslesen und Abweichungen zur Freigabe vorlegen.', link: { label: 'Buchhaltung automatisieren', href: PAGE_PAIRS.accounting[0] } },
         { title: 'KI-Agenten mit Tools verbinden', body: 'Eingänge und Entwürfe mit klarer Aufgabengrenze vorbereiten.', link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] } },
       ],
-      links: [{ label: 'Kundenauftrag im Detail ansehen', href: PAGE_PAIRS.dolibarr[0] }],
+      links: [{ label: 'Dolibarr-Test ansehen', href: PAGE_PAIRS.dolibarr[0] }],
       layout: 'list',
     },
     {

@@ -34,6 +34,8 @@ Test direct locale URLs, gallery navigation, browser Back, keyboard operation an
 
 Case links, section navigation and direct fragment URLs scroll to their destinations immediately. Angular's trailing-slash strategy keeps native section links on the current document. The browser handles the anchor and history with a consistent header clearance. Keep the URL fragment so a reader can share the section. Test normal and reduced motion on direct entry and when moving between sections.
 
+The order entry service and the Dolibarr case link to each other in the same language. Keep the service H1 and the existing IBM Plex layout. Show the draft outcome and the limit of sequential submissions next to the example. Reuse one contextual text link under the case result with the existing focus outline and no new motion.
+
 ### Gallery covers from the A5 flyers
 
 Each workflow opens from a single cover link and has an address for sharing its explanation. Keep the flyer’s navy field, cyan second line, gold action and original M mark. Put a distinct image related to each workflow at the right of the cover. The IBM Plex headline remains live text on a dark field. The linked route or section carries the test input, screenshots and result. Use plain German about detecting duplicate invoices and entries.

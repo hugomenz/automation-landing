@@ -217,8 +217,8 @@ export const PROCESS_AUTOMATION_EN = {
   seo: pageSeo(
     'en',
     '/en/process-automation/',
-    'Automate Business Processes | Hugo Martin',
-    'Move accepted customer orders into your ERP, connect recurring administrative tasks and prepare approvals. Documented Dolibarr and n8n tests.',
+    'Automate Order Entry and Office Workflows | Hugo Martin',
+    'Enter customer orders in your ERP and detect duplicates. In a local Dolibarr test, submitting the same order twice left one draft.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('en', PAGE_PAIRS.automation[0], 'process-automation'),
@@ -228,7 +228,7 @@ export const PROCESS_AUTOMATION_EN = {
   ],
   hero: {
     h1: 'Automate business and administrative processes.',
-    lead: 'From an accepted customer order to internal approval: prepare recurring steps while decisions and sending stay with your team.',
+    lead: 'I automate order entry up to the point where a draft is ready in your ERP. Your team decides whether to approve and send it.',
     primaryCta: contactAction('en', 'process-automation'),
     secondaryCta: { label: 'See workflows', href: PAGE_PAIRS.cases[1] },
   },
@@ -245,9 +245,9 @@ export const PROCESS_AUTOMATION_EN = {
     },
     {
       id: 'examples',
-      heading: 'Create an ERP order draft',
+      heading: 'What happens if the same order arrives twice?',
       intro: '2 submissions · 1 draft',
-      paragraphs: ['The same accepted sample order was submitted twice in sequence. One draft remained in the local ERP with two lines and a net amount of 170.00 €. No sending, payment or posting; no concurrent requests.'],
+      paragraphs: ['In a local Dolibarr test, two consecutive submissions left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.'],
       evidence: {
         src: '/workflow-evidence/dolibarr-order.png',
         width: 1290,
@@ -260,7 +260,7 @@ export const PROCESS_AUTOMATION_EN = {
         { title: 'Receipts and e-invoices', body: 'Read invoice information and flag discrepancies for approval.', link: { label: 'Accounting automation', href: PAGE_PAIRS.accounting[1] } },
         { title: 'Connect AI agents to tools', body: 'Prepare incoming requests and drafts with clear task boundaries.', link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] } },
       ],
-      links: [{ label: 'See the customer order test', href: PAGE_PAIRS.dolibarr[1] }],
+      links: [{ label: 'View the Dolibarr test', href: PAGE_PAIRS.dolibarr[1] }],
       layout: 'list',
     },
     {

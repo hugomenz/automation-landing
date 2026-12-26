@@ -403,6 +403,28 @@ const visibleControls=()=>{
       assert.equal(proofPaths.dolibarr,de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/');
       assert.equal(proofPaths.eInvoice,de?'/faelle/e-rechnung/':'/en/cases/e-invoicing/');
       assert.equal(proofPaths.journal,de?'/faelle/n8n/telegram-belegjournal/':'/en/cases/n8n/telegram-receipt-journal/');
+
+      // Order entry: follow the actual same-language links, including a repeat after Back.
+      const orderService = de ? '/leistungen/prozessautomatisierung/' : '/en/process-automation/';
+      await open(orderService);
+      const viewOrder = page.locator('main #' + (de ? 'praxis' : 'examples') + ' a[href="' + proofPaths.dolibarr + '"]');
+      await viewOrder.click();
+      await page.waitForURL(origin + proofPaths.dolibarr);
+      const orderReturn = page.locator('main #result a[href="' + orderService + '"]');
+      await orderReturn.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      assert(await orderReturn.evaluate(el => document.activeElement === el), 'Dolibarr return link receives keyboard focus');
+      await orderReturn.evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
+      await shot('dolibarr-return');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(origin + orderService);
+      await page.goBack();
+      await page.waitForURL(origin + proofPaths.dolibarr);
+      await orderReturn.click();
+      await page.waitForURL(origin + orderService);
+      result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
+
       for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation']]) {
         await open(url);
         const entry=contactTrigger(page);await entry.click();
