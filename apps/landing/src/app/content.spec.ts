@@ -403,7 +403,8 @@ describe('workflow catalogue and evidence', () => {
       expect(catalogue.sections.some(({ id }) => id === 'power-automate-reviews')).toBe(false);
       const paths = new Set<string>();
       for (const card of cards) {
-        expect(card.label).toMatch(/Konnektor-Simulation|connector simulation/);
+        expect(card.label).toMatch(/Historische Übung · separate lokale Simulation|Historical exercise · separate local simulation/);
+        expect(card.previewResult).toMatch(/kein neuer Konnektortest|no new connector test/);
         expect(card.preview?.src).toMatch(/-part-01\.png$/);
         expect(card.cover?.platform?.name).toBe('Microsoft Power Automate');
         for (const asset of [card.cover?.image.src, card.cover?.platform?.src]) {
@@ -413,6 +414,8 @@ describe('workflow catalogue and evidence', () => {
         const overview = detail.workflowOverview!;
         expect(detail.lang).toBe(language);
         expect(detail.hero.kicker).toContain('Mocked adapter');
+        expect(detail.hero.lead).toMatch(/Power-Automate-Übung lief am 11\.12\.2026|Power Automate exercise ran on 11 December 2026/);
+        expect(detail.hero.lead).toMatch(/lokale Test simuliert die Konnektoren separat|local test simulates the connectors separately/);
         expect(overview.resultLinkLabel).toBe(language === 'de' ? 'Zum lokalen Test' : 'See the local test');
         expect(overview.caption).toMatch(/14\.? De[cz]ember 2026/);
         const [steps, local, screenshots] = detail.sections;
@@ -528,6 +531,9 @@ describe('service positioning and contact intent', () => {
       const journal = getPageByKey(`workflow-receipt-journal-${language}`);
       expect(journal.hero.lead).toMatch(/Kein durchgängiger Telegram-Workflow geprüft|No end-to-end Telegram workflow was tested/);
       expect(journal.seo.description).toMatch(/Kein durchgängiger Telegram-Workflow geprüft|No end-to-end Telegram workflow was tested/);
+      const journalOverview = journal.workflowOverview;
+      if (!journalOverview || !('image' in journalOverview)) throw new Error('Missing receipt journal canvas');
+      expect(journalOverview.image.alt).toMatch(/Telegram-Eingang und separatem Testpfad|Telegram intake and a separate test path/);
       const crm = getPageByKey(`workflow-hubspot-${language}`);
       expect(crm.hero.kicker).toMatch(/Testansicht · keine ausgeführte Aufgabe|Test preview · no task executed/);
       for (const id of ['knowledge-search', 'batch-review', 'order-tool'] as const) {
@@ -640,8 +646,8 @@ describe('service positioning and contact intent', () => {
 describe('content trust guardrails', () => {
   // Match a specific proof row exactly once, on its own route. Other amounts stay in scope.
   const confirmedRows: Partial<Record<PageKey, {label: string; value: string}[]>> = {
-    'article-order-review-de': [{ label: 'Betrag (vorgegebene Eingabe)', value: '170,00 € netto' }],
-    'article-order-review-en': [{ label: 'Amount (supplied input)', value: '170.00 € net' }],
+    'article-order-review-de': [{ label: 'Betrag (vorgegebene Eingabe)', value: '170,00 €' }],
+    'article-order-review-en': [{ label: 'Amount (supplied input)', value: '170.00 €' }],
     'article-wiso-entries-de': [
       { label: 'Bürobedarf netto', value: '15,00 € · Soll 4930 / Haben 70010' },
       { label: 'Vorsteuer', value: '2,85 € · Soll 1576 / Haben 70010' },
