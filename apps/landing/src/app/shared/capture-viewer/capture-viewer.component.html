@@ -1,0 +1,17 @@
+<dialog #dialog class="capture-viewer original-view" (close)="onClose()" (click)="outside($event)" (keydown)="trapTab($event)"
+  [attr.aria-label]="viewer.selection()?.lang === 'en' ? 'Screenshot' : 'Bildansicht'">
+  @if (viewer.selection(); as selected) {
+    <div class="capture-toolbar">
+      <button type="button" class="capture-zoom-button" [attr.aria-pressed]="actualSize()" [attr.aria-label]="selected.lang === 'de' ? 'Originalgröße' : 'Actual size'" (click)="toggleZoom()">
+        {{ actualSize() ? (selected.lang === 'de' ? 'Einpassen' : 'Fit') : '100 %' }}
+      </button>
+      <button #closeButton type="button" class="capture-close" (click)="close()" [attr.aria-label]="selected.lang === 'de' ? 'Bild schließen' : 'Close image'" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div #viewport class="capture-viewport original-scroll" tabindex="0" role="region" [attr.aria-label]="selected.image.alt" [class.actual-size]="actualSize()">
+      <img [src]="selected.image.src" [alt]="selected.image.alt" [width]="selected.image.width" [height]="selected.image.height" decoding="async" />
+    </div>
+    <p class="capture-description">{{ selected.image.alt }}</p>
+  }
+</dialog>

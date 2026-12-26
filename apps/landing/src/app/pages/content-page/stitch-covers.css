@@ -47,3 +47,9 @@
 
 /* Keep the original dark artwork masthead legible despite legacy white-card title rules. */
 .page .case-cover.has-editorial-cover .brand-cover h3,.page .case-cover.has-editorial-cover .brand-cover h3 span{color:#f7fbff!important;}
+
+button.proof-picture.capture-trigger { width: 100%; background: #f0f1ee; border: 1px solid var(--border); }
+button.catalog-thumbnail.capture-trigger { width: 100%; overflow: hidden; background: #f0f1ee; border: 1px solid var(--border); display: grid; place-items: center; }
+button.case-window.capture-trigger { width:100%; overflow:hidden; background:var(--surface); min-height:86px; }
+.case-cover-action { width: fit-content; }
+button.capture-trigger.flow-map { width:100%; }

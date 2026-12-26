@@ -174,3 +174,7 @@
   }
   .workflow-node { min-height: 42px; }
 }
+
+button.workflow-original { width: fit-content; }
+.workflow-overview:has(img[src*="wiso-"]) button.workflow-original { width: min(100%, 56rem); }
+.workflow-overview:has(img[src*="wiso-"]) button.workflow-original img { max-height: 140px; width: auto; margin: auto; }

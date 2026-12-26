@@ -1,0 +1,18 @@
+:host { display: contents; }
+.capture-viewer {
+  width: calc(100vw - 16px); height: calc(100dvh - 16px); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; border-radius: 6px; background: #101923; color: #fff; overflow: hidden;
+}
+.capture-viewer[open] { display: flex; flex-direction: column; }
+.capture-viewer::backdrop { background: #07111fee; }
+.capture-toolbar { display: flex; justify-content: flex-end; gap: 8px; padding: 8px; flex: none; }
+.capture-toolbar button { min-width: 44px; min-height: 44px; border: 1px solid #8794a2; border-radius: 4px; background: #172738; color: #fff; font: inherit; cursor: pointer; }
+.capture-zoom-button { padding-inline: 12px; }
+.capture-close { display: grid; place-items: center; }
+.capture-viewport { flex: 1; min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 8px; }
+.capture-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.capture-viewport.actual-size { display: block; }
+.capture-viewport.actual-size img { max-width: none; max-height: none; width: auto; height: auto; }
+.capture-description { margin: 0; padding: 8px 12px 12px; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; max-height: 20dvh; overflow-y: auto; }
+.capture-toolbar button:focus-visible, .capture-viewport:focus-visible { outline: 3px solid #f6db85; outline-offset: -3px; }
+@media (max-width: 600px) { .capture-viewer { width: calc(100vw - 8px); height: calc(100dvh - 8px); border-radius: 3px; } }

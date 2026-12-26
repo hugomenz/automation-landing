@@ -43,9 +43,9 @@
                   @if (item.preview; as picture) {
                     <details class="home-proof-disclosure proof-disclosure">
                       <summary>{{ de ? 'Originalaufnahme ansehen' : 'See original screenshot' }}</summary>
-                      <div class="proof-picture" [class.picture-order]="item.id === 'dolibarr-order'">
+                      <button class="proof-picture" [class.picture-order]="item.id === 'dolibarr-order'" [appCapture]="picture" [captureLang]="page.lang">
                         <img [src]="picture.src" [alt]="picture.alt" [width]="picture.width" [height]="picture.height" loading="eager" decoding="async" />
-                      </div>
+                      </button>
                     </details>
                   }
                   <a class="text-link proof-action" [href]="item.link!.href">{{ item.link!.label }} →</a>
@@ -207,10 +207,9 @@
       <div class="container">
         <h2>{{ de ? 'Entscheidungsweg der Rechnung' : 'Invoice review path' }}</h2>
         <figure class="invoice-original">
-          <a class="workflow-original" [href]="invoiceBranch.src" (click)="showCapture($event, invoiceBranch)">
+          <button class="workflow-original" [appCapture]="invoiceBranch" [captureLang]="page.lang">
             <img [src]="invoiceBranch.src" [alt]="invoiceBranch.alt" width="332" height="150" loading="eager" />
-            <span>{{ de ? 'Originalbild öffnen' : 'Open original image' }} ↗</span>
-          </a>
+          </button>
           <figcaption>{{ de ? 'Originalausschnitt aus dem archivierten n8n-Testworkflow: Kreditorenprüfung → Textvorschlag vorhanden? → Prüfkarte mit KI-Entwurf (manuelle Freigabe).' : 'Original excerpt from the archived n8n test workflow: supplier check → draft available? → review card with AI draft (manual approval).' }}</figcaption>
         </figure>
       </div>
@@ -223,31 +222,30 @@
       <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
           <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
-            <a class="flow-map" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
+            <button class="flow-map" [appCapture]="overview.image" [captureLang]="page.lang">
               <img [src]="overview.image.src" [alt]="overview.image.alt"
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
-            </a>
+            </button>
             <div class="flow-intro">
               <h2>Workflow</h2>
-              <a class="btn btn-primary" [href]="overview.image.src" (click)="showCapture($event, overview.image)">
+              <button class="btn btn-primary capture-text-trigger" [appCapture]="overview.image" [captureLang]="page.lang">
                 {{ page.lang === 'de' ? 'Workflow vergrößern' : 'Enlarge workflow' }}
-              </a>
+              </button>
             </div>
             <div class="flow-parts">
               @for (part of overview.parts; track part.src) {
                 <details [attr.open]="overview.featuredPart === $index + 1 ? '' : null">
                   <summary><span class="mono">{{ $index + 1 }}</span>{{ part.alt }}</summary>
-                  <a class="workflow-original" [href]="part.src" (click)="showCapture($event, part)">
-                    <span>{{ page.lang === 'de' ? 'Abschnitt vergrößern' : 'Enlarge section' }} <span aria-hidden="true">↗</span></span>
+                  <button class="workflow-original" [appCapture]="part" [captureLang]="page.lang">
                     <img [src]="part.src" [alt]="part.alt" [width]="part.width" [height]="part.height"
                       loading="lazy" decoding="async" />
-                  </a>
+                  </button>
                 </details>
               }
             </div>
           </div>
         } @else if ('image' in overview) {
-          <a class="workflow-original" [href]="overview.image.src" (click)="showCapture($event, overview.image)" [attr.aria-label]="page.lang === 'de' ? ('Originalaufnahme in Originalgröße öffnen. ' + overview.image.alt) : ('Open screenshot at full size. ' + overview.image.alt)">
+          <button class="workflow-original" [appCapture]="overview.image" [captureLang]="page.lang">
             <img
               [src]="overview.image.src"
               [alt]="overview.image.alt"
@@ -255,8 +253,7 @@
               [height]="overview.image.height"
               fetchpriority="high"
             />
-            <span>{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} <span aria-hidden="true">↗</span></span>
-          </a>
+          </button>
         } @else {
           <ol class="workflow-diagram" [class.local-check]="overview.evidenceKind === 'local-check'">
             @for (stage of overview.stages; track $index) {
@@ -309,7 +306,7 @@
           <strong class="proof-result">{{ entry.item.previewResult }}</strong>
           <p>{{ entry.item.body }}</p>
           @if (entry.item.preview; as photo) {
-            <details class="catalog-proof-disclosure proof-disclosure"><summary>{{ de ? 'Originalaufnahme ansehen' : 'See original screenshot' }}</summary><div class="proof-picture" [class.picture-cut]="entry.item.id==='invoice-review'"><img [src]="entry.item.id === 'invoice-review' ? '/workflow-evidence/n8n-invoice-review-nodes.png' : photo.src" [alt]="photo.alt" [width]="entry.item.id === 'invoice-review' ? 332 : photo.width" [height]="entry.item.id === 'invoice-review' ? 150 : photo.height" /></div></details>
+            <details class="catalog-proof-disclosure proof-disclosure"><summary>{{ de ? 'Originalaufnahme ansehen' : 'See original screenshot' }}</summary><button class="proof-picture" [class.picture-cut]="entry.item.id==='invoice-review'" [appCapture]="entry.item.id === 'invoice-review' ? invoiceBranch : photo" [captureLang]="page.lang"><img [src]="entry.item.id === 'invoice-review' ? '/workflow-evidence/n8n-invoice-review-nodes.png' : photo.src" [alt]="photo.alt" [width]="entry.item.id === 'invoice-review' ? 332 : photo.width" [height]="entry.item.id === 'invoice-review' ? 150 : photo.height" /></button></details>
           }
           <a class="text-link" [href]="entry.item.link!.href">{{ entry.item.link!.label }} →</a>
         </article>
@@ -322,7 +319,7 @@
           @if (isEditorialArtwork(entry.item.cover?.image?.src) && entry.item.cover; as cover) {
             <div class="catalog-thumbnail catalog-art-thumbnail"><img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="lazy" decoding="async" /></div>
           } @else if (entry.item.preview; as photo) {
-            <div class="catalog-thumbnail"><img [src]="photo.src" [alt]="photo.alt" [width]="photo.width" [height]="photo.height" loading="lazy" decoding="async" /></div>
+            <button class="catalog-thumbnail" [appCapture]="photo" [captureLang]="page.lang"><img [src]="photo.src" [alt]="photo.alt" [width]="photo.width" [height]="photo.height" loading="lazy" decoding="async" /></button>
           }
           <div class="catalog-row-copy">@if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
           <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span>
@@ -455,12 +452,7 @@
                       @if (isHome && item.id === 'repair-example') { <span class="anchor-alias" id="retry-repair"></span> }
                       @if (item.cover && item.link) {
                         @let brand = item.cover.platformName ?? item.cover.platform?.name;
-                        <a
-                          class="case-cover" [class.has-editorial-cover]="isEditorialArtwork(item.cover.image.src)"
-                          (click)="item.preview && item.preview.src === item.link.href ? showCapture($event, item.preview) : null"
-                          [href]="item.link.href"
-                          [attr.aria-label]="(brand ? item.link.label + ' · ' + item.title + ' · ' + brand : item.link.label) + (item.previewResult ? ' · ' + item.previewResult : '')"
-                        >
+                        <div class="case-cover" [class.has-editorial-cover]="isEditorialArtwork(item.cover.image.src)">
                           @if (isEditorialArtwork(item.cover.image.src)) {
                             <div class="brand-cover"><img class="brand-cover-art" [src]="item.cover.image.src" alt="" [width]="item.cover.image.width" [height]="item.cover.image.height" loading="lazy" /><div class="brand-cover-copy"><span class="brand-platform">{{ brand }}</span><h3 [attr.id]="isAccounting && item.id === 'storno' ? 'fava' : isAccounting && item.id === 'invoice-review' ? 'n8n' : null">{{ item.cover.title[0] }} {{ item.cover.title[1] }}</h3></div></div>
                           } @else {
@@ -491,29 +483,20 @@
                             <div class="case-frame">
                               @if (item.previewResult) { <span class="case-result">{{ item.previewResult }}</span> }
                               @let area = item.previewArea;
-                              <div class="case-window" [class.has-area]="area">
+                              <button class="case-window" [class.has-area]="area" [appCapture]="picture" [captureLang]="page.lang">
                                 <img class="case-preview" [src]="picture.src" [width]="picture.width" [height]="picture.height"
                                   [style.width.%]="area ? 100 * picture.width / area.width : null"
                                   [style.left.%]="area ? -100 * area.x / area.width : null"
                                   [style.margin-top.%]="area ? -100 * area.y / area.width : null"
                                   [alt]="picture.alt" [attr.loading]="$first ? 'eager' : 'lazy'" />
-                              </div>
+                              </button>
                             </div>
                           }
-                          <span class="case-cover-action">{{ item.link.label }} <span aria-hidden="true">→</span></span>
-                        </a>
+                          @if (item.preview?.src !== item.link.href) { <a class="case-cover-action" [href]="item.link.href">{{ item.link.label }} <span aria-hidden="true">→</span></a> }
+                        </div>
                         <div class="case-cover-summary">
                           <p>{{ item.body }}</p>
-                          @if (item.preview; as picture) {
-                            @if (!isHome && item.link.href !== picture.src) {
-                              <a class="capture-link" [href]="picture.src" (click)="showCapture($event, picture)"
-                                [attr.aria-label]="(page.lang === 'de' ? 'Originalaufnahme öffnen. ' : 'Open screenshot. ') + picture.alt">
-                                {{ page.lang === 'de' ? 'Originalaufnahme' : 'Original screenshot' }}
-                              </a>
-                            }
-                          } @else {
-                            <span class="item-label mono">{{ item.label }}</span>
-                          }
+                          @if (!item.preview) { <span class="item-label mono">{{ item.label }}</span> }
                           @if (item.contactLink; as contact) {
                             <app-content-link [link]="contact" />
                           }
@@ -556,7 +539,7 @@
             <div [class.workflow-captures]="captures.length > 1">
               @for (evidence of captures; track evidence.src) {
                 <figure class="section-evidence">
-                  <a [href]="evidence.src" (click)="showCapture($event, evidence)" [attr.aria-label]="page.lang === 'de' ? ('Aufnahme in Originalgröße öffnen. ' + evidence.alt) : ('Open capture at full size. ' + evidence.alt)">
+                  <button [appCapture]="evidence" [captureLang]="page.lang">
                     <img
                       [src]="evidence.src"
                       [alt]="evidence.alt"
@@ -565,10 +548,7 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    @if (isAccounting || page.workflowOverview || captures.length > 1) {
-                      <span class="capture-zoom" aria-hidden="true">{{ page.lang === 'de' ? 'Originalgröße' : 'Full size' }} ↗</span>
-                    }
-                  </a>
+                  </button>
                   <figcaption>
                     @if (evidence.title) { <strong>{{ evidence.title }}</strong> }
                     {{ evidence.caption }}
@@ -698,20 +678,4 @@
   }
 </article>
 
-}
-@if (isHome || isAccounting || isCases || page.workflowOverview) {
-  <dialog class="original-view" #viewer (close)="dismissCapture()"
-    [attr.aria-label]="page.lang === 'de' ? 'Aufnahme in Originalgröße' : 'Original size'">
-    @if (openedImage(); as image) {
-      <div class="original-bar">
-        <a [href]="image.src">{{ page.lang === 'de' ? 'Originaldatei' : 'Source file' }} ↗</a>
-        <span class="mono">{{ image.width }} × {{ image.height }}</span>
-        <button type="button" (click)="viewer.close()">{{ page.lang === 'de' ? 'Schließen' : 'Close' }} ×</button>
-      </div>
-      <div class="original-scroll" tabindex="0" role="region" [attr.aria-label]="image.alt">
-        <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" />
-      </div>
-      <p>{{ image.alt }}</p>
-    }
-  </dialog>
 }

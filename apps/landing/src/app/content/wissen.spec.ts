@@ -111,7 +111,7 @@ describe('editorial pages', () => {
     for (const token of ['BR-CO-16', 'BT-112', 'BT-113', 'BT-114', 'BT-115', 'SHA-256', '8/8', 'PrepaidAmount', 'PayableRoundingAmount']) {
       expect(text).toContain(token);
     }
-    expect(text).not.toMatch(/wiso|meinbüro|drive\.google|docs\.google|workflow-evidence/i);
+    expect(text).not.toMatch(/wiso|meinbüro|drive\.google|docs\.google/i);
     expect(article.sections.at(-1)?.links?.filter(link => link.external)).toHaveLength(3);
     expect(article.finalCta.action.contactFormVariant).toBe('invoice-review');
   });
@@ -143,6 +143,21 @@ describe('editorial pages', () => {
     expect(scope.intro).toMatch(/HTTP 202.*VALIDATED_FOR_REVIEW.*(weder|neither)/);
     expect(scope.callout).toMatch(/nacheinander|in sequence/);
     expect(article.finalCta.action.contactFormVariant).toBe('erp-order');
+  });
+
+  it('shows contextual screenshots within each editorial body with verified public assets', () => {
+    const expected: Record<string, number> = { 'order-review': 3, 'n8n-retry': 4, 'wiso-entries': 1, 'xrechnung': 2, 'dolibarr-order': 2 };
+    for (const [id, german, english] of PAIRS) for (const path of [german, english]) {
+      const page = getPageByPath(path);
+      const images = page.sections.flatMap(section => [section.evidence, section.editorialProofSource, ...(section.captures ?? [])].filter(image => !!image));
+      expect(images).toHaveLength(expected[id]);
+      expect(new Set(images.map(image => image.src)).size).toBe(images.length);
+      for (const image of images) {
+        expect(image.alt.length).toBeGreaterThan(10);
+        expect(image.caption.length).toBeGreaterThan(10);
+        expect(existsSync(new URL(`../../../public${image.src}`, import.meta.url))).toBe(true);
+      }
+    }
   });
 
   it('keeps a reciprocal translation and one index link per article, with no private URLs', () => {

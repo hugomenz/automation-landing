@@ -1,4 +1,5 @@
 import { contactAction, pageFooter, pageHeader, PAGE_PAIRS, pageSeo } from './page.helpers';
+import { n8nCaptures } from './workflow-captures';
 import type { PageDefinition, PageLanguage, SectionItem } from './page.types';
 
 const PATHS = ['/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/'] as const;
@@ -171,7 +172,7 @@ export function retryReading(lang: PageLanguage): { item: SectionItem; page: Pag
         { label: de ? 'n8n-Retry' : 'Retrying in n8n' },
       ],
       hero: { h1: c.title, lead: c.lead },
-      sections: c.sections,
+      sections: c.sections.map((section, index) => ({ ...section, ...(index === 0 ? { captures: n8nCaptures('retry-repair', lang).slice(0, 2).map(image => ({...image, caption: (de ? 'Prüfprotokoll: ' : 'Test record: ') + image.caption})) } : index === 1 ? { captures: n8nCaptures('retry-repair', lang).slice(2, 4).map(image => ({...image, caption: (de ? 'Prüfprotokoll: ' : 'Test record: ') + image.caption})) } : {}) })),
       finalCta: {
         heading: c.contact, body: c.question,
         action: { ...contactAction(lang, 'process-automation', c.contact), contactFormVariant: 'n8n-repair' },
