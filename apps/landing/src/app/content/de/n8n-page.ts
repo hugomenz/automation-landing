@@ -14,17 +14,17 @@ export const N8N_CONSULTING_STUTTGART = {
   seo: pageSeo(
     'de',
     '/n8n-beratung-stuttgart/',
-    'n8n-Workflows reparieren in Stuttgart | MENZ',
-    'n8n-Workflows für Unternehmen in Stuttgart reparieren: Webhook-Fehler und doppelte Bestellungen oder Belege prüfen, Korrekturen testen und dokumentieren.',
+    'n8n-Workflow reparieren lassen | MENZ',
+    'n8n-Support für bestehende Workflows: Webhook-Fehler, doppelte Datensätze und fehlerhafte API-Übertragungen eingrenzen und testen. Remote aus Stuttgart.',
   ),
   header: pageHeader('de', '/en/process-automation/#n8n-repair-test', 'process-automation'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
-    { label: 'n8n-Reparatur Stuttgart', path: '/n8n-beratung-stuttgart/' },
+    { label: 'n8n-Workflow-Reparatur', path: '/n8n-beratung-stuttgart/' },
   ],
   hero: {
     h1: 'Fehler in bestehenden n8n-Workflows beheben',
-    lead: 'Bestellungen oder Rechnungsdaten landen doppelt im Zielsystem, ein Webhook bricht ab oder die Übertragung schlägt fehl? Ich grenze den Fehler ein und prüfe eine Korrektur mit Testdaten. Die Umsetzung erfolgt aus Stuttgart.',
+    lead: 'Bestellungen oder Rechnungsdaten landen doppelt im Zielsystem, ein Webhook bricht ab oder eine API-Übertragung schlägt fehl? Ich grenze den Fehler ein, prüfe die Korrektur mit Testdaten und dokumentiere die Änderung.',
     primaryCta: REPAIR_CONTACT,
   },
   heroOnlyContact: true,
@@ -59,12 +59,15 @@ export const N8N_CONSULTING_STUTTGART = {
         alt: 'Darstellung des Tests mit einem HTTP 503 und zwei erfolgreichen Antworten.',
         caption: 'Zusammenfassung der drei Versuche mit synthetischen Daten.',
       },
-      links: [{
-        label: 'Automatische Neuversuche in der n8n-Dokumentation (Englisch)',
-        href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
-        external: true,
-        lang: 'en',
-      }],
+      links: [
+        { label: 'n8n-Praxisfall ansehen', href: '/faelle/n8n/retry-reparatur/' },
+        {
+          label: 'Automatische Neuversuche in der n8n-Dokumentation (Englisch)',
+          href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
+          external: true,
+          lang: 'en',
+        },
+      ],
       layout: 'list',
     },
     {
@@ -123,7 +126,7 @@ export const N8N_CONSULTING_STUTTGART = {
       id: 'zusammenarbeit',
       heading: 'Direkte Zusammenarbeit mit Hugo Martin',
       paragraphs: [
-        'Ich arbeite nebenberuflich aus Stuttgart und unterstütze Unternehmen in der Region Stuttgart. Termine vor Ort oder remote stimmen wir im Voraus ab.',
+        'Ich arbeite nebenberuflich aus Stuttgart. Die Zusammenarbeit erfolgt remote nach vorheriger Absprache.',
         'Vor dem Start vereinbaren wir Umfang, Kosten, Verfügbarkeit und Übergabe. Wenn Sie nach dem Projekt weitere Unterstützung brauchen, besprechen wir diese gesondert.',
       ],
       links: [

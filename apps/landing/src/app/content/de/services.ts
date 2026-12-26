@@ -251,7 +251,10 @@ export const PROCESS_AUTOMATION_DE = {
       id: 'praxis',
       heading: 'Was passiert, wenn derselbe Auftrag zweimal eingeht?',
       intro: '2 Übermittlungen · 1 Entwurf',
-      paragraphs: ['Im lokalen Dolibarr-Test ging dieselbe Bestellung zweimal nacheinander ein. Es blieb ein Entwurf mit zwei Positionen und 170,00 € netto. Es wurde nichts versendet, bezahlt oder gebucht. Parallele Anfragen wurden nicht getestet.'],
+      paragraphs: [
+        'Im lokalen Dolibarr-Test ging dieselbe Bestellung zweimal nacheinander ein. Es blieb ein Entwurf mit zwei Positionen und 170,00 € netto. Es wurde nichts versendet, bezahlt oder gebucht. Parallele Anfragen wurden nicht getestet.',
+        'In einem separaten Make-Test prüften zwei KI-Agenten einen strukturierten Testauftrag. Er blieb zur manuellen Prüfung vorgemerkt.',
+      ],
       evidence: {
         src: '/workflow-evidence/dolibarr-order.png',
         width: 1290,
@@ -264,7 +267,10 @@ export const PROCESS_AUTOMATION_DE = {
         { title: 'Belege und E-Rechnungen', body: 'Rechnungen auslesen und Abweichungen zur Freigabe vorlegen.', link: { label: 'Buchhaltung automatisieren', href: PAGE_PAIRS.accounting[0] } },
         { title: 'KI-Agenten mit Tools verbinden', body: 'Eingänge und Entwürfe mit klarer Aufgabengrenze vorbereiten.', link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] } },
       ],
-      links: [{ label: 'Dolibarr-Test ansehen', href: PAGE_PAIRS.dolibarr[0] }],
+      links: [
+        { label: 'Dolibarr-Test ansehen', href: PAGE_PAIRS.dolibarr[0] },
+        { label: 'Bestelldaten mit Make prüfen', href: '/faelle/make/bestellungen-pruefen/' },
+      ],
       layout: 'list',
     },
     {
