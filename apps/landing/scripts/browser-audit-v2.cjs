@@ -695,7 +695,13 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86 + 4 * 2,'base plus four new editorial pairs');
+      assert.equal(entries.length,86 + 4 * 2 + 1,'candidate: base inventory, four editorial pairs and English Stuttgart');
+      const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
+      const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
+      for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
+      const stuttgartAlternates=['de-DE:https://www.hugomenz.de'+stuttgartDe,'en:https://www.hugomenz.de'+stuttgartEn,'x-default:https://www.hugomenz.de'+stuttgartDe].sort();
+      for(const [entry] of stuttgartEntries.slice(0,2)) assert.deepEqual(entry.alternate,stuttgartAlternates,'reciprocal Stuttgart locale pair '+entry.canonical);
+      assert.deepEqual(stuttgartEntries[2][0].alternate,[],'German n8n repair is distinct, not a Stuttgart translation');
       for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
       result.sitemapRoutes=[];
@@ -709,7 +715,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?48:46,'candidate locale inventory (German-only routes)');
+      assert.equal(result.sitemapRoutes.length,de?48:47,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
