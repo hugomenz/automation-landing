@@ -14,21 +14,21 @@ export const N8N_CONSULTING_STUTTGART = {
   seo: pageSeo(
     'de',
     '/n8n-beratung-stuttgart/',
-    'n8n-Beratung und Reparatur in Stuttgart | Hugo Martin',
-    'Bestehende n8n-Workflows prüfen und reparieren. Hilfe bei Webhook-Fehlern und doppelten Einträgen mit Test, Dokumentation und Übergabe. Remote aus Stuttgart.',
+    'n8n-Workflows reparieren in Stuttgart | MENZ',
+    'n8n-Workflows für Unternehmen in Stuttgart reparieren: Webhook-Fehler und doppelte Bestellungen oder Belege prüfen, Korrekturen testen und dokumentieren.',
   ),
   header: pageHeader('de', '/en/process-automation/#n8n-repair-test', 'process-automation'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
-    { label: 'n8n-Beratung Stuttgart', path: '/n8n-beratung-stuttgart/' },
+    { label: 'n8n-Reparatur Stuttgart', path: '/n8n-beratung-stuttgart/' },
   ],
   hero: {
-    kicker: 'n8n-Beratung aus Stuttgart',
     h1: 'Fehler in bestehenden n8n-Workflows beheben',
-    lead: 'Ich untersuche Abbrüche, doppelte Einträge und fehlgeschlagene Übertragungen. Wir grenzen einen Workflow ein und prüfen die Korrektur in einer Testumgebung.',
+    lead: 'Bestellungen oder Rechnungsdaten landen doppelt im Zielsystem, ein Webhook bricht ab oder die Übertragung schlägt fehl? Ich grenze den Fehler ein und prüfe eine Korrektur mit Testdaten. Die Umsetzung erfolgt aus Stuttgart.',
     primaryCta: REPAIR_CONTACT,
-    secondaryCta: { label: 'Testablauf ansehen', href: '#n8n-reparatur-test' },
   },
+  heroOnlyContact: true,
+  serviceAreaServed: ['Stuttgart', 'Region Stuttgart'],
   sections: [
     {
       id: 'n8n-reparatur-test',
@@ -36,7 +36,7 @@ export const N8N_CONSULTING_STUTTGART = {
       navigationLabel: 'n8n-Reparaturtest',
       intro: 'Wenn das Zielsystem einen Datensatz speichert und danach HTTP 503 meldet, kann der nächste Versuch denselben Datensatz erneut anlegen. Im Test erkannte der Empfänger die Wiederholung an einer festen Ereigniskennung und gab den bereits gespeicherten Eintrag zurück.',
       paragraphs: [
-        'Test von Hugo Martin mit synthetischen Daten. Pro Variante lief dasselbe Ereignis zweimal durch n8n 2.50.7. Das Ziel war ein lokaler SQLite-Empfänger.',
+        'Pro Variante lief dasselbe fiktive Ereignis zweimal durch n8n 2.50.7. Das Ziel war ein lokaler SQLite-Empfänger, kein produktives ERP.',
       ],
       items: [
         {
@@ -76,8 +76,8 @@ export const N8N_CONSULTING_STUTTGART = {
           body: 'Einen konkreten Fehler nachstellen, die Ursache eingrenzen und die Korrektur am gleichen Beispiel prüfen.',
         },
         {
-          title: 'Formulare und CRM verbinden',
-          body: 'Eingaben prüfen, Daten zuordnen und im vereinbarten Zielsystem anlegen oder aktualisieren. Rückmeldungen und relevante Fehlerfälle gehören zum Ablauf.',
+          title: 'Bestellungen und Rechnungsdaten verarbeiten',
+          body: 'Eingänge prüfen, Daten zuordnen und bei Abweichungen stoppen. Ob ein Entwurf im vorhandenen ERP angelegt werden kann, hängt von der verfügbaren Schnittstelle ab.',
         },
         {
           title: 'Daten über APIs austauschen',
@@ -114,7 +114,7 @@ export const N8N_CONSULTING_STUTTGART = {
       heading: 'Das Werkzeug muss zu Ihrem Arbeitsablauf passen',
       paragraphs: [
         'Wenn Sie bereits n8n verwenden, prüfen wir den vorhandenen Aufbau und die konkrete Aufgabe. Wenn Sie noch kein Werkzeug gewählt haben, berücksichtigen wir Ihre Systeme, Zugänge und die spätere Betreuung.',
-        'Je nach Ausgangslage kommen auch Make, Power Automate oder eine direkte API-Anbindung infrage. Die Entscheidung treffen wir anhand Ihres Ablaufs und des vereinbarten Projektumfangs.',
+        'Je nach Ausgangslage kann Make oder eine direkte API-Anbindung besser passen. Die Entscheidung treffen wir anhand Ihres Ablaufs und der freigegebenen Schnittstellen.',
       ],
       links: [{ label: 'Mehr zur Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' }],
       layout: 'text',
@@ -123,7 +123,7 @@ export const N8N_CONSULTING_STUTTGART = {
       id: 'zusammenarbeit',
       heading: 'Direkte Zusammenarbeit mit Hugo Martin',
       paragraphs: [
-        'Ich arbeite remote aus Stuttgart und biete technische Dienstleistungen nebenberuflich an. Wir stimmen Termine für die Prüfung und die Übergabe ab.',
+        'Ich arbeite nebenberuflich aus Stuttgart und unterstütze Unternehmen in der Region Stuttgart. Termine vor Ort oder remote stimmen wir im Voraus ab.',
         'Vor dem Start vereinbaren wir Umfang, Kosten, Verfügbarkeit und Übergabe. Wenn Sie nach dem Projekt weitere Unterstützung brauchen, besprechen wir diese gesondert.',
       ],
       links: [

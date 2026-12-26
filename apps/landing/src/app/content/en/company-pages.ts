@@ -62,7 +62,7 @@ export const ABOUT_HUGO_MARTIN_EN = {
       id: 'working-together',
       heading: 'You work directly with me',
       paragraphs: ['I work independently alongside my main role. We agree on scope, availability, cost and handover before starting. We can communicate and prepare documentation in German, English or Spanish.'],
-      links: [{ label: 'Working together in Stuttgart (German)', href: '/standorte/stuttgart/', lang: 'de' }],
+      links: [{ label: 'Working together in Stuttgart', href: PAGE_PAIRS.stuttgart[1] }],
       layout: 'text',
     },
   ],
