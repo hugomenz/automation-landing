@@ -30,7 +30,7 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
       label: 'Zusammenarbeit',
       links: [
         { label: 'Über Hugo Martin', href: '/ueber-hugo-martin/' },
-        { label: 'Standort Stuttgart', href: '/standorte/stuttgart/' },
+        { label: 'Standort Stuttgart', href: PAGE_PAIRS.stuttgart[0] },
         { label: 'Kontakt', href: '/kontakt/' },
       ],
     },
@@ -50,6 +50,7 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
       label: 'Working together',
       links: [
         { label: 'About Hugo Martin', href: '/en/about/' },
+        { label: 'Stuttgart', href: PAGE_PAIRS.stuttgart[1] },
         { label: 'Contact', href: '/en/contact/' },
       ],
     },

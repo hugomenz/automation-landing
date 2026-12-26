@@ -26,6 +26,7 @@ const REQUIRED_PATHS = [
   '/ueber-hugo-martin/',
   '/kontakt/',
   '/standorte/stuttgart/',
+  '/en/locations/stuttgart/',
   '/n8n-beratung-stuttgart/',
   '/faelle/',
   '/faelle/buchhaltung/',
@@ -180,8 +181,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(84 + 2 * 4);
-    expect(PAGE_REGISTRY).toHaveLength(86 + 2 * 4);
+    expect(translated).toHaveLength(86 + 2 * 4);
+    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 4);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -222,11 +223,28 @@ describe('bilingual pages', () => {
     expect(english.header?.languagePath).toBe('/leistungen/prozessautomatisierung/');
   });
 
-  it('does not invent translations for the two local German pages', () => {
-    for (const key of ['stuttgart', 'n8n-consulting-stuttgart'] as const) {
-      const page = getPageByKey(key);
-      expect(page.lang).toBe('de');
-      expect(page.seo.alternates).toBeUndefined();
+  it('links the real Stuttgart translations and leaves n8n repair DE-only', () => {
+    const de = getPageByKey('stuttgart');
+    const en = getPageByKey('stuttgart-en');
+    expect(de.header?.languagePath).toBe(en.path);
+    expect(en.header?.languagePath).toBe(de.path);
+    expect(sortedAlternates(de)).toEqual(sortedAlternates(en));
+    const repair = getPageByKey('n8n-consulting-stuttgart');
+    expect(repair.lang).toBe('de');
+    expect(repair.seo.alternates).toBeUndefined();
+    for (const page of [de, en, repair]) {
+      expect(page.heroOnlyContact).toBe(true);
+      expect(page.hero.primaryCta).toEqual(page.finalCta.action);
+      expect(page.hero.secondaryCta).toBeUndefined();
+      expect(page.serviceAreaServed).toEqual(['Stuttgart', 'Region Stuttgart']);
+      expect(page.seo.title).not.toMatch(/IT.Dienstleistungen|IT services|IT.Beratung/i);
+    }
+    for (const page of [de, en]) {
+      const content = indexableText(page);
+      for (const word of ['Dolibarr', 'WISO MeinBüro', 'sevdesk', 'n8n', 'Make', 'Mistral Studio', 'MCP', 'API', 'Angular', 'Playwright']) expect(content).toContain(word);
+      expect(page.sections[0].items).toHaveLength(5);
+      expect(page.sections[0].items?.every(item => !!item.link)).toBe(true);
+      expect(content).not.toMatch(/DATEV|Lexware|Power Automate|zertifiziert|certified|IT.Beratung/);
     }
   });
 });

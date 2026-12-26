@@ -1,6 +1,7 @@
 import { ACCOUNTING_DE, ACCOUNTING_EN } from './accounting';
 import { CASES_DE, CASES_EN, N8N_WORKFLOW_PAGES } from './case-gallery';
-import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE, STUTTGART } from './de/company-pages';
+import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE } from './de/company-pages';
+import { STUTTGART_PAGES } from './stuttgart';
 import { HOME_DE, HOME_EN } from './home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
 import { N8N_CONSULTING_STUTTGART } from './de/n8n-page';
@@ -50,6 +51,8 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'about-hugo-martin-en',
   'contact-de',
   'contact-en',
+  'stuttgart',
+  'stuttgart-en',
   'cases-de',
   'buchhaltung-de',
   'buchhaltung-en',
@@ -78,7 +81,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   PROCESS_AUTOMATION_DE,
   ABOUT_HUGO_MARTIN_DE,
   CONTACT_DE,
-  STUTTGART,
+  ...STUTTGART_PAGES,
   N8N_CONSULTING_STUTTGART,
   CASES_DE,
   ACCOUNTING_DE,

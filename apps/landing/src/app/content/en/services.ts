@@ -292,7 +292,7 @@ export const PROCESS_AUTOMATION_EN = {
       },
       links: [
         { label: 'See the Telegram receipt test', href: '/en/cases/n8n/telegram-receipt-journal/' },
-        { label: 'n8n support in Stuttgart (German)', href: '/n8n-beratung-stuttgart/', lang: 'de' },
+        { label: 'n8n workflow repair in Stuttgart (German)', href: '/n8n-beratung-stuttgart/', lang: 'de' },
         { label: 'Read an e-invoice with n8n', href: PAGE_PAIRS.eInvoice[1] },
       ],
       layout: 'text',

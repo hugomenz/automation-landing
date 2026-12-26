@@ -14,6 +14,7 @@ export type PageKey =
   | 'about-hugo-martin-de'
   | 'contact-de'
   | 'stuttgart'
+  | 'stuttgart-en'
   | 'n8n-consulting-stuttgart'
   | 'cases-de'
   | 'buchhaltung-de'
@@ -262,6 +263,8 @@ export interface EditorialDefinition {
 
 export interface PageDefinition {
   readonly editorial?: EditorialDefinition;
+  readonly heroOnlyContact?: boolean;
+  readonly serviceAreaServed?: readonly string[];
   readonly workflowOverview?: WorkflowOverview;
   readonly key: PageKey;
   readonly path: PagePath;
