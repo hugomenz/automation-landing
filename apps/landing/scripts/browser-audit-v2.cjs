@@ -309,39 +309,6 @@ const visibleControls=()=>{
         assert.equal(await langLink.getAttribute('href'),de?enPath:dePath,label+' locale counterpart');
         result.families.push(label);
       }
-      // Editorial proof: use the actual supported browser runner, never a simulated view.
-      const editorialIndex=de?'/wissen/':'/en/insights/';
-      const editorialArticle=de?'/wissen/bestellungen-sicher-pruefen/':'/en/insights/check-orders-safely/';
-      const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
-      await open(editorialIndex);
-      await checkLayout('editorial index');
-      assert.equal(await page.locator('.featured-article').count(),1,'one published article');
-      assert.equal(await page.locator('.related-case').count(),4,'four real case links');
-      await checkImages(page.locator('main'));
-      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-index.png'),fullPage:true,animations:'disabled'});
-      await page.locator('.featured-read a').click();
-      await page.waitForURL(origin+editorialArticle);
-      await checkLayout('editorial article');
-      assert.equal(await page.locator('main figure').count(),3,'three authentic figures');
-      assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
-      assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
-      assert.equal(await page.locator('main aside.callout').count(),3,'three distinct explanatory callouts');
-      const originalLinks=page.locator('main .original-link');
-      assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
-      for(const link of await originalLinks.all())assert((await link.boundingBox()).height>=44,'original capture link must be at least 44 px tall');
-      if(width<=760){
-        assert.equal(await page.locator('.mobile-toc').getAttribute('open'),null,'mobile contents collapsed initially');
-        await page.locator('.mobile-toc summary').click();
-        await page.locator('.mobile-toc nav a').first().waitFor({state:'visible'});
-        await page.locator('.mobile-toc summary').click();
-      }else assert(await page.locator('.desktop-toc').isVisible(),'desktop contents visible');
-      assert.equal(await page.locator('app-header .language-link').getAttribute('href'),editorialCounterpart,'article language counterpart');
-      assert.equal(await page.locator('app-header #primary-nav a.is-active').getAttribute('href'),editorialIndex,'editorial navigation active');
-      await checkImages(page.locator('main'));
-      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
-      result.editorial={index:editorialIndex,article:editorialArticle,originalLinks:4,figures:3};
       // Prove the language switch travels to the counterpart, not the opposite homepage.
       const langPath=de?'/en/cases/accounting/':'/faelle/buchhaltung/';
       await open(de?'/faelle/buchhaltung/':'/en/cases/accounting/');
@@ -565,6 +532,75 @@ const visibleControls=()=>{
         }
       } finally {await duplicateTab.close();}
       result.contact='locally intercepted: stale 202 isolated; 503 retained; 202 cleared; duplicate and third acceptance blocked';await shot('contact-inline');
+    }
+    // Run the same focused editorial assertions at compact/mobile/desktop
+    // widths independently of the more expensive legacy deep-family audit.
+    if([320,390,1366,1440].includes(width)){
+      const editorialReflow=async label=>{
+        const layout=await page.locator('main .editorial').evaluate(root=>{
+          const selector='h1, .featured-article, .featured-preview, .featured-preview figcaption, .related-cases, .related-case, .evidence-figure, .evidence-figure figcaption, .proof-card, .proof-table, .proof-table caption, .proof-table th, .proof-table td, .proof-source, .original-link';
+          const tolerance=1.5, problems=[], measurements=[];
+          const right=window.innerWidth;
+          for(const node of root.querySelectorAll(selector)){
+            if(!node.getClientRects().length)continue;
+            const rect=node.getBoundingClientRect();
+            const style=getComputedStyle(node);
+            const name=node.tagName+'.'+node.className;
+            measurements.push({name,left:rect.left,right:rect.right,width:rect.width,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth});
+            if(rect.left< -tolerance || rect.right>right+tolerance)problems.push(name+' outside viewport');
+            if(node.clientWidth>0 && node.scrollWidth>node.clientWidth+tolerance)problems.push(name+' internal horizontal overflow');
+            const range=document.createRange();
+            range.selectNodeContents(node);
+            for(const fragment of range.getClientRects()){
+              if(fragment.width===0||fragment.height===0)continue;
+              if(fragment.left<rect.left-tolerance||fragment.right>rect.right+tolerance||fragment.left< -tolerance||fragment.right>right+tolerance)problems.push(name+' text/content fragment is clipped horizontally');
+              if(['hidden','clip'].includes(style.overflowY)&&(fragment.top<rect.top-tolerance||fragment.bottom>rect.bottom+tolerance))problems.push(name+' text/content fragment is clipped vertically');
+            }
+          }
+          return {problems,measurements};
+        });
+        assert.deepEqual(layout.problems,[],label+' reflow at '+width+'px');
+        return layout.measurements;
+      };
+      // Editorial proof: use the actual supported browser runner, never a simulated view.
+      const editorialIndex=de?'/wissen/':'/en/insights/';
+      const editorialArticle=de?'/wissen/bestellungen-sicher-pruefen/':'/en/insights/check-orders-safely/';
+      const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
+      await open(editorialIndex);
+      await checkLayout('editorial index');
+      assert.equal(await page.locator('.featured-article').count(),1,'one published article');
+      assert.equal(await page.locator('.related-case').count(),4,'four real case links');
+      const indexOriginal=page.locator('main .original-link');
+      assert.equal(await indexOriginal.count(),1,'one index original');
+      assert.equal(await indexOriginal.getAttribute('href'),'/workflow-evidence/make/order-canvas.png');
+      assert((await indexOriginal.boundingBox()).height>=44,'index original capture link must be at least 44 px tall');
+      await checkImages(page.locator('main'));
+      const indexReflow=await editorialReflow('editorial index');
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-index.png'),fullPage:true,animations:'disabled'});
+      await page.locator('.featured-read a').click();
+      await page.waitForURL(origin+editorialArticle);
+      await checkLayout('editorial article');
+      assert.equal(await page.locator('main figure').count(),3,'three authentic figures');
+      assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
+      assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
+      assert.equal(await page.locator('main aside.callout').count(),3,'three distinct explanatory callouts');
+      const originalLinks=page.locator('main .original-link');
+      assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
+      for(const link of await originalLinks.all())assert((await link.boundingBox()).height>=44,'original capture link must be at least 44 px tall');
+      if(width<=760){
+        assert.equal(await page.locator('.mobile-toc').getAttribute('open'),null,'mobile contents collapsed initially');
+        await page.locator('.mobile-toc summary').click();
+        await page.locator('.mobile-toc nav a').first().waitFor({state:'visible'});
+        await page.locator('.mobile-toc summary').click();
+      }else assert(await page.locator('.desktop-toc').isVisible(),'desktop contents visible');
+      assert.equal(await page.locator('app-header .language-link').getAttribute('href'),editorialCounterpart,'article language counterpart');
+      assert.equal(await page.locator('app-header #primary-nav a.is-active').getAttribute('href'),editorialIndex,'editorial navigation active');
+      await checkImages(page.locator('main'));
+      const articleReflow=await editorialReflow('editorial article');
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
+      result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:1,articleOriginalLinks:4,figures:3,viewport:width,indexReflow,articleReflow};
     }
     // Every canonical route at compact mobile, common mobile and desktop sizes.
     // Keep visual artifacts limited to the representative family screenshots above.
