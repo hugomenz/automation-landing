@@ -290,6 +290,9 @@ const visibleControls=()=>{
     await page.locator('[role="dialog"]').waitFor();await page.waitForFunction(()=>document.activeElement?.id==='contact-dialog-title');
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);
     await page.waitForFunction(el=>document.activeElement===el,await homeContact.elementHandle());
+    if (width === 390 || width === 1440) {
+      result.qaContact = await require('./browser-qa-contact.cjs')({ ctx, origin, services, catalogue, lang, width, out });
+    }
     if(deepView){
       await open(home+'#studio');assert(await page.locator('#studio').isVisible());
       // All of the substantive V4 template families, plus retained detail variants.

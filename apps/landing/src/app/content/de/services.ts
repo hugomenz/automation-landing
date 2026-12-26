@@ -80,7 +80,7 @@ export const ANGULAR_DEVELOPMENT_DE = {
     {
       id: 'start',
       heading: 'Was ich für den Start brauche',
-      paragraphs: ['Eine kurze Aufgabenbeschreibung, Ihre Angular-Version und der gewünschte Ablauf. Umfang, Verfügbarkeit, Kosten und Übergabe stimmen wir vor dem Start ab.'],
+      paragraphs: ['Für einen Test genügen der Ablauf und das erwartete Ergebnis. Für Entwicklungsaufgaben nennen Sie bitte auch Ihre Angular-Version. Umfang, Verfügbarkeit, Kosten und Übergabe stimmen wir vor dem Start ab.'],
       links: [
         { label: 'Mein technischer Hintergrund', href: '/ueber-hugo-martin/' },
         { label: 'KI-Agenten für Ihre Entwicklungsabläufe', href: '/leistungen/github-copilot/' },
@@ -107,9 +107,13 @@ export const ANGULAR_DEVELOPMENT_DE = {
     ],
   },
   finalCta: {
-    heading: 'Webanwendung stabilisieren oder kritische Abläufe prüfen?',
-    body: 'Schildern Sie kurz Ihre bestehende Anwendung oder die Fehlerquelle. Wir klären den sinnvollen Umfang für Entwicklung oder QA.',
-    action: contactAction('de', 'angular', 'Anwendung prüfen lassen'),
+    heading: 'Anwendung testen oder erweitern?',
+    body: 'Für einen Test genügt ein konkreter Ablauf, etwa vom Warenkorb bis zur Bestellbestätigung.',
+    action: {
+      ...contactAction('de', 'general', 'Anwendung prüfen lassen'),
+      contactFormVariant: 'qa',
+      dataCta: 'contact-qa-de',
+    },
   },
   footer: pageFooter('de'),
   schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],

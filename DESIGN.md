@@ -213,3 +213,9 @@ Lead with the n8n invoice check, local Fava ledger and manual Studio OCR. The ne
 Use the established workflow pages for individual cases. Keep the complete editor before the steps, with the result in selectable text. For tall Power Automate flows, show a named original stage and link the full designer file. The home enquiry, invoice pilot and repair still use the existing contact form. No additional framework or transitions.
 
 Original Dolibarr icon: unchanged Foundation asset, with resource-license and trademark attribution in `/workflow-logos/ATTRIBUTION.txt`. Terms do not imply endorsement. For Slack, WhatsApp, sevdesk, WISO and Fava/Beancount retain names rather than unverified logo rights. Workflow catalogue uses archived native screenshots; six n8n node crops preserve the exact source pixels. Mistral Studio manual tests and local-only concepts are distinct. Power Automate designer captures do not establish connector execution.
+
+### Web application testing and development enquiries
+
+A visitor coming from QA Automation or the QA case can request a test without specifying a framework. The primary action asks for a workflow and the expected result. The existing Angular development action is a separate secondary choice. Reuse the bilingual contact dialog, native topic selector and in-memory drafts. A topic change or a return from a case must never submit the form.
+
+Keep the compact action group, IBM Plex Sans, warm primary action on navy, light secondary action and visible focus ring. Stack actions at phone widths. Preserve reduced motion, error recovery and focus return on Escape. Store only the selected category on the current history entry. Back restores the filter, independent visits start unfiltered and direct anchors still reveal their target.

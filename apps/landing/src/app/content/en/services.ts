@@ -80,7 +80,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
     {
       id: 'getting-started',
       heading: 'What I need to get started',
-      paragraphs: ['A short description of the task, your Angular version and the behaviour you need. We agree on scope, availability, cost and handover before starting.'],
+      paragraphs: ['For a test, describe the steps and expected result. For development work, please include your Angular version too. We agree on scope, availability, cost and handover before starting.'],
       links: [
         { label: 'My technical background', href: '/en/about/' },
         { label: 'AI agents for your development workflows', href: '/en/github-copilot/' },
@@ -107,9 +107,13 @@ export const ANGULAR_DEVELOPMENT_EN = {
     ],
   },
   finalCta: {
-    heading: 'Improve a web application or test a critical workflow?',
-    body: 'Briefly describe the application or the source of the error. We can agree on a useful scope for development or QA.',
-    action: contactAction('en', 'angular', 'Discuss your application'),
+    heading: 'Test or extend your application?',
+    body: 'For a test, start with one workflow, such as going from the shopping cart to the order confirmation.',
+    action: {
+      ...contactAction('en', 'general', 'Request an application test'),
+      contactFormVariant: 'qa',
+      dataCta: 'contact-qa-en',
+    },
   },
   footer: pageFooter('en'),
   schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],

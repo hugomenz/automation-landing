@@ -567,10 +567,18 @@ describe('service positioning and contact intent', () => {
 
   it('opens the shared contact form with the right service context', () => {
     const serviceContexts = [
-      ['angular-development-de', 'angular'], ['angular-development-en', 'angular'],
       ['github-copilot-de', 'copilot'], ['github-copilot-en', 'copilot'],
       ['process-automation-de', 'process-automation'], ['process-automation-en', 'process-automation'],
     ] as const;
+    for (const lang of ['de', 'en'] as const) {
+      const page = getPageByKey(`angular-development-${lang}`);
+      expect(page.hero.primaryCta).toMatchObject({
+        href: '#contact-form', contactContext: 'angular', dataCta: 'contact-angular-' + lang,
+      });
+      expect(page.finalCta.action).toMatchObject({
+        href: '#contact-form', contactContext: 'general', contactFormVariant: 'qa', dataCta: 'contact-qa-' + lang,
+      });
+    }
     for (const [key, context] of serviceContexts) {
       const page = getPageByKey(key);
       for (const action of [page.hero.primaryCta, page.finalCta.action]) {
