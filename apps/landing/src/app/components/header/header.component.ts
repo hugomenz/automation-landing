@@ -43,6 +43,7 @@ export class HeaderComponent {
   readonly pageKey = this.pageLocale.pageKey;
   readonly sectionKey = computed(() => {
     const key = this.pageKey();
+    if (key?.startsWith('article-')) return `wissen-${this.language()}`;
     if (key?.startsWith('workflow-')) return `cases-${this.language()}`;
     return key ? PARENT_SECTION[key] ?? key : null;
   });

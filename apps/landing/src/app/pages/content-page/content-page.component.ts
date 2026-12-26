@@ -15,13 +15,14 @@ import { ContentLinkComponent } from '../../shared/content-link/content-link.com
 import { ServiceFlowComponent } from '../../shared/service-flow/service-flow.component';
 import { ContactDialogComponent } from '../../components/contact-dialog/contact-dialog.component';
 import { siteConfig } from '../../site.config';
+import { EditorialPageComponent } from '../editorial-page/editorial-page.component';
 
 @Component({
   selector: 'app-content-page',
   host: { '(window:hashchange)': 'revealLinkedTest()' },
   standalone: true,
   imports: [
-    NgTemplateOutlet, ContactDialogComponent,
+    NgTemplateOutlet, ContactDialogComponent, EditorialPageComponent,
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
@@ -148,7 +149,25 @@ export class ContentPageComponent {
 
   constructor() {
     this.seo.applyPage(this.page);
-    afterNextRender(() => this.revealLinkedTest());
+    afterNextRender(() => {
+      if (this.isCatalogue && !location.hash) {
+        const saved = history.state?.menzCatalogueFilter;
+        const category = this.categories.find(item => item.id === saved);
+        if (category) this.catalogueFilter.set(category.id);
+      }
+      this.revealLinkedTest();
+    });
+  }
+
+  protected selectCategory(category: string): void {
+    this.catalogueFilter.set(category);
+    // Keep the selection on this history entry only, including Angular's state.
+    // Once the visitor filters, an older case fragment must not override it on Back.
+    history.replaceState(
+      { ...history.state, menzCatalogueFilter: category },
+      '',
+      location.pathname + location.search,
+    );
   }
 
   // The anchor still opens the original without JS and for modified clicks.

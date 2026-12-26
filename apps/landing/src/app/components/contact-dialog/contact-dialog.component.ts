@@ -118,6 +118,25 @@ const GENERAL_CONTACT_COPY = {
   },
 } as const;
 
+const QA_CONTACT_COPY = {
+  de: {
+    ...GENERAL_CONTACT_COPY.de,
+    title: 'Welchen Ablauf soll ich testen?',
+    body: 'Was soll dabei passieren? Falls bereits ein Fehler auftritt, beschreiben Sie ihn bitte kurz.',
+    message: 'Ablauf und erwartetes Ergebnis',
+    messagePlaceholder: 'Beispiel: Nach dem Speichern erscheint der Auftrag zweimal statt einmal.',
+    messageRequired: 'Bitte beschreiben Sie den Ablauf, den ich testen soll.',
+  },
+  en: {
+    ...GENERAL_CONTACT_COPY.en,
+    title: 'Which workflow should I test?',
+    body: 'What should happen? If you have already seen an error, please describe it briefly.',
+    message: 'Workflow and expected result',
+    messagePlaceholder: 'Example: After I save an order, it appears twice instead of once.',
+    messageRequired: 'Please describe the workflow you want me to test.',
+  },
+} as const;
+
 const ANGULAR_CONTACT_COPY = {
   de: {
     ...GENERAL_CONTACT_COPY.de,
@@ -256,7 +275,9 @@ export class ContactDialogComponent implements OnDestroy {
   readonly topicLabel = (t:ContactTopic) => ({
     general: this.de()?'Allgemeine Anfrage':'General enquiry', 'process-automation':this.de()?'Prozessautomatisierung':'Workflow automation',
     'invoice-review':this.de()?'Rechnungsprüfung':'Invoice review','n8n-repair':this.de()?'n8n-Reparatur':'n8n repair',
-    'erp-order':this.de()?'ERP-Auftrag':'ERP order', angular:'Angular & Playwright',copilot:this.de()?'KI-Agenten':'AI agents'
+    'erp-order':this.de()?'ERP-Auftrag':'ERP order', copilot:this.de()?'KI-Agenten':'AI agents',
+    qa: this.de() ? 'Webanwendung testen (QA)' : 'Web application testing (QA)',
+    angular: this.de() ? 'Angular-Entwicklung' : 'Angular development',
   })[t];
   private activeTopic: ContactTopic | null = null;
   readonly failure = signal('');
@@ -267,6 +288,9 @@ export class ContactDialogComponent implements OnDestroy {
 
   readonly copy = computed(() => {
     const language = this.pageLocale.language();
+    if (this.contactDialog.topic() === 'qa') {
+      return QA_CONTACT_COPY[language];
+    }
     if (this.contactDialog.topic() === 'invoice-review') {
       return INVOICE_REVIEW_CONTACT_COPY[language];
     }

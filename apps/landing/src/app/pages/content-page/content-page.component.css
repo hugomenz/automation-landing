@@ -108,6 +108,7 @@ details p { max-width: 48rem; padding: 0 12px 24px 20px; color: var(--text-secon
 .final-cta h2 { max-width: 24ch; margin-top: 16px; }
 .final-cta p { max-width: 44rem; margin-top: 18px; color: var(--text-secondary); }
 .final-cta-action { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.page-angular .final-cta-action { --accent-bright: var(--surface); }
 .final-cta-action p { margin-top: 0; font-size: 0.72rem; }
 
 @media (max-width: 1020px) {

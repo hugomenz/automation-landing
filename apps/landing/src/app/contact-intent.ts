@@ -1,10 +1,14 @@
 import type { ContactContext, ContactFormVariant, PageKey } from './content/page.types';
 
-export const TOPICS = ['general','process-automation','invoice-review','n8n-repair','erp-order','angular','copilot'] as const;
+export const TOPICS = ['general','process-automation','invoice-review','n8n-repair','erp-order','qa','angular','copilot'] as const;
 export type ContactTopic = typeof TOPICS[number];
 export const validTopic = (value: unknown): ContactTopic => TOPICS.find(topic => topic === value) ?? 'general';
-export const contextFor = (topic: ContactTopic): ContactContext =>
-  topic === 'angular' || topic === 'copilot' || topic === 'general' ? topic : 'process-automation';
+export function contextFor(topic: ContactTopic): ContactContext {
+  // A browser test can concern any web application. Keep the existing routing
+  // contexts and distinguish QA via the optional contact_variant field.
+  if (topic === 'qa') return 'general';
+  return topic === 'angular' || topic === 'copilot' || topic === 'general' ? topic : 'process-automation';
+}
 export const variantFor = (topic: ContactTopic): ContactFormVariant | undefined =>
   topic === 'general' || topic === 'process-automation' ? undefined : topic;
 export function pageTopic(key: PageKey | null): ContactTopic {
