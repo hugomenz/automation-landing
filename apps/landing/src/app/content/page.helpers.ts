@@ -19,6 +19,7 @@ export const PAGE_PAIRS = {
   automation: ['/leistungen/prozessautomatisierung/', '/en/process-automation/'],
   about: ['/ueber-hugo-martin/', '/en/about/'],
   contact: ['/kontakt/', '/en/contact/'],
+  stuttgart: ['/standorte/stuttgart/', '/en/locations/stuttgart/'],
   cases: ['/faelle/', '/en/cases/'],
   wissen: ['/wissen/', '/en/insights/'],
   dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],

@@ -1,0 +1,9 @@
+/* Stuttgart pages: one project action and compact, scannable service rows. */
+.page-local .page-hero { padding-block: clamp(28px, 5vw, 64px); }
+.page-local .hero-copy h1 { margin-top: 0; max-width: 24ch; font-size: clamp(1.75rem, 3.8vw, 3rem); }
+.page-local .hero-lead { margin-top: 16px; }
+.page-local .hero-actions { margin-top: 20px; }
+.page-local .section { padding-block: clamp(24px, 4vw, 48px); }
+.page-local .item-card { padding-block: 20px; }
+@media (max-width: 600px) { .page-local .item-grid:not(.step-grid) .item-card { gap: 6px; } }
+@media (max-width: 365px) { .page-local .hero-copy h1 { font-size: 1.55rem; } }

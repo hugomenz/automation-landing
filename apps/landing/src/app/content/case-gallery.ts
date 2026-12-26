@@ -273,8 +273,8 @@ const canvasLabels = {
     en: 'n8n workflow with reconciliation, exception branches, an incident log and a draft AI question.',
   },
   'receipt-journal': {
-    de: 'n8n-Workflow vom Telegram-Eingang und Teststart über Dateiprüfung und Auslesen bis zum Belegjournal.',
-    en: 'n8n workflow from Telegram and manual test input through file checks and extraction to the receipt journal.',
+    de: 'n8n-Testworkflow mit Telegram-Eingang und separatem Testpfad zur Erfassung von Musterbelegen im Belegjournal.',
+    en: 'n8n test workflow with Telegram intake and a separate test path for recording sample documents in the receipt journal.',
   },
   'webhook-replay': {
     de: 'n8n-Ausführung mit manueller Eingabe, drei Testaufträgen, Prüfung und Zweigen für Beleg oder Ablehnung.',

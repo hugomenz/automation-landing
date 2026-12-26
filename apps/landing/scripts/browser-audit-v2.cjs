@@ -669,11 +669,36 @@ const visibleControls=()=>{
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom 24|test dated 24|24\.12\.2026|24 December 2026/,'no presentation byline or test date in article');
       assert.equal(await page.locator('main figure').count(),4,'four authentic figures');
       assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
-      assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
+      const rows=await page.locator('main .proof-table tr').evaluateAll(trs=>trs.map(tr=>[...tr.querySelectorAll('th,td')].map(cell=>cell.textContent.trim())));
+      assert.deepEqual(rows,de?[
+        ['Vorgang','MF-ORDER-003'],['Referenz','PO-MK-003'],['Betrag (vorgegebene Eingabe)','170,00 €'],
+        ['Agent 1','ORDER'],['Agent 2','MATCH'],['Status','REVIEW_PENDING · 1 Datensatz'],
+      ]:[
+        ['Event ID','MF-ORDER-003'],['Reference','PO-MK-003'],['Amount (supplied input)','170.00 €'],
+        ['Agent 1','ORDER'],['Agent 2','MATCH'],['Status','REVIEW_PENDING · 1 record'],
+      ],'exact verified Make rows, without a tax classification');
       assert.equal(await page.locator('main aside.callout').count(),3,'three distinct explanatory callouts');
       const originalLinks=page.locator('main .capture-trigger');
       assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('data-capture-src'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
       for(const trigger of await originalLinks.all()){assert((await trigger.boundingBox()).height>=44,'capture target must be at least 44 px tall'); await assertCapture(trigger);}
+      // Exercise the real native close event ordering deterministically: a new
+      // activation arrives before the earlier dialog's target-phase close handler.
+      // Checking the actual dialog contents and focus catches a lost selection.
+      const firstCapture=originalLinks.first(),nextCapture=originalLinks.nth(1);
+      await firstCapture.press('Enter');
+      const raceDialog=page.locator('dialog.capture-viewer[open]'); await raceDialog.waitFor();
+      const raceUrl=page.url(),raceSource=await nextCapture.getAttribute('data-capture-src');
+      await nextCapture.evaluate(next=>{
+        const dialog=document.querySelector('dialog.capture-viewer[open]');
+        dialog.addEventListener('close',()=>next.click(),{capture:true,once:true});
+        dialog.close();
+      });
+      await raceDialog.waitFor();
+      assert.equal(await raceDialog.locator('img').getAttribute('src'),raceSource,'queued close must not erase a new capture selection');
+      assert.equal(page.url(),raceUrl,'race reopening must not change URL');
+      assert(await raceDialog.locator('.capture-close').evaluate(e=>e===document.activeElement),'reopened dialog close button has focus');
+      await page.keyboard.press('Escape'); await raceDialog.waitFor({state:'hidden'});
+      assert(await nextCapture.evaluate(e=>e===document.activeElement),'reopened dialog restores focus to new trigger');
       if(width<=760){
         assert.equal(await page.locator('.mobile-toc').getAttribute('open'),null,'mobile contents collapsed initially');
         await page.locator('.mobile-toc summary').click();
@@ -695,7 +720,13 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86 + 4 * 2,'base plus four new editorial pairs');
+      assert.equal(entries.length,86 + 4 * 2 + 1,'candidate: base inventory, four editorial pairs and English Stuttgart');
+      const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
+      const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
+      for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
+      const stuttgartAlternates=['de-DE:https://www.hugomenz.de'+stuttgartDe,'en:https://www.hugomenz.de'+stuttgartEn,'x-default:https://www.hugomenz.de'+stuttgartDe].sort();
+      for(const [entry] of stuttgartEntries.slice(0,2)) assert.deepEqual(entry.alternate,stuttgartAlternates,'reciprocal Stuttgart locale pair '+entry.canonical);
+      assert.deepEqual(stuttgartEntries[2][0].alternate,[],'German n8n repair is distinct, not a Stuttgart translation');
       for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
       result.sitemapRoutes=[];
@@ -709,7 +740,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?48:46,'candidate locale inventory (German-only routes)');
+      assert.equal(result.sitemapRoutes.length,de?48:47,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

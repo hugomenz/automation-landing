@@ -50,7 +50,7 @@ const cases: readonly MakeCase[] = [
       },
       run: 'Make-Cloud-Test vom 24.12.2026 mit fiktiven, bereits strukturierten Daten. Zwei Ausführungen mit insgesamt fünf Eingaben.',
       checks: [
-        ['Ein geprüfter Vorgang', 'MF-ORDER-003, PO-MK-003, 170,00 € netto als vorgegebene Eingabe: ORDER → MATCH → REVIEW_PENDING. Ein Datensatz gespeichert und erneut ausgelesen.'],
+        ['Ein geprüfter Vorgang', 'MF-ORDER-003, PO-MK-003, 170,00 € als vorgegebener Betrag: ORDER → MATCH → REVIEW_PENDING. Ein Datensatz gespeichert und erneut ausgelesen.'],
         ['Vier weitere Eingaben ohne neuen Datensatz', 'Duplikat, Konflikt, verdächtige Anweisung und ungültige Daten wurden abgefangen.'],
         ['Grenzen des Tests', 'Keine Extraktion von Beträgen oder Positionen durch KI, kein ERP-Auftrag, keine Buchung, kein Versand und keine menschliche Freigabe ausgeführt.'],
       ],
@@ -74,7 +74,7 @@ const cases: readonly MakeCase[] = [
       },
       run: 'Make Cloud test on 24 December 2026 with fictional, previously structured data. Two runs covering five inputs.',
       checks: [
-        ['One checked record', 'MF-ORDER-003, PO-MK-003, 170.00 € net as supplied input: ORDER → MATCH → REVIEW_PENDING. One record saved and read back.'],
+        ['One checked record', 'MF-ORDER-003, PO-MK-003, 170.00 € as the supplied amount: ORDER → MATCH → REVIEW_PENDING. One record saved and read back.'],
         ['Four additional inputs without a new record', 'Duplicate, conflicting, suspicious and invalid inputs were blocked.'],
         ['Test limits', 'No AI extraction of amounts or line items, no ERP order, no accounting entry, no message sent and no human approval performed.'],
       ],

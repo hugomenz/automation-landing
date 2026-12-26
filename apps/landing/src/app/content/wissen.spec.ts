@@ -42,7 +42,8 @@ describe('editorial pages', () => {
       expect(article.editorial?.evidenceDate).toBe('2026-12-24');
       expect(article.schemaKinds).toContain('WebPage');
       const proof = article.sections.flatMap(section => section.editorialProof ?? []);
-      expect(proof.map(row => row.value)).toEqual(expect.arrayContaining(['MF-ORDER-003', 'PO-MK-003', 'ORDER', 'MATCH', language === 'de' ? 'REVIEW_PENDING · 1 Datensatz' : 'REVIEW_PENDING · 1 record', language === 'de' ? '170,00 € netto' : '170.00 € net']));
+      expect(proof.map(row => row.value)).toEqual(expect.arrayContaining(['MF-ORDER-003', 'PO-MK-003', 'ORDER', 'MATCH', language === 'de' ? 'REVIEW_PENDING · 1 Datensatz' : 'REVIEW_PENDING · 1 record', language === 'de' ? '170,00 €' : '170.00 €']));
+      expect(proof.find(row => row.label === (language === 'de' ? 'Betrag (vorgegebene Eingabe)' : 'Amount (supplied input)'))?.value).toBe(language === 'de' ? '170,00 €' : '170.00 €');
       expect(article.sections.filter(section => section.editorialCalloutKind === 'limit')).toHaveLength(1);
       expect(article.sections.filter(section => section.editorialCalloutKind === 'note')).toHaveLength(1);
       expect(article.sections.filter(section => section.editorialCalloutKind === 'practice')).toHaveLength(1);

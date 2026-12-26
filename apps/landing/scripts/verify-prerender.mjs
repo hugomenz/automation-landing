@@ -400,8 +400,8 @@ function validatePage(page) {
     }
     // Only strip a documented proof row if both the row and its text occur once.
     const expectedTestRows = {
-      '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 € netto'],
-      '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 € net'],
+      '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 €'],
+      '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 €'],
       '/wissen/wiso-buchungssaetze-lesen/': [
         'Bürobedarf netto 15,00 € · Soll 4930 / Haben 70010',
         'Vorsteuer 2,85 € · Soll 1576 / Haben 70010',

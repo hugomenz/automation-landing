@@ -63,9 +63,10 @@ export class CaptureViewerComponent {
   }
   close(): void { this.dialog().nativeElement.close(); }
   onClose(): void {
-    // Native dialog synchronously restores focus, including keyboard activations.
-    // Never steal focus in the queued close event after a new interaction.
-    if (!this.dialog().nativeElement.open) {
+    // Native dialog synchronously restores focus; its close event is queued.
+    // Clear only the selection that was rendered in the closing dialog. A new
+    // activation can already be pending before afterRenderEffect reopens it.
+    if (!this.dialog().nativeElement.open && this.viewer.selection() === this.previous) {
       this.previous = null;
       this.viewer.clear();
       this.actualSize.set(false);
