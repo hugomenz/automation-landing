@@ -1,3 +1,7 @@
+import { orderReading } from './wissen-dolibarr';
+import { retryReading } from './wissen-n8n-retry';
+import { invoiceArticle, invoiceTeaser } from './xrechnung-amount';
+import { wisoReading } from './wissen-wiso';
 import { contactAction, pageFooter, pageHeader, PAGE_PAIRS, pageSeo } from './page.helpers';
 import type { PageDefinition, PageLanguage, PageEvidence, SectionItem } from './page.types';
 
@@ -14,7 +18,7 @@ const copy = {
   de: {
     indexTitle: 'Wissen aus der Praxis',
     indexDescription: 'Praxiswissen über sichere Automatisierung, KI-Prüfung, Ausnahmen und Datenqualität in kaufmännischen Prozessen.',
-    indexLead: 'Technische Fallstudien aus dokumentierten Testläufen für Automatisierer, Entwickler und KMU.',
+    indexLead: 'Ein Auftrag kommt zweimal an, eine Rechnung bleibt offen oder der Zahlbetrag stimmt nicht. Hier erfahren Sie, was Sie als Erstes prüfen können.',
     indexTeaser: 'Der Make-Ablauf prüft strukturierte Bestelldaten auf doppelte, widersprüchliche und ungültige Vorgänge. Im Test wurde genau ein Datensatz zur weiteren Prüfung gespeichert.',
     title: 'Bestellungen mit zwei KI-Agenten prüfen',
     description: 'So helfen eindeutige Vorgangs-IDs, feste Prüfregeln und zwei KI-Agenten in Make, strukturierte Bestellungen vor der weiteren Bearbeitung zu prüfen.',
@@ -51,7 +55,7 @@ const copy = {
   en: {
     indexTitle: 'Insights from practical tests',
     indexDescription: 'Practical guidance on reliable automation, AI review, exceptions and data quality in business processes.',
-    indexLead: 'Technical case studies from documented tests for automation specialists, developers and small businesses.',
+    indexLead: 'An order arrives twice, an invoice stays open or the amount due looks wrong. Find out what to check first.',
     indexTeaser: 'The Make workflow checks structured order data for duplicates, conflicts and invalid inputs. In the test, exactly one record was saved for further review.',
     title: 'Check orders with two AI agents',
     description: 'See how unique event IDs, fixed validation rules and two AI agents in Make check structured orders before further processing.',
@@ -91,6 +95,9 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
   const de = lang === 'de';
   const i = de ? 0 : 1;
   const c = copy[lang];
+  const wiso = wisoReading(lang);
+  const retry = retryReading(lang);
+  const order = orderReading(lang);
   const indexPath = PAGE_PAIRS.wissen[i];
   const articlePath = ORDER_ARTICLE[i];
   const indexLabel = de ? 'Wissen' : 'Insights';
@@ -115,7 +122,7 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
   return [
     {
       ...shared,
-      editorial: { kind: 'index', byline: 'Hugo Martin', evidenceDate: '2026-12-24' },
+      editorial: { kind: 'index' },
       key: `wissen-${lang}`,
       path: indexPath,
       seo: pageSeo(lang, indexPath, c.indexTitle + ' | Hugo Martin', c.indexDescription, PAGE_PAIRS.wissen),
@@ -125,13 +132,13 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
       sections: [{ id: 'articles', heading: c.title,
         items: [{ id: 'order-review', label: de ? 'Make · KI-Agenten' : 'Make · AI agents', title: c.title, body: c.indexTeaser,
           preview: canvas,
-          link: { label: c.read, href: articlePath } }] },
+          link: { label: c.read, href: articlePath } }, retry.item, wiso.item, invoiceTeaser(lang), order.item] },
         { id: 'related-cases', heading: c.casesHeading, items: cards }],
       schemaKinds: ['CollectionPage', 'BreadcrumbList', 'Person'],
     },
     {
       ...shared,
-      editorial: { kind: 'article', byline: 'Hugo Martin', evidenceDate: '2026-12-24', heroEvidence: canvas },
+      editorial: { kind: 'article', evidenceDate: '2026-12-24', heroEvidence: canvas },
       key: `article-order-review-${lang}`,
       path: articlePath,
       seo: pageSeo(lang, articlePath, c.title + ' | Hugo Martin', c.description, ORDER_ARTICLE),
@@ -152,6 +159,10 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
       ],
       schemaKinds: ['WebPage', 'BreadcrumbList', 'Person'],
     },
+    retry.page,
+    wiso.page,
+    invoiceArticle(lang),
+    order.page,
   ];
 }
 export const EDITORIAL_PAGES = [...makeEditorialPages('de'), ...makeEditorialPages('en')];

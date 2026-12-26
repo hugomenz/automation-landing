@@ -3,7 +3,7 @@
     <img [src]="evidence.src" [alt]="evidence.alt" [width]="evidence.width" [height]="evidence.height" loading="lazy" decoding="async" />
     <figcaption>
       <span>{{ evidence.caption }}</span>
-      <a class="original-link" [href]="evidence.src" [attr.aria-label]="(page().lang === 'de' ? 'Originalaufnahme öffnen: ' : 'Open original capture: ') + evidence.alt">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }} ↗</a>
+      <a class="original-link" [href]="evidence.src" [attr.aria-label]="(page().lang === 'de' ? 'Originalaufnahme öffnen: ' : 'Open original capture: ') + evidence.alt">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }}</a>
     </figcaption>
   </figure>
 </ng-template>
@@ -29,6 +29,8 @@
       <p class="lead">{{ page().hero.lead }}</p>
       @if (page().editorial?.heroEvidence; as evidence) {
         <ng-container *ngTemplateOutlet="figure; context: { $implicit: evidence }" />
+      }
+      @if (page().editorial?.kind === 'article') {
         <details class="mobile-toc">
           <summary>{{ page().lang === 'de' ? 'Inhaltsübersicht' : 'Contents' }}</summary>
           <nav [attr.aria-label]="page().lang === 'de' ? 'Inhaltsverzeichnis' : 'Contents'"><ng-container *ngTemplateOutlet="contents" /></nav>
@@ -42,18 +44,22 @@
         <div class="container editorial-band-inner">
           @if (first) {
             @for (item of section.items; track item.id) {
-              <article class="featured-article" [id]="item.id">
+              <article class="featured-article" [class.text-feature]="!item.preview" [id]="item.id">
                 <div class="featured-meta">
-                  <span class="topic">{{ item.label }}</span>
+                  <span [class.topic]="item.preview">{{ item.label }}</span>
                 </div>
-                <h2>{{ item.title }}</h2>
+                @if (!item.preview && item.link) {
+                  <h2><a [href]="item.link.href">{{ item.title }} →</a></h2>
+                } @else {
+                  <h2>{{ item.title }}</h2>
+                }
                 @if (item.preview; as image) {
                   <figure class="featured-preview">
                     <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async" />
                   </figure>
                 }
                 <p>{{ item.body }}</p>
-                @if (item.link; as link) { <div class="featured-read"><app-content-link [link]="link" /></div> }
+                @if (item.preview && item.link; as link) { <div class="featured-read"><app-content-link [link]="link" /></div> }
               </article>
             }
           } @else {
@@ -80,6 +86,7 @@
         @for (section of page().sections; track section.id; let i = $index; let last = $last) {
           @if (last) {
             <section class="article-close" [id]="section.id">
+              <h2>{{ section.heading }}</h2>
               @for (link of section.links; track link.href) { <app-content-link [link]="link" /> }
               <span id="contact" tabindex="-1"></span><span id="contact-form" tabindex="-1"></span><app-content-link [link]="page().finalCta.action" />
             </section>
@@ -88,7 +95,11 @@
               <h2>{{ i + 1 }}. {{ section.heading }}</h2>
               @if (section.intro) { <p>{{ section.intro }}</p> }
               @for (paragraph of section.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }
-              @if (section.points?.length) {
+              @if (section.points?.length && section.layout === 'steps') {
+                <ol class="review-steps">
+                  @for (point of section.points; track point) { <li>{{ point }}</li> }
+                </ol>
+              } @else if (section.points?.length) {
                 <div class="workflow-steps">
                   <p>{{ page().lang === 'de' ? 'Ablauf im Test (Schema)' : 'Test workflow (diagram)' }}</p>
                   <ol>@for (point of section.points; track point) { <li>{{ point }}</li> }</ol>
@@ -99,9 +110,9 @@
                 <div class="proof-card">
                   <table class="proof-table">
                     <caption>
-                      <span>{{ page().lang === 'de' ? 'Testwerte' : 'Test values' }}</span>
+                      <span>{{ section.editorialProofTitle ?? (page().lang === 'de' ? 'Testwerte' : 'Test values') }}</span>
                       @if (section.editorialProofSource; as source) {
-                        <a class="original-link" [href]="source.src">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }} ↗</a>
+                        <a class="original-link" [href]="source.src">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }}</a>
                       }
                     </caption>
                     <tbody>@for (row of proof; track row.label) {

@@ -568,21 +568,59 @@ const visibleControls=()=>{
       const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
       await open(editorialIndex);
       await checkLayout('editorial index');
-      assert.equal(await page.locator('.featured-article').count(),1,'one published article');
+      assert.equal(await page.locator('.featured-article').count(),5,'five editorial articles');
       assert.equal(await page.locator('.related-case').count(),4,'four real case links');
       assert.equal(await page.locator('main .original-link').count(),0,'no original capture link on the index');
-      assert.equal(await page.locator('.featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
-      assert.equal(await page.locator('.featured-read a').count(),1,'one article entry point');
-      assert.equal(await page.locator('.featured-meta span').count(),1,'topic only in index metadata');
+      assert.equal(await page.locator('#order-review .featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
+      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1],'one link per article');
+      assert.equal(await page.locator('#order-review .featured-read a').getAttribute('href'),editorialArticle);
+      assert.equal(await page.locator('.featured-meta span').count(),5,'one topic per article');
       assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in index');
-      assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|24\.12\.2026|24 December 2026|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
+      assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|\d{2}\.\d{2}\.20\d\d|\d+ December 20\d\d|20\d\d-\d\d-\d\d|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
       await checkImages(page.locator('main'));
       const indexReflow=await editorialReflow('editorial index');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-index.png'),fullPage:true,animations:'disabled'});
-      await page.locator('.featured-read a').click();
+      const readings = [
+        ['n8n-retry', '/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/', 4, 0],
+        ['wiso-entries', '/wissen/wiso-buchungssaetze-lesen/', '/en/insights/read-wiso-entries/', 3, 1],
+        ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/', 6, 0],
+        ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/', 5, 1],
+      ];
+      result.readings=[];
+      for(const [id,german,english,rows,images] of readings){
+        const href=de?german:english;
+        const entry=page.locator('#'+id+' h2 a');
+        assert.equal(await entry.getAttribute('href'),href);
+        await entry.click();
+        await page.waitForURL(origin+href);
+        await checkLayout(id);
+        const body=page.locator('main .editorial');
+        assert.equal(await body.locator('time, .byline, img').count(),0);
+        assert.doesNotMatch(await body.innerText(),/Hugo Martin|MENZTEST|2[456]\.12\.2026|2[456] December 2026/);
+        assert.equal(await body.locator('.proof-table tr').count(),rows);
+        assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),'https://www.hugomenz.de'+href);
+        assert.equal(await body.locator('.original-link').count(),images);
+        assert.equal(await body.locator('.callout.limit').count(),1);
+        const sources=await body.locator('.article-close a, .original-link').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+        assert.equal(new Set(sources).size,sources.length,'each source is linked once');
+        for(const link of await body.locator('.original-link').all())assert((await link.boundingBox()).height>=44,'original target size');
+        assert.equal(await page.locator('app-header .language-link').getAttribute('href'),de?english:german);
+        if(width<=760){
+          const summary=body.locator('.mobile-toc summary');
+          await summary.click();
+          await body.locator('.mobile-toc a').first().waitFor({state:'visible'});
+          await summary.click();
+        }
+        result.readings.push({id,href,reflow:await editorialReflow(id)});
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+        await page.screenshot({path:path.join(out,lang+'-'+width+'-'+id+'.png'),fullPage:true,animations:'disabled'});
+        await open(editorialIndex);
+      }
+      await page.locator('#order-review .featured-read a').click();
       await page.waitForURL(origin+editorialArticle);
       await checkLayout('editorial article');
+      assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),'https://www.hugomenz.de'+editorialArticle);
       assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in article presentation');
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom 24|test dated 24|24\.12\.2026|24 December 2026/,'no presentation byline or test date in article');
       assert.equal(await page.locator('main figure').count(),3,'three authentic figures');
@@ -613,7 +651,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86,'candidate canonical inventory');
+      assert.equal(entries.length,86 + 4 * 2,'base plus four new editorial pairs');
       for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
       result.sitemapRoutes=[];
@@ -627,7 +665,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?44:42,'candidate locale inventory (German-only routes)');
+      assert.equal(result.sitemapRoutes.length,de?48:46,'candidate locale inventory (German-only routes)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

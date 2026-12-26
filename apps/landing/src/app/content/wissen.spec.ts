@@ -3,14 +3,39 @@ import { describe, expect, it } from 'vitest';
 import { EDITORIAL_PAGES } from './wissen';
 import { getPageByPath } from './page.registry';
 
+const PAIRS = [
+  ['order-review', '/wissen/bestellungen-sicher-pruefen/', '/en/insights/check-orders-safely/'],
+  ['n8n-retry', '/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/'],
+  ['wiso-entries', '/wissen/wiso-buchungssaetze-lesen/', '/en/insights/read-wiso-entries/'],
+  ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/'],
+  ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/'],
+] as const;
+
 describe('editorial pages', () => {
-  it('publishes exactly one article pair, with no draft or unverified case routes', () => {
-    expect(EDITORIAL_PAGES).toHaveLength(4);
+  it('lists all five article pairs and preserves the original Make evidence', () => {
+    expect(EDITORIAL_PAGES).toHaveLength(2 + 2 * PAIRS.length);
     for (const language of ['de', 'en']) {
       const index = EDITORIAL_PAGES.find(page => page.lang === language && page.editorial?.kind === 'index')!;
+      expect(index.editorial).toEqual({ kind: 'index' });
       const articles = index.sections.find(section => section.id === 'articles')?.items ?? [];
-      expect(articles).toHaveLength(1);
-      const article = getPageByPath(articles[0].link!.href);
+      expect(articles).toHaveLength(PAIRS.length);
+      for (const [id, german, english] of PAIRS) {
+        const path = language === 'de' ? german : english;
+        const cards = articles.filter(item => item.id === id);
+        expect(cards).toHaveLength(1);
+        expect(cards[0].link!.href).toBe(path);
+        const page = getPageByPath(path);
+        expect(page.seo.canonicalPath).toBe(path);
+        expect(page.lang).toBe(language);
+        expect(page.editorial?.kind).toBe('article');
+        expect(page.schemaKinds).toContain('WebPage');
+        expect(page.header!.languagePath).toBe(language === 'de' ? english : german);
+        expect(page.sections.some(section => section.editorialProof?.length)).toBe(true);
+        expect(page.sections.filter(section => section.editorialCalloutKind === 'limit')).toHaveLength(1);
+      }
+      const makePath = language === 'de' ? '/wissen/bestellungen-sicher-pruefen/' : '/en/insights/check-orders-safely/';
+      const make = articles.find(item => item.link?.href === makePath)!;
+      const article = getPageByPath(make.link!.href);
       expect(article.editorial?.kind).toBe('article');
       expect(article.lang).toBe(language);
       expect(article.breadcrumbs.some(crumb => crumb.path === index.path)).toBe(true);
@@ -29,6 +54,109 @@ describe('editorial pages', () => {
         expect(evidence.src).toMatch(/^\/workflow-evidence\/make\/order-/);
         expect(existsSync(new URL(`../../../public${evidence.src}`, import.meta.url))).toBe(true);
       }
+    }
+  });
+
+  it.each(['de', 'en'] as const)('distinguishes the WISO ledger from payment and repeat checks in %s', lang => {
+    const de = lang === 'de';
+    const index = getPageByPath(de ? '/wissen/' : '/en/insights/');
+    const item = index.sections.find(section => section.id === 'articles')!.items!.find(entry => entry.id === 'wiso-entries')!;
+    const article = getPageByPath(item.link!.href);
+    expect(item.preview).toBeUndefined();
+    expect(article.key).toBe(`article-wiso-entries-${lang}`);
+    expect(article.editorial?.heroEvidence).toBeUndefined();
+    expect(article.breadcrumbs[1].path).toBe(index.path);
+    expect(getPageByPath(article.header!.languagePath).header!.languagePath).toBe(article.path);
+    expect(article.finalCta.action.contactFormVariant).toBe('invoice-review');
+    const [entries, review, automation, sources] = article.sections;
+    const source = '/workflow-evidence/wiso-buchungssaetze.jpg';
+    expect(entries.editorialProofSource?.src).toBe(source);
+    expect(existsSync(new URL(`../../../public${source}`, import.meta.url))).toBe(true);
+    const rows = entries.editorialProof!;
+    expect(rows.map(row => row.value)).toEqual(de ? [
+      '15,00 € · Soll 4930 / Haben 70010', '2,85 € · Soll 1576 / Haben 70010', '17,85 € brutto',
+    ] : [
+      '15.00 € · Debit 4930 / Credit 70010', '2.85 € · Debit 1576 / Credit 70010', '17.85 € gross',
+    ]);
+    const [net, tax, gross] = rows.map(row => Number(row.value.split(' ')[0].replace(/[,.]/, '')));
+    expect(net + tax).toBe(gross);
+    expect(review.points).toHaveLength(4);
+    expect(review.points![3]).toContain('Offen');
+    expect(automation.callout).toMatch(/n8n.*API/);
+    expect(automation.paragraphs!.at(-1)).toMatch(/steht noch aus|still outstanding/);
+    expect(sources.links![0].href).toBe(de ? '/faelle/buchhaltung/wiso-buchungssaetze/' : '/en/cases/accounting/wiso-posting-check/');
+    const copy = JSON.stringify([item, article.hero, article.sections]);
+    expect(copy).not.toMatch(/docs\.google|drive\.google|app\.meinbuero|MENZTEST|\b\d{7,}\b|\d{2}\.\d{2}\.20\d{2}|Hugo Martin/);
+    expect(copy.match(/\d+[.,]\d+\s*€/g)).toEqual(de
+      ? ['15,00 €', '2,85 €', '17,85 €']
+      : ['15.00 €', '2.85 €', '17.85 €']);
+  });
+
+  it.each(['de', 'en'] as const)('separates validation, the hash check and additional controls in %s', language => {
+    const index = EDITORIAL_PAGES.find(p => p.lang === language && p.editorial?.kind === 'index')!;
+    const entry = index.sections.find(s => s.id === 'articles')!.items!.find(i => i.id === 'xrechnung')!;
+    const article = getPageByPath(entry.link!.href);
+    expect(article.lang).toBe(language);
+    expect(article.editorial).toEqual({ kind: 'article', evidenceDate: '2026-12-26' });
+    expect(article.breadcrumbs[1].path).toBe(index.path);
+    expect(article.header?.languagePath).toBe(language === 'de' ? '/en/insights/xrechnung-amount-due/' : '/wissen/xrechnung-zahlbetrag-pruefen/');
+    expect(article.schemaKinds).toContain('WebPage');
+    expect(entry.preview).toBeUndefined();
+    const rows = article.sections.flatMap(s => s.editorialProof ?? []);
+    expect(rows).toHaveLength(6);
+    expect(rows.map(r => r.value)).toEqual((language === 'de'
+      ? ['3 × 33,333 = 99,999', '100,00', '19,00', '119,00', '119,00 · ACCEPT', '118,00 · REJECT']
+      : ['3 × 33.333 = 99.999', '100.00', '19.00', '119.00', '119.00 · ACCEPT', '118.00 · REJECT']));
+    const text = JSON.stringify(article.sections);
+    for (const token of ['BR-CO-16', 'BT-112', 'BT-113', 'BT-114', 'BT-115', 'SHA-256', '8/8', 'PrepaidAmount', 'PayableRoundingAmount']) {
+      expect(text).toContain(token);
+    }
+    expect(text).not.toMatch(/wiso|meinbüro|drive\.google|docs\.google|workflow-evidence/i);
+    expect(article.sections.at(-1)?.links?.filter(link => link.external)).toHaveLength(3);
+    expect(article.finalCta.action.contactFormVariant).toBe('invoice-review');
+  });
+
+  it.each(['de', 'en'] as const)('keeps the two n8n experiments separate in %s', lang => {
+    const article = EDITORIAL_PAGES.find(page => page.key === `article-n8n-retry-${lang}`)!;
+    const [request, receiver, trigger, decision] = article.sections;
+    expect(request.points).toHaveLength(4);
+    expect(receiver.editorialProof!.map(row => row.value)).toEqual([
+      expect.stringMatching(/503 → 201 → 201 · 3 .*2 /), expect.stringMatching(/503 → 200 → 200 · 1 .*0 /),
+    ]);
+    expect(receiver.intro).toContain('Idempotency-Key');
+    expect(trigger.editorialProof!.map(row => row.value[0])).toEqual(['1', '0']);
+    expect(decision.callout).toMatch(/ohne ERP-Anbindung|no ERP connection/);
+    expect(article.finalCta.action.contactFormVariant).toBe('n8n-repair');
+  });
+
+  it.each(['de', 'en'] as const)('keeps Dolibarr draft creation separate from comparison and n8n in %s', lang => {
+    const article = EDITORIAL_PAGES.find(page => page.key === `article-dolibarr-kundenauftrag-${lang}`)!;
+    const [draft, review, lines, scope] = article.sections;
+    expect(draft.intro).toContain('MENZ-PO-001');
+    expect(draft.callout).toMatch(/ID 1.*[Ss]tatus 0/);
+    expect(draft.editorialProofSource?.src).toBe('/workflow-evidence/dolibarr-order.png');
+    expect(draft.editorialProof!.map(row => row.value.replaceAll(',', '.'))).toEqual([
+      '5 × 20.00 = 100.00', '2 × 35.00 = 70.00', '170.00', '32.30', '202.30',
+    ]);
+    expect(review.points).toHaveLength(4);
+    expect(lines.paragraphs![0]).toContain('24');
+    expect(scope.intro).toMatch(/HTTP 202.*VALIDATED_FOR_REVIEW.*(weder|neither)/);
+    expect(scope.callout).toMatch(/nacheinander|in sequence/);
+    expect(article.finalCta.action.contactFormVariant).toBe('erp-order');
+  });
+
+  it('keeps a reciprocal translation and one index link per article, with no private URLs', () => {
+    for (const page of EDITORIAL_PAGES) {
+      const peer = getPageByPath(page.header!.languagePath);
+      expect(peer.lang).not.toBe(page.lang);
+      expect(peer.header!.languagePath).toBe(page.path);
+      expect(JSON.stringify(page)).not.toMatch(/drive\.google|docs\.google|app\.meinbuero|localhost|file:\/\/|\/workspace\//);
+      if (page.editorial?.kind !== 'article') continue;
+      const index = getPageByPath(page.breadcrumbs[1].path!);
+      expect(index.sections.find(section => section.id === 'articles')!.items!.filter(item => item.link?.href === page.path)).toHaveLength(1);
+      expect(new Set(page.sections.map(section => section.id)).size).toBe(page.sections.length);
+      const links = page.sections.flatMap(section => section.links ?? []);
+      expect(new Set(links.map(link => link.href)).size).toBe(links.length);
     }
   });
 });

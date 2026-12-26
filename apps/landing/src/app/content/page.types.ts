@@ -203,6 +203,7 @@ export interface PageSection {
   readonly links?: readonly ContentLink[];
   readonly callout?: string;
   readonly editorialCalloutKind?: 'practice' | 'note' | 'limit';
+  readonly editorialProofTitle?: string;
   readonly editorialProof?: readonly { readonly label: string; readonly value: string }[];
   readonly editorialProofSource?: PageEvidence;
   readonly ordered?: boolean;

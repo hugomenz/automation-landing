@@ -331,10 +331,18 @@ function validatePage(page) {
         '/en/cases/mcp/': 'CollectionPage',
         '/faelle/mistral/': 'CollectionPage',
         '/en/cases/mistral/': 'CollectionPage',
+        '/wissen/n8n-retry-dubletten-vermeiden/': 'WebPage',
+        '/en/insights/avoid-n8n-retry-duplicates/': 'WebPage',
+        '/wissen/xrechnung-zahlbetrag-pruefen/': 'WebPage',
+        '/en/insights/xrechnung-amount-due/': 'WebPage',
+        '/wissen/dolibarr-kundenauftrag-api-pruefen/': 'WebPage',
+        '/en/insights/check-dolibarr-order/': 'WebPage',
         '/wissen/': 'CollectionPage',
         '/en/insights/': 'CollectionPage',
         '/wissen/bestellungen-sicher-pruefen/': 'WebPage',
         '/en/insights/check-orders-safely/': 'WebPage',
+        '/wissen/wiso-buchungssaetze-lesen/': 'WebPage',
+        '/en/insights/read-wiso-entries/': 'WebPage',
         '/faelle/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
       }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) ? 'WebPage' : 'Service');
@@ -390,21 +398,34 @@ function validatePage(page) {
     if (/\bRFQ\b|RFQ-Fit-Check|Industrial AI Visibility|KI-Sichtbarkeit für Industrieunternehmen/i.test(mainText)) {
       errors.push('main content still contains the previous product marketing');
     }
-    // The documented Make input is a test value, not a quoted price. The
-    // exemption applies to one exact table row on only the two article routes.
-    const expectedTestRow = {
-      '/wissen/bestellungen-sicher-pruefen/': 'Betrag (vorgegebene Eingabe) 170,00 € netto',
-      '/en/insights/check-orders-safely/': 'Amount (supplied input) 170.00 € net',
-    }[page.path];
+    // Only strip a documented proof row if both the row and its text occur once.
+    const expectedTestRows = {
+      '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 € netto'],
+      '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 € net'],
+      '/wissen/wiso-buchungssaetze-lesen/': [
+        'Bürobedarf netto 15,00 € · Soll 4930 / Haben 70010',
+        'Vorsteuer 2,85 € · Soll 1576 / Haben 70010',
+        'Summe zum Abgleich 17,85 € brutto',
+      ],
+      '/en/insights/read-wiso-entries/': [
+        'Office supplies, net 15.00 € · Debit 4930 / Credit 70010',
+        'Input VAT 2.85 € · Debit 1576 / Credit 70010',
+        'Total for comparison 17.85 € gross',
+      ],
+    }[page.path] ?? [];
     let priceCheckText = mainText;
-    if (expectedTestRow) {
+    for (const expected of expectedTestRows) {
       const rowCount = [...mainElements[0].matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)]
-        .filter(([row]) => normalizeText(row) === expectedTestRow).length;
-      if (rowCount !== 1 || mainText.split(expectedTestRow).length !== 2) {
-        errors.push('expected exactly one documented Make input amount in a table row');
+        .filter(([row]) => normalizeText(row) === expected).length;
+      if (rowCount !== 1 || mainText.split(expected).length !== 2) {
+        errors.push('missing or duplicated test amount row: ' + expected);
       } else {
-        priceCheckText = mainText.replace(expectedTestRow, '');
+        priceCheckText = priceCheckText.replace(expected, '');
       }
+    }
+    const editorial = page.path.startsWith('/wissen/') || page.path.startsWith('/en/insights/');
+    if (editorial && /\d[\d.,]*\s*€/.test(priceCheckText)) {
+      errors.push('undocumented editorial amount outside the confirmed proof rows');
     }
     if (/(?:€|EUR)\s*\d|\d[\d.,]*\s*(?:€|EUR|Euro)\b|\b\d+(?:[.,]\d+)?\s*%/i.test(priceCheckText)) {
       errors.push('main content contains unconfirmed numeric prices or performance figures');

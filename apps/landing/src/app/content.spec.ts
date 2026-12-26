@@ -56,8 +56,16 @@ const REQUIRED_PATHS = [
   '/en/cases/make/invoice-data-review/',
   '/wissen/',
   '/wissen/bestellungen-sicher-pruefen/',
+  '/wissen/wiso-buchungssaetze-lesen/',
   '/en/insights/',
   '/en/insights/check-orders-safely/',
+  '/en/insights/read-wiso-entries/',
+  '/wissen/n8n-retry-dubletten-vermeiden/',
+  '/en/insights/avoid-n8n-retry-duplicates/',
+  '/wissen/xrechnung-zahlbetrag-pruefen/',
+  '/en/insights/xrechnung-amount-due/',
+  '/wissen/dolibarr-kundenauftrag-api-pruefen/',
+  '/en/insights/check-dolibarr-order/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -172,7 +180,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(84);
+    expect(translated).toHaveLength(84 + 2 * 4);
+    expect(PAGE_REGISTRY).toHaveLength(86 + 2 * 4);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -621,20 +630,34 @@ describe('service positioning and contact intent', () => {
 });
 
 describe('content trust guardrails', () => {
-  const confirmedMakeAmounts: Partial<Record<PageKey, {label: string; value: string}>> = {
-    'article-order-review-de': { label: 'Betrag (vorgegebene Eingabe)', value: '170,00 € netto' },
-    'article-order-review-en': { label: 'Amount (supplied input)', value: '170.00 € net' },
+  // Match a specific proof row exactly once, on its own route. Other amounts stay in scope.
+  const confirmedRows: Partial<Record<PageKey, {label: string; value: string}[]>> = {
+    'article-order-review-de': [{ label: 'Betrag (vorgegebene Eingabe)', value: '170,00 € netto' }],
+    'article-order-review-en': [{ label: 'Amount (supplied input)', value: '170.00 € net' }],
+    'article-wiso-entries-de': [
+      { label: 'Bürobedarf netto', value: '15,00 € · Soll 4930 / Haben 70010' },
+      { label: 'Vorsteuer', value: '2,85 € · Soll 1576 / Haben 70010' },
+      { label: 'Summe zum Abgleich', value: '17,85 € brutto' },
+    ],
+    'article-wiso-entries-en': [
+      { label: 'Office supplies, net', value: '15.00 € · Debit 4930 / Credit 70010' },
+      { label: 'Input VAT', value: '2.85 € · Debit 1576 / Credit 70010' },
+      { label: 'Total for comparison', value: '17.85 € gross' },
+    ],
   };
-  // Only the exact supplied input row, on the two documented article pages, is exempt.
-  // All other content and any additional occurrence still goes through the price guardrail.
   const content = PAGE_REGISTRY.map(page => {
-    const row = confirmedMakeAmounts[page.key];
-    const raw = indexableText(page);
-    if (!row) return raw;
-    const token = JSON.stringify(row);
-    expect(raw.split(token)).toHaveLength(2);
-    expect(raw.split(row.value)).toHaveLength(2);
-    return raw.replace(token, '');
+    let raw = indexableText(page);
+    for (const row of confirmedRows[page.key] ?? []) {
+      const token = JSON.stringify(row);
+      const proof = page.sections.flatMap(section => section.editorialProof ?? []);
+      expect(proof.filter(entry => JSON.stringify(entry) === token)).toHaveLength(1);
+      expect(raw.split(token)).toHaveLength(2);
+      expect(raw.split(row.value)).toHaveLength(2);
+      raw = raw.replace(token, '');
+    }
+    // A word boundary after € misses a trailing currency symbol before a space.
+    if (page.editorial) expect(raw, page.path).not.toMatch(/\d[\d.,]*\s*€/);
+    return raw;
   }).join('\n');
 
   it('removes the previous product marketing from indexable pages', () => {
