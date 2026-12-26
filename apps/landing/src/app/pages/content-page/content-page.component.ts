@@ -15,13 +15,14 @@ import { ContentLinkComponent } from '../../shared/content-link/content-link.com
 import { ServiceFlowComponent } from '../../shared/service-flow/service-flow.component';
 import { ContactDialogComponent } from '../../components/contact-dialog/contact-dialog.component';
 import { siteConfig } from '../../site.config';
+import { EditorialPageComponent } from '../editorial-page/editorial-page.component';
 
 @Component({
   selector: 'app-content-page',
   host: { '(window:hashchange)': 'revealLinkedTest()' },
   standalone: true,
   imports: [
-    NgTemplateOutlet, ContactDialogComponent,
+    NgTemplateOutlet, ContactDialogComponent, EditorialPageComponent,
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,

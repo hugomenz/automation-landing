@@ -331,6 +331,10 @@ function validatePage(page) {
         '/en/cases/mcp/': 'CollectionPage',
         '/faelle/mistral/': 'CollectionPage',
         '/en/cases/mistral/': 'CollectionPage',
+        '/wissen/': 'CollectionPage',
+        '/en/insights/': 'CollectionPage',
+        '/wissen/bestellungen-sicher-pruefen/': 'WebPage',
+        '/en/insights/check-orders-safely/': 'WebPage',
         '/faelle/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
       }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) ? 'WebPage' : 'Service');
@@ -386,7 +390,23 @@ function validatePage(page) {
     if (/\bRFQ\b|RFQ-Fit-Check|Industrial AI Visibility|KI-Sichtbarkeit für Industrieunternehmen/i.test(mainText)) {
       errors.push('main content still contains the previous product marketing');
     }
-    if (/(?:€|EUR)\s*\d|\d[\d.,]*\s*(?:€|EUR|Euro)\b|\b\d+(?:[.,]\d+)?\s*%/i.test(mainText)) {
+    // The documented Make input is a test value, not a quoted price. The
+    // exemption applies to one exact table row on only the two article routes.
+    const expectedTestRow = {
+      '/wissen/bestellungen-sicher-pruefen/': 'Betrag (vorgegebene Eingabe) 170,00 € netto',
+      '/en/insights/check-orders-safely/': 'Amount (supplied input) 170.00 € net',
+    }[page.path];
+    let priceCheckText = mainText;
+    if (expectedTestRow) {
+      const rowCount = [...mainElements[0].matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)]
+        .filter(([row]) => normalizeText(row) === expectedTestRow).length;
+      if (rowCount !== 1 || mainText.split(expectedTestRow).length !== 2) {
+        errors.push('expected exactly one documented Make input amount in a table row');
+      } else {
+        priceCheckText = mainText.replace(expectedTestRow, '');
+      }
+    }
+    if (/(?:€|EUR)\s*\d|\d[\d.,]*\s*(?:€|EUR|Euro)\b|\b\d+(?:[.,]\d+)?\s*%/i.test(priceCheckText)) {
       errors.push('main content contains unconfirmed numeric prices or performance figures');
     }
 

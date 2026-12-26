@@ -20,6 +20,7 @@ export const PAGE_PAIRS = {
   about: ['/ueber-hugo-martin/', '/en/about/'],
   contact: ['/kontakt/', '/en/contact/'],
   cases: ['/faelle/', '/en/cases/'],
+  wissen: ['/wissen/', '/en/insights/'],
   dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],
   fava: ['/faelle/buchhaltung/buchung-stornieren/', '/en/cases/accounting/reverse-entry/'],
   wiso: ['/faelle/buchhaltung/wiso-buchungssaetze/', '/en/cases/accounting/wiso-posting-check/'],
@@ -44,11 +45,13 @@ export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly NavigationItem[]>
   de: [
     { label: 'Leistungen', href: PAGE_PAIRS.services[0], pageKey: 'services-overview-de' },
     { label: 'Praxisbeispiele', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
+    { label: 'Wissen', href: PAGE_PAIRS.wissen[0], pageKey: 'wissen-de' },
     { label: 'Kontakt', href: PAGE_PAIRS.contact[0], pageKey: 'contact-de' },
   ],
   en: [
     { label: 'Services', href: PAGE_PAIRS.services[1], pageKey: 'services-overview-en' },
     { label: 'Case studies', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
+    { label: 'Insights', href: PAGE_PAIRS.wissen[1], pageKey: 'wissen-en' },
     { label: 'Contact', href: PAGE_PAIRS.contact[1], pageKey: 'contact-en' },
   ],
 };

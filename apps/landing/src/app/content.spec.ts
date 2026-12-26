@@ -54,6 +54,10 @@ const REQUIRED_PATHS = [
   '/en/cases/mistral/',
   '/en/cases/make/order-review/',
   '/en/cases/make/invoice-data-review/',
+  '/wissen/',
+  '/wissen/bestellungen-sicher-pruefen/',
+  '/en/insights/',
+  '/en/insights/check-orders-safely/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -63,6 +67,7 @@ const legacyRedirects = JSON.parse(
 function indexableText(page: PageDefinition): string {
   return JSON.stringify({
     seo: page.seo,
+    editorial: page.editorial,
     hero: page.hero,
     sections: page.sections,
     faq: page.faq,
@@ -167,7 +172,7 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(80);
+    expect(translated).toHaveLength(84);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -526,8 +531,8 @@ describe('service positioning and contact intent', () => {
 
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Leistungen', 'Praxisbeispiele', 'Kontakt']],
-      ['en', ['Services', 'Case studies', 'Contact']],
+      ['de', ['Leistungen', 'Praxisbeispiele', 'Wissen', 'Kontakt']],
+      ['en', ['Services', 'Case studies', 'Insights', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
@@ -616,7 +621,21 @@ describe('service positioning and contact intent', () => {
 });
 
 describe('content trust guardrails', () => {
-  const content = PAGE_REGISTRY.map(indexableText).join('\n');
+  const confirmedMakeAmounts: Partial<Record<PageKey, {label: string; value: string}>> = {
+    'article-order-review-de': { label: 'Betrag (vorgegebene Eingabe)', value: '170,00 € netto' },
+    'article-order-review-en': { label: 'Amount (supplied input)', value: '170.00 € net' },
+  };
+  // Only the exact supplied input row, on the two documented article pages, is exempt.
+  // All other content and any additional occurrence still goes through the price guardrail.
+  const content = PAGE_REGISTRY.map(page => {
+    const row = confirmedMakeAmounts[page.key];
+    const raw = indexableText(page);
+    if (!row) return raw;
+    const token = JSON.stringify(row);
+    expect(raw.split(token)).toHaveLength(2);
+    expect(raw.split(row.value)).toHaveLength(2);
+    return raw.replace(token, '');
+  }).join('\n');
 
   it('removes the previous product marketing from indexable pages', () => {
     expect(content).not.toMatch(/\bRFQ\b|RFQ-Fit-Check|Industrial AI Visibility|KI-Sichtbarkeit für Industrieunternehmen/i);
