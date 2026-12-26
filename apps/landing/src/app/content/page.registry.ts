@@ -13,6 +13,7 @@ import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
 import { FAVA_PAGES } from './fava';
 import { WISO_PAGES } from './wiso';
+import { EDITORIAL_PAGES } from './wissen';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
 import { MCP_PROJECTS_DE, MCP_PROJECTS_EN } from './mcp-projects';
 import { MAKE_WORKFLOW_PAGES } from './make-cases';
@@ -62,6 +63,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...DOLIBARR_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
+  ...EDITORIAL_PAGES.map(({ key }) => key),
   ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
   ...MAKE_WORKFLOW_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
@@ -98,6 +100,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ...DOLIBARR_PAGES,
   ...FAVA_PAGES,
   ...WISO_PAGES,
+  ...EDITORIAL_PAGES,
   ...N8N_WORKFLOW_PAGES,
   ...MAKE_WORKFLOW_PAGES,
   ...MISTRAL_WORKFLOW_PAGES,

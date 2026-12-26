@@ -72,6 +72,10 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
       {
         id: 'result', layout: 'list',
         heading: de ? 'Was der Test gezeigt hat' : 'What the test showed',
+        links: [{
+          label: de ? 'Auftragserfassung automatisieren' : 'Automate order entry',
+          href: PAGE_PAIRS.automation[index],
+        }],
         intro: de
           ? 'Lokale Dolibarr-Installation, Version 24.0.4, mit synthetischen Testdaten. Die API schreibt und liest den Auftrag. Freigabe, Versand, Zahlung und Buchung wurden nicht ausgeführt.'
           : 'Local Dolibarr installation, version 24.0.4, using synthetic test data. The API writes and reads back the order. Approval, sending, payment and posting were not performed.',

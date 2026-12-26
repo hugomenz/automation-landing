@@ -15,6 +15,10 @@ const originalEvidence={
  'dolibarr-order.png':'eabe6ad89bc0eed74926500d564b9f35017b92e6780acc54ebc7b056ee553402',
  'dolibarr-order-list.png':'ce60adb73b97f1a29e471da8ba4dfd2e1c5e4bfcbc457234a942c665a135f6fd',
  'fava-journal.png':'f28bcd7b52128afa56713fefd21a4387490552f7cbebe91f5992f42e278aa9ee',
+ 'make/order-canvas.png':'1bce7fb83f2751d9009fad828ea85440765fcbe94711644881541d5b33043292',
+ 'make/order-nodes-intake.png':'932c1c2931964ad3cdb32b85732ae5e80cfdb57de6adc79cb7a4d1a971e125ad',
+ 'make/order-readback.png':'cc3986d16709fec01d864d55330efb44b4f832d9f6c5a8d2cc24d72c85af7079',
+ 'make/order-negative.png':'8ac00b40aaae34951632e358fe5228a53cab0c9fab451325090b4bb0cf15e894',
  'wiso-buchungssaetze.jpg':'73638b0e726f574ac71a88af13ce09963f596ba25cf1b3c4e1a46e180f94e291',
  'sevdesk-entwurf.jpg':'9a855d57ac46941ce759bfa24d54e0d618d1b9aabf6aa81215a29b253795b1b2',
  'mistral-studio-invoice.webp':'eae6d3a6aef90701e1b2f0515837e98a6bdc8e755495a926cbb5bc04886f0ccf',
@@ -269,8 +273,8 @@ const visibleControls=()=>{
     await band.scrollIntoViewIfNeeded();await shot('platforms');
     if(deepView){await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
 
-    assert.equal(await nav.locator('a').count(),4,'one conventional navigation');
-    assert.deepEqual(await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),[services,catalogue,contactPath,counterpart]);
+    assert.equal(await nav.locator('a').count(),5,'one conventional navigation');
+    assert.deepEqual(await nav.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),[services,catalogue,de?'/wissen/':'/en/insights/',contactPath,counterpart]);
     // Keyboard, ordinary mobile disclosure, real case route, Back and reload.
     await open(home);
     const skip=page.locator('app-header .skip-link');await page.keyboard.press('Tab');
@@ -290,6 +294,9 @@ const visibleControls=()=>{
     await page.locator('[role="dialog"]').waitFor();await page.waitForFunction(()=>document.activeElement?.id==='contact-dialog-title');
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);
     await page.waitForFunction(el=>document.activeElement===el,await homeContact.elementHandle());
+    if (width === 390 || width === 1440) {
+      result.qaContact = await require('./browser-qa-contact.cjs')({ ctx, origin, services, catalogue, lang, width, out });
+    }
     if(deepView){
       await open(home+'#studio');assert(await page.locator('#studio').isVisible());
       // All of the substantive V4 template families, plus retained detail variants.
@@ -403,6 +410,28 @@ const visibleControls=()=>{
       assert.equal(proofPaths.dolibarr,de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/');
       assert.equal(proofPaths.eInvoice,de?'/faelle/e-rechnung/':'/en/cases/e-invoicing/');
       assert.equal(proofPaths.journal,de?'/faelle/n8n/telegram-belegjournal/':'/en/cases/n8n/telegram-receipt-journal/');
+
+      // Order entry: follow the actual same-language links, including a repeat after Back.
+      const orderService = de ? '/leistungen/prozessautomatisierung/' : '/en/process-automation/';
+      await open(orderService);
+      const viewOrder = page.locator('main #' + (de ? 'praxis' : 'examples') + ' a[href="' + proofPaths.dolibarr + '"]');
+      await viewOrder.click();
+      await page.waitForURL(origin + proofPaths.dolibarr);
+      const orderReturn = page.locator('main #result a[href="' + orderService + '"]');
+      await orderReturn.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      assert(await orderReturn.evaluate(el => document.activeElement === el), 'Dolibarr return link receives keyboard focus');
+      await orderReturn.evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
+      await shot('dolibarr-return');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(origin + orderService);
+      await page.goBack();
+      await page.waitForURL(origin + proofPaths.dolibarr);
+      await orderReturn.click();
+      await page.waitForURL(origin + orderService);
+      result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
+
       for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation']]) {
         await open(url);
         const entry=contactTrigger(page);await entry.click();
@@ -529,6 +558,117 @@ const visibleControls=()=>{
       } finally {await duplicateTab.close();}
       result.contact='locally intercepted: stale 202 isolated; 503 retained; 202 cleared; duplicate and third acceptance blocked';await shot('contact-inline');
     }
+    // Run the same focused editorial assertions at compact/mobile/desktop
+    // widths independently of the more expensive legacy deep-family audit.
+    if([320,390,1366,1440].includes(width)){
+      const editorialReflow=async label=>{
+        const layout=await page.locator('main .editorial').evaluate(root=>{
+          const selector='h1, .featured-article, .featured-preview, .featured-preview figcaption, .related-cases, .related-case, .evidence-figure, .evidence-figure figcaption, .proof-card, .proof-table, .proof-table caption, .proof-table th, .proof-table td, .proof-source, .original-link';
+          const tolerance=1.5, problems=[], measurements=[];
+          const right=window.innerWidth;
+          for(const node of root.querySelectorAll(selector)){
+            if(!node.getClientRects().length)continue;
+            const rect=node.getBoundingClientRect();
+            const style=getComputedStyle(node);
+            const name=node.tagName+'.'+node.className;
+            measurements.push({name,left:rect.left,right:rect.right,width:rect.width,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth});
+            if(rect.left< -tolerance || rect.right>right+tolerance)problems.push(name+' outside viewport');
+            if(node.clientWidth>0 && node.scrollWidth>node.clientWidth+tolerance)problems.push(name+' internal horizontal overflow');
+            const range=document.createRange();
+            range.selectNodeContents(node);
+            for(const fragment of range.getClientRects()){
+              if(fragment.width===0||fragment.height===0)continue;
+              if(fragment.left<rect.left-tolerance||fragment.right>rect.right+tolerance||fragment.left< -tolerance||fragment.right>right+tolerance)problems.push(name+' text/content fragment is clipped horizontally');
+              if(['hidden','clip'].includes(style.overflowY)&&(fragment.top<rect.top-tolerance||fragment.bottom>rect.bottom+tolerance))problems.push(name+' text/content fragment is clipped vertically');
+            }
+          }
+          return {problems,measurements};
+        });
+        assert.deepEqual(layout.problems,[],label+' reflow at '+width+'px');
+        return layout.measurements;
+      };
+      // Editorial proof: use the actual supported browser runner, never a simulated view.
+      const editorialIndex=de?'/wissen/':'/en/insights/';
+      const editorialArticle=de?'/wissen/bestellungen-sicher-pruefen/':'/en/insights/check-orders-safely/';
+      const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
+      await open(editorialIndex);
+      await checkLayout('editorial index');
+      assert.equal(await page.locator('.featured-article').count(),5,'five editorial articles');
+      assert.equal(await page.locator('.related-case').count(),4,'four real case links');
+      assert.equal(await page.locator('main .original-link').count(),0,'no original capture link on the index');
+      assert.equal(await page.locator('#order-review .featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
+      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1],'one link per article');
+      assert.equal(await page.locator('#order-review .featured-read a').getAttribute('href'),editorialArticle);
+      assert.equal(await page.locator('.featured-meta span').count(),5,'one topic per article');
+      assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in index');
+      assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|\d{2}\.\d{2}\.20\d\d|\d+ December 20\d\d|20\d\d-\d\d-\d\d|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
+      await checkImages(page.locator('main'));
+      const indexReflow=await editorialReflow('editorial index');
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-index.png'),fullPage:true,animations:'disabled'});
+      const readings = [
+        ['n8n-retry', '/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/', 4, 0],
+        ['wiso-entries', '/wissen/wiso-buchungssaetze-lesen/', '/en/insights/read-wiso-entries/', 3, 1],
+        ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/', 6, 0],
+        ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/', 5, 1],
+      ];
+      result.readings=[];
+      for(const [id,german,english,rows,images] of readings){
+        const href=de?german:english;
+        const entry=page.locator('#'+id+' h2 a');
+        assert.equal(await entry.getAttribute('href'),href);
+        await entry.click();
+        await page.waitForURL(origin+href);
+        await checkLayout(id);
+        const body=page.locator('main .editorial');
+        assert.equal(await body.locator('time, .byline, img').count(),0);
+        assert.doesNotMatch(await body.innerText(),/Hugo Martin|MENZTEST|2[456]\.12\.2026|2[456] December 2026/);
+        assert.equal(await body.locator('.proof-table tr').count(),rows);
+        assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),'https://www.hugomenz.de'+href);
+        assert.equal(await body.locator('.original-link').count(),images);
+        assert.equal(await body.locator('.callout.limit').count(),1);
+        const sources=await body.locator('.article-close a, .original-link').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+        assert.equal(new Set(sources).size,sources.length,'each source is linked once');
+        for(const link of await body.locator('.original-link').all())assert((await link.boundingBox()).height>=44,'original target size');
+        assert.equal(await page.locator('app-header .language-link').getAttribute('href'),de?english:german);
+        if(width<=760){
+          const summary=body.locator('.mobile-toc summary');
+          await summary.click();
+          await body.locator('.mobile-toc a').first().waitFor({state:'visible'});
+          await summary.click();
+        }
+        result.readings.push({id,href,reflow:await editorialReflow(id)});
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+        await page.screenshot({path:path.join(out,lang+'-'+width+'-'+id+'.png'),fullPage:true,animations:'disabled'});
+        await open(editorialIndex);
+      }
+      await page.locator('#order-review .featured-read a').click();
+      await page.waitForURL(origin+editorialArticle);
+      await checkLayout('editorial article');
+      assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),'https://www.hugomenz.de'+editorialArticle);
+      assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in article presentation');
+      assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom 24|test dated 24|24\.12\.2026|24 December 2026/,'no presentation byline or test date in article');
+      assert.equal(await page.locator('main figure').count(),3,'three authentic figures');
+      assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
+      assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
+      assert.equal(await page.locator('main aside.callout').count(),3,'three distinct explanatory callouts');
+      const originalLinks=page.locator('main .original-link');
+      assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
+      for(const link of await originalLinks.all())assert((await link.boundingBox()).height>=44,'original capture link must be at least 44 px tall');
+      if(width<=760){
+        assert.equal(await page.locator('.mobile-toc').getAttribute('open'),null,'mobile contents collapsed initially');
+        await page.locator('.mobile-toc summary').click();
+        await page.locator('.mobile-toc nav a').first().waitFor({state:'visible'});
+        await page.locator('.mobile-toc summary').click();
+      }else assert(await page.locator('.desktop-toc').isVisible(),'desktop contents visible');
+      assert.equal(await page.locator('app-header .language-link').getAttribute('href'),editorialCounterpart,'article language counterpart');
+      assert.equal(await page.locator('app-header #primary-nav a.is-active').getAttribute('href'),editorialIndex,'editorial navigation active');
+      await checkImages(page.locator('main'));
+      const articleReflow=await editorialReflow('editorial article');
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
+      result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:3,viewport:width,indexReflow,articleReflow};
+    }
     // Every canonical route at compact mobile, common mobile and desktop sizes.
     // Keep visual artifacts limited to the representative family screenshots above.
     if([320,390,1440].includes(width)){
@@ -536,7 +676,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,82,'candidate canonical inventory');
+      assert.equal(entries.length,86 + 4 * 2,'base plus four new editorial pairs');
       for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
       result.sitemapRoutes=[];
@@ -550,7 +690,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?42:40,'candidate locale inventory (German-only routes)');
+      assert.equal(result.sitemapRoutes.length,de?48:46,'candidate locale inventory (German-only routes)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

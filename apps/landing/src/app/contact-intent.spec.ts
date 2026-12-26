@@ -9,6 +9,22 @@ describe('contact intent and privacy',()=>{
     expect(pageTopic(key)).toBe(topic);expect(resolveTopic(key,'general')).toBe(topic);
     expect(resolveTopic(key,contextFor(topic))).toBe(topic);
   });
+  it.each(['angular-development-de', 'angular-development-en'] as const)('keeps QA distinct from development on %s', key => {
+    const topic = resolveTopic(key, 'general', 'qa');
+    expect(topic).toBe('qa');
+    expect(validTopic('qa')).toBe('qa');
+    expect(resolveTopic(key, 'angular')).toBe('angular');
+    const drafts = new DraftBook();
+    const message = 'A test order is listed twice after saving.';
+    drafts.put(topic, { ...emptyDraft(), message });
+    expect(drafts.get('angular')).toEqual(emptyDraft());
+    expect(drafts.get(topic).message).toBe(message);
+    const payload = contactPayload(drafts.get(topic), topic, 'https://example.invalid/?topic=qa#private', '/');
+    expect(payload).toMatchObject({ contact_context: 'general', contact_variant: 'qa', message, page_url: 'https://example.invalid/' });
+    expect(contactPayload(emptyDraft(), 'angular', 'https://example.invalid/', '/')).toMatchObject({
+      contact_context: 'angular', contact_variant: 'angular',
+    });
+  });
   it('only accepts known topic overrides',()=>{
     expect(validTopic('someone@example.invalid')).toBe('general');expect(validTopic('__proto__')).toBe('general');
     expect(resolveTopic('process-automation-en','process-automation','n8n-repair')).toBe('n8n-repair');

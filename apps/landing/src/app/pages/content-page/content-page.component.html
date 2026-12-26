@@ -89,6 +89,8 @@
       </div>
     </section>
   </article>
+} @else if (page.editorial) {
+  <app-editorial-page [page]="page" />
 } @else {
 
 <article
@@ -292,7 +294,7 @@
   @if (isCatalogue) {
 <section class="container catalogue-filter" [attr.aria-label]="de ? 'Praxisbeispiele filtern' : 'Filter case studies'">
   @for (category of categories; track category.id) {
-    <button type="button" [attr.aria-pressed]="catalogueFilter() === category.id" (click)="catalogueFilter.set(category.id)">{{ de ? category.de : category.en }}</button>
+    <button type="button" [attr.aria-pressed]="catalogueFilter() === category.id" (click)="selectCategory(category.id)">{{ de ? category.de : category.en }}</button>
   }
 </section>
 <section class="section stitch-catalogue" id="cases">
@@ -683,6 +685,9 @@
       </div>
       <div class="final-cta-action">
         <app-content-link [link]="page.finalCta.action" variant="primary" />
+        @if (isAngular && page.hero.primaryCta) {
+          <app-content-link [link]="page.hero.primaryCta" variant="secondary" />
+        }
         @if (page.finalCta.note) { <p class="mono">{{ page.finalCta.note }}</p> }
       </div>
     </div>

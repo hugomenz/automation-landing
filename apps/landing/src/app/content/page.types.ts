@@ -32,10 +32,13 @@ export type PageKey =
   | 'e-invoice-en'
   | 'mcp-projects-en'
   | 'mistral-cases-en'
+  | 'wissen-de'
+  | 'wissen-en'
+  | `article-${string}-${PageLanguage}`
   | `workflow-${string}-${PageLanguage}`;
 
 export type ContactContext = 'general' | 'angular' | 'copilot' | 'process-automation';
-export type ContactFormVariant = 'n8n-repair' | 'invoice-review' | 'erp-order' | 'angular' | 'copilot';
+export type ContactFormVariant = 'qa' | 'n8n-repair' | 'invoice-review' | 'erp-order' | 'angular' | 'copilot';
 
 export type SchemaKind =
   | 'BreadcrumbList'
@@ -199,6 +202,10 @@ export interface PageSection {
   readonly columns?: readonly SectionColumn[];
   readonly links?: readonly ContentLink[];
   readonly callout?: string;
+  readonly editorialCalloutKind?: 'practice' | 'note' | 'limit';
+  readonly editorialProofTitle?: string;
+  readonly editorialProof?: readonly { readonly label: string; readonly value: string }[];
+  readonly editorialProofSource?: PageEvidence;
   readonly ordered?: boolean;
   readonly layout?: SectionLayout;
 }
@@ -246,7 +253,15 @@ export type WorkflowOverview = {
   | { readonly stages: readonly (readonly string[])[] }
 );
 
+export interface EditorialDefinition {
+  readonly kind: 'index' | 'article';
+  readonly evidenceDate?: string;
+  readonly byline?: string;
+  readonly heroEvidence?: PageEvidence;
+}
+
 export interface PageDefinition {
+  readonly editorial?: EditorialDefinition;
   readonly workflowOverview?: WorkflowOverview;
   readonly key: PageKey;
   readonly path: PagePath;
