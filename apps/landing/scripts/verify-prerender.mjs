@@ -406,8 +406,8 @@ function validatePage(page) {
     const expectedTestRows = {
       '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 €'],
       '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 €'],
-      '/wissen/belegfotos-journal-erfassen/': ['Bruttobetrag laut Journal 595,00 €'],
-      '/en/insights/record-document-photos/': ['Gross amount in journal 595.00 €'],
+      '/wissen/belegfotos-journal-erfassen/': ['Gesamtbetrag laut Journal 595,00 €'],
+      '/en/insights/record-document-photos/': ['Total amount in journal 595.00 €'],
       '/wissen/wiso-buchungssaetze-lesen/': [
         'Bürobedarf netto 15,00 € · Soll 4930 / Haben 70010',
         'Vorsteuer 2,85 € · Soll 1576 / Haben 70010',

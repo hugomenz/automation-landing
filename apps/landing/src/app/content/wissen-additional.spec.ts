@@ -38,7 +38,7 @@ describe('new field service and document intake articles', () => {
       const [journal, audio] = additionalReadings(lang).map(entry => entry.page);
       expect(JSON.stringify(journal)).toContain(de ? 'Eine durchgängige Telegram-Anbindung' : 'No end-to-end Telegram integration');
       expect(JSON.stringify(journal)).toContain(de ? '595,00 €' : '595.00 €');
-      expect(JSON.stringify(audio)).toContain(de ? 'keine automatisch erzeugte Ticket-Ausgabe' : 'not an automatically generated ticket');
+      expect(JSON.stringify(audio)).toContain(de ? 'Ein Ticket wurde nicht automatisch erstellt.' : 'No ticket was created automatically.');
       expect(JSON.stringify(audio)).toContain(de ? 'API-Anbindung' : 'API integration');
     }
   });

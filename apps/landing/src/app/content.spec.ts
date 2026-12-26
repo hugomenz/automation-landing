@@ -670,8 +670,8 @@ describe('content trust guardrails', () => {
   const confirmedRows: Partial<Record<PageKey, {label: string; value: string}[]>> = {
     'article-order-review-de': [{ label: 'Betrag (vorgegebene Eingabe)', value: '170,00 €' }],
     'article-order-review-en': [{ label: 'Amount (supplied input)', value: '170.00 €' }],
-    'article-belegjournal-de': [{ label: 'Bruttobetrag laut Journal', value: '595,00 €' }],
-    'article-belegjournal-en': [{ label: 'Gross amount in journal', value: '595.00 €' }],
+    'article-belegjournal-de': [{ label: 'Gesamtbetrag laut Journal', value: '595,00 €' }],
+    'article-belegjournal-en': [{ label: 'Total amount in journal', value: '595.00 €' }],
     'article-wiso-entries-de': [
       { label: 'Bürobedarf netto', value: '15,00 € · Soll 4930 / Haben 70010' },
       { label: 'Vorsteuer', value: '2,85 € · Soll 1576 / Haben 70010' },

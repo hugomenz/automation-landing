@@ -24,11 +24,11 @@ function receiptSections(de: boolean): readonly PageSection[] {
     {
       id: 'invoice',
       heading: de ? 'Musterrechnung im Journal' : 'A sample invoice in the journal',
-      intro: de ? 'Im n8n-Cloud-Test endete Lauf 50 erfolgreich. Das private Testjournal zeigte die Musterrechnung mit dem ausgelesenen Bruttobetrag.' : 'In the n8n Cloud test, run 50 completed successfully. The private test journal displayed the sample invoice and the extracted gross amount.',
+      intro: de ? 'Im n8n-Cloud-Test endete Lauf 50 erfolgreich. Das private Testjournal zeigte die Musterrechnung mit dem ausgelesenen Gesamtbetrag.' : 'In the n8n Cloud test, run 50 completed successfully. The private test journal displayed the sample invoice and the extracted total amount.',
       editorialProofTitle: de ? 'Gespeicherte Testdaten' : 'Saved test fields',
       editorialProof: [
         { label: de ? 'Belegnummer' : 'Document reference', value: 'DEMO-AV-105' },
-        { label: de ? 'Bruttobetrag laut Journal' : 'Gross amount in journal', value: de ? '595,00 €' : '595.00 €' },
+        { label: de ? 'Gesamtbetrag laut Journal' : 'Total amount in journal', value: de ? '595,00 €' : '595.00 €' },
       ],
       editorialProofSource: evidence('journal-invoice', de ? 'Testjournal mit der Musterrechnung DEMO-AV-105 aus n8n-Lauf 50.' : 'Test journal showing sample invoice DEMO-AV-105 from n8n run 50.', de ? 'Originalaufnahme: gespeicherte Musterrechnung.' : 'Original capture: saved sample invoice.'),
     },
@@ -76,7 +76,7 @@ function audioSections(de: boolean): readonly PageSection[] {
       ] : [
         { label: 'Location', value: 'Gate 3' }, { label: 'Issue', value: 'Label missing' }, { label: 'Action', value: 'Fit a new label' }, { label: 'Responsible team', value: 'Service team' }, { label: 'Review', value: 'Pending' },
       ],
-      editorialCalloutKind: 'note', callout: de ? 'Die Tabelle ist eine redaktionelle Strukturhilfe, keine automatisch erzeugte Ticket-Ausgabe. Unklare Ortsangaben oder fehlende Auftragsnummern gehören zur menschlichen Prüfung.' : 'The table is an example of manual organisation, not an automatically generated ticket. A person should check unclear locations or missing order references.',
+      editorialCalloutKind: 'note', callout: de ? 'Die Tabelle zeigt, wie ein Mitarbeiter eine Meldung erfassen könnte. Ein Ticket wurde nicht automatisch erstellt. Unklare Ortsangaben oder fehlende Auftragsnummern gehören zur menschlichen Prüfung.' : 'The table shows how an employee could record an incident. No ticket was created automatically. A person should check unclear locations or missing order references.',
     },
     {
       id: 'exceptions',
