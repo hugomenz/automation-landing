@@ -139,7 +139,9 @@
             }
           </nav>
         }
-        @if ((page.hero.primaryCta || page.hero.secondaryCta) && !isCatalogue && !isServices && !isAngular && !isCommercial && !page.key.startsWith('about-')) {
+        @if (isCommercial) {
+          <div class="hero-actions"><app-content-link [link]="page.finalCta.action" variant="primary" /></div>
+        } @else if ((page.hero.primaryCta || page.hero.secondaryCta) && !isCatalogue && !isServices && !isAngular && !page.key.startsWith('about-')) {
           <div class="hero-actions">
             @if (page.hero.primaryCta) {
               <app-content-link [link]="page.hero.primaryCta" [variant]="isAccounting ? 'text' : 'primary'" />
@@ -665,13 +667,17 @@
         <h2 [attr.id]="isAccounting ? 'next' : null">{{ page.finalCta.heading }}</h2>
         <p>{{ page.finalCta.body }}</p>
       </div>
-      <div class="final-cta-action">
-        <app-content-link [link]="page.finalCta.action" variant="primary" />
-        @if (isAngular && page.hero.primaryCta) {
-          <app-content-link [link]="page.hero.primaryCta" variant="secondary" />
-        }
-        @if (page.finalCta.note) { <p class="mono">{{ page.finalCta.note }}</p> }
-      </div>
+      @if (!isCommercial || page.finalCta.note) {
+        <div class="final-cta-action">
+          @if (!isCommercial) {
+            <app-content-link [link]="page.finalCta.action" variant="primary" />
+          }
+          @if (isAngular && page.hero.primaryCta) {
+            <app-content-link [link]="page.hero.primaryCta" variant="secondary" />
+          }
+          @if (page.finalCta.note) { <p class="mono">{{ page.finalCta.note }}</p> }
+        </div>
+      }
     </div>
   </section>
   }
