@@ -97,7 +97,7 @@ export function readErrorReading(lang: PageLanguage): { item: SectionItem; page:
     ? 'Eine unlesbare XML-Rechnung gehört in die Prüfung. So bleiben Original, Fehlerstatus, Zuständigkeit und nächste Aktion nachvollziehbar.'
     : 'Keep an unreadable invoice XML available for review with a visible status, ownership and next step.';
   const teaser = de
-    ? 'Eine beschädigte XML-Datei lässt sich nicht lesen. Der n8n-Test zeigt, welche Meldung das Team erhält und was es als Nächstes prüfen kann.'
+    ? 'Eine beschädigte XML-Datei lässt sich nicht lesen. Der n8n-Test zeigt, welche Meldung der Workflow zurückgibt und was das Team als Nächstes prüfen kann.'
     : 'A damaged XML file cannot be read. The n8n test shows the returned message and what the team can check next.';
   const lead = de
     ? 'Eine Rechnung ist angekommen, doch die Software kann ihre XML-Datei nicht lesen. Behalten Sie das Original, machen Sie den Fehler sichtbar und geben Sie eine nächste Aktion vor.'
