@@ -1,4 +1,34 @@
 export const WORKFLOW_CAPTURE_IMAGES = {
+  "o123-history": {
+    "src": "/workflow-evidence/captures/o123-history.png",
+    "width": 1440,
+    "height": 900
+  },
+  "o123-editor": {
+    "src": "/workflow-evidence/captures/o123-editor.png",
+    "width": 1440,
+    "height": 900
+  },
+  "o123-settings": {
+    "src": "/workflow-evidence/captures/o123-settings.png",
+    "width": 1440,
+    "height": 900
+  },
+  "o123-retry": {
+    "src": "/workflow-evidence/captures/o123-retry.png",
+    "width": 1440,
+    "height": 900
+  },
+  "o123-key": {
+    "src": "/workflow-evidence/captures/o123-key.png",
+    "width": 1440,
+    "height": 900
+  },
+  "o123-replay": {
+    "src": "/workflow-evidence/captures/o123-replay.png",
+    "width": 1440,
+    "height": 900
+  },
   "xrechnung-fields": {
     "src": "/workflow-evidence/captures/xrechnung-fields.webp",
     "width": 405,
