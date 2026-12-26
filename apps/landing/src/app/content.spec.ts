@@ -71,6 +71,8 @@ const REQUIRED_PATHS = [
   '/en/insights/record-document-photos/',
   '/wissen/sprachnotizen-servicemeldungen/',
   '/en/insights/prepare-service-voice-notes/',
+  '/wissen/xrechnung-datei-nicht-lesbar/',
+  '/en/insights/xrechnung-unreadable-file/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
