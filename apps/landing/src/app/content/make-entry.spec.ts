@@ -14,6 +14,17 @@ describe('Make flagship first view', () => {
       expect(order.hero.h1).toBe(lang === 'de' ? 'Bestellungen prüfen und doppelte Einträge vermeiden' : 'Check orders and prevent duplicate entries');
       expect(order.hero.lead).toMatch(lang === 'de' ? /Ein Testauftrag.*zur manuellen Prüfung.*vier weitere Eingaben.*keinen neuen Datensatz/ : /One sample order.*for human review.*four additional inputs.*no new record/);
     });
+    it(`${lang}: limits exception claims to the observed test and retains the original amounts`, () => {
+      const de = lang === 'de';
+      for (const page of [order, invoice]) {
+        const checks = JSON.stringify(page.sections);
+        expect(checks).toContain(de ? 'Zwei Ausführungen mit insgesamt fünf Eingaben' : 'Two runs covering five inputs');
+        expect(checks).toContain(de ? 'kein neuer Datensatz' : 'no new record');
+        expect(checks).not.toContain(de ? 'gelangen nicht in die Prüfablage' : 'do not reach the review store');
+      }
+      expect(JSON.stringify(order.sections)).toContain(de ? '170,00 € als vorgegebener Betrag' : '170.00 €');
+      expect(JSON.stringify(invoice.sections)).toContain(de ? '119,00 € (vorgegebene Eingabe)' : '119.00 € (supplied input)');
+    });
     it(`${lang}: leaves the invoice page, catalogue cover and proof captures intact`, () => {
       expect(invoice.heroOnlyContact).toBeUndefined();
       expect(invoice.hero.primaryCta).toBeUndefined();

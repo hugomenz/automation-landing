@@ -59,7 +59,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
             ...match, previewArea: { x: 785, y: 330, width: 332 },
             label: de ? 'n8n · Testdaten' : 'n8n · test data',
             previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
-            body: de ? 'n8n erkennt die Preisabweichung bei Testrechnung F-04. Die Buchung bleibt aus; ein Mensch entscheidet über die Freigabe.' : 'n8n flags the price discrepancy in sample invoice F-04. No posting takes place; a person decides whether to approve.',
+            body: de ? 'Im n8n-Test wurde die Preisabweichung der Musterrechnung F-04 erkannt. Es erfolgte keine Buchung; eine menschliche Freigabe wurde nicht getestet.' : 'The n8n test flagged the price discrepancy in sample invoice F-04. No posting took place; human approval was not tested.',
           },
           { ...dolibarrCard(lang), previewArea: undefined,
             previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
