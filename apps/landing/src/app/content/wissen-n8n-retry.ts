@@ -1,6 +1,5 @@
 import { contactAction, pageFooter, pageHeader, PAGE_PAIRS, pageSeo } from './page.helpers';
-import { n8nCaptures } from './workflow-captures';
-import type { PageDefinition, PageLanguage, SectionItem } from './page.types';
+import type { PageDefinition, PageEvidence, PageLanguage, SectionItem } from './page.types';
 
 const PATHS = ['/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/'] as const;
 const ERROR_TRIGGER = 'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger';
@@ -156,6 +155,28 @@ export function retryReading(lang: PageLanguage): { item: SectionItem; page: Pag
   const i = de ? 0 : 1;
   const c = copy[lang];
   const path = PATHS[i];
+  const correctedRetryCaptures: readonly PageEvidence[] = [
+    {
+      src: '/workflow-evidence/captures/o123-history.png', width: 1440, height: 900,
+      alt: de ? 'n8n-Ausführungsverlauf mit drei grünen Knoten' : 'n8n execution history with three green nodes',
+      caption: de ? 'Reparierter Workflow im lokalen Test: zwei erfolgreiche Ausführungen.' : 'Repaired workflow in the local test: two successful executions.',
+    },
+    {
+      src: '/workflow-evidence/captures/o123-settings.png', width: 1440, height: 900,
+      alt: de ? 'Retry On Fail mit zwei Versuchen und 250 ms Wartezeit' : 'Retry On Fail with two attempts and a 250 ms wait',
+      caption: de ? 'Retry On Fail: zwei Versuche, 250 ms Wartezeit.' : 'Retry On Fail: two attempts with a 250 ms wait.',
+    },
+    {
+      src: '/workflow-evidence/captures/o123-retry.png', width: 1440, height: 900,
+      alt: de ? 'Idempotency-Key O-123; Ausgabe Versuch 2, delivery_id 1' : 'Idempotency-Key O-123; attempt 2 output, delivery_id 1',
+      caption: de ? 'Der Schlüssel O-123 bleibt gleich. Versuch 2 liefert die vorhandene Lieferung 1 zurück.' : 'The O-123 key stays the same. Attempt 2 returns the existing delivery 1.',
+    },
+    {
+      src: '/workflow-evidence/captures/o123-replay.png', width: 1440, height: 900,
+      alt: de ? 'n8n-Ausgabe der Wiederholung, Versuch 3 und delivery_id 1' : 'n8n replay output, attempt 3 and delivery_id 1',
+      caption: de ? 'Die Wiederholung (Versuch 3) liefert erneut dieselbe delivery_id 1.' : 'The replay (attempt 3) returns the same delivery_id 1.',
+    },
+  ];
   return {
     item: {
       id: 'n8n-retry', label: de ? 'n8n · Fehlerbehandlung' : 'n8n · Error handling',
@@ -172,7 +193,7 @@ export function retryReading(lang: PageLanguage): { item: SectionItem; page: Pag
         { label: de ? 'n8n-Retry' : 'Retrying in n8n' },
       ],
       hero: { h1: c.title, lead: c.lead },
-      sections: c.sections.map((section, index) => ({ ...section, ...(index === 0 ? { captures: n8nCaptures('retry-repair', lang).slice(0, 2).map(image => ({...image, caption: (de ? 'Prüfprotokoll: ' : 'Test record: ') + image.caption})) } : index === 1 ? { captures: n8nCaptures('retry-repair', lang).slice(2, 4).map(image => ({...image, caption: (de ? 'Prüfprotokoll: ' : 'Test record: ') + image.caption})) } : {}) })),
+      sections: c.sections.map((section, index) => ({ ...section, ...(index === 1 ? { captures: correctedRetryCaptures } : {}) })),
       finalCta: {
         heading: c.contact, body: c.question,
         action: { ...contactAction(lang, 'process-automation', c.contact), contactFormVariant: 'n8n-repair' },
