@@ -148,6 +148,29 @@ describe('editorial pages', () => {
     expect(article.finalCta.action.contactFormVariant).toBe('erp-order');
   });
 
+  it.each(['de', 'en'] as const)('uses buyer-readable Make headings without changing test scope in %s', lang => {
+    const de = lang === 'de';
+    const page = getPageByPath(de ? '/wissen/bestellungen-sicher-pruefen/' : '/en/insights/check-orders-safely/');
+    const [process, stored, exceptions, source] = page.sections;
+    expect([process.id, stored.id, exceptions.id, source.id]).toEqual(['process', 'readback', 'exceptions', 'source']);
+    expect(stored.heading).toBe(de ? 'Was wurde in Make gespeichert?' : 'What was saved in Make?');
+    expect(exceptions.navigationLabel).toBe(de ? 'Vier abgewiesene Eingaben' : 'Four rejected inputs');
+    expect(exceptions.intro).toMatch(de ? /zwei Ausführungen.*fünf Eingaben.*vier weitere Eingaben.*keinem neuen Datensatz/ : /Two runs.*five inputs.*four additional inputs.*no new record/);
+    expect(exceptions.callout).toMatch(de ? /keine Betrags- oder Positionsextraktion.*kein ERP-Auftrag.*keine ausgeführte menschliche Freigabe/ : /did not perform AI extraction.*ERP order.*completed human approval/);
+    expect(page.finalCta.action.contactContext).toBe('process-automation');
+  });
+
+  it.each(['de', 'en'] as const)('distinguishes invoice review from an executed approval and keeps designer exercises separate in %s', lang => {
+    const de = lang === 'de';
+    const accounting = getPageByPath(de ? '/faelle/buchhaltung/' : '/en/cases/accounting/');
+    const content = JSON.stringify(accounting.sections);
+    expect(content).toContain('F-04');
+    expect(content).toContain(de ? 'eine menschliche Freigabe wurde nicht getestet' : 'human approval was not tested');
+    expect(content).toContain(de ? '+15 € Abweichung' : '+15 € discrepancy');
+    const gallery = getPageByPath(de ? '/faelle/' : '/en/cases/');
+    expect(JSON.stringify(gallery.sections)).toContain(de ? 'simulierten Microsoft-Verbindungen. Keine getestete Live-Anbindung.' : 'simulated Microsoft connectors. No live connection was tested.');
+  });
+
   it('shows contextual screenshots within each editorial body with verified public assets', () => {
     const expected: Record<string, number> = { 'order-review': 3, 'n8n-retry': 4, 'wiso-entries': 1, 'xrechnung': 2, 'dolibarr-order': 2, 'belegjournal': 3, 'service-voice-note': 1 };
     for (const [id, german, english] of PAIRS) for (const path of [german, english]) {

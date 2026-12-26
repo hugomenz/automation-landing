@@ -49,8 +49,8 @@ export const WISO_PAGES = (['de', 'en'] as const).map(lang => {
     status: de ? 'Manueller UI-Test im Demo-Mandanten' : 'Manual UI test in a demo tenant',
     overview: {
       image: bookingImage(lang),
-      caption: de ? 'Originalaufnahme aus WISO MeinBüro · Demo-Mandant, 25.12.2026'
-        : 'Original screenshot from WISO MeinBüro · demo tenant, 25 Dec 2026',
+      caption: de ? 'Originalaufnahme: Buchungsübersicht im WISO-Demo-Mandanten.'
+        : 'Original screenshot: ledger overview in the WISO demo tenant.',
     },
     steps: de ? [
       ['Ausgabe erfassen', 'Einen fiktiven Eingangsbeleg über 17,85 € in der WISO-Oberfläche manuell anlegen.'],

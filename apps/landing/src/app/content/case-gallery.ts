@@ -375,8 +375,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: de ? 'Praxisbeispiele' : 'Case studies',
       lead: de
-        ? 'Was passiert mit dem Beleg, dem Entwurf oder dem zweiten Versuch? Die Beispiele zeigen den Ablauf und das geprüfte Ergebnis.'
-        : 'What happens to the receipt, the draft order or the second attempt? Each example shows the workflow and the result checked.',
+        ? 'Rechnungen prüfen, Auftragsentwürfe anlegen und Fehler bei Wiederholungen erkennen. Die Beispiele zeigen, was im jeweiligen Test überprüft wurde.'
+        : 'Check invoices, create draft orders and detect errors on retries. Each example shows what was verified in its test.',
 
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [

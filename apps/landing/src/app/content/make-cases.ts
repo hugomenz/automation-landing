@@ -36,10 +36,10 @@ const cases: readonly MakeCase[] = [
     de: {
       title: 'Bestellungen prüfen und zur Bearbeitung vormerken',
       cover: ['Bestellungen', 'prüfen.'],
-      summary: 'Zwei KI-Agenten prüfen strukturierte Bestelldaten in Make. Ein Testauftrag landet zur manuellen Prüfung im Data Store. Duplikate und Konflikte werden abgefangen.',
+      summary: 'Zwei KI-Agenten prüfen strukturierte Bestelldaten in Make. Ein Testauftrag landet zur manuellen Prüfung im Data Store. Im Test erzeugten vier weitere Eingaben keinen neuen Datensatz.',
       result: '1 gespeicherter Prüffall · 4 weitere Eingaben ohne Eintrag',
       steps: [
-        ['Eingabe absichern', 'Make validiert die strukturierten Eingabedaten und prüft, ob die Vorgangs-ID bereits gespeichert ist. Doppelte, widersprüchliche, verdächtige oder ungültige Daten gelangen nicht in die Prüfablage.'],
+        ['Eingabe absichern', 'Make validiert die strukturierten Eingabedaten und prüft, ob die Vorgangs-ID bereits gespeichert ist. In vier Negativfällen wurde kein neuer Datensatz angelegt.'],
         ['Bestellung einordnen', 'Der erste KI-Agent erkennt die Bestellung und liefert die Referenz und eine Begründung.'],
         ['Zuordnung gegenprüfen', 'Der zweite KI-Agent überprüft die Zuordnung. Im Test liefert er MATCH.'],
       ],
@@ -48,7 +48,7 @@ const cases: readonly MakeCase[] = [
         finalStep: ['Prüffall speichern und auslesen', 'Make speichert den Vorgang mit REVIEW_PENDING im eigenen Data Store und liest ihn zur Kontrolle erneut aus. Die Entscheidung bleibt beim Menschen.'],
         integration: 'Welche Bestelldaten liegen in Ihrem Betrieb vor und wer prüft Ausnahmen?',
       },
-      run: 'Make-Cloud-Test vom 24.12.2026 mit fiktiven, bereits strukturierten Daten. Zwei Ausführungen mit insgesamt fünf Eingaben.',
+      run: 'Make-Cloud-Test mit fiktiven, bereits strukturierten Daten. Zwei Ausführungen mit insgesamt fünf Eingaben.',
       checks: [
         ['Ein geprüfter Vorgang', 'MF-ORDER-003, PO-MK-003, 170,00 € als vorgegebener Betrag: ORDER → MATCH → REVIEW_PENDING. Ein Datensatz gespeichert und erneut ausgelesen.'],
         ['Vier weitere Eingaben ohne neuen Datensatz', 'Duplikat, Konflikt, verdächtige Anweisung und ungültige Daten wurden abgefangen.'],
@@ -60,10 +60,10 @@ const cases: readonly MakeCase[] = [
     en: {
       title: 'Check orders and queue them for review',
       cover: ['Check', 'orders.'],
-      summary: 'Two AI agents check structured order data in Make. A test order is queued for manual review in the Data Store. Duplicate and conflicting inputs are blocked.',
+      summary: 'Two AI agents check structured order data in Make. A test order is queued for manual review in the Data Store. In the test, four additional inputs created no new record.',
       result: '1 record queued · 4 additional inputs without a write',
       steps: [
-        ['Check the input', 'Make validates the structured input and checks whether the event ID is already recorded. Duplicate, conflicting, suspicious or invalid inputs do not reach the review store.'],
+        ['Check the input', 'Make validates the structured input and checks whether the event ID is already recorded. Four exception inputs created no new record in the test.'],
         ['Classify the order', 'The first AI agent recognizes the order and returns the reference and an explanation.'],
         ['Cross-check the classification', 'The second AI agent checks the classification, returning MATCH in the test.'],
       ],
@@ -72,7 +72,7 @@ const cases: readonly MakeCase[] = [
         finalStep: ['Save and read back the review record', 'Make saves the record as REVIEW_PENDING in its own Data Store and reads it back. A person remains responsible for the decision.'],
         integration: 'What order data is available in your company and who reviews exceptions?',
       },
-      run: 'Make Cloud test on 24 December 2026 with fictional, previously structured data. Two runs covering five inputs.',
+      run: 'Make Cloud test with fictional, previously structured data. Two runs covering five inputs.',
       checks: [
         ['One checked record', 'MF-ORDER-003, PO-MK-003, 170.00 € as the supplied amount: ORDER → MATCH → REVIEW_PENDING. One record saved and read back.'],
         ['Four additional inputs without a new record', 'Duplicate, conflicting, suspicious and invalid inputs were blocked.'],
@@ -88,10 +88,10 @@ const cases: readonly MakeCase[] = [
     de: {
       title: 'Rechnungsdaten prüfen und zur Bearbeitung vormerken',
       cover: ['Rechnungsdaten', 'vorsortieren.'],
-      summary: 'Make ordnet strukturierte Dokumentendaten mit einem KI-Agenten ein, erstellt einen kurzen Prüfvorschlag und speichert den Vorgang. Duplikate und Konflikte werden abgefangen.',
+      summary: 'Make ordnet strukturierte Dokumentendaten mit einem KI-Agenten ein, erstellt einen kurzen Prüfvorschlag und speichert den Vorgang. Im Test erzeugten vier weitere Eingaben keinen neuen Datensatz.',
       result: '1 Datensatz vorgemerkt · 4 weitere Eingaben ohne Eintrag',
       steps: [
-        ['Vorgaben und Referenz prüfen', 'Die Eingabedaten werden geprüft; doppelte, widersprüchliche, verdächtige und ungültige Eingaben werden abgefangen.'],
+        ['Vorgaben und Referenz prüfen', 'Die Eingabedaten werden vor der KI-Einordnung geprüft. In vier Negativfällen wurde kein neuer Datensatz angelegt.'],
         ['Dokument einordnen', 'Ein KI-Agent ordnet die bereits strukturierten Dokumentendaten einer Kategorie zu. Im Test liefert er INVOICE.'],
         ['Prüfvorschlag erstellen', 'Der Agent erstellt einen kurzen Prüfhinweis zu der Rechnung.'],
       ],
@@ -100,7 +100,7 @@ const cases: readonly MakeCase[] = [
         finalStep: ['Vorgang in der Prüfablage kontrollieren', 'Make speichert den Prüffall und liest ihn wieder aus. Die Prüfung selbst bleibt offen.'],
         integration: 'Welche Rechnungsdaten und Prüfregeln sind für Ihr Team relevant?',
       },
-      run: 'Make-Cloud-Test vom 24.12.2026 mit fiktiven JSON-Daten. Zwei Ausführungen mit insgesamt fünf Eingaben.',
+      run: 'Make-Cloud-Test mit fiktiven JSON-Daten. Zwei Ausführungen mit insgesamt fünf Eingaben.',
       checks: [
         ['Ein Prüffall gespeichert', 'INV-MF-001: 100,00 € netto + 19,00 € USt = 119,00 € (vorgegebene Eingabe). Agent: INVOICE. Der Datensatz wurde gespeichert und erneut ausgelesen. Status: PENDING_REVIEW / NOT_REVIEWED.'],
         ['Vier weitere Eingaben ohne Eintrag', 'Die vier Negativfälle erzeugten keinen weiteren Datensatz.'],
@@ -112,10 +112,10 @@ const cases: readonly MakeCase[] = [
     en: {
       title: 'Check invoice data and queue it for review',
       cover: ['Sort structured', 'invoice data.'],
-      summary: 'Make classifies structured document data with an AI agent, drafts a short review note and saves the record. Duplicate and conflicting inputs are blocked.',
+      summary: 'Make classifies structured document data with an AI agent, drafts a short review note and saves the record. In the test, four additional inputs created no new record.',
       result: '1 record queued · 4 additional inputs without a write',
       steps: [
-        ['Check the inputs and reference', 'Inputs are validated; duplicate, conflicting, suspicious and invalid inputs are blocked.'],
+        ['Check the inputs and reference', 'Inputs are checked before AI classification. Four exception inputs created no new record in the test.'],
         ['Classify the document', 'An AI agent classifies previously structured document data, returning INVOICE in the test.'],
         ['Draft a review note', 'The agent drafts a short note for a person to check the invoice.'],
       ],
@@ -124,7 +124,7 @@ const cases: readonly MakeCase[] = [
         finalStep: ['Check the saved review record', 'Make saves the review record in its own store and reads it back. Review is still pending.'],
         integration: 'What invoice data and review rules matter to your team?',
       },
-      run: 'Make Cloud test on 24 December 2026 with fictional JSON data. Two runs covering five inputs.',
+      run: 'Make Cloud test with fictional JSON data. Two runs covering five inputs.',
       checks: [
         ['One review record saved', 'INV-MF-001: 100.00 € net + 19.00 € VAT = 119.00 € (supplied input). Agent: INVOICE. The record was saved and read back as PENDING_REVIEW / NOT_REVIEWED.'],
         ['Four additional inputs without a write', 'The four negative cases created no additional record.'],
