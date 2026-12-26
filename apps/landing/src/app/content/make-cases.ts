@@ -159,7 +159,7 @@ export const MAKE_WORKFLOW_PAGES = cases.flatMap(({ id, de, en }) =>
       const [title, caption] = copy.captureLabels[index];
       return { ...image, title, caption, alt: caption };
     });
-    return workflowDetailPage(lang, {
+    const page = workflowDetailPage(lang, {
       id,
       platform: 'Make',
       paths: MAKE_WORKFLOW_PATHS[id],
@@ -181,5 +181,21 @@ export const MAKE_WORKFLOW_PAGES = cases.flatMap(({ id, de, en }) =>
       use: copy.use,
       sections: [{ ...workflowChecks(lang, { steps: copy.steps, run: copy.run, checks: copy.checks }), captures }],
     });
+    if (id !== 'make-order-review') return page;
+    const isDe = lang === 'de';
+    const contact = { ...page.finalCta.action, label: isDe ? 'Workflow besprechen' : 'Discuss a workflow' };
+    return {
+      ...page,
+      heroOnlyContact: true,
+      hero: {
+        ...page.hero,
+        h1: isDe ? 'Bestellungen prüfen und doppelte Einträge vermeiden' : 'Check orders and prevent duplicate entries',
+        lead: isDe
+          ? 'Make prüft strukturierte Bestelldaten mit zwei KI-Agenten. Ein Testauftrag wurde zur manuellen Prüfung gespeichert; vier weitere Eingaben erzeugten keinen neuen Datensatz.'
+          : 'Make checks structured order data with two AI agents. One sample order was saved for human review; four additional inputs created no new record.',
+        primaryCta: contact,
+      },
+      finalCta: { ...page.finalCta, action: contact },
+    };
   }),
 );
