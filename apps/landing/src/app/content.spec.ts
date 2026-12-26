@@ -585,7 +585,7 @@ describe('service positioning and contact intent', () => {
         getPageByKey(`angular-development-${lang}`).path,
         getPageByKey(`angular-development-${lang}`).path + '#navigation-qa',
       ]);
-      expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-invoice-review-${lang}`).path);
+      expect(accounting.hero.secondaryCta?.href).toBe(getPageByKey(`workflow-make-document-review-${lang}`).path);
       expect(home.hero.sectionLinks).toBeUndefined();
       expect(cases.sections.map(s=>s.id)).toEqual(expect.arrayContaining(['cases','make-workflows','mistral-workflows',POWER_AUTOMATE_SECTION]));
       const examples = home.sections.find(section => section.id === 'examples')!;

@@ -251,7 +251,10 @@ export const PROCESS_AUTOMATION_EN = {
       id: 'examples',
       heading: 'What happens if the same order arrives twice?',
       intro: '2 submissions · 1 draft',
-      paragraphs: ['In a local Dolibarr test, two consecutive submissions left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.'],
+      paragraphs: [
+        'In a local Dolibarr test, two consecutive submissions left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.',
+        'In a separate Make test, two AI agents checked a structured sample order. It remained pending human review.',
+      ],
       evidence: {
         src: '/workflow-evidence/dolibarr-order.png',
         width: 1290,
@@ -264,7 +267,10 @@ export const PROCESS_AUTOMATION_EN = {
         { title: 'Receipts and e-invoices', body: 'Read invoice information and flag discrepancies for approval.', link: { label: 'Accounting automation', href: PAGE_PAIRS.accounting[1] } },
         { title: 'Connect AI agents to tools', body: 'Prepare incoming requests and drafts with clear task boundaries.', link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] } },
       ],
-      links: [{ label: 'View the Dolibarr test', href: PAGE_PAIRS.dolibarr[1] }],
+      links: [
+        { label: 'View the Dolibarr test', href: PAGE_PAIRS.dolibarr[1] },
+        { label: 'Check order data with Make', href: '/en/cases/make/order-review/' },
+      ],
       layout: 'list',
     },
     {

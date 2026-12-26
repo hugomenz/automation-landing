@@ -5,7 +5,7 @@ import type { PageDefinition, PageLanguage } from './page.types';
 import { favaCard } from './fava';
 import { wisoCard } from './wiso';
 import { accountingNotes } from './test-notes';
-import { N8N_WORKFLOW_PATHS } from './workflow-detail';
+import { MAKE_WORKFLOW_PATHS } from './make-cases';
 
 function accountingPage(lang: PageLanguage): PageDefinition {
   const de = lang === 'de';
@@ -13,7 +13,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
   const path = PAGE_PAIRS.accounting[index];
   const title = de ? 'Vorbereitende Buchhaltung & Belegkontrolle.' : 'Preliminary accounting and document checks.';
   const action = {
-    ...contactAction(lang, 'process-automation', de ? 'Belegprüfung besprechen' : 'Discuss invoice checks'),
+    ...contactAction(lang, 'process-automation', de ? 'Rechnungseingang besprechen' : 'Discuss invoice intake'),
     contactFormVariant: 'invoice-review' as const,
   };
   const studio = studioInvoiceCard(lang);
@@ -25,16 +25,16 @@ function accountingPage(lang: PageLanguage): PageDefinition {
       : 'sevdesk shows test expense 23456 as a draft with 68.76 € outstanding. The provisional supplier “Muster” needs review.',
   };
   const invoice = {
-    label: de ? '15 € Abweichung ansehen' : 'See the 15 € discrepancy',
-    href: N8N_WORKFLOW_PATHS['invoice-review'][index],
+    label: de ? 'Rechnungsdaten mit Make prüfen' : 'Check invoice data with Make',
+    href: MAKE_WORKFLOW_PATHS['make-document-review'][index],
   };
   return {
     key: de ? 'buchhaltung-de' : 'buchhaltung-en',
     path, lang,
     locale: de ? 'de_DE' : 'en_GB',
-    seo: pageSeo(lang, path, (de ? 'Buchhaltung automatisieren' : title) + ' | Hugo Martin',
-      de ? 'Belege und Bestellungen vor der Freigabe prüfen, Dubletten melden und nachvollziehbare Testbuchungen zeigen. Originalaufnahmen aus n8n, Dolibarr, Fava und WISO MeinBüro.'
-        : 'Review documents against orders before approval, flag duplicates and verify test postings. Original screenshots from n8n, Dolibarr, Fava and WISO MeinBüro.',
+    seo: pageSeo(lang, path, (de ? 'Rechnungseingang automatisieren & Belegprüfung' : 'Automate invoice intake and document checks') + ' | Hugo Martin',
+      de ? 'Rechnungsdaten erfassen, Abweichungen und Dubletten erkennen und zur Freigabe vorlegen. Individueller Workflow für Ihren Rechnungseingang.'
+        : 'Capture invoice data, detect discrepancies and duplicates, and prepare records for approval. A workflow tailored to your invoice intake.',
       PAGE_PAIRS.accounting),
     header: pageHeader(lang, PAGE_PAIRS.accounting[1 - index], 'process-automation'),
     breadcrumbs: [
@@ -44,15 +44,15 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     ],
     hero: {
       h1: title,
-      lead: de ? 'Ich automatisiere die Vorprüfung von Belegen, Bestellabgleichen und Freigaben. Ihr Team legt Regeln und Freigaben fest. Buchungsanbindungen prüfen wir gesondert. Ich biete keine Steuerberatung an.'
-        : 'I automate checks of documents, order matches and approvals. Your team sets rules and approvals. We review posting connections separately. I do not provide tax advice.',
+      lead: de ? 'Ich automatisiere einzelne Schritte im Rechnungseingang: Daten erfassen, Unstimmigkeiten erkennen und die Prüfung vorbereiten. Ihr Team legt die Regeln fest und gibt Belege frei. Buchungsanbindungen prüfen wir separat. Keine Steuerberatung.'
+        : 'I automate steps in invoice intake: capture data, detect discrepancies and prepare records for review. Your team sets the rules and approves documents. Posting connections require a separate check. No tax advice.',
       primaryCta: action,
       secondaryCta: invoice,
     },
     sections: [
       {
         id: 'pruefung', heading: de ? 'Belege, Rechnungen und Freigaben' : 'Documents, invoices and approvals',
-        intro: de ? 'Belege erfassen, Rechnungen prüfen, Freigaben vorbereiten sowie Buchung und Storno im Testsystem nachvollziehen.' : 'Capture documents, review invoices, prepare approvals and verify posting and reversal in a test system.',
+        intro: de ? 'Im Make-Test wurde eine Rechnung über 119 € zur Prüfung vorgemerkt. Vier weitere Eingaben erzeugten keinen neuen Datensatz.' : 'In a Make test, a 119 € invoice was saved for review. Four additional inputs created no new record.',
         layout: 'cards', initialItems: 4,
         items: [
           {
@@ -81,7 +81,10 @@ function accountingPage(lang: PageLanguage): PageDefinition {
           studio,
           xml,
         ],
-        links: [{ label: de ? 'Power Automate: Designerarchiv, kein Live-Konnektor' : 'Power Automate: designer archive, no live connector', href: PAGE_PAIRS.cases[index]+'#power-automate-workflows' }],
+        links: [
+          { label: de ? 'Power Automate: Designerarchiv, kein Live-Konnektor' : 'Power Automate: designer archive, no live connector', href: PAGE_PAIRS.cases[index]+'#power-automate-workflows' },
+          { label: de ? 'Zahlbetrag einer XRechnung prüfen' : 'Check the amount due on an XRechnung invoice', href: de ? '/wissen/xrechnung-zahlbetrag-pruefen/' : '/en/insights/xrechnung-amount-due/' },
+        ],
         relatedWorkflows: otherChecks.map(({ id, title, link }) => ({ id: id!, label: title!, href: link!.href })),
         testNotes: accountingNotes(lang),
       },
