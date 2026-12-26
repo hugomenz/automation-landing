@@ -145,6 +145,14 @@ Do not invent customer results, savings, testimonials, certifications or product
 
 Avoid exposing internal implementation states, archived research, old RFQ terminology or debugging labels in the customer journey.
 
+## Wissen and Insights, reading a result before acting
+
+A reader deciding whether to send a request again, clear an invoice or accept an order starts with the relevant question. Keep Make as the illustrated opening example. Follow it with four compact text entries. Use a single linked heading for each and a short description, with neither a date nor an author line. Retain the existing links to case studies. On phones, stack each question above its description. A gallery of repeated captures would bury the question. A second set of navigation buttons would duplicate the links.
+
+Keep the existing Angular editorial component, local IBM Plex fonts, surface and border tokens, colours, 72ch reading column, focus outlines and motion preferences. The native contents disclosure must work even without a hero image. Use selectable amounts, row headers and descriptive captions. A reader can check the numbers if an image cannot load. Link to the existing original only when it documents that specific example. Do not embed the WISO test date or an invoice UI in the KoSIT story.
+
+Preserve the difference between local HTTP requests, a manual WISO expense, XML checks, a local REST draft and a separate in-memory comparison. The CTA selects the relevant question in the existing dialog. Test the reading path from both indexes, section links, language switching, invalid input, recovery, repeat opening and keyboard focus without sending the form. Do not add a live validation or a service connection.
+
 ## Cambio de idioma y consulta sobre la reparación de n8n
 
 Quien llega a la ficha alemana desde un enlace de trabajo puede leer la misma prueba de reintentos en inglés. Los enlaces EN de cabecera y pie llevan a la sección inglesa. Junto al resultado en inglés, un enlace en alemán devuelve al mismo ensayo. El selector de la página general de automatización conserva su pareja de páginas. Las dos secciones siguen siendo accesibles por enlace directo en el HTML prerenderizado. El ensayo traducido forma parte de una página general y conserva las canónicas y los alternates existentes.
@@ -213,11 +221,3 @@ Lead with the n8n invoice check, local Fava ledger and manual Studio OCR. The ne
 Use the established workflow pages for individual cases. Keep the complete editor before the steps, with the result in selectable text. For tall Power Automate flows, show a named original stage and link the full designer file. The home enquiry, invoice pilot and repair still use the existing contact form. No additional framework or transitions.
 
 Original Dolibarr icon: unchanged Foundation asset, with resource-license and trademark attribution in `/workflow-logos/ATTRIBUTION.txt`. Terms do not imply endorsement. For Slack, WhatsApp, sevdesk, WISO and Fava/Beancount retain names rather than unverified logo rights. Workflow catalogue uses archived native screenshots; six n8n node crops preserve the exact source pixels. Mistral Studio manual tests and local-only concepts are distinct. Power Automate designer captures do not establish connector execution.
-
-## Wissen and Insights, reading a result before acting
-
-A reader deciding whether to send a request again, clear an invoice or accept an order starts with the relevant question. Keep Make as the illustrated opening example. Follow it with four compact text entries. Use a single linked heading for each and a short description, with neither a date nor an author line. Retain the existing links to case studies. On phones, stack each question above its description. A gallery of repeated captures would bury the question. A second set of navigation buttons would duplicate the links.
-
-Keep the existing Angular editorial component, local IBM Plex fonts, surface and border tokens, colours, 72ch reading column, focus outlines and motion preferences. The native contents disclosure must work even without a hero image. Use selectable amounts, row headers and descriptive captions. A reader can check the numbers if an image cannot load. Link to the existing original only when it documents that specific example. Do not embed the WISO test date or an invoice UI in the KoSIT story.
-
-Preserve the difference between local HTTP requests, a manual WISO expense, XML checks, a local REST draft and a separate in-memory comparison. The CTA selects the relevant question in the existing dialog. Test the reading path from both indexes, section links, language switching, invalid input, recovery, repeat opening and keyboard focus without sending the form. Do not add a live validation or a service connection.
