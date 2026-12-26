@@ -674,6 +674,24 @@ const visibleControls=()=>{
       const originalLinks=page.locator('main .capture-trigger');
       assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('data-capture-src'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
       for(const trigger of await originalLinks.all()){assert((await trigger.boundingBox()).height>=44,'capture target must be at least 44 px tall'); await assertCapture(trigger);}
+      // Exercise the real native close event ordering deterministically: a new
+      // activation arrives before the earlier dialog's target-phase close handler.
+      // Checking the actual dialog contents and focus catches a lost selection.
+      const firstCapture=originalLinks.first(),nextCapture=originalLinks.nth(1);
+      await firstCapture.press('Enter');
+      const raceDialog=page.locator('dialog.capture-viewer[open]'); await raceDialog.waitFor();
+      const raceUrl=page.url(),raceSource=await nextCapture.getAttribute('data-capture-src');
+      await nextCapture.evaluate(next=>{
+        const dialog=document.querySelector('dialog.capture-viewer[open]');
+        dialog.addEventListener('close',()=>next.click(),{capture:true,once:true});
+        dialog.close();
+      });
+      await raceDialog.waitFor();
+      assert.equal(await raceDialog.locator('img').getAttribute('src'),raceSource,'queued close must not erase a new capture selection');
+      assert.equal(page.url(),raceUrl,'race reopening must not change URL');
+      assert(await raceDialog.locator('.capture-close').evaluate(e=>e===document.activeElement),'reopened dialog close button has focus');
+      await page.keyboard.press('Escape'); await raceDialog.waitFor({state:'hidden'});
+      assert(await nextCapture.evaluate(e=>e===document.activeElement),'reopened dialog restores focus to new trigger');
       if(width<=760){
         assert.equal(await page.locator('.mobile-toc').getAttribute('open'),null,'mobile contents collapsed initially');
         await page.locator('.mobile-toc summary').click();
