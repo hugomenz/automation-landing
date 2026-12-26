@@ -181,7 +181,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   const paths = workflow.id === 'e-invoice' ? PAGE_PAIRS.eInvoice : N8N_WORKFLOW_PATHS[workflow.id];
   return {
     id: workflow.id,
-    label: workflow.id === 'retry-repair' ? (lang === 'de' ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : workflow.id === 'hubspot' ? (lang === 'de' ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed')
+    label: workflow.id === 'retry-repair' ? (lang === 'de' ? 'Lokaler n8n-Test' : 'Local n8n test') : workflow.id === 'hubspot' ? (lang === 'de' ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed')
     : workflow.status === 'Built and testable' ? (lang === 'de' ? 'Getestet' : 'Tested') : (lang === 'de' ? 'Testkonto' : 'Test account'),
     title: copy.title,
     body: copy.result,
@@ -292,8 +292,8 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
     return {
       evidenceKind: 'local-check',
       caption: de
-        ? 'Lokaler Reparaturtest in n8n 2.50.7 · Ablaufbeschreibung, keine Editor-Aufnahme'
-        : 'Local repair test in n8n 2.50.7 · workflow description, no editor capture',
+        ? 'Lokaler Reparaturtest in n8n 2.50.7 · Ablaufschema'
+        : 'Local repair test in n8n 2.50.7 · workflow diagram',
       stages: de
         ? [['Testauftrag O-123'], ['n8n · HTTP-Anfrage mit Idempotency-Key'], ['Empfänger · SQLite'], ['503 → gleicher Schlüssel beim Retry', '200 → gespeicherten Beleg zurückgeben']]
         : [['Sample order O-123'], ['n8n · HTTP request with Idempotency-Key'], ['Receiver · SQLite'], ['503 → retry with the same key', '200 → return the saved receipt']],
@@ -327,7 +327,7 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
         : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
         ? (de ? 'Archivierter Testlauf' : 'Archived test run')
-        : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test · ohne Editor-Aufnahme' : 'Local n8n test · no editor capture') : (de ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed'),
+        : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test' : 'Local n8n test') : (de ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed'),
       overview: overviewFor(id, lang),
       steps: walkthrough.steps,
       use: WORKFLOW_USE[id][lang],
@@ -389,8 +389,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       {
         id: 'cases',
         heading: de ? 'Belege verarbeiten und Wiederholungen prüfen' : 'Process documents and check retries',
-        intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Der Reparaturtest lief lokal, ohne Editor-Aufnahme.' : 'Six archived editor captures from n8n Cloud. The repair test ran locally, without an editor capture.',
-        items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokales Prüfprotokoll · kein Editor' : 'Local test record · no editor' } : selectedWorkflow(workflow.id, lang)),
+        intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Die Aufnahmen des Reparaturtests stammen aus einer lokalen n8n-Instanz.' : 'Six archived editor captures from n8n Cloud. The repair test screenshots come from a local n8n instance.',
+        items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokaler Reparaturtest · n8n' : 'Local repair test · n8n' } : selectedWorkflow(workflow.id, lang)),
         layout: 'cards',
       },
       {
