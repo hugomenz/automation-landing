@@ -35,6 +35,23 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow');
     await page.screenshot({ path: path.join(out, lang + '-' + width + '-qa-' + name + '.png'), animations: 'disabled' });
   };
+  const focusContrast = async trigger => {
+    const ratio = await trigger.evaluate(button => {
+      const style = getComputedStyle(button);
+      if (!button.matches(':focus-visible') || style.outlineStyle === 'none' || parseFloat(style.outlineWidth) < 2) return 0;
+      // The existing outline has a 3px gap, so its adjacent colour is the CTA background.
+      const luminance = rgb => {
+        const [r, g, b] = rgb.match(/\d+/g).map(Number).map(x => x / 255)
+          .map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ring = luminance(style.outlineColor);
+      const background = luminance(getComputedStyle(button.closest('.final-cta')).backgroundColor);
+      return (Math.max(ring, background) + 0.05) / (Math.min(ring, background) + 0.05);
+    });
+    assert(ratio >= 3, 'visible keyboard focus against the action area');
+    return Number(ratio.toFixed(2));
+  };
   const activate = async trigger => {
     await trigger.focus();
     await trigger.press('Enter');
@@ -60,6 +77,11 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     await page.waitForURL(origin + qa);
     await page.locator('#navigation-qa').waitFor();
     await page.locator('.final-cta').scrollIntoViewIfNeeded();
+    await testing.focus();
+    await page.keyboard.press('Tab');
+    const angularFocus = await focusContrast(development);
+    await page.keyboard.press('Shift+Tab');
+    const qaFocus = await focusContrast(testing);
     await capture('choices');
     await activate(testing);
     await verifyTesting();
@@ -150,6 +172,7 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     assert.equal(await message.inputValue(), '');
     assert.deepEqual(errors, []);
     return { entryPoints: ['services', 'catalogue'], browserBacks: 2, restoredFilter: 'QA',
+      focusContrast: { qa: qaFocus, angular: angularFocus },
       beforeValidSubmit, interceptedOnly: [503, 202], developmentTopic: 'angular', testTopic: 'qa' };
   } catch (error) {
     await page.screenshot({ path: path.join(out, lang + '-' + width + '-qa-failure.png') });
