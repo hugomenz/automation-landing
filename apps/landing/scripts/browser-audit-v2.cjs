@@ -626,6 +626,8 @@ const visibleControls=()=>{
         ['wiso-entries', '/wissen/wiso-buchungssaetze-lesen/', '/en/insights/read-wiso-entries/', 3, 1],
         ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/', 6, 2],
         ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/', 5, 2],
+        ['belegjournal', '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/', 2, 3],
+        ['service-voice-note', '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/', 5, 1],
       ];
       result.readings=[];
       for(const [id,german,english,rows,images] of readings){
@@ -720,7 +722,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86 + 4 * 2 + 1,'candidate: base inventory, four editorial pairs and English Stuttgart');
+      assert.equal(entries.length,86 + 6 * 2 + 1,'candidate: base inventory, six editorial pairs and English Stuttgart');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -740,7 +742,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?48:47,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?50:49,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

@@ -67,6 +67,10 @@ const REQUIRED_PATHS = [
   '/en/insights/xrechnung-amount-due/',
   '/wissen/dolibarr-kundenauftrag-api-pruefen/',
   '/en/insights/check-dolibarr-order/',
+  '/wissen/belegfotos-journal-erfassen/',
+  '/en/insights/record-document-photos/',
+  '/wissen/sprachnotizen-servicemeldungen/',
+  '/en/insights/prepare-service-voice-notes/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -181,8 +185,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(86 + 2 * 4);
-    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 4);
+    expect(translated).toHaveLength(86 + 2 * 6);
+    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 6);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -666,6 +670,8 @@ describe('content trust guardrails', () => {
   const confirmedRows: Partial<Record<PageKey, {label: string; value: string}[]>> = {
     'article-order-review-de': [{ label: 'Betrag (vorgegebene Eingabe)', value: '170,00 €' }],
     'article-order-review-en': [{ label: 'Amount (supplied input)', value: '170.00 €' }],
+    'article-belegjournal-de': [{ label: 'Bruttobetrag laut Journal', value: '595,00 €' }],
+    'article-belegjournal-en': [{ label: 'Gross amount in journal', value: '595.00 €' }],
     'article-wiso-entries-de': [
       { label: 'Bürobedarf netto', value: '15,00 € · Soll 4930 / Haben 70010' },
       { label: 'Vorsteuer', value: '2,85 € · Soll 1576 / Haben 70010' },
