@@ -295,6 +295,27 @@ const visibleControls=()=>{
     await page.locator('[role="dialog"]').waitFor();await page.waitForFunction(()=>document.activeElement?.id==='contact-dialog-title');
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);
     await page.waitForFunction(el=>document.activeElement===el,await homeContact.elementHandle());
+    // Existing process-automation enquiry moves into the first viewport, without a duplicate at the end.
+    const heroOrderService=de?'/leistungen/prozessautomatisierung/':'/en/process-automation/';
+    await open(heroOrderService);await page.evaluate(()=>document.fonts.ready);
+    await checkLayout('process hero contact');
+    const orderContact=page.locator('.page-hero .hero-actions button[data-cta="contact-process-automation-'+lang+'"]');
+    assert.equal(await orderContact.count(),1,'one existing process contact action in the hero');
+    assert.equal(await page.locator('.final-cta button[data-cta="contact-process-automation-'+lang+'"]').count(),0,'no duplicate process contact action');
+    assert.equal((await orderContact.innerText()).trim(),de?'Kontakt':'Contact','unchanged CTA copy');
+    const orderBox=await orderContact.boundingBox();
+    assert(orderBox && orderBox.x>=0 && orderBox.x+orderBox.width<=width && orderBox.y>=0 && orderBox.y+orderBox.height<=height && orderBox.height>=44,'process CTA fully visible in first viewport at '+width+'px');
+    assert.equal(await page.locator('#contact-form').count(),1,'legacy contact fragment remains');
+    if(!de)assert.equal(await page.locator('#n8n-repair-test button[data-cta="contact-process-automation-en"]').count(),1,'independent repair enquiry retained');
+    await shot('process-hero-cta');
+    const requestsBefore=intercepted.length;
+    await orderContact.focus();await orderContact.press('Enter');
+    const orderDialog=page.locator('[role="dialog"]');await orderDialog.waitFor();
+    assert.equal(await orderDialog.locator('select').inputValue(),'process-automation','same contact topic');
+    await page.keyboard.press('Escape');await orderDialog.waitFor({state:'hidden'});
+    await page.waitForFunction(el=>document.activeElement===el,await orderContact.elementHandle());
+    assert.equal(intercepted.length,requestsBefore,'no contact submission');
+    result.processHeroCta={path:heroOrderService,viewport:width,button:orderBox,topic:'process-automation',noDuplicate:true};
     if (width === 390 || width === 1440) {
       result.qaContact = await require('./browser-qa-contact.cjs')({ ctx, origin, services, catalogue, lang, width, out });
     }
