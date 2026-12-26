@@ -1,3 +1,4 @@
+import { additionalReadings } from './wissen-additional';
 import { orderReading } from './wissen-dolibarr';
 import { retryReading } from './wissen-n8n-retry';
 import { invoiceArticle, invoiceTeaser } from './xrechnung-amount';
@@ -98,6 +99,7 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
   const wiso = wisoReading(lang);
   const retry = retryReading(lang);
   const order = orderReading(lang);
+  const extra = additionalReadings(lang);
   const indexPath = PAGE_PAIRS.wissen[i];
   const articlePath = ORDER_ARTICLE[i];
   const indexLabel = de ? 'Wissen' : 'Insights';
@@ -132,7 +134,7 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
       sections: [{ id: 'articles', heading: c.title,
         items: [{ id: 'order-review', label: de ? 'Make · KI-Agenten' : 'Make · AI agents', title: c.title, body: c.indexTeaser,
           preview: canvas,
-          link: { label: c.read, href: articlePath } }, retry.item, wiso.item, invoiceTeaser(lang), order.item] },
+          link: { label: c.read, href: articlePath } }, retry.item, wiso.item, invoiceTeaser(lang), order.item, ...extra.map(entry => entry.item)] },
         { id: 'related-cases', heading: c.casesHeading, items: cards }],
       schemaKinds: ['CollectionPage', 'BreadcrumbList', 'Person'],
     },
@@ -163,6 +165,7 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
     wiso.page,
     invoiceArticle(lang),
     order.page,
+    ...extra.map(entry => entry.page),
   ];
 }
 export const EDITORIAL_PAGES = [...makeEditorialPages('de'), ...makeEditorialPages('en')];

@@ -71,7 +71,7 @@ figcaption span { flex:1 1 11rem; font-family:var(--mono); color:var(--text-seco
 h2 a { display:block; min-height:44px; color:var(--accent); }
 .text-feature > p { grid-area:2/2; }
 .article-close > h2 { flex-basis:100%; margin:0; font-size:1.25rem; }
-.desktop-toc a { display:inline-block; min-height:26px; }
+.desktop-toc a { display:block; min-height:26px; }
 app-content-link { min-height:44px; }
 .article-close > app-content-link:last-child { flex-basis:100%; }
 .article-close app-content-link, .featured-read app-content-link { max-width:100%; min-width:0; overflow-wrap:anywhere; }

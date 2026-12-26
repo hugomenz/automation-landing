@@ -9,10 +9,12 @@ const PAIRS = [
   ['wiso-entries', '/wissen/wiso-buchungssaetze-lesen/', '/en/insights/read-wiso-entries/'],
   ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/'],
   ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/'],
+  ['belegjournal', '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/'],
+  ['service-voice-note', '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/'],
 ] as const;
 
 describe('editorial pages', () => {
-  it('lists all five article pairs and preserves the original Make evidence', () => {
+  it('lists all seven article pairs and preserves the original Make evidence', () => {
     expect(EDITORIAL_PAGES).toHaveLength(2 + 2 * PAIRS.length);
     for (const language of ['de', 'en']) {
       const index = EDITORIAL_PAGES.find(page => page.lang === language && page.editorial?.kind === 'index')!;
@@ -147,7 +149,7 @@ describe('editorial pages', () => {
   });
 
   it('shows contextual screenshots within each editorial body with verified public assets', () => {
-    const expected: Record<string, number> = { 'order-review': 3, 'n8n-retry': 4, 'wiso-entries': 1, 'xrechnung': 2, 'dolibarr-order': 2 };
+    const expected: Record<string, number> = { 'order-review': 3, 'n8n-retry': 4, 'wiso-entries': 1, 'xrechnung': 2, 'dolibarr-order': 2, 'belegjournal': 3, 'service-voice-note': 1 };
     for (const [id, german, english] of PAIRS) for (const path of [german, english]) {
       const page = getPageByPath(path);
       const images = page.sections.flatMap(section => [section.evidence, section.editorialProofSource, ...(section.captures ?? [])].filter(image => !!image));
