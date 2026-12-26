@@ -77,11 +77,11 @@ export const WISO_PAGES = (['de', 'en'] as const).map(lang => {
       items: de ? [
         { title: '15,00 € netto', body: 'Soll 4930 / Haben 70010 (fiktiver Lieferant).' },
         { title: '2,85 € Vorsteuer', body: 'Soll 1576 / Haben 70010 (fiktiver Lieferant).' },
-        { body: 'Separater Eingangstest: 77,11 € im Dokumentenposteingang, zu prüfen und nicht gebucht. Kein API-Import, keine automatisierte Übergabe, keine Zahlung und kein Storno getestet. Für eigene REST-API-Anbindungen nennt Buhl derzeit Auftragswesen und Warenwirtschaft. Die DATEV-Datenservices dienen hingegen der Übergabe an DATEV und sind laut Buhl ab Buchhaltung (bzw. XS) verfügbar. Unser WISO-Test war manuell; API und DATEV haben wir nicht getestet. Tarif, Rechte und freigegebenen Mandanten prüfen wir vor einer Anbindung.' },
+        { body: 'Separater Eingangstest: 77,11 € im Dokumentenposteingang, zu prüfen und nicht gebucht. Eigene REST-API laut Buhl ab Auftragswesen oder in Warenwirtschaft; DATEV-Datenservices zur Übergabe an DATEV ab Buchhaltung (bzw. XS). Kein API-Import; DATEV-Anbindung, automatisierte Übergabe, Zahlung und Storno nicht getestet. Tarif, Rechte und freigegebenen Mandanten prüfen wir vor der Anbindung.' },
       ] : [
         { title: '15.00 € net', body: 'Debit 4930 / credit 70010 (fictional supplier).' },
         { title: '2.85 € input VAT', body: 'Debit 1576 / credit 70010 (fictional supplier).' },
-        { body: 'Separate intake test: 77.11 € in the document inbox, awaiting review and not posted. No API import, automated handover, payment or reversal was tested. For custom REST API integrations, Buhl currently lists the Auftragswesen and Warenwirtschaft plans. By contrast, DATEV data services transfer data to DATEV and, according to Buhl, are available from the Buchhaltung (or XS) plan. Our WISO test was manual; we did not test API or DATEV integration. We check the plan, permissions and authorised tenant before connecting.' },
+        { body: 'Separate intake test: 77.11 € in the document inbox, awaiting review and not posted. Custom REST API: Buhl lists Auftragswesen and Warenwirtschaft; DATEV data services for transfer to DATEV are available from Buchhaltung (or XS). No API import; DATEV integration, automated handover, payment and reversal were not tested. We check the plan, permissions and authorised tenant before connecting.' },
       ],
       links: [
         { label: de ? 'WISO-Tarife (Buhl)' : 'WISO plans (Buhl, German)', href: 'https://www.meinbuero.de/preise/', external: true },
