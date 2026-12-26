@@ -352,3 +352,13 @@ svg {
 }
 
 @media (max-width:760px){.stitch-home-close app-content-link .btn,.final-cta-action app-content-link .btn{width:100%;justify-content:center;}}
+
+/* A screenshot is a button, not navigation. The corner icon is a consistent affordance. */
+button.capture-trigger:not(.capture-text-trigger) { position: relative; display: block; max-width: 100%; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; text-align: inherit; font: inherit; }
+button.capture-trigger img { display: block; }
+button.capture-trigger::after { content: ''; pointer-events: none; position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; border-radius: 4px; background: #0e1e2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6'/%3E%3C/svg%3E") center / 18px no-repeat; }
+button.capture-trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+body:has(dialog.capture-viewer[open]) { overflow: hidden; }
+
+button.capture-trigger.capture-text-trigger::after { display:none; }
+button.capture-trigger.capture-text-trigger { cursor: pointer; }

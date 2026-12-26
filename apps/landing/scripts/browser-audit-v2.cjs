@@ -221,7 +221,8 @@ const visibleControls=()=>{
     assert.equal(await page.locator('#examples .stitch-evidence-card').count(),3);
     const cards=page.locator('#examples .stitch-evidence-card');
     for(const card of await cards.all()){
-      assert.equal(await card.locator('a,button').count(),1,'one link per proof');
+      assert.equal(await card.locator('a[href]').count(),1,'one navigation link per proof');
+      assert.equal(await card.locator('button.capture-trigger').count(),1,'one image button in the disclosure');
       assert.equal(await card.locator('.proof-result').count(),1,'result before proof');
     }
     assert.deepEqual(await cards.evaluateAll(els=>els.map(e=>e.id)),['dolibarr-order','e-invoice-home','journal-delivery-home'],'ordered diverse featured cases');
@@ -606,11 +607,25 @@ const visibleControls=()=>{
       const indexReflow=await editorialReflow('editorial index');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-index.png'),fullPage:true,animations:'disabled'});
+      const assertCapture = async trigger => {
+        const address=page.url(), src=await trigger.getAttribute('data-capture-src');
+        await trigger.press('Enter');
+        const popup=page.locator('dialog.capture-viewer[open]'); await popup.waitFor();
+        const image=popup.locator('img'); await image.evaluate(e=>e.decode());
+        assert.equal(await image.getAttribute('src'),src); assert.equal(page.url(),address);
+        assert(await popup.locator('.capture-close').evaluate(e=>e===document.activeElement),'close has focus');
+        await popup.locator('.capture-zoom-button').click();
+        await popup.locator('.capture-viewport.actual-size').waitFor();
+        const size=await image.evaluate(e=>[e.clientWidth,e.clientHeight,e.naturalWidth,e.naturalHeight]);
+        assert.deepEqual(size.slice(0,2),size.slice(2),'100% display preserves source pixels');
+        await page.keyboard.press('Escape'); await popup.waitFor({state:'hidden'});
+        assert.equal(page.url(),address); assert(await trigger.evaluate(e=>e===document.activeElement),'restore trigger focus');
+      };
       const readings = [
-        ['n8n-retry', '/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/', 4, 0],
+        ['n8n-retry', '/wissen/n8n-retry-dubletten-vermeiden/', '/en/insights/avoid-n8n-retry-duplicates/', 4, 4],
         ['wiso-entries', '/wissen/wiso-buchungssaetze-lesen/', '/en/insights/read-wiso-entries/', 3, 1],
-        ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/', 6, 0],
-        ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/', 5, 1],
+        ['xrechnung', '/wissen/xrechnung-zahlbetrag-pruefen/', '/en/insights/xrechnung-amount-due/', 6, 2],
+        ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/', 5, 2],
       ];
       result.readings=[];
       for(const [id,german,english,rows,images] of readings){
@@ -621,15 +636,19 @@ const visibleControls=()=>{
         await page.waitForURL(origin+href);
         await checkLayout(id);
         const body=page.locator('main .editorial');
-        assert.equal(await body.locator('time, .byline, img').count(),0);
+        assert.equal(await body.locator('time, .byline').count(),0);
+        assert.equal(await body.locator('figure .capture-trigger img').count(),images);
+        await checkImages(body);
         assert.doesNotMatch(await body.innerText(),/Hugo Martin|MENZTEST|2[456]\.12\.2026|2[456] December 2026/);
         assert.equal(await body.locator('.proof-table tr').count(),rows);
         assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),'https://www.hugomenz.de'+href);
-        assert.equal(await body.locator('.original-link').count(),images);
+        assert.equal(await body.locator('.original-link').count(),0);
+        assert.equal(await body.locator('.capture-trigger').count(),images);
         assert.equal(await body.locator('.callout.limit').count(),1);
-        const sources=await body.locator('.article-close a, .original-link').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+        const sources=await body.locator('.article-close a, .capture-trigger').evaluateAll(links=>links.map(a=>a.getAttribute('href')||a.getAttribute('data-capture-src')));
         assert.equal(new Set(sources).size,sources.length,'each source is linked once');
-        for(const link of await body.locator('.original-link').all())assert((await link.boundingBox()).height>=44,'original target size');
+        for(const trigger of await body.locator('.capture-trigger').all())assert((await trigger.boundingBox()).height>=44,'capture target size');
+        await assertCapture(body.locator('.capture-trigger').first());
         assert.equal(await page.locator('app-header .language-link').getAttribute('href'),de?english:german);
         if(width<=760){
           const summary=body.locator('.mobile-toc summary');
@@ -648,13 +667,13 @@ const visibleControls=()=>{
       assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'),'https://www.hugomenz.de'+editorialArticle);
       assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in article presentation');
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom 24|test dated 24|24\.12\.2026|24 December 2026/,'no presentation byline or test date in article');
-      assert.equal(await page.locator('main figure').count(),3,'three authentic figures');
+      assert.equal(await page.locator('main figure').count(),4,'four authentic figures');
       assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
       assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
       assert.equal(await page.locator('main aside.callout').count(),3,'three distinct explanatory callouts');
-      const originalLinks=page.locator('main .original-link');
-      assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
-      for(const link of await originalLinks.all())assert((await link.boundingBox()).height>=44,'original capture link must be at least 44 px tall');
+      const originalLinks=page.locator('main .capture-trigger');
+      assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('data-capture-src'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);
+      for(const trigger of await originalLinks.all()){assert((await trigger.boundingBox()).height>=44,'capture target must be at least 44 px tall'); await assertCapture(trigger);}
       if(width<=760){
         assert.equal(await page.locator('.mobile-toc').getAttribute('open'),null,'mobile contents collapsed initially');
         await page.locator('.mobile-toc summary').click();
@@ -667,7 +686,7 @@ const visibleControls=()=>{
       const articleReflow=await editorialReflow('editorial article');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
-      result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:3,viewport:width,indexReflow,articleReflow};
+      result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:4,viewport:width,indexReflow,articleReflow};
     }
     // Every canonical route at compact mobile, common mobile and desktop sizes.
     // Keep visual artifacts limited to the representative family screenshots above.

@@ -1,3 +1,4 @@
+import { CaptureViewerComponent } from './shared/capture-viewer/capture-viewer.component';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ContactDialogService } from './contact-dialog.service';
 import { RouterOutlet } from '@angular/router';
@@ -12,6 +13,7 @@ import { SnackbarContainerComponent } from './components/snackbar-container/snac
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterOutlet,
+    CaptureViewerComponent,
     HeaderComponent,
     SiteFooterComponent,
     ContactDialogComponent,
