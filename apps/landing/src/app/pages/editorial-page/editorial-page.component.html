@@ -25,9 +25,6 @@
           </li>
         }</ol>
       </nav>
-      @if (page().editorial?.kind === 'article') {
-        <p class="byline">{{ page().editorial?.byline }} · {{ page().lang === 'de' ? 'Make-Cloud-Test vom' : 'Make Cloud test dated' }} <time [attr.datetime]="page().editorial?.evidenceDate">{{ evidenceDateLabel() }}</time></p>
-      }
       <h1>{{ page().hero.h1 }}</h1>
       <p class="lead">{{ page().hero.lead }}</p>
       @if (page().editorial?.heroEvidence; as evidence) {
@@ -48,16 +45,11 @@
               <article class="featured-article" [id]="item.id">
                 <div class="featured-meta">
                   <span class="topic">{{ item.label }}</span>
-                  <span>{{ page().editorial?.byline }} · {{ page().lang === 'de' ? 'Test vom' : 'Test dated' }} <time [attr.datetime]="page().editorial?.evidenceDate">{{ evidenceDateLabel() }}</time></span>
                 </div>
                 <h2>{{ item.title }}</h2>
                 @if (item.preview; as image) {
                   <figure class="featured-preview">
                     <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async" />
-                    <figcaption>
-                      <span>{{ page().lang === 'de' ? 'Make-Testlauf: 20 Module, 2 KI-Agenten, Readback.' : 'Make test: 20 modules, 2 AI agents, readback.' }}</span>
-                      <a class="original-link" [href]="image.src">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }} ↗</a>
-                    </figcaption>
                   </figure>
                 }
                 <p>{{ item.body }}</p>

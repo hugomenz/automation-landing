@@ -570,10 +570,12 @@ const visibleControls=()=>{
       await checkLayout('editorial index');
       assert.equal(await page.locator('.featured-article').count(),1,'one published article');
       assert.equal(await page.locator('.related-case').count(),4,'four real case links');
-      const indexOriginal=page.locator('main .original-link');
-      assert.equal(await indexOriginal.count(),1,'one index original');
-      assert.equal(await indexOriginal.getAttribute('href'),'/workflow-evidence/make/order-canvas.png');
-      assert((await indexOriginal.boundingBox()).height>=44,'index original capture link must be at least 44 px tall');
+      assert.equal(await page.locator('main .original-link').count(),0,'no original capture link on the index');
+      assert.equal(await page.locator('.featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
+      assert.equal(await page.locator('.featured-read a').count(),1,'one article entry point');
+      assert.equal(await page.locator('.featured-meta span').count(),1,'topic only in index metadata');
+      assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in index');
+      assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|24\.12\.2026|24 December 2026|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
       await checkImages(page.locator('main'));
       const indexReflow=await editorialReflow('editorial index');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
@@ -581,6 +583,8 @@ const visibleControls=()=>{
       await page.locator('.featured-read a').click();
       await page.waitForURL(origin+editorialArticle);
       await checkLayout('editorial article');
+      assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in article presentation');
+      assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom 24|test dated 24|24\.12\.2026|24 December 2026/,'no presentation byline or test date in article');
       assert.equal(await page.locator('main figure').count(),3,'three authentic figures');
       assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
       assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
@@ -600,7 +604,7 @@ const visibleControls=()=>{
       const articleReflow=await editorialReflow('editorial article');
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
-      result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:1,articleOriginalLinks:4,figures:3,viewport:width,indexReflow,articleReflow};
+      result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:3,viewport:width,indexReflow,articleReflow};
     }
     // Every canonical route at compact mobile, common mobile and desktop sizes.
     // Keep visual artifacts limited to the representative family screenshots above.

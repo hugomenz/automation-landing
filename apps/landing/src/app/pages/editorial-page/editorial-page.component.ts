@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import type { PageDefinition } from '../../content/page.types';
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
@@ -13,9 +13,4 @@ import { ContentLinkComponent } from '../../shared/content-link/content-link.com
 })
 export class EditorialPageComponent {
   readonly page = input.required<PageDefinition>();
-  readonly evidenceDateLabel = computed(() => {
-    const date = this.page().editorial?.evidenceDate;
-    return date ? new Intl.DateTimeFormat(this.page().lang === 'de' ? 'de-DE' : 'en-GB',
-      { day: '2-digit', month: this.page().lang === 'de' ? '2-digit' : 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date)) : '';
-  });
 }
