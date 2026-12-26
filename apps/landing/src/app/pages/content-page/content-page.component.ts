@@ -1,4 +1,5 @@
-import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-home-cases';
@@ -22,7 +23,7 @@ import { EditorialPageComponent } from '../editorial-page/editorial-page.compone
   host: { '(window:hashchange)': 'revealLinkedTest()' },
   standalone: true,
   imports: [
-    NgTemplateOutlet, ContactDialogComponent, EditorialPageComponent,
+    NgTemplateOutlet, ContactDialogComponent, EditorialPageComponent, CaptureTriggerDirective,
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
@@ -35,9 +36,7 @@ export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
-  private readonly viewer = viewChild<ElementRef<HTMLDialogElement>>('viewer');
   private readonly changeDetector = inject(ChangeDetectorRef);
-  protected readonly openedImage = signal<PageImage | null>(null);
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
   readonly de = this.page.lang === 'de';
@@ -168,26 +167,6 @@ export class ContentPageComponent {
       '',
       location.pathname + location.search,
     );
-  }
-
-  // The anchor still opens the original without JS and for modified clicks.
-  protected showCapture(event: MouseEvent, image: PageImage): void {
-    const dialog = this.viewer()?.nativeElement;
-    if (!dialog?.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
-    event.preventDefault();
-    // The native dialog restores this element synchronously, before the queued close event.
-    (event.currentTarget as HTMLElement).focus({ preventScroll: true });
-    this.openedImage.set(image);
-    this.changeDetector.detectChanges();
-    dialog.showModal();
-    const viewport = dialog.querySelector<HTMLElement>('.original-scroll')!;
-    viewport.scrollTo(0, 0);
-    viewport.focus({ preventScroll: true });
-  }
-
-  protected dismissCapture(): void {
-    // The visitor may already have moved on or opened another image.
-    if (!this.viewer()?.nativeElement.open) this.openedImage.set(null);
   }
 
   // Retain direct links in browsers that leave a fragment inside closed details hidden.

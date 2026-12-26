@@ -1,9 +1,8 @@
 <ng-template #figure let-evidence>
   <figure class="evidence-figure">
-    <img [src]="evidence.src" [alt]="evidence.alt" [width]="evidence.width" [height]="evidence.height" loading="lazy" decoding="async" />
+    <button class="editorial-capture" [appCapture]="evidence" [captureLang]="page().lang"><img [src]="evidence.src" [alt]="evidence.alt" [width]="evidence.width" [height]="evidence.height" loading="lazy" decoding="async" /></button>
     <figcaption>
       <span>{{ evidence.caption }}</span>
-      <a class="original-link" [href]="evidence.src" [attr.aria-label]="(page().lang === 'de' ? 'Originalaufnahme öffnen: ' : 'Open original capture: ') + evidence.alt">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }}</a>
     </figcaption>
   </figure>
 </ng-template>
@@ -55,7 +54,7 @@
                 }
                 @if (item.preview; as image) {
                   <figure class="featured-preview">
-                    <img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async" />
+                    <button class="editorial-capture" [appCapture]="image" [captureLang]="page().lang"><img [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async" /></button>
                   </figure>
                 }
                 <p>{{ item.body }}</p>
@@ -106,20 +105,18 @@
                 </div>
               }
               @if (section.evidence; as evidence) { <ng-container *ngTemplateOutlet="figure; context: { $implicit: evidence }" /> }
+              @for (capture of section.captures ?? []; track capture.src) { <ng-container *ngTemplateOutlet="figure; context: { $implicit: capture }" /> }
               @if (section.editorialProof; as proof) {
                 <div class="proof-card">
                   <table class="proof-table">
                     <caption>
                       <span>{{ section.editorialProofTitle ?? (page().lang === 'de' ? 'Testwerte' : 'Test values') }}</span>
-                      @if (section.editorialProofSource; as source) {
-                        <a class="original-link" [href]="source.src">{{ page().lang === 'de' ? 'Originalaufnahme öffnen' : 'Open original capture' }}</a>
-                      }
                     </caption>
                     <tbody>@for (row of proof; track row.label) {
                       <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
                     }</tbody>
                   </table>
-                  @if (section.editorialProofSource; as source) { <p class="proof-source">{{ source.caption }}</p> }
+                  @if (section.editorialProofSource; as source) { <ng-container *ngTemplateOutlet="figure; context: { $implicit: source }" /> }
                 </div>
               }
               @if (section.callout) {

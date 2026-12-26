@@ -242,7 +242,18 @@ export function invoiceArticle(lang: PageLanguage): PageDefinition {
       { label: c.short },
     ],
     hero: { h1: c.title, lead: c.lead },
-    sections: c.sections,
+    sections: c.sections.map((section, index) => ({
+      ...section,
+      ...(index === 0 ? { evidence: {
+        src: '/workflow-evidence/kosit/rejected.png' as const, width: 870, height: 395,
+        alt: de ? 'KoSIT-Prüfbericht: Fehler BR-CO-16, Dokument zurückweisen.' : 'KoSIT report: BR-CO-16 error, reject the document.',
+        caption: de ? 'Datei 04: BR-CO-16 im originalen KoSIT-Prüfbericht.' : 'File 04: BR-CO-16 in the original KoSIT report.',
+      } } : index === 1 ? { evidence: {
+        src: '/workflow-evidence/kosit/accepted.png' as const, width: 870, height: 70,
+        alt: de ? 'KoSIT-Prüfbericht: keine Fehler, keine Warnungen, Dokument annehmen.' : 'KoSIT report: no errors or warnings, accept the document.',
+        caption: de ? 'Kopie mit einem Euro Anzahlung: von KoSIT akzeptiert.' : 'Copy with a one-euro prepayment: accepted by KoSIT.',
+      } } : {}),
+    })),
     finalCta: {
       heading: c.cta, body: c.ctaBody,
       action: { ...contactAction(lang, 'process-automation', c.cta), contactFormVariant: 'invoice-review' },

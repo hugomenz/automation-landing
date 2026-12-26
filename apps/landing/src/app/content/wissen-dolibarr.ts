@@ -1,4 +1,5 @@
 import { contactAction, pageFooter, pageHeader, PAGE_PAIRS, pageSeo } from './page.helpers';
+import { dolibarrListPreview } from './dolibarr';
 import type { PageDefinition, PageLanguage, SectionItem } from './page.types';
 
 const PATHS = ['/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/'] as const;
@@ -121,7 +122,7 @@ export function orderReading(lang: PageLanguage): { item: SectionItem; page: Pag
         },
         {
           id: 'review', heading: c.review, navigationLabel: c.nav, layout: 'steps',
-          points: c.steps, ordered: true, editorialCalloutKind: 'practice', callout: c.practice,
+          points: c.steps, ordered: true, evidence: { ...dolibarrListPreview(lang), caption: de ? 'Auftragsliste nach der Übergabe: ein Entwurf.' : 'Order list after submission: one draft.' }, editorialCalloutKind: 'practice', callout: c.practice,
         },
         { id: 'lines', heading: c.count, navigationLabel: c.countNav, intro: c.problem, paragraphs: [c.fix, c.comparison] },
         { id: 'scope', heading: c.boundary, intro: c.http, editorialCalloutKind: 'limit', callout: c.limit },
