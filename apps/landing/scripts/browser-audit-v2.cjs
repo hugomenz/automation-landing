@@ -594,13 +594,13 @@ const visibleControls=()=>{
       const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
       await open(editorialIndex);
       await checkLayout('editorial index');
-      assert.equal(await page.locator('.featured-article').count(),5,'five editorial articles');
+      assert.equal(await page.locator('.featured-article').count(),7,'seven editorial articles');
       assert.equal(await page.locator('.related-case').count(),4,'four real case links');
       assert.equal(await page.locator('main .original-link').count(),0,'no original capture link on the index');
       assert.equal(await page.locator('#order-review .featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
-      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1],'one link per article');
+      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1,1,1],'one link per article');
       assert.equal(await page.locator('#order-review .featured-read a').getAttribute('href'),editorialArticle);
-      assert.equal(await page.locator('.featured-meta span').count(),5,'one topic per article');
+      assert.equal(await page.locator('.featured-meta span').count(),7,'one topic per article');
       assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in index');
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|\d{2}\.\d{2}\.20\d\d|\d+ December 20\d\d|20\d\d-\d\d-\d\d|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
       await checkImages(page.locator('main'));
