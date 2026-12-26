@@ -101,6 +101,7 @@
   [class.page-accounting]="isAccounting"
   [class.page-workflow]="page.workflowOverview" [class.page-invoice-detail]="isInvoiceDetail" [class.page-commercial]="isCommercial" [class.page-angular]="isAngular" [class.page-services]="isServices" [class.page-contact]="directContact"
   [class.page-about]="page.key === 'about-hugo-martin-de' || page.key === 'about-hugo-martin-en'"
+  [class.page-local]="page.heroOnlyContact"
 >
   @if (!isHome) {
     <app-breadcrumbs [items]="page.breadcrumbs" [language]="page.lang" />
@@ -109,6 +110,7 @@
   <header class="page-hero">
     <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || isInvoiceDetail || isAccounting || isMistralCases">
       <div class="hero-copy">
+        @if (page.heroOnlyContact) { <span id="contact" class="anchor-alias"></span><span id="contact-form" class="anchor-alias" tabindex="-1"></span> }
         @if (page.hero.kicker && !isAccounting && !isCommercial && !isAngular && !isServices && !directContact && !page.key.startsWith('about-')) {
           <p class="eyebrow">{{ page.hero.kicker }}</p>
         }
@@ -674,7 +676,7 @@
     </section>
   }
 
-  @if (!directContact) {
+  @if (!directContact && !page.heroOnlyContact) {
   <section class="section final-cta" id="contact">
     <span id="contact-form" class="anchor-alias" tabindex="-1"></span>
     <div class="container final-cta-inner">

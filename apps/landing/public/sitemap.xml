@@ -44,11 +44,21 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/standorte/stuttgart/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/standorte/stuttgart/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/locations/stuttgart/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/standorte/stuttgart/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/locations/stuttgart/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/standorte/stuttgart/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/locations/stuttgart/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/standorte/stuttgart/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/n8n-beratung-stuttgart/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/</loc>

@@ -29,7 +29,7 @@ import { EditorialPageComponent } from '../editorial-page/editorial-page.compone
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css', './home-evidence.css', './stitch-editorial.css', './stitch-v4.css', './stitch-subpages.css', './stitch-covers.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css', './home-evidence.css', './stitch-editorial.css', './stitch-v4.css', './stitch-subpages.css', './stitch-covers.css', './stuttgart.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);

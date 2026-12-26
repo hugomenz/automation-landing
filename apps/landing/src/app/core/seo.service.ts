@@ -180,7 +180,7 @@ export class SeoService {
       name: page.hero.h1,
       description: page.seo.description,
       url: canonical,
-      areaServed: siteConfig.areaServed,
+      areaServed: page.serviceAreaServed ?? siteConfig.areaServed,
       provider: { '@id': ORGANIZATION_ID },
     };
   }

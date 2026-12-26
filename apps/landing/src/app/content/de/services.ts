@@ -292,7 +292,7 @@ export const PROCESS_AUTOMATION_DE = {
       },
       links: [
         { label: 'Belege aus Telegram testen', href: '/faelle/n8n/telegram-belegjournal/' },
-        { label: 'n8n-Beratung in Stuttgart', href: '/n8n-beratung-stuttgart/' },
+        { label: 'n8n-Workflow reparieren in Stuttgart', href: '/n8n-beratung-stuttgart/' },
         { label: 'XRechnung mit n8n auslesen', href: PAGE_PAIRS.eInvoice[0] },
       ],
       layout: 'text',
