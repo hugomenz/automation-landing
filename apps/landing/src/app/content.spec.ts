@@ -187,8 +187,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(86 + 2 * 6);
-    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 6);
+    expect(translated).toHaveLength(86 + 2 * 7);
+    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 7);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
