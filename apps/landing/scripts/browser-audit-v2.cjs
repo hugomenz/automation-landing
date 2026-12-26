@@ -669,7 +669,14 @@ const visibleControls=()=>{
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom 24|test dated 24|24\.12\.2026|24 December 2026/,'no presentation byline or test date in article');
       assert.equal(await page.locator('main figure').count(),4,'four authentic figures');
       assert.equal(await page.locator('main .proof-table tr').count(),6,'six verified test rows');
-      assert.match(await page.locator('main .proof-table').innerText(),/MF-ORDER-003[\s\S]*PO-MK-003[\s\S]*170[,.]00 € net[\s\S]*ORDER[\s\S]*MATCH[\s\S]*REVIEW_PENDING/);
+      const rows=await page.locator('main .proof-table tr').evaluateAll(trs=>trs.map(tr=>[...tr.querySelectorAll('th,td')].map(cell=>cell.textContent.trim())));
+      assert.deepEqual(rows,de?[
+        ['Vorgang','MF-ORDER-003'],['Referenz','PO-MK-003'],['Betrag (vorgegebene Eingabe)','170,00 €'],
+        ['Agent 1','ORDER'],['Agent 2','MATCH'],['Status','REVIEW_PENDING · 1 Datensatz'],
+      ]:[
+        ['Event ID','MF-ORDER-003'],['Reference','PO-MK-003'],['Amount (supplied input)','170.00 €'],
+        ['Agent 1','ORDER'],['Agent 2','MATCH'],['Status','REVIEW_PENDING · 1 record'],
+      ],'exact verified Make rows, without a tax classification');
       assert.equal(await page.locator('main aside.callout').count(),3,'three distinct explanatory callouts');
       const originalLinks=page.locator('main .capture-trigger');
       assert.deepEqual(await originalLinks.evaluateAll(links=>links.map(a=>a.getAttribute('data-capture-src'))),['/workflow-evidence/make/order-canvas.png','/workflow-evidence/make/order-nodes-intake.png','/workflow-evidence/make/order-readback.png','/workflow-evidence/make/order-negative.png']);

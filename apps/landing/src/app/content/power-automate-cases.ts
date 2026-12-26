@@ -457,9 +457,9 @@ export function powerAutomateCards(lang: PageLanguage, featuredOnly = false): re
       id: `power-automate-${scenario.id}`,
       title: copy.title,
       body: copy.summary,
-      label: lang === 'de' ? 'Designer-Aufnahme · lokale Konnektor-Simulation' : 'Designer capture · local connector simulation',
+      label: lang === 'de' ? 'Historische Übung · separate lokale Simulation' : 'Historical exercise · separate local simulation',
       preview: expandedFlow(scenario.id, lang, copy.title).parts[0],
-      previewResult: lang === 'de' ? 'Designer · kein Live-Konnektortest' : 'Designer · no live connector test',
+      previewResult: lang === 'de' ? 'Historischer Test · kein neuer Konnektortest' : 'Historical test · no new connector test',
       cover: {
         title: copy.cover,
         image: { src: `/case-evidence/power-automate-${scenario.id}.webp`, width: 540, height: 720 },
@@ -481,7 +481,7 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
     platform: platform.name,
     paths: pathsFor(scenario),
     title: copy.title,
-    summary: copy.summary + (german ? ' Designer-Aufnahme; die Konnektoren wurden nur lokal simuliert.' : ' Designer capture; connectors were simulated locally only.'),
+    summary: copy.summary + (german ? ' Die Power-Automate-Übung lief am 11.12.2026 mit fiktiven Daten. Der lokale Test simuliert die Konnektoren separat.' : ' The Power Automate exercise ran on 11 December 2026 with fictional data. The local test simulates the connectors separately.'),
     status,
     feature: scenario.connectors,
     overview: {

@@ -38,7 +38,7 @@ const copy = {
     negativeHeading: 'Vier Negativfälle und was nicht stattfindet',
     negativeIntro: 'In zwei Ausführungen wurden fünf Eingaben getestet: Neben dem Gutfall stoppten vier Negativfälle (Duplikat, Konflikt, verdächtige Anweisung, ungültige Daten) ohne neuen Datensatz.',
     limit: 'Im Test erfolgten keine Betrags- oder Positionsextraktion durch KI, kein ERP-Auftrag, keine Buchung, kein Versand und keine ausgeführte menschliche Freigabe.',
-    proof: [{ label: 'Vorgang', value: 'MF-ORDER-003' }, { label: 'Referenz', value: 'PO-MK-003' }, { label: 'Betrag (vorgegebene Eingabe)', value: '170,00 € netto' }, { label: 'Agent 1', value: 'ORDER' }, { label: 'Agent 2', value: 'MATCH' }, { label: 'Status', value: 'REVIEW_PENDING · 1 Datensatz' }],
+    proof: [{ label: 'Vorgang', value: 'MF-ORDER-003' }, { label: 'Referenz', value: 'PO-MK-003' }, { label: 'Betrag (vorgegebene Eingabe)', value: '170,00 €' }, { label: 'Agent 1', value: 'ORDER' }, { label: 'Agent 2', value: 'MATCH' }, { label: 'Status', value: 'REVIEW_PENDING · 1 Datensatz' }],
     caseLabel: 'Zum Praxisfall Bestellungen prüfen',
     casesHeading: 'Weitere Praxisbeispiele',
     cards: [
@@ -75,7 +75,7 @@ const copy = {
     negativeHeading: 'Four negative cases and what was not performed',
     negativeIntro: 'Two runs tested five inputs. In addition to the successful case, four negative cases (duplicate, conflict, suspicious instruction and invalid input) stopped without creating a new record.',
     limit: 'The test did not perform AI extraction of amounts or line items, an ERP order, accounting entry, message sending or completed human approval.',
-    proof: [{ label: 'Event ID', value: 'MF-ORDER-003' }, { label: 'Reference', value: 'PO-MK-003' }, { label: 'Amount (supplied input)', value: '170.00 € net' }, { label: 'Agent 1', value: 'ORDER' }, { label: 'Agent 2', value: 'MATCH' }, { label: 'Status', value: 'REVIEW_PENDING · 1 record' }],
+    proof: [{ label: 'Event ID', value: 'MF-ORDER-003' }, { label: 'Reference', value: 'PO-MK-003' }, { label: 'Amount (supplied input)', value: '170.00 €' }, { label: 'Agent 1', value: 'ORDER' }, { label: 'Agent 2', value: 'MATCH' }, { label: 'Status', value: 'REVIEW_PENDING · 1 record' }],
     caseLabel: 'See the order review case',
     casesHeading: 'More case studies',
     cards: [
