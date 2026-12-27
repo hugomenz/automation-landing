@@ -16,7 +16,7 @@ const ORIGINAL_SOCIAL_IMAGES = new Map([
   ['/en/cases/dolibarr/customer-order/', '/workflow-evidence/dolibarr-order.png'],
 ]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
-const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|make)\/[^/]+\/$/;
+const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|tryton|make)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(

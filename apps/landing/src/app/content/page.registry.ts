@@ -14,6 +14,7 @@ import {
 import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
+import { TRYTON_PAGES } from './tryton';
 import { FAVA_PAGES } from './fava';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
@@ -73,6 +74,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...PROPERTY_HANDOVER_PAGES.map(({ key }) => key),
   ...DOLIBARR_PAGES.map(({ key }) => key),
   ...LEXWARE_PAGES.map(({ key }) => key),
+  ...TRYTON_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
   ...BUNDLE_STOCK_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
@@ -117,6 +119,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ...PROPERTY_HANDOVER_PAGES,
   ...DOLIBARR_PAGES,
   ...LEXWARE_PAGES,
+  ...TRYTON_PAGES,
   ...FAVA_PAGES,
   ...BUNDLE_STOCK_PAGES,
   ...KIT_PAGES,
