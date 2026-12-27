@@ -72,6 +72,7 @@ const routePairs=[
  ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
  ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
+ ...(!before ? [['lexware','/faelle/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
  ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
  ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
  ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
@@ -355,7 +356,11 @@ const visibleControls=()=>{
       await more.focus();await more.press('Enter');await waitRows(initialRows);
       assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
       await checkImages(page.locator('.stitch-catalogue'));
-      // All n8n cases recover their original color artwork; each points to its own detailed evidence.
+      // The Lexware access test uses a real report excerpt. Existing editorial covers stay unchanged.
+      const lexwareRow=page.locator('.stitch-catalogue article#lexware-access');
+      assert.equal(await lexwareRow.getAttribute('data-category'),'accounting');
+      assert.equal(await lexwareRow.locator('a').getAttribute('href'),de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/');
+      assert.equal(await lexwareRow.locator('img').getAttribute('src'),'/workflow-evidence/lexware-contacts.png');
       const catalogueCovers={
         'invoice-review':'cover-invoice-reconciliation.webp','dolibarr-order':'cover-order-replay.webp',
         'retry-repair':'cover-workflow-retry.webp','receipt-journal':'cover-receipt-journal.webp',
@@ -459,7 +464,7 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[unloadingPath,'process-automation']]) {
+      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation']]) {
         await open(url);
         if (url === unloadingPath) {
           assert.equal(await page.locator('ol.workflow-diagram.local-check > li').count(), 4);
@@ -752,6 +757,21 @@ const visibleControls=()=>{
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
       result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:4,viewport:width,indexReflow,articleReflow};
+      // Enter through the catalogue, then inspect the local run at native size.
+      await open(catalogue);
+      await page.locator('.catalogue-filter button').nth(2).click();
+      const kitPath=de?'/faelle/n8n/montagesets-pruefen/':'/en/cases/n8n/kit-check/';
+      const kitLink=page.locator('article#kit-check[data-category="orders"] a[href]');
+      assert.equal(await kitLink.getAttribute('href'),kitPath);
+      await kitLink.click();
+      await page.waitForURL(origin+kitPath);
+      await checkLayout('kit check');
+      await checkImages(page.locator('main'));
+      assert.equal(await page.locator('.workflow-captures figure').count(),5);
+      await assertCapture(page.locator('.flow-map'));
+      await assertCapture(page.locator('.flow-parts details[open] button'));
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-kit-check.png'),fullPage:true,animations:'disabled'});
     }
     // Every canonical route at compact mobile, common mobile and desktop sizes.
     // Keep visual artifacts limited to the representative family screenshots above.
@@ -760,7 +780,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86 + 7 * 2 + 1 + 2,'base inventory, seven editorial pairs, English Stuttgart and both unloading cases');
+      assert.equal(entries.length,107,'candidate inventory including Lexware, assembly kits and unloading slots in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -780,7 +800,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?52:51,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?54:53,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

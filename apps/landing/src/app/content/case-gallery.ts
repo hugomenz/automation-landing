@@ -1,3 +1,5 @@
+import { kitCard } from './kit-check';
+import { lexwareCard } from './lexware';
 import { unloadingSection } from './stuttgart-unloading';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
@@ -390,8 +392,11 @@ function casesPage(lang: PageLanguage): PageDefinition {
       {
         id: 'cases',
         heading: de ? 'Belege verarbeiten und Wiederholungen prüfen' : 'Process documents and check retries',
-        intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Die Aufnahmen des Reparaturtests stammen aus einer lokalen n8n-Instanz.' : 'Six archived editor captures from n8n Cloud. The repair test screenshots come from a local n8n instance.',
-        items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokaler Reparaturtest · n8n' : 'Local repair test · n8n' } : selectedWorkflow(workflow.id, lang)),
+        intro: de ? 'Sechs archivierte Editor-Aufnahmen aus n8n Cloud. Der Reparaturtest und die Prüfung der Montagesets liefen auf einer lokalen n8n-Instanz.' : 'Six archived editor captures from n8n Cloud. The repair and assembly kit checks ran on a local n8n instance.',
+        items: [
+          kitCard(lang),
+          ...workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokaler Reparaturtest · n8n' : 'Local repair test · n8n' } : selectedWorkflow(workflow.id, lang)),
+        ],
         layout: 'cards',
       },
       unloadingSection(lang),
@@ -406,6 +411,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: de ? 'Auftragsbearbeitung im ERP' : 'ERP order processing',
         layout: 'cards',
         items: [dolibarrCard(lang)],
+      },
+      {
+        id: 'lexware-access',
+        heading: de ? 'Zugriff auf Lexware Office prüfen' : 'Check access to Lexware Office',
+        items: [lexwareCard(lang)],
+        layout: 'cards',
       },
       {
         id: 'wiso-manual',
