@@ -36,6 +36,7 @@ const REQUIRED_PATHS = [
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
   '/faelle/mistral/',
+  '/faelle/n8n/montagesets-pruefen/',
   '/faelle/make/bestellungen-pruefen/',
   '/faelle/make/rechnungsdaten-pruefen/',
   '/en/',
@@ -53,6 +54,7 @@ const REQUIRED_PATHS = [
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
   '/en/cases/mistral/',
+  '/en/cases/n8n/kit-check/',
   '/en/cases/make/order-review/',
   '/en/cases/make/invoice-data-review/',
   '/wissen/',
@@ -187,8 +189,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(86 + 2 * 7);
-    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 7);
+    expect(translated).toHaveLength(86 + 2 * 8);
+    expect(PAGE_REGISTRY).toHaveLength(87 + 2 * 8);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
