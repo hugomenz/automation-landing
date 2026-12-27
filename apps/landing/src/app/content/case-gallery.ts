@@ -1,6 +1,7 @@
 import { kitCard } from './kit-check';
 import { lexwareCard } from './lexware';
 import { workReportCard } from './work-reports';
+import { handoverCard } from './property-handover';
 import { werk17Card } from './werk-17';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
@@ -410,6 +411,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: 'service-reports',
         heading: de ? 'Arbeitsnachweise im Gebäudeservice' : 'Work reports in facility services',
         items: [workReportCard(lang)],
+        layout: 'cards',
+      },
+      {
+        id: 'property-management',
+        heading: de ? 'Hausverwaltung' : 'Property management',
+        items: [handoverCard(lang)],
         layout: 'cards',
       },
       {
