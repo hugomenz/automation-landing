@@ -282,6 +282,10 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
       code: JSON.stringify(proof[entry.id], null, 2),
     },
     links: [
+      ...(entry.id === 'field-audio' ? [{
+        label: de ? 'Welche Angaben gehören in eine Servicemeldung?' : 'What should a service report contain?',
+        href: de ? '/wissen/sprachnotizen-servicemeldungen/#fields' as const : '/en/insights/prepare-service-voice-notes/#fields' as const,
+      }] : []),
       {
         label: de ? 'Prüfcode ansehen' : 'See the test assertions',
         href: `${repository}/blob/${sampleRevision}/examples/mistral/lab.test.mjs#${MISTRAL_TEST_LINES[entry.id]}`,

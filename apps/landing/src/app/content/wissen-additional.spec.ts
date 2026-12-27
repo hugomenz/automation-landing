@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getAbsoluteHreflangAlternates, getPageByKey, getPageLinks } from './page.registry';
 import { additionalReadings } from './wissen-additional';
+import { MISTRAL_WORKFLOW_PAGES } from './mistral-cases';
 
 const captures = [
   ['/workflow-evidence/captures/journal-invoice.webp', 'f018f5a83693609f93e13008c6691232a375d9216c629fc0cd4b10851441cf1d', 860, 341],
@@ -41,6 +42,41 @@ describe('new field service and document intake articles', () => {
       expect(JSON.stringify(audio)).toContain(de ? 'Ein Ticket wurde nicht automatisch erstellt.' : 'No ticket was created automatically.');
       expect(JSON.stringify(audio)).toContain(de ? 'API-Anbindung' : 'API integration');
     }
+  });
+
+  it('links only the matching Voxtral case to its localized service fields guide', () => {
+    const expected = {
+      de: {
+        caseKey: 'workflow-field-audio-de',
+        casePath: '/faelle/mistral/sprachnotiz-voxtral/',
+        guidePath: '/wissen/sprachnotizen-servicemeldungen/',
+        href: '/wissen/sprachnotizen-servicemeldungen/#fields',
+        label: 'Welche Angaben gehören in eine Servicemeldung?',
+      },
+      en: {
+        caseKey: 'workflow-field-audio-en',
+        casePath: '/en/cases/mistral/field-audio/',
+        guidePath: '/en/insights/prepare-service-voice-notes/',
+        href: '/en/insights/prepare-service-voice-notes/#fields',
+        label: 'What should a service report contain?',
+      },
+    } as const;
+    const guideHrefs = [expected.de.href, expected.en.href] as readonly string[];
+    for (const page of MISTRAL_WORKFLOW_PAGES) {
+      const row = expected[page.lang];
+      const links = getPageLinks(page).filter(link => guideHrefs.includes(link.href));
+      if (page.key === row.caseKey) {
+        expect(page.path).toBe(row.casePath);
+        expect(links).toEqual([{ href: row.href, label: row.label }]);
+        const guide = additionalReadings(page.lang).find(({ page: candidate }) => candidate.path === row.guidePath)!.page;
+        expect(guide.sections.filter(section => section.id === 'fields')).toHaveLength(1);
+        expect(getPageLinks(guide).filter(link => link.href === row.casePath)).toHaveLength(1);
+        expect(page.finalCta.action).toBeDefined();
+      } else {
+        expect(links).toHaveLength(0);
+      }
+    }
+    expect(MISTRAL_WORKFLOW_PAGES.filter(page => page.key === expected[page.lang].caseKey)).toHaveLength(2);
   });
 
   it('dates the four new routes and eight substantively updated December 26 case/service routes with their actual change date', () => {
