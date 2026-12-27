@@ -16,6 +16,7 @@ import { LEXWARE_PAGES } from './lexware';
 import { FAVA_PAGES } from './fava';
 import { KIT_PAGES } from './kit-check';
 import { WERK17_PAGES } from './werk-17';
+import { WORK_REPORT_PAGES } from './work-reports';
 import { WISO_PAGES } from './wiso';
 import { EDITORIAL_PAGES } from './wissen';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
@@ -70,6 +71,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...LEXWARE_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
+  ...WORK_REPORT_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
   ...EDITORIAL_PAGES.map(({ key }) => key),
   ...WERK17_PAGES.map(({ key }) => key),
@@ -110,6 +112,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ...LEXWARE_PAGES,
   ...FAVA_PAGES,
   ...KIT_PAGES,
+  ...WORK_REPORT_PAGES,
   ...WISO_PAGES,
   ...EDITORIAL_PAGES,
   ...WERK17_PAGES,

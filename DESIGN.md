@@ -248,3 +248,9 @@ The buyer at a small manufacturer opens Case studies, filters for Orders and fol
 Show the shortage in the existing result panel, with requested and available quantities in a definition list. Put the complete local n8n canvas immediately below it. Use the existing four-step ledger for the order, then compare the other outcomes in text. Keep the trace of the repeat distinct from the original run. Label the fictional business, simulated stock data and pending decision where the reader encounters them. The screenshots are evidence. The page has no operational controls.
 
 Use the current IBM Plex Sans and Mono, surface and border tokens, blue links, focus indicator and image viewer. A narrow screen stacks quantities, workflow and captions. Keep the evidence readable in HTML if images fail. No new motion, external components or fonts. Verify the catalogue filter, Back, repeat inspection at actual size, language switch, contact validation, text zoom and the static result link.
+
+## Work reports before filing
+
+Dispatch staff use Orders to compare A-02 and B-02. The case follows the existing Werk 17 and Lexware entries, preserving the four initially visible catalogue rows. Its local-check diagram shows a manual correction to the building number. The walkthrough and result explain why the two versions of one report need a single review. Keep run dates in the private evidence.
+
+Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and the existing narrow-screen stacking. Keep both language links, result anchors and return navigation. The example is a local run with fictional data and has no new controls, dependencies or animation.
