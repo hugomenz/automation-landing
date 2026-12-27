@@ -74,6 +74,7 @@ export function pageSeo(
   description: string,
   pair?: readonly [PagePath, PagePath],
 ): PageSeo {
+  const imagePath = lang === 'de' ? '/og-ai-services.png' : '/og-ai-services-en.png';
   const imageAlt =
     lang === 'de'
       ? 'Hugo Martin: KI-Agenten, Prozessautomatisierung, MCP-Integration und Web-Anwendungen'
@@ -89,7 +90,7 @@ export function pageSeo(
       description,
       type: 'website',
       locale: lang === 'de' ? 'de_DE' : 'en_GB',
-      imagePath: '/og-ai-services.png',
+      imagePath,
       imageAlt,
       siteName: 'Hugo Martin',
     },
@@ -97,7 +98,7 @@ export function pageSeo(
       card: 'summary_large_image',
       title,
       description,
-      imagePath: '/og-ai-services.png',
+      imagePath,
       imageAlt,
     },
     ...(pair ? { alternates: translatedAlternates(pair) } : {}),
