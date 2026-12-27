@@ -76,6 +76,7 @@ const routePairs=[
  ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
  ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
  ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
+ ...(!before ? [['werk-17','/faelle/n8n/werk-17/','/en/cases/n8n/werk-17/']] : []),
  ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
  ['power-automate','/faelle/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
  ['about','/ueber-hugo-martin/','/en/about/'],
@@ -351,6 +352,10 @@ const visibleControls=()=>{
       const visibleRows=()=>catalogueRows.filter({visible:true});
       const waitRows=async count=>page.waitForFunction(n=>[...document.querySelectorAll('.stitch-catalogue article[data-category]')].filter(e=>e.checkVisibility({checkVisibilityCSS:true})).length===n,count);
       assert.equal(await visibleRows().count(),6,'two featured and four more, not an endless catalogue');
+      const workshop = page.locator('#werk-17[data-category="orders"]');
+      assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
+      assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
+      assert.equal(await workshop.locator('img').getAttribute('src'),'/workflow-evidence/werk-17/Werk17Main.png');
       assert.equal(await more.getAttribute('aria-expanded'),'false');
       await more.focus();await more.press('Enter');await waitRows(initialRows);
       assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
@@ -771,7 +776,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,105,'candidate inventory including Lexware and assembly kits in both languages');
+      assert.equal(entries.length,107,'candidate inventory including Lexware, assembly kits and Werk 17 in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -791,7 +796,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?53:52,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?54:53,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

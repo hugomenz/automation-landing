@@ -15,6 +15,7 @@ import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
 import { FAVA_PAGES } from './fava';
 import { KIT_PAGES } from './kit-check';
+import { WERK17_PAGES } from './werk-17';
 import { WISO_PAGES } from './wiso';
 import { EDITORIAL_PAGES } from './wissen';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
@@ -71,6 +72,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...KIT_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
   ...EDITORIAL_PAGES.map(({ key }) => key),
+  ...WERK17_PAGES.map(({ key }) => key),
   ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
   ...MAKE_WORKFLOW_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
@@ -110,6 +112,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ...KIT_PAGES,
   ...WISO_PAGES,
   ...EDITORIAL_PAGES,
+  ...WERK17_PAGES,
   ...N8N_WORKFLOW_PAGES,
   ...MAKE_WORKFLOW_PAGES,
   ...MISTRAL_WORKFLOW_PAGES,

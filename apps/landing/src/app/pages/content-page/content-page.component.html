@@ -108,7 +108,7 @@
   }
 
   <header class="page-hero">
-    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || isInvoiceDetail || isAccounting || isMistralCases">
+    <div class="container" [class.home-intro]="isHome" [class.hero-grid]="page.hero.diagram || page.hero.portrait || page.workflowOverview?.resultPanel || isInvoiceDetail || isAccounting || isMistralCases">
       <div class="hero-copy">
         @if (page.heroOnlyContact) { <span id="contact" class="anchor-alias"></span><span id="contact-form" class="anchor-alias" tabindex="-1"></span> }
         @if (page.hero.kicker && !isAccounting && !isCommercial && !isAngular && !isServices && !directContact && !page.key.startsWith('about-')) {
@@ -156,6 +156,17 @@
         }
       </div>
 
+        @if (page.workflowOverview?.resultPanel; as result) {
+          <aside class="hero-result-panel">
+            <span class="catalog-metadata">{{ result.label }}</span>
+            <strong class="proof-result">{{ result.outcome }}</strong>
+            <dl>
+              @for (row of result.rows; track row[0]) {
+                <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>
+              }
+            </dl>
+          </aside>
+        }
         @if (isInvoiceDetail) {
           <aside class="hero-result-panel">
             <span class="catalog-metadata">{{ de ? 'Ergebnis im Testlauf (fiktive Belegdaten)' : 'Test result (fictional invoice data)' }}</span>
@@ -271,6 +282,9 @@
         }
         <figcaption>
           <span>{{ overview.caption }}</span>
+          @if ('image' in overview && overview.evidenceKind === 'local-check') {
+            <a [href]="overview.image.src">{{ de ? 'Originalbild öffnen' : 'Open original image' }}</a>
+          }
           <a [href]="page.path + '#steps'">
             {{ page.lang === 'de' ? 'Ablauf lesen' : 'Read the walkthrough' }} <span aria-hidden="true">↓</span>
           </a>

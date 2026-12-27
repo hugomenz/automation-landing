@@ -38,6 +38,7 @@ const REQUIRED_PATHS = [
   '/faelle/mcp/',
   '/faelle/mistral/',
   '/faelle/n8n/montagesets-pruefen/',
+  '/faelle/n8n/werk-17/',
   '/faelle/make/bestellungen-pruefen/',
   '/faelle/make/rechnungsdaten-pruefen/',
   '/en/',
@@ -57,6 +58,7 @@ const REQUIRED_PATHS = [
   '/en/cases/mcp/',
   '/en/cases/mistral/',
   '/en/cases/n8n/kit-check/',
+  '/en/cases/n8n/werk-17/',
   '/en/cases/make/order-review/',
   '/en/cases/make/invoice-data-review/',
   '/wissen/',
@@ -191,8 +193,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(104);
-    expect(PAGE_REGISTRY).toHaveLength(105);
+    expect(translated).toHaveLength(106);
+    expect(PAGE_REGISTRY).toHaveLength(107);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -297,12 +299,12 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 22 cases to a walkthrough, results and distinct proof captures', () => {
+  it('links all 23 cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(22);
+      expect(new Set(destinations).size).toBe(23);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();

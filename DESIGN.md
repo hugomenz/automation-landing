@@ -229,3 +229,11 @@ Original Dolibarr icon: unchanged Foundation asset, with resource-license and tr
 A visitor coming from QA Automation or the QA case can request a test without specifying a framework. The primary action asks for a workflow and the expected result. The existing Angular development action is a separate secondary choice. Reuse the bilingual contact dialog, native topic selector and in-memory drafts. A topic change or a return from a case must never submit the form.
 
 Keep the compact action group, IBM Plex Sans, warm primary action on navy, light secondary action and visible focus ring. Stack actions at phone widths. Preserve reduced motion, error recovery and focus return on Escape. Store only the selected category on the current history entry. Back restores the filter, independent visits start unfiltered and direct anchors still reveal their target.
+
+## Werk 17 · From stock check to purchase request
+
+The buyer at a small manufacturer opens Case studies, filters for Orders and follows one M-17 order. They need the quantity short, who reviews the proposal and what happens when the same order arrives again. Keep the case in the first four rows below the two featured examples. Keep Lexware visible in this first set too. The Fava and WISO cases remain available via Accounting and Show more examples. Link directly to both translations and to the result and captures.
+
+Show the shortage in the existing result panel, with requested and available quantities in a definition list. Put the complete local n8n canvas immediately below it. Use the existing four-step ledger for the order, then compare the other outcomes in text. Keep the trace of the repeat distinct from the original run. Label the fictional business, simulated stock data and pending decision where the reader encounters them. The screenshots are evidence. The page has no operational controls.
+
+Use the current IBM Plex Sans and Mono, surface and border tokens, blue links, focus indicator and image viewer. A narrow screen stacks quantities, workflow and captions. Keep the evidence readable in HTML if images fail. No new motion, external components or fonts. Verify the catalogue filter, Back, repeat inspection at actual size, language switch, contact validation, text zoom and the static result link.

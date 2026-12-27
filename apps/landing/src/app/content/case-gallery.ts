@@ -1,5 +1,6 @@
 import { kitCard } from './kit-check';
 import { lexwareCard } from './lexware';
+import { werk17Card } from './werk-17';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
@@ -396,6 +397,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
           kitCard(lang),
           ...workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokaler Reparaturtest · n8n' : 'Local repair test · n8n' } : selectedWorkflow(workflow.id, lang)),
         ],
+        layout: 'cards',
+      },
+      {
+        id: 'workshop',
+        heading: de ? 'Aufträge und Lagerbestand' : 'Orders and stock',
+        items: [werk17Card(lang)],
         layout: 'cards',
       },
       {
