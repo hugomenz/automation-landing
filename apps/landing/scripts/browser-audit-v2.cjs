@@ -341,6 +341,7 @@ const visibleControls=()=>{
       await page.locator('app-header .language-link').click();await page.waitForURL(origin+langPath);
       assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
       await open(catalogue);
+      const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
       const categories=['all','accounting','orders','communication','repair','software'];
       const filters=page.locator('.catalogue-filter button');
       const catalogueRows=page.locator('.stitch-catalogue article[data-category]');
@@ -397,6 +398,10 @@ const visibleControls=()=>{
           assert(actual.length>0&&actual.length<initialRows,'filtered subset: '+category);
           assert(actual.every(c=>c===category),'wrong filter: '+category);
           assert.equal(actual.length,expected,'all matches of selected category');
+          if (category === 'orders') {
+            const unloading = page.locator('#stuttgart-unloading a:visible');
+            assert.equal(await unloading.getAttribute('href'), unloadingPath, 'unloading slot in Orders');
+          }
           if(category==='repair')assert.equal(await page.locator('.stitch-catalogue a[href="'+(de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/')+'"]:visible').count(),1,'retry repair remains discoverable in catalogue');
           assert(!await more.isVisible(),'no extra disclosure inside a filtered category');
         }
@@ -454,8 +459,12 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation']]) {
+      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[unloadingPath,'process-automation']]) {
         await open(url);
+        if (url === unloadingPath) {
+          assert.equal(await page.locator('ol.workflow-diagram.local-check > li').count(), 4);
+          assert.match(await page.locator('#workflow figcaption').innerText(), de ? /Keine Aufnahme/ : /not an n8n editor screenshot/);
+        }
         const entry=contactTrigger(page);await entry.click();
         const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
         await page.keyboard.press('Escape');await page.locator('[role=dialog]').waitFor({state:'hidden'});await page.waitForFunction(el=>document.activeElement===el,await entry.elementHandle());
@@ -751,7 +760,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86 + 7 * 2 + 1,'candidate: base inventory, seven additional editorial pairs and English Stuttgart');
+      assert.equal(entries.length,86 + 7 * 2 + 1 + 2,'base inventory, seven editorial pairs, English Stuttgart and both unloading cases');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -771,7 +780,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?51:50,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?52:51,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
