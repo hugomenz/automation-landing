@@ -753,6 +753,21 @@ const visibleControls=()=>{
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,lang+'-'+width+'-editorial-article.png'),fullPage:true,animations:'disabled'});
       result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:4,viewport:width,indexReflow,articleReflow};
+      // Enter through the catalogue, then inspect the local run at native size.
+      await open(catalogue);
+      await page.locator('.catalogue-filter button').nth(2).click();
+      const kitPath=de?'/faelle/n8n/montagesets-pruefen/':'/en/cases/n8n/kit-check/';
+      const kitLink=page.locator('article#kit-check[data-category="orders"] a[href]');
+      assert.equal(await kitLink.getAttribute('href'),kitPath);
+      await kitLink.click();
+      await page.waitForURL(origin+kitPath);
+      await checkLayout('kit check');
+      await checkImages(page.locator('main'));
+      assert.equal(await page.locator('.workflow-captures figure').count(),5);
+      await assertCapture(page.locator('.flow-map'));
+      await assertCapture(page.locator('.flow-parts details[open] button'));
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-kit-check.png'),fullPage:true,animations:'disabled'});
     }
     // Every canonical route at compact mobile, common mobile and desktop sizes.
     // Keep visual artifacts limited to the representative family screenshots above.
@@ -761,7 +776,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,105,'candidate inventory including Lexware and Werk 17 in both languages');
+      assert.equal(entries.length,107,'candidate inventory including Lexware, assembly kits and Werk 17 in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -781,7 +796,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?53:52,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?54:53,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
