@@ -43,20 +43,18 @@
 .stitch-home .service-links span {color:#43474b;}
 .mobile-service-copy,.services-overview-link {display:none;}
 .stitch-platform.platform-band { margin:0;padding:22px 0;background:#f0f1ee;border-radius:0;color:var(--text);border-block:1px solid var(--border); }
-.platform-layout { display:grid;grid-template-columns:1fr 1fr;gap:24px; }
+.platform-layout { display:grid;grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:20px; }
 .platform-layout strong {display:block;font-size:.875rem;font-weight:600;color:#43474b}
-.platform-names,.manual-platforms {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:.9375rem;font-weight:500;margin-top:6px; }
+.platform-names,.manual-platforms {display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.9375rem;font-weight:500;margin-top:6px; }
 .platform-names span,.manual-platforms span{display:inline-flex;align-items:center;gap:6px;}
 .platform-names small{font-size:.82rem;font-weight:400;}
-.manual-platforms{gap:8px 12px;margin-top:12px;}
-.manual-platforms strong {display:inline;}
-.pending-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px; }
+.pending-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px; }
 .stitch-home #examples {padding-block:32px;}
 .stitch-home #examples h2{margin-bottom:20px;}
 .home-technologies{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;list-style:none;padding:0;margin:20px 0 0;color:#43474b;font-size:.875rem;font-weight:500;line-height:1.4;}
 .home-technologies li{display:inline-flex;align-items:center;gap:5px;max-width:100%;}
 .home-technologies img{object-fit:contain;flex:none;}
-@media (max-width:480px){.home-technologies{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);justify-items:start;gap:8px 10px;}}
+@media (max-width:480px){.home-technologies{gap:8px 10px;}}
 .home-case-list,.catalog-featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
 .stitch-evidence-card {background:#fff;border:1px solid var(--border);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:24px;min-width:0; }
 .stitch-evidence-card[hidden],.catalog-row[hidden],.catalog-anchors[hidden],details[hidden] {display:none!important;}

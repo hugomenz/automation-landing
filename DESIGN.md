@@ -8,11 +8,22 @@ MCP is explained through its use: connecting AI applications with tools and cont
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
-## First-screen focus
+## First-screen focus and service examples
 
-Give a visitor one direct way to discuss a project and four service links in the first viewport. Use the established IBM Plex heading at 44 px on wide screens and about 28 px on phones. Keep Hugo’s existing portrait on desktop. On a phone, give the heading the whole line. Lead with business processes. Name accounting, orders and approvals together. Link to the accounting pilot and n8n repair.
+A business owner should be able to recognise a manual step, see evidence of a test and ask what a project would involve. Keep one primary enquiry action on the home page and the existing five service rows. The mobile services link and the desktop navigation lead to the same overview. A second action on that overview jumps to `/leistungen/#branchen` or `/en/services/#industries`. The next Tab reaches the first example. Keep the existing catalogue, knowledge section and contact routes.
 
-Two layouts were considered. A second invoice canvas beside the headline would repeat the first workflow example and make the editor too small to interpret. The portrait leaves the real screens in one stable gallery. A single navy strip links six tested examples, including the Telegram test bot. Keep WhatsApp and Slack as optional channels and WISO MeinBüro in preparation, outside those links. Use names when logo usage is unclear. Only the case links use icons, without a partnership claim. The [Telegram icon](https://telegram.org/img/t_logo.svg) is from the [official press resources](https://telegram.org/press). See the [n8n](https://guidelines.n8n.design/logo), [Mistral](https://mistral.ai/brand), [Microsoft documentation](https://learn.microsoft.com/en-us/power-platform/guidance/icons) and [Slack](https://slack.com/terms-of-service/slack-brand) guidelines. Scope belongs alongside individual results.
+Use IBM Plex Sans, the site's light surfaces, `--border` rules and `--accent-bright` focus ring. Keep the technology names static. Label Lexware Office as a read-only contact search in the sample group. Link to its access test from Services. Separate tests with sample data, manual checks and connections that still need assessment. Names identify tools, without implying partnerships. Retain the assets and credits in `apps/landing/public/workflow-logos/ATTRIBUTION.txt`. On phones, prioritise examples before the status strip. When enlarged text leaves too little room for a decorative cover, let the question use its full width. Keep the original screenshot available in the keyboard-operated disclosure and viewer.
+
+The [Telegram icon](https://telegram.org/img/t_logo.svg) is from the [official press resources](https://telegram.org/press). See the [n8n](https://guidelines.n8n.design/logo), [Mistral](https://mistral.ai/brand), [Microsoft documentation](https://learn.microsoft.com/en-us/power-platform/guidance/icons) and [Slack](https://slack.com/terms-of-service/slack-brand) guidelines.
+
+On Services, use the existing Angular list, content links and enquiry dialog. Each row gives the sector, a concrete task, the scope of the test and one link. Wide screens align the columns. Phones stack them in reading order. There is no new interaction library or motion. Preserve focus on return from the viewer and keep a recoverable enquiry draft on an error.
+
+### Adding the next example
+
+1. Confirm the published German and English destinations, their reciprocal language links, canonical URLs and indexability. Reuse an existing case or article if it already covers the same question.
+2. Check original captures against the sample input and recorded result. Specify whether the run was local, manual, simulated or connected. Keep the human decision and missing integrations explicit. Never turn separate checks into an end-to-end claim.
+3. Update the matching entry in `apps/landing/src/app/content/sector-examples.ts` in both languages. Reserve the homepage for three distinct tasks. Keep additional workflows in the catalogue. Do not pre-link draft routes.
+4. Verify the locale pair, the link and the original evidence with `sector-examples.spec.ts`, the full test suite and the prerender check. Exercise both entry points, the gallery, Back and the contact retry with outbound requests intercepted.
 
 ## Search and repair test
 
