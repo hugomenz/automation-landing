@@ -110,7 +110,7 @@ export class ContentPageComponent {
     { category: 'communication', platform: 'Telegram · ' + (this.de ? 'Testeingang isoliert' : 'isolated test intake'), item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram-Testbot empfangen' : 'Receive a receipt photo through a Telegram test bot', body: this.de ? 'Isolierter Telegram-Eingangstest; Journalprüfung separat dokumentiert.' : 'Isolated Telegram intake test; journal checks documented separately.', preview: n8nCaptures('receipt-journal', this.page.lang)[2] } },
     { category: 'communication', platform: 'Mistral Studio · ' + (this.de ? 'manueller UI-Test' : 'manual UI test'), item: studioInvoiceCard(this.page.lang) },
     ...this.catalogueSource.filter(x=>!['invoice-review','retry-repair','receipt-journal'].includes(x.id!)).map(item=>({
-      category: item.id==='webhook-replay' ? 'orders' : item.id==='invoice-mail' ? 'communication' : 'accounting',
+      category: (item.id==='webhook-replay' || item.id==='kit-check') ? 'orders' : item.id==='invoice-mail' ? 'communication' : 'accounting',
       platform: 'n8n', item,
     })),
     ...this.catalogueMistral.map(item=>({ category: 'communication', platform: 'Mistral Studio · ' + (this.de ? 'manueller UI-Test' : 'manual UI test'), item })),
