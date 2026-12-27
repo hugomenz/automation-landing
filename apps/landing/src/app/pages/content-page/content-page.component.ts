@@ -85,6 +85,7 @@ export class ContentPageComponent {
     { id: 'communication', de: 'Kommunikation / KI', en: 'Communication / AI' },
     { id: 'repair', de: 'Reparatur', en: 'Repair' },
     { id: 'software', de: 'QA', en: 'QA' },
+    { id: 'property', de: 'Hausverwaltung', en: 'Property management' },
   ] as const;
   readonly catalogueFilter = signal('all');
   readonly catalogueExpanded = signal(false);
@@ -110,6 +111,8 @@ export class ContentPageComponent {
     ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', item })),
     ...(this.page.sections.find(s => s.id === 'service-reports')?.items ?? [])
       .map(item => ({ category: 'orders', platform: 'n8n', item })),
+    ...(this.page.sections.find(s => s.id === 'property-management')?.items ?? [])
+      .map(item => ({ category: 'property', platform: 'n8n', item })),
     { category: 'repair', platform: 'n8n', item: { ...this.catalogueSource.find(x=>x.id==='retry-repair')!, preview: n8nCaptures('retry-repair', this.page.lang)[3] } },
     { category: 'communication', platform: 'Telegram · ' + (this.de ? 'Testeingang isoliert' : 'isolated test intake'), item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram-Testbot empfangen' : 'Receive a receipt photo through a Telegram test bot', body: this.de ? 'Isolierter Telegram-Eingangstest; Journalprüfung separat dokumentiert.' : 'Isolated Telegram intake test; journal checks documented separately.', preview: n8nCaptures('receipt-journal', this.page.lang)[2] } },
     { category: 'communication', platform: 'Mistral Studio · ' + (this.de ? 'manueller UI-Test' : 'manual UI test'), item: studioInvoiceCard(this.page.lang) },

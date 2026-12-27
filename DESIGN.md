@@ -47,6 +47,12 @@ Case links, section navigation and direct fragment URLs scroll to their destinat
 
 The order entry service and the Dolibarr case link to each other in the same language. Keep the service H1 and the existing IBM Plex layout. Show the draft outcome and the limit of sequential submissions next to the example. Reuse one contextual text link under the case result with the existing focus outline and no new motion.
 
+### Property handover records
+
+A manager looking for the latest service report needs to distinguish an unchecked unit folder from a missing record. Open the case from the property management filter. Show the building, unit and subfolder in the existing ordered workflow diagram, with the two review queues and the local test boundary in readable HTML. There was no etg24 connection. A screenshot or a thumbnail of another workflow would misrepresent this test.
+
+Reuse the Angular workflow page, text-only catalogue row, IBM Plex type, spacing, focus outline and process automation contact dialog. Keep the four steps in reading order when the diagram stacks on narrow screens. Use existing motion settings and text for all outcomes. Both locales link to the results, the catalogue and a first conversation using an empty folder structure.
+
 ### Gallery covers from the A5 flyers
 
 Each workflow opens from a single cover link and has an address for sharing its explanation. Keep the flyer’s navy field, cyan second line, gold action and original M mark. Put a distinct image related to each workflow at the right of the cover. The IBM Plex headline remains live text on a dark field. The linked route or section carries the test input, screenshots and result. Use plain German about detecting duplicate invoices and entries.

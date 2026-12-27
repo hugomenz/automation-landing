@@ -1,6 +1,7 @@
 import { ACCOUNTING_DE, ACCOUNTING_EN } from './accounting';
 import { CASES_DE, CASES_EN, N8N_WORKFLOW_PAGES } from './case-gallery';
 import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE } from './de/company-pages';
+import { PROPERTY_HANDOVER_PAGES } from './property-handover';
 import { STUTTGART_PAGES } from './stuttgart';
 import { HOME_DE, HOME_EN } from './home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
@@ -67,6 +68,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'mcp-projects-en',
   'mistral-cases-de',
   'mistral-cases-en',
+  ...PROPERTY_HANDOVER_PAGES.map(({ key }) => key),
   ...DOLIBARR_PAGES.map(({ key }) => key),
   ...LEXWARE_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
@@ -108,6 +110,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   E_INVOICE_EN,
   MCP_PROJECTS_EN,
   MISTRAL_CASES_EN,
+  ...PROPERTY_HANDOVER_PAGES,
   ...DOLIBARR_PAGES,
   ...LEXWARE_PAGES,
   ...FAVA_PAGES,
