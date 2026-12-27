@@ -1,5 +1,6 @@
 import { kitCard } from './kit-check';
 import { lexwareCard } from './lexware';
+import { workReportCard } from './work-reports';
 import { werk17Card } from './werk-17';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
@@ -403,6 +404,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: 'workshop',
         heading: de ? 'Aufträge und Lagerbestand' : 'Orders and stock',
         items: [werk17Card(lang)],
+        layout: 'cards',
+      },
+      {
+        id: 'service-reports',
+        heading: de ? 'Arbeitsnachweise im Gebäudeservice' : 'Work reports in facility services',
+        items: [workReportCard(lang)],
         layout: 'cards',
       },
       {

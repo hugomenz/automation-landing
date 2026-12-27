@@ -383,6 +383,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
   </url>
   <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/work-reports/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/work-reports/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/work-reports/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+  </url>
+  <url>
     <loc>https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/" />
