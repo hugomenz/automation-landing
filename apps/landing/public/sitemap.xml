@@ -125,7 +125,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
@@ -139,7 +139,7 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/cases/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/" />
@@ -703,5 +703,19 @@
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/xrechnung-datei-nicht-lesbar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/xrechnung-unreadable-file/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/xrechnung-datei-nicht-lesbar/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/lexware-zugriff/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/lexware-zugriff/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/lexware-access/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/lexware-zugriff/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/lexware-access/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/lexware-zugriff/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/lexware-access/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/lexware-zugriff/" />
   </url>
 </urlset>

@@ -1,3 +1,4 @@
+import { lexwareCard } from './lexware';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
@@ -404,6 +405,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         heading: de ? 'Auftragsbearbeitung im ERP' : 'ERP order processing',
         layout: 'cards',
         items: [dolibarrCard(lang)],
+      },
+      {
+        id: 'lexware-access',
+        heading: de ? 'Zugriff auf Lexware Office prüfen' : 'Check access to Lexware Office',
+        items: [lexwareCard(lang)],
+        layout: 'cards',
       },
       {
         id: 'wiso-manual',
