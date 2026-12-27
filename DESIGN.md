@@ -229,3 +229,9 @@ Original Dolibarr icon: unchanged Foundation asset, with resource-license and tr
 A visitor coming from QA Automation or the QA case can request a test without specifying a framework. The primary action asks for a workflow and the expected result. The existing Angular development action is a separate secondary choice. Reuse the bilingual contact dialog, native topic selector and in-memory drafts. A topic change or a return from a case must never submit the form.
 
 Keep the compact action group, IBM Plex Sans, warm primary action on navy, light secondary action and visible focus ring. Stack actions at phone widths. Preserve reduced motion, error recovery and focus return on Escape. Store only the selected category on the current history entry. Back restores the filter, independent visits start unfiltered and direct anchors still reveal their target.
+
+## Unloading slot at Messe Stuttgart
+
+Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Use the existing Orders row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
+
+Keep IBM Plex Sans and Mono, existing surface and text tokens, and the standard focus outline. Stack the four stages on narrow screens. The evidence is static HTML. Reuse the dialog's validation, retry and confirmation states without adding motion or dependencies.

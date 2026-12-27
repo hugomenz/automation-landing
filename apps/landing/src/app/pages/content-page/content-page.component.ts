@@ -101,6 +101,7 @@ export class ContentPageComponent {
       previewResult: this.de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft' } },
   ];
   readonly catalogueRest = !this.isCatalogue ? [] : [
+    ...(this.page.sections.find(s => s.id === 'trade-fair')?.items ?? []).map(item => ({ category: 'orders', platform: 'n8n', item })),
     ...this.catalogueMake.map(item => ({ category: item.id === 'make-order-review' ? 'orders' : 'accounting', platform: 'Make', item })),
     { category: 'accounting', platform: 'Fava / Beancount', item: favaCard(this.page.lang) },
     ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', item })),

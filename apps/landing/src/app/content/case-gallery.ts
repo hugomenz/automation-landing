@@ -1,3 +1,4 @@
+import { unloadingSection } from './stuttgart-unloading';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
@@ -393,6 +394,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
         items: workflows.filter((workflow) => workflow.platform === 'n8n').map((workflow) => workflow.id === 'retry-repair' ? { ...workflowCard(workflow, lang), preview: n8nCaptures('retry-repair', lang)[0], previewResult: de ? 'Lokaler Reparaturtest · n8n' : 'Local repair test · n8n' } : selectedWorkflow(workflow.id, lang)),
         layout: 'cards',
       },
+      unloadingSection(lang),
       {
         id: 'make-workflows',
         heading: de ? 'Bestellungen und Rechnungsdaten in Make prüfen' : 'Check orders and invoice data in Make',
