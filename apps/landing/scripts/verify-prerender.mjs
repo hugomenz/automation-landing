@@ -7,7 +7,14 @@ const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = { de: '/og-ai-services.png', en: '/og-ai-services-en.png' };
-const ORIGINAL_SOCIAL_IMAGES = new Map([['/faelle/buchhaltung/buchung-stornieren/','/workflow-evidence/fava-journal.png'],['/en/cases/accounting/reverse-entry/','/workflow-evidence/fava-journal.png'],['/faelle/dolibarr/kundenauftrag/','/workflow-evidence/dolibarr-order.png'],['/en/cases/dolibarr/customer-order/','/workflow-evidence/dolibarr-order.png']]);
+const ORIGINAL_SOCIAL_IMAGES = new Map([
+  ['/faelle/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
+  ['/en/cases/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
+  ['/faelle/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
+  ['/en/cases/accounting/reverse-entry/', '/workflow-evidence/fava-journal.png'],
+  ['/faelle/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],
+  ['/en/cases/dolibarr/customer-order/', '/workflow-evidence/dolibarr-order.png'],
+]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
 const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|make)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';

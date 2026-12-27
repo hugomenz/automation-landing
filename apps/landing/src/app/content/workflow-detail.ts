@@ -45,12 +45,12 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     detail.summary,
     detail.paths,
   );
+  const nativeImage = (detail.platform === 'Dolibarr' || detail.platform === 'Beancount / Fava' || detail.id === 'werk-17')
+    && 'image' in detail.overview ? detail.overview.image : undefined;
   const social = detail.platform === 'Mistral AI'
     ? { imagePath: '/og-mistral.png', imageAlt: detail.title } as const
-    : (detail.platform === 'Dolibarr' || detail.platform === 'Beancount / Fava') && 'image' in detail.overview
-      ? { imagePath: detail.overview.image.src, imageAlt: detail.overview.image.alt } : {};
-  const proofDimensions = (detail.platform === 'Dolibarr' || detail.platform === 'Beancount / Fava') && 'image' in detail.overview
-    ? { imageWidth: detail.overview.image.width, imageHeight: detail.overview.image.height } : {};
+    : nativeImage ? { imagePath: nativeImage.src, imageAlt: nativeImage.alt } : {};
+  const proofDimensions = nativeImage ? { imageWidth: nativeImage.width, imageHeight: nativeImage.height } : {};
   const gallery = detail.manualTest ? { ...allWorkflowsLink(lang), label: de ? 'Alle Praxisbeispiele' : 'All case studies' } : allWorkflowsLink(lang);
   return {
     key: `workflow-${detail.id}-${lang}`,
