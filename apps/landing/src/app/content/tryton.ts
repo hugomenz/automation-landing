@@ -67,12 +67,12 @@ export const TRYTON_PAGES = (['de', 'en'] as const).map(lang => {
         : 'The final check found two orders with different references and a separate supplier invoice. All three remained drafts.',
       items: de ? [
         { title: 'Reklamation abgelehnt', body: 'Für den Reklamationstest gab es einen zweiten Auftrag, MENZ-PO-001. Tryton ließ diesen Entwurf als Bezug nicht zu. Die Reklamation wurde nicht gespeichert.' },
-        { title: 'Ein Cent Unterschied', body: 'Die Lieferantenrechnung LAB-2026-001 kam aus einer eigenen XML-Datei und war unabhängig vom Auftrag. Zweimal 50,00 plus 24,35 ergaben 124,35. Bei 124,36 stoppte die XML-Prüfung. Für 124,35 speicherte Proteus einen Entwurf. Beim zweiten Versuch blieb es bei diesem einen.' },
+        { title: 'Ein Cent Unterschied', body: 'Die Lieferantenrechnung LAB-2026-001 kam aus einer eigenen XML-Datei und war unabhängig vom Auftrag. Zweimal 50,00 plus 24,35 ergaben 124,35 netto. Bei 124,36 stoppte die XML-Prüfung. Proteus speicherte den Nettobetrag der Rechnung von 124,35 im Entwurf. Beim zweiten Versuch blieb es bei diesem einen.' },
         { title: 'Entwürfe erneut lesen', body: 'Ein separates Lesewerkzeug (MCP) prüfte die drei Entwürfe. Es lehnte einen falschen Zugriffsbereich, eine nicht freigegebene Nummer und ein zusätzliches Feld ab. Die Prüfsumme der Datenbank blieb gleich.' },
         { title: 'Grenzen des Tests', body: 'Das Labor verwendete Tryton ohne Dolibarr. Ich habe keine Rechnung ausgestellt oder freigegeben, nichts verbucht, keine Zahlung ausgelöst und keine Ware bewegt. Gleichzeitige Importe bleiben offen.' },
       ] : [
         { title: 'Complaint rejected', body: 'The complaint test used a second order, MENZ-PO-001. Tryton rejected that draft as the source for the complaint. No complaint was saved.' },
-        { title: 'One cent out', body: 'Supplier invoice LAB-2026-001 came from a separate XML file and was independent of the order. Two units at 50.00 plus 24.35 came to 124.35. The XML check rejected 124.36. Proteus saved one draft for 124.35. A second attempt found the same draft.' },
+        { title: 'One cent out', body: 'Supplier invoice LAB-2026-001 came from a separate XML file and was independent of the order. Two units at 50.00 plus 24.35 came to 124.35 net. The XML check rejected 124.36. Proteus saved one draft with a net invoice amount of 124.35. A second attempt found the same draft.' },
         { title: 'Read the drafts again', body: 'A separate read-only tool (MCP) checked the three drafts. It rejected an invalid scope, a reference outside the permitted list and an extra field. The database checksum stayed the same.' },
         { title: 'Test limits', body: 'This lab used Tryton without Dolibarr. I did not issue or approve an invoice, post entries, make payments or move stock. Concurrent imports remain untested.' },
       ],
@@ -82,8 +82,8 @@ export const TRYTON_PAGES = (['de', 'en'] as const).map(lang => {
           ? 'MCP-Ausgabe mit drei gelesenen Entwürfen und drei abgelehnten Abfragen. Alle sechs Aufrufe zeigen null Schreibvorgänge.'
           : 'MCP output showing three draft reads and three denied requests. All six calls show zero writes.',
         caption: de
-          ? 'Originalausgabe des Lesewerkzeugs. Die Beträge stehen in Cent. Der Wert 12435 steht für den Rechnungsbetrag von 124,35. Die letzten beiden Zeilen zeigen die Prüfsumme vor und nach der Abfrage.'
-          : 'Original output from the read-only tool. Amounts are in cents. The value 12435 represents the invoice total of 124.35. The last two lines show the checksum before and after the check.',
+          ? 'Originalausgabe des Lesewerkzeugs. Die Beträge stehen in Cent. Der Wert 12435 steht für den Nettobetrag der Rechnung von 124,35. Die letzten beiden Zeilen zeigen die Prüfsumme vor und nach der Abfrage.'
+          : 'Original output from the read-only tool. Amounts are in cents. The value 12435 represents the net invoice amount of 124.35. The last two lines show the checksum before and after the check.',
       },
       links: [{ label: de ? 'Prozesse automatisieren' : 'Workflow automation', href: PAGE_PAIRS.automation[de ? 0 : 1] }],
     }],
