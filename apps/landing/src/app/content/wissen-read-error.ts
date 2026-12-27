@@ -40,8 +40,8 @@ function sections(de: boolean): readonly PageSection[] {
         caption: de ? 'Originalaufnahme aus n8n Cloud: Fehlerstatus und Hinweis im XML-Zweig.' : 'Original n8n Cloud capture: error status and next-step message from the XML branch.',
       },
       paragraphs: [de
-        ? 'Ein grüner Ausführungsindikator allein sagt nicht, ob die Rechnungsdaten lesbar sind. Prüfen Sie auch das zurückgegebene Ergebnis.'
-        : 'DATEI_NICHT_LESBAR means file unreadable. The message asks for a local check and a readable sample copy. A green execution indicator alone does not establish that invoice data is readable.'],
+        ? 'Ein grünes Häkchen neben der n8n-Ausgabe bedeutet nicht, dass die Rechnungsdaten lesbar sind. Prüfen Sie auch das zurückgegebene Ergebnis.'
+        : 'DATEI_NICHT_LESBAR means file unreadable. The message asks for a local check and a readable sample copy. A green check next to the n8n output does not mean the invoice data is readable.'],
       editorialCalloutKind: 'limit',
       callout: de
         ? 'Der Test belegt den Fehlerstatus und den Hinweis. Eine automatische Reparatur, eine abgesendete E-Mail an den Lieferanten, ein erneuter Import, eine ERP-Anbindung und eine Buchung wurden nicht getestet.'
@@ -97,8 +97,8 @@ export function readErrorReading(lang: PageLanguage): { item: SectionItem; page:
     ? 'Eine unlesbare XML-Rechnung gehört in die Prüfung. So bleiben Original, Fehlerstatus, Zuständigkeit und nächste Aktion nachvollziehbar.'
     : 'Keep an unreadable invoice XML available for review with a visible status, ownership and next step.';
   const teaser = de
-    ? 'Eine beschädigte XML-Datei lässt sich nicht lesen. Der n8n-Test zeigt, welche Meldung der Workflow zurückgibt und was das Team als Nächstes prüfen kann.'
-    : 'A damaged XML file cannot be read. The n8n test shows the returned message and what the team can check next.';
+    ? 'Eine XML-Datei lässt sich nicht einlesen. Der n8n-Test zeigt, welche Meldung der Workflow zurückgibt und was Ihr Team als Nächstes prüfen kann.'
+    : 'An XML file cannot be read. The n8n test shows the returned message and what your team can check next.';
   const lead = de
     ? 'Eine Rechnung ist angekommen, doch die Software kann ihre XML-Datei nicht lesen. Behalten Sie das Original, machen Sie den Fehler sichtbar und geben Sie eine nächste Aktion vor.'
     : 'An invoice has arrived, but the software cannot read its XML file. Keep the original, make the error visible and specify the next action.';
