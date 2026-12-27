@@ -341,6 +341,8 @@ function validatePage(page) {
         '/en/insights/record-document-photos/': 'WebPage',
         '/wissen/sprachnotizen-servicemeldungen/': 'WebPage',
         '/en/insights/prepare-service-voice-notes/': 'WebPage',
+        '/wissen/xrechnung-datei-nicht-lesbar/': 'WebPage',
+        '/en/insights/xrechnung-unreadable-file/': 'WebPage',
         '/wissen/': 'CollectionPage',
         '/en/insights/': 'CollectionPage',
         '/wissen/bestellungen-sicher-pruefen/': 'WebPage',

@@ -615,13 +615,13 @@ const visibleControls=()=>{
       const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
       await open(editorialIndex);
       await checkLayout('editorial index');
-      assert.equal(await page.locator('.featured-article').count(),7,'seven editorial articles');
+      assert.equal(await page.locator('.featured-article').count(),8,'eight editorial articles');
       assert.equal(await page.locator('.related-case').count(),4,'four real case links');
       assert.equal(await page.locator('main .original-link').count(),0,'no original capture link on the index');
       assert.equal(await page.locator('#order-review .featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
-      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1,1,1],'one link per article');
+      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1,1,1,1],'one link per article');
       assert.equal(await page.locator('#order-review .featured-read a').getAttribute('href'),editorialArticle);
-      assert.equal(await page.locator('.featured-meta span').count(),7,'one topic per article');
+      assert.equal(await page.locator('.featured-meta span').count(),8,'one topic per article');
       assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in index');
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|\d{2}\.\d{2}\.20\d\d|\d+ December 20\d\d|20\d\d-\d\d-\d\d|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
       await checkImages(page.locator('main'));
@@ -649,6 +649,7 @@ const visibleControls=()=>{
         ['dolibarr-order', '/wissen/dolibarr-kundenauftrag-api-pruefen/', '/en/insights/check-dolibarr-order/', 5, 2],
         ['belegjournal', '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/', 2, 3],
         ['service-voice-note', '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/', 5, 1],
+         ['xrechnung-read-error', '/wissen/xrechnung-datei-nicht-lesbar/', '/en/insights/xrechnung-unreadable-file/', 4, 1],
       ];
       result.readings=[];
       for(const [id,german,english,rows,images] of readings){
@@ -672,6 +673,13 @@ const visibleControls=()=>{
         assert.equal(new Set(sources).size,sources.length,'each source is linked once');
         for(const trigger of await body.locator('.capture-trigger').all())assert((await trigger.boundingBox()).height>=44,'capture target size');
         await assertCapture(body.locator('.capture-trigger').first());
+         if(id==='xrechnung-read-error'){
+           assert.equal(await body.locator('.capture-trigger').first().getAttribute('data-capture-src'),'/workflow-evidence/captures/xrechnung-error.webp');
+           assert.deepEqual(await body.locator('.proof-table td').allTextContents(),['15','xml-fehler-demo.xml','DATEI_NICHT_LESBAR','Datei lokal prüfen und eine lesbare Beispielkopie hochladen.']);
+           assert.equal(await body.locator('.article-close a').count(),1);
+           assert.equal(await body.locator('.article-close a').getAttribute('href'),de?'/faelle/e-rechnung/#read-error':'/en/cases/e-invoicing/#read-error');
+           assert.equal(await body.locator('.article-close button').count(),1,'one contact action');
+         }
         assert.equal(await page.locator('app-header .language-link').getAttribute('href'),de?english:german);
         if(width<=760){
           const summary=body.locator('.mobile-toc summary');
@@ -743,7 +751,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,86 + 6 * 2 + 1,'candidate: base inventory, six editorial pairs and English Stuttgart');
+      assert.equal(entries.length,86 + 7 * 2 + 1,'candidate: base inventory, seven additional editorial pairs and English Stuttgart');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -763,7 +771,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?50:49,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?51:50,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
