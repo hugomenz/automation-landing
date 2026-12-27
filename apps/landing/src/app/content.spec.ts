@@ -256,15 +256,16 @@ describe('bilingual pages', () => {
 });
 
 describe('cases and the e-invoice sample', () => {
-  it('makes seven distinct n8n case photos available in both languages', () => {
+  it('keeps seven distinct editorial covers and one native kit preview in both languages', () => {
     for (const key of ['cases-de', 'cases-en'] as const) {
       const allSections = getPageByKey(key).sections;
       const cards = allSections
         .filter(({ id }) => id === 'cases')
         .flatMap(({ items }) => items ?? []);
-      expect(cards).toHaveLength(7);
+      expect(cards).toHaveLength(8);
+      expect(cards.find(item => item.id === 'kit-check')?.preview?.src).toBe('/workflow-evidence/captures/kit-review.png');
       const coverPaths = new Set<string>();
-      for (const item of cards) {
+      for (const item of cards.filter(item => item.id !== 'kit-check')) {
         expect(item.link?.href, item.title).toBeTruthy();
         expect(item.cover?.title.every((line) => line.trim().length > 0), item.title).toBe(true);
         const imagePath = item.cover?.image.src;
@@ -292,12 +293,12 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 20 published cases to a walkthrough, results and distinct proof captures', () => {
+  it('links all 21 cases to a walkthrough, results and distinct proof captures', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(20);
+      expect(new Set(destinations).size).toBe(21);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -358,10 +359,10 @@ describe('workflow catalogue and evidence', () => {
     }
   });
 
-  it('shows original n8n node evidence in each archived cloud case', () => {
+  it('shows original n8n node evidence in local and archived cases', () => {
     for (const lang of ['de', 'en'] as const) {
       const cards = getPageByKey(`cases-${lang}`).sections.find(({ id }) => id === 'cases')!.items!;
-      expect(cards).toHaveLength(7);
+      expect(cards).toHaveLength(8);
       for (const card of cards) {
         expect(card.preview).toBeTruthy();
         const overview = pageByPath.get(card.link!.href as PagePath)!.workflowOverview!;
@@ -372,7 +373,12 @@ describe('workflow catalogue and evidence', () => {
         expect(overview.evidenceKind).toBe('n8n-editor');
         if (!('image' in overview) || !overview.parts) throw new Error('missing editor evidence');
         expect(overview.parts).toHaveLength(2);
-        expect(overview.parts[0].src).toMatch(/-nodes\.png$/);
+        if (card.id === 'kit-check') {
+          expect(overview.parts[0].src).toBe('/workflow-evidence/captures/kit-review.png');
+          expect(overview.caption).toMatch(/lokal|local/i);
+        } else {
+          expect(overview.parts[0].src).toMatch(/-nodes\.png$/);
+        }
         expect(overview.parts[1].src).toMatch(/captures\//);
         for (const part of overview.parts) expect(existsSync(new URL(`../../public${part.src}`, import.meta.url))).toBe(true);
       }
