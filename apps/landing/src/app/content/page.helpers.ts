@@ -23,6 +23,7 @@ export const PAGE_PAIRS = {
   cases: ['/faelle/', '/en/cases/'],
   wissen: ['/wissen/', '/en/insights/'],
   dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],
+  lexware: ['/faelle/n8n/lexware-zugriff/', '/en/cases/n8n/lexware-access/'],
   fava: ['/faelle/buchhaltung/buchung-stornieren/', '/en/cases/accounting/reverse-entry/'],
   wiso: ['/faelle/buchhaltung/wiso-buchungssaetze/', '/en/cases/accounting/wiso-posting-check/'],
   accounting: ['/faelle/buchhaltung/', '/en/cases/accounting/'],
