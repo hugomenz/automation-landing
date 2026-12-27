@@ -12,6 +12,7 @@ import {
 } from './de/services';
 import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
+import { LEXWARE_PAGES } from './lexware';
 import { FAVA_PAGES } from './fava';
 import { KIT_PAGES } from './kit-check';
 import { WISO_PAGES } from './wiso';
@@ -65,6 +66,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'mistral-cases-de',
   'mistral-cases-en',
   ...DOLIBARR_PAGES.map(({ key }) => key),
+  ...LEXWARE_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
@@ -103,6 +105,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   MCP_PROJECTS_EN,
   MISTRAL_CASES_EN,
   ...DOLIBARR_PAGES,
+  ...LEXWARE_PAGES,
   ...FAVA_PAGES,
   ...KIT_PAGES,
   ...WISO_PAGES,
