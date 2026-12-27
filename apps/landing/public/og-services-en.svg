@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Hugo Martin: AI agents and process automation</title>
+  <desc>MCP and API integration. Custom web applications. hugomenz.de</desc>
+  <rect width="1200" height="630" fill="#f7f8f5"/>
+  <path d="M76 80h72" fill="none" stroke="#245b82" stroke-width="5"/>
+  <path d="M156 80h36" fill="none" stroke="#dcc678" stroke-width="5"/>
+  <g transform="translate(1032 64) scale(1.5)">
+    <rect width="64" height="64" rx="16" fill="#07111f" />
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#24364a" stroke-width="2" />
+  <path
+    d="M15 47V18L32 35L49 18V40"
+    fill="none"
+    stroke="#f7fbff"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="7"
+  />
+  <circle cx="49" cy="50" r="5" fill="#43d9f5" />
+  </g>
+  <g font-family="IBM Plex Sans, Noto Sans, sans-serif">
+    <text x="72" y="250" font-size="82" font-weight="600" letter-spacing="-2" fill="#1d2b36">Hugo Martin</text>
+    <text x="76" y="326" font-size="35" font-weight="500" fill="#245b82">AI agents &amp; process automation</text>
+    <text x="76" y="392" font-size="29" fill="#4c5e6a">MCP &amp; API integration · Web applications</text>
+  </g>
+  <path d="M76 478h1052" fill="none" stroke="#d7e1e6" stroke-width="2"/>
+  <text x="76" y="546" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="25" fill="#245b82">hugomenz.de</text>
+</svg>
