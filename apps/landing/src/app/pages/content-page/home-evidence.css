@@ -24,3 +24,19 @@
 /* Keep both the order count and its first row visible at every card width. */
 .page-home .case-frame:has(img[src$="dolibarr-order-list.png"]) {aspect-ratio:auto;}
 .page-home .case-window:has(img[src$="dolibarr-order-list.png"]) {flex:none;aspect-ratio:1.8;}
+
+/* Keep platform qualifiers and long names visible when the type is enlarged. */
+.stitch-home .platform-layout span { flex-wrap: wrap; overflow-wrap: anywhere; }
+@media (min-width: 761px) and (max-width: 940px) {
+  .stitch-home .platform-layout { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stitch-home .platform-layout > :first-child { grid-column: 1 / -1; }
+}
+
+/* When large text would compete with decorative art, give the question the whole cover. */
+.stitch-home .brand-cover { container-type: inline-size; }
+.stitch-home .brand-cover .brand-platform,
+.stitch-home .stitch-evidence-card .brand-cover h3 { overflow-wrap: anywhere; }
+@container (max-width: 15rem) {
+  .stitch-home .brand-cover .brand-cover-art { display: none; }
+  .stitch-home .brand-cover .brand-cover-copy { grid-column: 1 / -1; }
+}

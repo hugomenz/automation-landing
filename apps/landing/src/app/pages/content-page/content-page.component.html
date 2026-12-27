@@ -21,7 +21,7 @@
                 <li><strong>{{ service.label }}</strong><span class="desktop-service-copy">{{ serviceText[i][0] }}</span><span class="mobile-service-copy">{{ serviceText[i][1] }}</span></li>
               }
             </ul>
-            <a class="services-overview-link" [href]="pairs.services[langIndex]">{{ de ? 'Leistungen ansehen' : 'See services' }} →</a>
+            <a class="services-overview-link" [href]="pairs.services[langIndex]">{{ de ? 'Leistungen und Branchenbeispiele' : 'Services and industry examples' }} →</a>
           </div>
         </div>
       </header>
@@ -34,7 +34,7 @@
                 @if (item.cover; as cover) {
                   <div class="brand-cover">
                     <img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="eager" />
-                    <div class="brand-cover-copy"><span class="brand-platform">{{ cover.platformName ?? cover.platform?.name }}</span><h3>{{ item.title }}</h3></div>
+                    <div class="brand-cover-copy"><span class="brand-platform">{{ item.label ?? cover.platformName ?? cover.platform?.name }}</span><h3>{{ item.title }}</h3></div>
                   </div>
                 }
                 <div class="proof-copy">
@@ -60,17 +60,21 @@
       <aside class="platform-band stitch-platform" [attr.aria-label]="de ? 'Plattformen und Teststand' : 'Platforms and test status'">
         <div class="container platform-layout">
           <div>
-            <strong>{{ de ? 'Erprobt' : 'Tested' }}</strong>
+            <strong>{{ de ? 'Mit Beispieldaten getestet' : 'Tested with sample data' }}</strong>
             <div class="platform-names">
               <span><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</span><span>Make</span>
               <span><img src="/workflow-logos/dolibarr.png" alt="" width="20" height="20" />Dolibarr</span>
               <span>Fava</span><span>Gmail <small>({{ de ? 'Testpostfach' : 'test inbox' }})</small></span>
               <span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20" />Telegram <small>({{ de ? 'Testeingang' : 'test intake' }})</small></span>
+              <span>Lexware Office <small>({{ de ? 'Kontaktsuche mit Leserecht' : 'read-only contact search' }})</small></span>
             </div>
-            <div class="manual-platforms" id="studio" tabindex="-1"><strong>UI-Tests:</strong><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</span><span>sevdesk</span><span>WISO MeinBüro</span></div>
+          </div>
+          <div id="studio" tabindex="-1">
+            <strong>{{ de ? 'Manuell in der Oberfläche geprüft' : 'Checked manually in the app' }}</strong>
+            <div class="manual-platforms"><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</span><span>sevdesk</span><span>WISO MeinBüro</span></div>
           </div>
           <div>
-            <strong>{{ de ? 'Anbindung nach Projektprüfung' : 'Connection subject to project review' }}</strong>
+            <strong>{{ de ? 'Mögliche Anbindungen, ungeprüft' : 'Possible connections, untested' }}</strong>
             <div class="platform-names pending-platforms"><span>WhatsApp</span><span>Google Drive</span><span>Slack</span><span>DATEV</span></div>
           </div>
         </div>
@@ -141,13 +145,13 @@
         }
         @if (isCommercial) {
           <div class="hero-actions"><app-content-link [link]="page.finalCta.action" variant="primary" /></div>
-        } @else if ((page.hero.primaryCta || page.hero.secondaryCta) && !isCatalogue && !isServices && !isAngular && !page.key.startsWith('about-')) {
+        } @else if ((page.hero.primaryCta || page.hero.secondaryCta) && !isCatalogue && !isAngular && !page.key.startsWith('about-')) {
           <div class="hero-actions">
             @if (page.hero.primaryCta) {
               <app-content-link [link]="page.hero.primaryCta" [variant]="isAccounting ? 'text' : 'primary'" />
             }
             @if (page.hero.secondaryCta) {
-              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'primary' : 'secondary'" />
+              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'primary' : isServices ? 'text' : 'secondary'" />
             }
           </div>
         }
@@ -370,7 +374,8 @@
       [class.section-profile]="section.layout === 'profile'"
       [class.section-contact]="section.layout === 'contact'"
       [id]="section.id"
-    [class.supporting-section]="isSupportingSection(section.id)"
+      [attr.tabindex]="isServices && page.hero.secondaryCta?.href === '#' + section.id ? -1 : null"
+      [class.supporting-section]="isSupportingSection(section.id)"
     >
       <div class="container section-layout">
         <ng-template #sectionBody>

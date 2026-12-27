@@ -16,15 +16,15 @@ function home(lang: PageLanguage): PageDefinition {
     path, lang, locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(lang, path,
       de ? 'Workflow-Automatisierung & Buchhaltung | Hugo Martin' : 'Workflow automation & accounting | Hugo Martin',
-      de ? 'Auftragsbearbeitung und Buchhaltung automatisieren, n8n-Workflows reparieren und Systeme verbinden. KI-Agenten und Angular aus Stuttgart, auch remote.'
-        : 'Automate order processing and accounting, repair n8n workflows and connect systems. AI agents and Angular development in Stuttgart and remotely.',
+      de ? 'Bestellungen im ERP erfassen und Rechnungen prüfen. Hugo Martin zeigt Tests mit Dolibarr und n8n, Originalaufnahmen und offene Prüfschritte.'
+        : 'Record orders in an ERP and check invoices. See Hugo Martin’s Dolibarr and n8n tests, original screenshots and the steps that still need human review.',
       PAGE_PAIRS.home),
     header: pageHeader(lang, PAGE_PAIRS.home[1 - index]),
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
       h1: de ? 'Geschäftsprozesse automatisieren.' : 'Automate business processes.',
-      lead: de ? 'Rechnungen, Aufträge und Anfragen mit weniger Handarbeit. Ich verbinde bestehende Systeme und entwickle Webanwendungen.'
-        : 'Less manual work with invoices, orders and requests. I connect existing systems and build web applications.',
+      lead: de ? 'Tippen Sie Rechnungen, Aufträge und Anfragen von Hand ab? Ich verbinde Ihre Systeme und zeige im Test, was Ihr Team noch prüfen muss.'
+        : 'Still retyping invoices, orders and requests? I connect your systems and use a sample run to show what your team still needs to review.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: action,
       services: [
@@ -38,26 +38,27 @@ function home(lang: PageLanguage): PageDefinition {
     sections: [
       {
         id: 'examples',
-        heading: de ? 'Praxisbeispiele' : 'Case studies',
+        heading: de ? 'Praxisbeispiele mit Testdaten' : 'Case studies with sample data',
         items: [
           { ...dolibarrCard(lang), previewArea: undefined,
-            title: de ? 'Kundenaufträge ohne Dubletten ins ERP übernehmen' : 'Transfer customer orders to ERP without duplicates',
+            label: de ? 'Onlinehandel · Dolibarr' : 'E-commerce · Dolibarr',
+            title: de ? 'Was passiert bei einer doppelten Bestellung?' : 'What if an order arrives twice?',
             previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
-            body: de ? 'Testbestellung zweimal nacheinander gesendet. Ein ERP-Entwurf (2 Positionen, 170,00 € netto), nicht freigegeben.' : 'Sample order submitted twice in succession. One ERP draft (2 lines, 170.00 € net), not approved.' },
-          { id: 'e-invoice-home', title: de ? 'E-Rechnungen auslesen und prüfen' : 'Read and validate e-invoices',
-            label: de ? 'n8n · separate KoSIT-Prüfung' : 'n8n · separate KoSIT validation',
+            body: de ? 'Ich habe dieselbe Bestellung zweimal nacheinander an das lokale Dolibarr-System gesendet. Ein Entwurf mit zwei Positionen (170,00 € netto) blieb zur Freigabe offen.' : 'I sent the same order twice in succession to a local Dolibarr instance. It kept one draft with two items (170.00 € net), awaiting approval.' },
+          { id: 'e-invoice-home', title: de ? 'Welche Daten stehen in der E-Rechnung?' : 'What’s in the e-invoice?',
+            label: de ? 'Steuerkanzlei · n8n' : 'Tax practice · n8n',
             cover: { title: de ? ['E-Rechnungen', 'auslesen und prüfen'] : ['Read and validate', 'e-invoices'], platformName: 'n8n', image: { src: '/case-evidence/cover-xrechnung.webp', width: 540, height: 720 } },
             preview: n8nCaptures('e-invoice',lang)[1],
-            previewResult: de ? '3 UBL-Felder gelesen · KoSIT separat bestanden' : '3 UBL fields read · separate KoSIT validation passed',
-            body: de ? 'n8n las Rechnungsnummer, EUR und 595,00 € brutto aus der Musterrechnung. Dieselbe Datei bestand separat die KoSIT-Prüfung; keine Buchung.' : 'n8n read the invoice number, EUR and 595.00 € gross from the sample invoice. The same file passed separate KoSIT validation; no posting.',
+            previewResult: de ? '3 Felder ausgelesen' : '3 fields extracted',
+            body: de ? 'n8n las Nummer, Währung und Bruttobetrag (595,00 €) aus der Musterrechnung. Die Datei bestand die separate KoSIT-Prüfung. Es gab keine Buchung.' : 'n8n read the number, currency and gross amount (595.00 €) from a sample invoice. The file passed a separate KoSIT check. Nothing was posted.',
             link: { label: de ? 'E-Rechnungs-Test ansehen' : 'See the e-invoice test', href: PAGE_PAIRS.eInvoice[index] },
           },
-          { id: 'journal-delivery-home', title: de ? 'Lieferscheine im Belegjournal prüfen' : 'Review delivery notes in the journal',
-            label: de ? 'Telegram / n8n · getrennte Testschritte' : 'Telegram / n8n · separate test steps',
+          { id: 'journal-delivery-home', title: de ? 'Was tun, wenn der Preis fehlt?' : 'What if the price is missing?',
+            label: de ? 'Logistik · n8n' : 'Logistics · n8n',
             cover: { title: de ? ['Lieferscheine', 'im Belegjournal prüfen'] : ['Review delivery notes', 'in the receipt journal'], platformName: 'n8n / Telegram', image: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 } },
             preview: n8nCaptures('receipt-journal',lang)[1],
-            previewResult: de ? 'LS-DEMO-27 · ohne Preisangabe' : 'LS-DEMO-27 · no amount',
-            body: de ? 'Der Lieferschein erscheint ohne Preis im privaten Testjournal. Telegram-Eingang und Journal wurden getrennt getestet.' : 'The delivery note appears without an amount in the private test journal. Telegram intake and the journal were tested separately.',
+            previewResult: de ? 'Lieferschein ohne Betrag erfasst' : 'Delivery note saved without a price',
+            body: de ? 'Das Betragsfeld blieb im Testjournal leer. Den Fotoeingang über Telegram und den Eintrag im Journal habe ich getrennt getestet.' : 'The amount field stayed blank in the test journal. I tested photo intake via Telegram and the journal entry separately.',
             link: { label: de ? 'Lieferschein-Test ansehen' : 'See the delivery note test', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
           },
         ], layout: 'cards', links: [{ label: de ? 'Alle Praxisbeispiele ansehen' : 'See all case studies', href: catalogue }],
@@ -70,7 +71,7 @@ function home(lang: PageLanguage): PageDefinition {
       },
       {
         id: de ? 'ueber-mich' : 'about-me', layout: 'text', heading: 'Hugo Martin',
-        paragraphs: [de ? 'Ich entwickle und teste Automatisierungen und Webanwendungen für mittelständische Betriebe: persönlich abgestimmt, mit klarem Umfang und nachvollziehbarer Übergabe.' : 'I develop and test automations and web applications for small and medium-sized businesses, with a clear scope and practical handover.'],
+        paragraphs: [de ? 'Welchen Schritt möchten Sie abgeben? Beschreiben Sie kurz, was bei Ihnen ankommt, welches Programm Sie nutzen und wer das Ergebnis prüft.' : 'Which step takes up your time? Tell me what comes in, which software you use and who checks the result.'],
         links: [{ label: de ? 'Mehr über Hugo Martin' : 'More about Hugo Martin', href: PAGE_PAIRS.about[index] }],
       },
     ],
@@ -81,7 +82,7 @@ function home(lang: PageLanguage): PageDefinition {
       action: contactAction(lang, 'general', de ? 'Kontakt aufnehmen' : 'Get in touch'),
     },
     footer: pageFooter(lang),
-    schemaKinds: ['Person', 'Organization', 'WebSite'],
+    schemaKinds: ['Person', 'Organization', 'WebSite', 'WebPage'],
   };
 }
 
