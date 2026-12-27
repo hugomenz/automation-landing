@@ -23,6 +23,12 @@ describe('unreadable XRechnung editorial article', () => {
     expect(getPageLinks(index).filter(link => link.href === page.path)).toHaveLength(1);
     expect(page.sections.map(s => s.id)).toEqual(['lesen-und-pruefen', 'testergebnis', 'bueroablauf', 'erste-pruefung', 'praxisfall']);
     const evidence = page.sections[1];
+    expect(item.body).toBe(de
+      ? 'Eine XML-Datei lässt sich nicht einlesen. Der n8n-Test zeigt, welche Meldung der Workflow zurückgibt und was Ihr Team als Nächstes prüfen kann.'
+      : 'An XML file cannot be read. The n8n test shows the returned message and what your team can check next.');
+    expect(evidence.paragraphs).toEqual([de
+      ? 'Ein grünes Häkchen neben der n8n-Ausgabe bedeutet nicht, dass die Rechnungsdaten lesbar sind. Prüfen Sie auch das zurückgegebene Ergebnis.'
+      : 'DATEI_NICHT_LESBAR means file unreadable. The message asks for a local check and a readable sample copy. A green check next to the n8n output does not mean the invoice data is readable.']);
     expect(evidence.editorialProof).toEqual([
       { label: 'laufId', value: '15' },
       { label: 'dateiname', value: 'xml-fehler-demo.xml' },
@@ -42,6 +48,7 @@ describe('unreadable XRechnung editorial article', () => {
     expect(page.finalCta.action.contactFormVariant).toBe('invoice-review');
     expect(page.finalCta.action.contactContext).toBe('process-automation');
     const text = JSON.stringify([item, page.hero, page.sections]);
+    expect(text).not.toMatch(/beschädigte XML-Datei|damaged XML file|grüner Ausführungsindikator|green execution indicator/);
     expect(text).not.toMatch(/BR-CO-16|PrepaidAmount|119,00|119\.00|Hugo Martin|docs\.google|drive\.google|2026-/);
   });
 });
