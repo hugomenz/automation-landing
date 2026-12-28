@@ -173,6 +173,14 @@ export class ContentPageComponent {
   readonly isAccounting = this.page.key.startsWith('buchhaltung-');
   readonly isCases = this.isAccounting || this.page.key.startsWith('cases-') || this.isMistralCases;
   readonly isMcp = this.page.key === 'mcp-projects-de' || this.page.key === 'mcp-projects-en';
+  // A featured node may point at the same file as a result. Show the original
+  // once and keep a direct zoom action at the node.
+  private readonly overview = this.page.workflowOverview;
+  private readonly resultCaptures = this.overview ? this.page.sections.find(s => s.id === 'result')?.captures : undefined;
+  readonly resultImages = new Set(this.resultCaptures?.map(c => c.src));
+  // Studio uses a real output as its overview. Keep its specific caption there.
+  readonly leadCapture = this.resultCaptures?.find(c => this.overview && 'image' in this.overview && this.overview.image.src === c.src);
+  readonly remainingCaptures = this.leadCapture && this.resultCaptures?.filter(c => c !== this.leadCapture);
   readonly hasScreenshots = this.page.sections.some((section) => section.id === 'screenshots');
   readonly portrait = siteConfig.founder;
 

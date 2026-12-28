@@ -37,18 +37,8 @@
 .original-scroll:focus-visible { outline-offset: -2px; }
 .original-scroll img { max-width: none; }
 .original-view p { max-width: 65ch; padding: 12px; overflow-wrap: anywhere; }
-.flow-designer .flow-map { display: none; }
-:is(.node-evidence, .designer-capture) .flow-map { display: grid; grid-column: 1 / -1; position: static; grid-row: auto; }
-.flow-designer { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto; }
-.flow-designer .flow-intro { align-self: start; }
-@container (max-width: 41.25rem) {
-  .flow-designer { display: block; }
-  .flow-intro .btn { margin-bottom: 16px; }
-}
 @media (max-width: 520px) {
   .original-bar .mono { display: none; }
 }
 
-.node-evidence .flow-map img { width: auto; max-width: 100%; height: auto; }
-@container (max-width: 41.25rem) { :is(.node-evidence, .designer-capture) .flow-map { margin-bottom: 16px; } }
 .workflow-diagram.local-check .workflow-node { border: 0; background: transparent; padding: 4px; }

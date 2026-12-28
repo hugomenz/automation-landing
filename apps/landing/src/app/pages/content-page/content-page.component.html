@@ -254,27 +254,34 @@
       } @else {
       <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
-          <div class="flow-designer" [class.designer-capture]="page.key.startsWith('workflow-power-automate-')"
-            [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
-            <button class="flow-map" [appCapture]="overview.image" [captureLang]="page.lang">
-              <img [src]="overview.image.src" [alt]="overview.image.alt"
-                [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
-            </button>
+          <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
             <div class="flow-intro">
-              <h2>Workflow</h2>
-              <button class="btn btn-primary capture-text-trigger" [appCapture]="overview.image" [captureLang]="page.lang">
-                {{ page.lang === 'de' ? 'Workflow vergrößern' : 'Enlarge workflow' }}
+              <button class="btn flow-map" [appCapture]="overview.image" [captureLang]="page.lang">
+                <span class="map-label">
+                  <span>Workflow</span>
+                  <strong>{{ de ? 'Vergrößern' : 'Enlarge' }}</strong>
+                </span>
+                <img [src]="overview.image.src" [alt]="overview.image.alt"
+                  [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
               </button>
             </div>
             <div class="flow-parts">
               @for (part of overview.parts; track part.src) {
-                <details [attr.open]="overview.featuredPart === $index + 1 ? '' : null">
-                  <summary><span class="mono">{{ $index + 1 }}</span>{{ part.alt }}</summary>
-                  <button class="workflow-original" [appCapture]="part" [captureLang]="page.lang">
-                    <img [src]="part.src" [alt]="part.alt" [width]="part.width" [height]="part.height"
-                      loading="lazy" decoding="async" />
-                  </button>
-                </details>
+                @let featured = overview.featuredPart === $index + 1;
+                @let inResults = resultImages.has(part.src);
+                @if ((!isInvoiceDetail || part.src !== invoiceBranch.src) && (featured || !inResults)) {
+                  <details class="node-detail" [attr.open]="featured ? '' : null">
+                    <summary>{{ part.alt }}</summary>
+                    <button class="workflow-original" [class.capture-text-trigger]="inResults" [appCapture]="part" [captureLang]="page.lang">
+                      @if (inResults) {
+                        {{ de ? 'Ausgabe vergrößern' : 'Enlarge output' }}
+                      } @else {
+                        <img [src]="part.src" [alt]="part.alt" [width]="part.width" [height]="part.height"
+                          [attr.loading]="featured ? 'eager' : 'lazy'" decoding="async" />
+                      }
+                    </button>
+                  </details>
+                }
               }
             </div>
           </div>
@@ -300,13 +307,10 @@
           </ol>
         }
         <figcaption>
-          <span>{{ overview.caption }}</span>
+          <span>{{ leadCapture?.caption ?? overview.caption }}</span>
           @if ('image' in overview && overview.evidenceKind === 'local-check') {
             <a [href]="overview.image.src">{{ de ? 'Originalbild öffnen' : 'Open original image' }}</a>
           }
-          <a [href]="page.path + '#steps'">
-            {{ page.lang === 'de' ? 'Ablauf lesen' : 'Read the walkthrough' }} <span aria-hidden="true">↓</span>
-          </a>
           <a [href]="page.path + '#result'">
             {{ overview.resultLinkLabel ?? (page.lang === 'de' ? 'Zum Testergebnis' : 'See the test results') }} <span aria-hidden="true">↓</span>
           </a>
@@ -449,6 +453,7 @@
       <div class="container section-layout">
         <ng-template #sectionBody>
         <div class="section-content">
+          @let compactSteps = page.workflowOverview && section.id === 'steps' && section.ordered && section.items?.length;
           @if (!isSupportingSection(section.id) || section.eyebrow || section.intro) {
           <div class="section-head" >
             @if (section.eyebrow) {
@@ -458,7 +463,7 @@
               <span class="anchor-alias" [id]="page.lang === 'de' ? 'einstieg' : 'starting-point'"></span>
             }
             @if (!isSupportingSection(section.id)) { <h2>{{ section.heading }}</h2> }
-            @if (section.intro) {
+            @if (section.intro && !compactSteps) {
               <p class="section-intro">{{ section.intro }}</p>
             }
           </div>
@@ -514,12 +519,72 @@
             </div>
           }
 
+          @let captures = section.id === 'result' && remainingCaptures
+            ? remainingCaptures : section.captures ?? (section.evidence ? [section.evidence] : []);
+          @let showProofFirst = page.workflowOverview && section.id === 'result' && captures.length && !workflowEvidence();
+          <ng-template #sectionProof>
+            @if (workflowEvidence(); as evidenceTemplate) {
+              <ng-container *ngTemplateOutlet="evidenceTemplate; context: { $implicit: section }" />
+            } @else if (captures.length) {
+              <div [class.workflow-captures]="captures.length > 1" [class.batch-proof]="section.editorialProof">
+                @for (evidence of captures; track evidence.src) {
+                  <figure class="section-evidence">
+                    @if (showProofFirst && evidence.title) { <strong class="capture-title">{{ evidence.title }}</strong> }
+                    <button [appCapture]="evidence" [captureLang]="page.lang">
+                      <img
+                        [src]="evidence.src"
+                        [alt]="evidence.alt"
+                        [width]="evidence.width"
+                        [height]="evidence.height"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                    <figcaption>
+                      @if (!showProofFirst && evidence.title) { <strong>{{ evidence.title }}</strong> }
+                      {{ evidence.caption }}
+                    </figcaption>
+                  </figure>
+                }
+                @if (section.editorialProof; as rows) {
+                  <table>
+                    <caption>{{ section.editorialProofTitle }}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">{{ de ? 'Referenz' : 'Reference' }}</th>
+                        <th scope="col">{{ de ? 'Ergebnis' : 'Result' }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (row of rows; track row.label) {
+                        <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+                      }
+                    </tbody>
+                  </table>
+                }
+              </div>
+            }
+          </ng-template>
+          @if (showProofFirst) { <ng-container *ngTemplateOutlet="sectionProof" /> }
+
           @if (section.items) {
             @if (section.id === 'power-automate-workflows') {
               <details class="section-code" data-designer-archive>
                 <summary>{{ page.lang === 'de' ? 'Acht Designerübungen öffnen' : 'Open eight designer exercises' }}</summary>
                 <ul class="archive-links">@for(item of section.items; track item.id){ @if(item.link){ <li [id]="item.id" tabindex="-1"><a [href]="item.link.href">{{item.title}}</a></li> } }</ul>
               </details>
+            } @else if (compactSteps) {
+              <ol class="workflow-steps">
+                @for (item of section.items; track $index) {
+                  <li [attr.id]="item.id">
+                    <details>
+                      <summary><span class="mono">{{ $index + 1 }}</span>{{ item.title }}</summary>
+                      @if ($first && section.intro) { <p>{{ section.intro }}</p> }
+                      <p>{{ item.body }}</p>
+                    </details>
+                  </li>
+                }
+              </ol>
             } @else if (section.ordered) {
               <ol class="item-grid step-grid order-ledger">
                 @for (item of section.items; track $index) {
@@ -626,47 +691,7 @@
             }
           }
 
-          @let captures = section.captures ?? (section.evidence ? [section.evidence] : []);
-          @if (workflowEvidence(); as evidenceTemplate) {
-            <ng-container *ngTemplateOutlet="evidenceTemplate; context: { $implicit: section }" />
-          } @else if (captures.length) {
-            <div [class.workflow-captures]="captures.length > 1" [class.batch-proof]="section.editorialProof">
-              @for (evidence of captures; track evidence.src) {
-                <figure class="section-evidence">
-                  <button [appCapture]="evidence" [captureLang]="page.lang">
-                    <img
-                      [src]="evidence.src"
-                      [alt]="evidence.alt"
-                      [width]="evidence.width"
-                      [height]="evidence.height"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </button>
-                  <figcaption>
-                    @if (evidence.title) { <strong>{{ evidence.title }}</strong> }
-                    {{ evidence.caption }}
-                  </figcaption>
-                </figure>
-              }
-              @if (section.editorialProof; as rows) {
-                <table>
-                  <caption>{{ section.editorialProofTitle }}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">{{ de ? 'Referenz' : 'Reference' }}</th>
-                      <th scope="col">{{ de ? 'Ergebnis' : 'Result' }}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (row of rows; track row.label) {
-                      <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
-                    }
-                  </tbody>
-                </table>
-              }
-            </div>
-          }
+          @if (!showProofFirst) { <ng-container *ngTemplateOutlet="sectionProof" /> }
 
           @if (section.codeExample; as example) {
             <details class="section-code">
