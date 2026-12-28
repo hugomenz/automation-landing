@@ -4,7 +4,7 @@ ul {
   position: relative;
   display: flex;
   align-items: center;
-  --space: 1.75rem;
+  --space: 1.25rem;
   gap: var(--space);
   overflow-x: auto;
   overflow-anchor: none;
