@@ -57,21 +57,25 @@ async function audit(browser, base, width, lang) {
   assert.deepEqual(await makeLinks(), grouped);
   const allRows = page.locator('.complete-list article:visible');
   const inventory = await allRows.evaluateAll(rows => rows.map(row => row.dataset.technologies.split('|')));
+  await page.locator('.task-toggle').click();
+  const tech = page.locator('select.technology-filter');
+  const names = await tech.evaluate(el => Object.fromEntries(Array.from(el.options, o => [o.value, o.text])));
   const counts = {};
   for (const name of new Set(inventory.flat())) {
-    const filter = page.locator('.technology-filter').getByRole('button', { name, exact: true });
     counts[name] = inventory.filter(row => row.includes(name)).length;
-    assert.equal(Number(await filter.locator('span').innerText()), counts[name], name);
+    assert.equal(names[name], name + ' (' + counts[name] + ')');
   }
   console.log('Inventory', lang, width, inventory.length, JSON.stringify(counts));
-  await page.locator('.technology-filter').getByRole('button', { name: 'Make', exact: true }).click();
-  await page.locator('.technology-filter [aria-pressed="true"]').filter({ hasText: 'Make' }).waitFor();
+  await tech.selectOption('Make');
+  await page.locator('.remove-filter').filter({hasText:'Make'}).waitFor();
+  assert.equal(await tech.inputValue(), 'Make');
   assert.equal(await allRows.count(), 6);
   assert.deepEqual(await makeLinks(), grouped);
   await page.locator('.reset-filters').click();
-  await page.locator('.reset-filters').waitFor({ state: 'hidden' });
+  await page.locator('.remove-filter').waitFor({state:'detached'});
+  assert.equal(await tech.inputValue(), 'all');
   assert.equal(await allRows.count(), inventory.length);
-  await page.locator('.view-all').click();
+  await page.locator('.view-groups').click();
   await page.locator('.platform-groups').waitFor();
   for (const [id, de, en, rows] of cases) {
     const route = directory + 'make/' + (lang === 'de' ? de : en) + '/';

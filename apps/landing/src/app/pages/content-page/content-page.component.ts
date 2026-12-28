@@ -89,7 +89,7 @@ export class ContentPageComponent {
   ] as const;
   readonly selection = signal<Selection>(allCases);
   readonly listView = signal(false);
-  readonly tasksOpen = signal(false);
+  readonly filtersOpen = signal(false);
   readonly expanded = signal<readonly string[]>([]);
   private readonly catalogueSource = this.isCatalogue ? this.page.sections.find(s => s.id === 'cases')?.items ?? [] : [];
   private readonly catalogueMake = this.isCatalogue ? this.page.sections.find(s => s.id === 'make-workflows')?.items ?? [] : [];
@@ -146,9 +146,12 @@ export class ContentPageComponent {
   readonly unfiltered = computed(() => this.selection().technology === 'all' && this.selection().task === 'all');
   readonly grouped = computed(() => this.unfiltered() && !this.listView());
   readonly groups = groupCases(this.catalogue);
-  readonly selectedLabels = computed(() => {
+  readonly activeFilters = computed(() => {
     const { task, technology } = this.selection();
-    return [technology === 'all' ? '' : technology, task === 'all' ? '' : this.categoryLabel(task)].filter(Boolean).join(' · ');
+    return [
+      { key: 'technology', label: technology === 'all' ? '' : technology },
+      { key: 'task', label: task === 'all' ? '' : this.categoryLabel(task) },
+    ].filter(filter => filter.label);
   });
   readonly technologiesOf = technologiesOf;
 
@@ -192,7 +195,7 @@ export class ContentPageComponent {
         const technology = this.technologies.find(name => name === saved?.menzTechnology) ?? 'all';
         this.selection.set({ task, technology });
         this.listView.set(saved?.menzList === true);
-        this.tasksOpen.set(saved?.menzTasksOpen === true);
+        this.filtersOpen.set(saved?.menzTasksOpen === true);
         if (Array.isArray(saved?.menzGroups)) this.expanded.set(saved.menzGroups);
         if (saved?.menzReturn) {
           this.changeDetector.detectChanges();
@@ -211,10 +214,10 @@ export class ContentPageComponent {
     this.saveIndex();
   }
 
-  protected toggleList(): void {
-    this.listView.set(!this.listView() || !this.unfiltered());
+  protected showDirectory(list: boolean): void {
+    this.listView.set(list);
     this.selection.set(allCases);
-    this.tasksOpen.set(false);
+    this.filtersOpen.set(false);
     this.saveIndex();
   }
 
@@ -227,14 +230,34 @@ export class ContentPageComponent {
     const { task, technology } = this.selection();
     history.replaceState({
       ...history.state, menzCatalogueFilter: task, menzTechnology: technology,
-      menzList: this.listView(), menzGroups: this.expanded(), menzTasksOpen: this.tasksOpen(),
+      menzList: this.listView(), menzGroups: this.expanded(), menzTasksOpen: this.filtersOpen(),
       menzReturn: id ? { id, top: window.scrollY } : null,
     }, '', location.pathname + location.search + (id ? location.hash : ''));
   }
 
+  protected revealPill(event: FocusEvent): void {
+    // Browsers can leave a partially visible button clipped when tabbing backwards.
+    const button = event.target;
+    if (button instanceof HTMLButtonElement && button.matches(':focus-visible')) {
+      button.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
+    }
+  }
+
+  protected closeFilters(): void {
+    if (!this.filtersOpen()) return;
+    this.filtersOpen.set(false);
+    this.saveIndex();
+    document.getElementById('task')?.focus();
+  }
+
+  protected removeFilter(key: string): void {
+    this.applyFilters(key === 'technology' ? { technology: 'all' } : { task: 'all' });
+    document.getElementById('task')?.focus();
+  }
+
   protected resetIndex(): void {
     this.applyFilters();
-    document.querySelector<HTMLButtonElement>('.technology-filter button')?.focus();
+    document.getElementById('task')?.focus();
   }
 
   protected clearTask(): void {
@@ -249,6 +272,7 @@ export class ContentPageComponent {
     if (this.isCatalogue) {
       this.selection.set(allCases);
       this.listView.set(false);
+      this.filtersOpen.set(false);
       const group = this.groups.find(g => g.rows.some(row => row.item.id === id)
         || (id === 'power-automate-workflows' && g.name === 'Power Automate')
         || (id === 'mistral-workflows' && g.name === 'Mistral'));

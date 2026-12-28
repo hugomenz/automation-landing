@@ -157,7 +157,7 @@ const visibleControls=()=>{
   const openInvoiceFromCatalogue=async pg=>{
     await pg.goto(origin+catalogue,{waitUntil:'networkidle'});
     await pg.locator('.task-toggle').click();
-    await pg.locator('.catalogue-filter button').nth(1).click();
+    await pg.locator('select.catalogue-filter').selectOption('accounting');
     const link=pg.locator('.stitch-catalogue a[href="'+invoiceDetail+'"]:visible');
     await link.waitFor({state:'visible'});await link.click();await pg.waitForURL(origin+invoiceDetail);
   };
@@ -359,7 +359,7 @@ const visibleControls=()=>{
       await open(catalogue);
       const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
       const categories=['all','accounting','orders','communication','repair','software','property'];
-      const filters=page.locator('.catalogue-filter button');
+      const filters=page.locator('select.catalogue-filter');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
@@ -383,8 +383,8 @@ const visibleControls=()=>{
         assert.equal(await page.locator('#'+id).count(),1,'legacy catalogue fragment '+id);
       }
       assert.equal(await page.locator('[data-platform="Power Automate"] article:visible').count(),8);
-      if(!await page.locator('.catalogue-filter button').first().isVisible())await page.locator('.task-toggle').click();
-      await page.locator('.catalogue-filter button').last().click();
+      if(!await page.locator('select.catalogue-filter').isVisible())await page.locator('.task-toggle').click();
+      await filters.selectOption('property');
       await page.evaluate(()=>{location.hash='power-automate-form-intake';});
       await page.locator('#power-automate-form-intake a').waitFor();
       assert(await page.locator('#power-automate-form-intake a').isVisible());
@@ -398,7 +398,7 @@ const visibleControls=()=>{
       const handover = de ? '/faelle/n8n/verwalterwechsel/' : '/en/cases/n8n/property-handover/';
       await open(catalogue);
       await page.locator('.task-toggle').click();
-      await page.getByRole('button', {name: de ? 'Hausverwaltung' : 'Property management', exact: true}).click();
+      await filters.selectOption('property');
       const viewHandover = page.locator('#property-handover a');
       await viewHandover.waitFor();
       assert.equal(await viewHandover.getAttribute('href'), handover);
@@ -451,7 +451,7 @@ const visibleControls=()=>{
       // Reach the draft report from the orders filter and switch to the same case.
       await open(catalogue);
       await page.locator('.task-toggle').click();
-      await filters.nth(categories.indexOf('orders')).click();
+      await filters.selectOption('orders');
       const trytonLink=trytonRow.locator('a');
       await trytonLink.waitFor({state:'visible'});
       await trytonLink.focus();await trytonLink.press('Enter');await page.waitForURL(origin+trytonPath);
@@ -810,8 +810,8 @@ const visibleControls=()=>{
       result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:4,viewport:width,indexReflow,articleReflow};
       // Enter through the catalogue, then inspect the local run at native size.
       await open(catalogue);
-      if(!await page.locator('.catalogue-filter button').first().isVisible())await page.locator('.task-toggle').click();
-      await page.locator('.catalogue-filter button').nth(2).click();
+      if(!await page.locator('select.catalogue-filter').isVisible())await page.locator('.task-toggle').click();
+      await page.locator('select.catalogue-filter').selectOption('orders');
       const kitPath=de?'/faelle/n8n/montagesets-pruefen/':'/en/cases/n8n/kit-check/';
       const kitLink=page.locator('article#kit-check[data-category="orders"] a[href]');
       assert.equal(await kitLink.getAttribute('href'),kitPath);

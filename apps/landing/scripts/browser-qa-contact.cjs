@@ -14,7 +14,7 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
   const message = dialog.locator('#contact-message');
   const testing = page.locator('[data-cta="contact-qa-' + lang + '"]');
   const development = page.locator('.final-cta [data-cta="contact-angular-' + lang + '"]');
-  const filter = page.locator('.catalogue-filter').getByRole('button', { name: 'QA', exact: true });
+  const filter = page.locator('select.catalogue-filter');
   const evidence = page.locator('#qa-own-site a');
   const posts = [];
   const errors = [];
@@ -112,11 +112,11 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
 
     await page.goto(origin + catalogue, { waitUntil: 'networkidle' });
     await page.locator('.task-toggle').press('Enter');
-    await filter.press('Enter');
+    await filter.selectOption('software');
     await page.locator('.complete-list').waitFor();
     for (let i = 0; i < 2; i++) {
       await evidence.waitFor();
-      assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+      assert.equal(await filter.inputValue(), 'software');
       await evidence.press('Enter');
       await page.waitForURL(origin + qa);
       await activate(testing);
@@ -125,17 +125,17 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
       await page.goBack({ waitUntil: 'networkidle' });
       assert.equal(page.url(), origin + catalogue);
       await evidence.waitFor();
-      assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+      assert.equal(await filter.inputValue(), 'software');
       assert.equal(await page.locator('.stitch-catalogue article[data-category]:visible').count(), 1);
     }
     await capture('back');
     await page.reload({ waitUntil: 'networkidle' });
     await evidence.waitFor();
-    assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+    assert.equal(await filter.inputValue(), 'software');
     await page.goto(origin + catalogue + '#power-automate-form-intake');
     await page.locator('#power-automate-form-intake a').waitFor();
     if (!await filter.isVisible()) await page.locator('.task-toggle').click();
-    assert.equal(await filter.getAttribute('aria-pressed'), 'false');
+    assert.equal(await filter.inputValue(), 'all');
 
     await page.goto(origin + services, { waitUntil: 'networkidle' });
     await page.locator('main a[href="' + application + '"]').first().click();
@@ -146,8 +146,8 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
 
     await page.goto(origin + catalogue, { waitUntil: 'networkidle' });
     await page.locator('.task-toggle').click();
-    assert.equal(await filter.getAttribute('aria-pressed'), 'false', 'a fresh visit starts unfiltered');
-    await filter.click();
+    assert.equal(await filter.inputValue(), 'all', 'a fresh visit starts unfiltered');
+    await filter.selectOption('software');
     await page.locator('.complete-list').waitFor();
     await evidence.click();
     await page.waitForURL(origin + qa);

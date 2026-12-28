@@ -305,49 +305,62 @@
   } @else { <ng-container *ngTemplateOutlet="fullOverview" /> }
 
   @if (isCatalogue) {
-    <section class="container case-facets" [attr.aria-label]="de ? 'Praxisbeispiele filtern' : 'Filter case studies'">
+    <section class="container case-facets" [attr.aria-label]="de ? 'Workflows filtern' : 'Filter workflows'"
+      (keydown.escape)="closeFilters()">
       <div class="directory-actions">
-        <button class="view-all btn btn-primary" type="button" aria-controls="cases" (click)="toggleList()">
-          @if (listView() && unfiltered()) {
-            {{ de ? 'Nach Plattform' : 'By platform' }}
+        <div class="filter-pills" (focusin)="revealPill($event)">
+          @if (unfiltered()) {
+            <button type="button" class="view-groups" [attr.aria-pressed]="grouped()" aria-controls="cases" (click)="showDirectory(false)">
+              {{ de ? 'Gruppen' : 'Groups' }}
+            </button>
+            <button type="button" class="view-all" [attr.aria-pressed]="listView()" aria-controls="cases" (click)="showDirectory(true)">
+              {{ de ? 'Alle' : 'All' }} ({{ catalogue.length }})
+            </button>
           } @else {
-            {{ de ? 'Alle Workflows' : 'All workflows' }} ({{ catalogue.length }})
+            @for (filter of activeFilters(); track filter.key) {
+              <button class="remove-filter" type="button" (click)="removeFilter(filter.key)"
+                [attr.aria-label]="de ? 'Filter entfernen: ' + filter.label : 'Remove filter: ' + filter.label">
+                {{ filter.label }} <span aria-hidden="true">×</span>
+              </button>
+            }
           }
+        </div>
+        <button class="task-toggle" type="button" id="task" [attr.aria-expanded]="filtersOpen()" aria-controls="filter-options"
+          (click)="filtersOpen.set(!filtersOpen()); saveIndex()">
+          {{ de ? 'Filter' : 'Filters' }}
+          @if (!unfiltered()) { <span class="filter-count">({{ activeFilters().length }})</span> }
+          <span class="filter-chevron" aria-hidden="true"></span>
         </button>
-        <button class="task-toggle" type="button" id="task" [attr.aria-expanded]="tasksOpen()" aria-controls="task-options"
-          (click)="tasksOpen.set(!tasksOpen()); saveIndex()">
-          {{ de ? 'Aufgabe' : 'Task' }} <span aria-hidden="true">{{ tasksOpen() ? '−' : '+' }}</span>
+      </div>
+      <div class="filter-options" id="filter-options" [hidden]="!filtersOpen()">
+        <label for="technology">{{ de ? 'Plattform / Tool' : 'Platform / tool' }}
+          <select class="technology-filter" id="technology" #tool aria-controls="cases"
+            (change)="applyFilters({ technology: tool.value })">
+            @for (name of technologies; track name) {
+              <option [value]="name" [selected]="selection().technology === name">
+                {{ name === 'all' ? (de ? 'Alle' : 'All') : name }} ({{ results().technologies.get(name) ?? 0 }})
+              </option>
+            }
+          </select>
+        </label>
+        <label for="task-category">{{ de ? 'Aufgabe' : 'Task' }}
+          <select class="catalogue-filter" id="task-category" #categorySelect aria-controls="cases"
+            (change)="applyFilters({ task: categorySelect.value })">
+            @for (category of categories; track category.id) {
+              <option [value]="category.id" [selected]="selection().task === category.id">
+                {{ de ? category.de : category.en }} ({{ results().tasks.get(category.id) ?? 0 }})
+              </option>
+            }
+          </select>
+        </label>
+      </div>
+      <div class="filter-summary" [hidden]="unfiltered() && !filtersOpen()">
+        <button class="reset-filters" type="button" [disabled]="unfiltered()" (click)="resetIndex()">
+          {{ de ? 'Zurücksetzen' : 'Reset filters' }}
         </button>
-        @if (!unfiltered()) {
-          <button class="reset-filters" type="button" (click)="resetIndex()">{{ de ? 'Filter zurücksetzen' : 'Reset filters' }}</button>
-        }
-      </div>
-      <div class="catalogue-filter" role="group" id="task-options" [hidden]="!tasksOpen()" aria-labelledby="task">
-        @for (category of categories; track category.id) {
-          <button type="button" [attr.aria-pressed]="selection().task === category.id" aria-controls="cases"
-            [attr.aria-describedby]="'task-total-' + category.id" (click)="applyFilters({ task: category.id })">
-            {{ de ? category.de : category.en }}
-            <span aria-hidden="true" [id]="'task-total-' + category.id">{{ results().tasks.get(category.id) ?? 0 }}</span>
-          </button>
-        }
-      </div>
-      <h2 id="technology">{{ de ? 'Plattformen und Werkzeuge' : 'Platforms and tools' }}</h2>
-      <div class="technology-filter" role="group" aria-labelledby="technology">
-        @for (name of technologies; track name; let i = $index) {
-          <button type="button" [attr.aria-pressed]="selection().technology === name" aria-controls="cases"
-            [attr.aria-describedby]="'tech-total-' + i" (click)="applyFilters({ technology: name })">
-            {{ name === 'all' ? (de ? 'Alle' : 'All') : name }}
-            <span aria-hidden="true" [id]="'tech-total-' + i">{{ results().technologies.get(name) ?? 0 }}</span>
-          </button>
-        }
-      </div>
-      <div class="result-line" role="status" aria-atomic="true">
-        @if (!grouped()) {
-          <span>{{ selectedLabels() || (de ? 'Alle Workflows' : 'All workflows') }}</span>
-          <strong>{{ results().matches.size }}
-            {{ de ? (results().matches.size === 1 ? 'Beispiel' : 'Beispiele') : (results().matches.size === 1 ? 'example' : 'examples') }}
-          </strong>
-        }
+        <span class="result-line" role="status" aria-atomic="true">
+          {{ results().matches.size }} {{ de ? 'von' : 'of' }} {{ catalogue.length }} {{ de ? 'Workflows' : 'workflows' }}
+        </span>
       </div>
     </section>
     <section class="container stitch-catalogue" id="cases" tabindex="-1" [attr.aria-label]="de ? 'Ergebnisse' : 'Results'">
