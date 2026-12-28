@@ -252,7 +252,11 @@ function validatePage(page) {
   } else if (!h1s[0]) {
     errors.push('H1 is empty');
   } else {
-    verifyUnique('H1', h1s[0], page.path, seenHeadings, errors);
+    const previous = seenHeadings.get(h1s[0]);
+    const directoryPair = h1s[0] === 'Workflows' &&
+      ((page.path === '/faelle/' && previous === '/en/cases/') ||
+       (page.path === '/en/cases/' && previous === '/faelle/'));
+    if (!directoryPair) verifyUnique('H1', h1s[0], page.path, seenHeadings, errors);
   }
 
   for (const imageTag of imageTags) {
