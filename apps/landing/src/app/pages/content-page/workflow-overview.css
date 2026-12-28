@@ -1,5 +1,5 @@
-.page-workflow .page-hero { padding-block: clamp(24px, 4vw, 48px) 20px; }
-.page-workflow .hero-copy h1 { max-width: 32ch; margin-top: 8px; }
+.page.page-workflow .page-hero { padding-block: 24px 16px; }
+.page.page-workflow .hero-copy h1 { max-width: 36ch; }
 .page-workflow .hero-lead { margin-top: 10px; }
 .page-workflow #steps,
 .page-workflow #screenshots,
@@ -63,54 +63,60 @@
 }
 .workflow-original:hover > span { text-decoration: underline; }
 
-.flow-designer {
-  display: grid;
-  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  gap: 18px clamp(18px, 4vw, 48px);
-  align-items: start;
+/* The label and original form one zoom target, with no icon covering a node. */
+.workflow-overview button.flow-map { width: 100%; }
+.workflow-overview button.flow-map::after { display: none; }
+.flow-map img { max-width: 100%; object-fit: contain; height: auto; max-height: min(36rem, 66vh); margin: auto; }
+.map-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  min-height: 44px;
+  color: var(--text-secondary);
+  font-size: .9375rem;
   overflow-wrap: anywhere;
 }
-.flow-map {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  cursor: zoom-in;
-}
-.flow-map:hover { border-color: var(--accent); }
-.flow-map img { width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
-.flow-intro { align-self: end; }
-.flow-intro h2 { font-size: 1.5rem; }
-.flow-intro h2 + .btn { margin-top: 12px; }
-.flow-intro .btn { max-width: 100%; text-align: center; }
-.flow-parts { border-top: 1px solid var(--border); }
-.flow-parts summary { min-height: 48px; padding-block: 14px; }
-.flow-parts summary .mono { margin-inline: 8px 14px; color: var(--accent); }
-.flow-parts .workflow-original { margin-bottom: 16px; }
-.flow-parts .workflow-original > span {
-  margin: 0 0 10px;
-  padding: 0;
-  background: transparent;
+.map-label strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.map-label > span { font-size: 1.125rem; font-weight: 600; color: var(--text); }
+.map-label strong::before { content: '⤢'; display: inline-block; margin-right: .4em; }
+.node-detail { margin-top: 6px; }
+.node-detail .capture-text-trigger {
+  min-height: 44px;
   color: var(--accent);
-  font-size: 0.9375rem;
+  font: inherit;
+  background: none;
+  border: none;
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
-@container (min-width: 41.26rem) {
-  .flow-map { position: sticky; top: var(--header-offset); }
-  .flow-map img { max-height: min(32rem, 70vh); }
+.node-detail .workflow-original { margin: 0 auto 16px; }
+.workflow-steps { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--border); }
+.workflow-steps summary, .node-detail summary {
+  min-height: 48px;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
 }
-@container (max-width: 41.25rem) {
-  .flow-map { grid-row: auto; align-self: center; }
-  .flow-map img { max-height: 15rem; }
-  .flow-intro { align-self: center; }
-  .flow-parts { grid-column: 1 / -1; }
+.workflow-steps .mono { color: var(--accent); margin: 0 1rem 0 .4rem; }
+.workflow-steps p { padding: 0 0 14px; max-width: 68ch; }
+.page-workflow #steps:has(.workflow-steps) { padding-block: 12px 24px; }
+.page-workflow #result:has(.section-evidence) { padding-top: 24px; }
+.page-workflow #result .workflow-captures { margin-block: 16px 28px; }
+.page-workflow .section-evidence img { width: auto; }
+.capture-title { display: block; margin-bottom: 8px; font-size: 1rem; overflow-wrap: anywhere; }
+.workflow-steps summary:focus-visible, .node-detail summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
-@container (max-width: 17rem) {
-  .flow-designer { grid-template-columns: minmax(0, 1fr); }
+.workflow-steps summary, .node-detail summary { scroll-margin-block: var(--header-offset) 16px; }
+.workflow-overview figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 48rem) {
+  .workflow-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+}
+@media (max-width: 40rem) {
+  .map-label { align-items: baseline; padding-bottom: 8px; }
+  .map-label span { flex: 1; }
+  .flow-map img { max-height: 42vh; }
 }
 
 .workflow-diagram {

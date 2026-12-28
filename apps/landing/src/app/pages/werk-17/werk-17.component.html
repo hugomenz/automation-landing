@@ -18,7 +18,6 @@
         </figcaption>
       </figure>
       <nav [attr.aria-label]="de ? 'Werk 17 im Detail' : 'Werk 17 in detail'">
-        <a [href]="page.path + '#steps'">{{ de ? 'Ablauf' : 'Steps' }}</a>
         <a [href]="page.path + '#outputs'">{{ de ? 'Knotenausgaben' : 'Node outputs' }}</a>
         <a [href]="page.path + '#result'">{{ de ? 'Testergebnisse' : 'Test results' }}</a>
         <a [href]="page.path + '#screenshots'">{{ de ? 'Teilworkflows' : 'Sub-workflows' }}</a>
@@ -55,18 +54,16 @@
           }
         </tbody>
       </table>
-      <p>{{ de
-        ? 'Die Ausschnitte zeigen Eingaben und Ausgaben der gespeicherten n8n-Läufe. Jeder Teilworkflow hat eine eigene Nummer.'
-        : 'These excerpts show inputs and outputs from saved n8n runs. Each sub-workflow has its own run number.' }}</p>
+      <p>{{ de ? 'Die Nummern bezeichnen die gespeicherten n8n-Läufe der einzelnen Workflows.' : 'Numbers identify saved n8n runs of the individual workflows.' }}</p>
       @for (record of records; track record.title) {
         <details [attr.open]="$first ? '' : null">
           <summary>{{ record.title }}</summary>
-          <p>{{ record.text }}</p>
           <div class="pair">
             @for (shot of record.shots; track shot.src) {
               <ng-container *ngTemplateOutlet="picture; context: { $implicit: shot, panel: true }" />
             }
           </div>
+          <p>{{ record.text }}</p>
         </details>
       }
     </section>
