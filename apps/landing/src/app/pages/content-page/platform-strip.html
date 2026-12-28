@@ -3,7 +3,7 @@
     <ul #rail id="platforms" role="list" tabindex="0"
         [attr.aria-label]="de() ? 'Plattformen durchsuchen' : 'Browse platforms'"
         [attr.aria-description]="de() ? 'Berühren oder fokussieren stoppt die Bewegung. Mit den Pfeiltasten blättern.' : 'Touch or focus to stop movement. Browse with the arrow keys.'"
-        (focusin)="stop()" (pointerdown)="stop()" (wheel)="stop()" (keydown)="navigate($event)">
+        (animationend)="stop()" (focusin)="stop()" (pointerdown)="stop()" (wheel)="stop()" (keydown)="navigate($event)">
       @for (tool of items; track tool.name) {
         <li>
           @if (tool.icon) {

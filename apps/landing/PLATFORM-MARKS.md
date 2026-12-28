@@ -31,7 +31,7 @@ hidden because their images already contain the name.
 | WISO MeinBüro | Manual check. No applicable mark grant identified in the [Buhl product material](https://www.buhl.de/software/). |
 | sevdesk | Manual check. No mark grant for this use identified from [sevdesk](https://sevdesk.de/). |
 | Proteus | Local Tryton client test. [Tryton client](https://docs.tryton.org/latest/client-library/). No separate licensed product mark identified. |
-| HubSpot | Trial preview only. No written logo permission under the [trade mark guidelines](https://legal.hubspot.com/tm-usage-guidelines). |
+| HubSpot | One published workflow. Read-only access to a HubSpot developer test portal, followed by a manual handoff to n8n. No writeback. No written logo permission under the [trade mark guidelines](https://legal.hubspot.com/tm-usage-guidelines). |
 | Beancount | Same local journal. [Project source](https://github.com/beancount/beancount). No approved standalone mark identified. |
 
 ## Excluded from this promotional strip

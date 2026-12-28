@@ -308,7 +308,7 @@ const visibleControls=()=>{
     const rail=band.locator('#platforms');
     const names=await rail.locator('li').evaluateAll(items=>items.map(li=>li.textContent.trim()));
     assert.equal(names.length,14);
-    assert.equal(new Set(names).size,names.length,'one item per name, including during the loop');
+    assert.equal(new Set(names).size,names.length,'one item per name, including during the entrance');
     assert.deepEqual(names.slice(0,4),['n8n','Make','Telegram','Dolibarr']);
     assert.equal(await rail.locator('small, br, li > :not(img, span)').count(),0,'no status row');
     assert.equal(await rail.evaluate(el=>el.getAnimations({subtree:true}).length),0,'reduced motion is static on load');
@@ -355,13 +355,21 @@ const visibleControls=()=>{
       await page.emulateMedia({reducedMotion:'no-preference'});
       await open(home);
       const position=()=>rail.locator('li').first().evaluate(el=>el.getBoundingClientRect().left);
+      await rail.scrollIntoViewIfNeeded();
       const start=await position();
-      await page.waitForFunction(x=>document.querySelector('#platforms li').getBoundingClientRect().left<x-6,start);
+      await page.waitForFunction(x=>document.querySelector('#platforms li').getBoundingClientRect().left>x+5,start);
       assert.equal(await rail.locator('li').count(),names.length);
       await rail.focus();
       const stopped=await position();
       await page.waitForTimeout(350);
       assert(Math.abs(await position()-stopped)<1,'focus must permanently stop motion');
+      if(width===390){
+        await open(home);
+        await rail.scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>document.querySelector('#platforms').classList.contains('settled'),null,{timeout:5500});
+        assert.equal(await rail.evaluate(el=>el.getAnimations({subtree:true}).length),0,'automatic stop after one pass');
+        assert.equal(await rail.evaluate(el=>el.scrollLeft),0);
+      }
       await page.emulateMedia({reducedMotion:'reduce'});
       await open(home);
     }
