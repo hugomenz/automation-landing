@@ -58,8 +58,8 @@ After `npm ci` in `apps/landing`, run `npm run build:legal-local`. Serve only `d
 
 - German routes are `/impressum/` and `/datenschutz/`. English routes are `/en/legal/` and `/en/privacy/`.
 - Only the local build substitutes synthetic fixtures and an empty contact destination. It prerenders the notices with `noindex,nofollow` and leaves the public sitemap alone. Never upload this directory or request a hosted preview.
-- Both ordinary builds use `src/app/legal/legal.config.ts`. Its null value excludes all four routes, footer links and form links. No environment variable or URL enables them. The production verifier also rejects sample routes and fixture content.
-- To reproduce the browser check, set `NODE_PATH` to a directory containing `playwright-core@1.62.1` and `CHROME_BIN` to a Chromium executable as in Landing CI. Run `node scripts/browser-legal.cjs`. It serves the local build temporarily, allows only local GET requests and writes screenshots in a private temporary directory. Keep those files out of the repository.
+- Both ordinary builds use `src/app/legal/legal.config.ts`. Its null value excludes all four routes, footer links and form links. No environment variable or URL enables them. The production verifier also rejects local notice routes, links to them in HTML or the sitemap, and legal fixture markers in HTML or JavaScript.
+- To reproduce the browser check, set `NODE_PATH` to a directory containing `playwright-core@1.62.1` and `CHROME_BIN` to a Chromium executable as in Landing CI. Run `node scripts/browser-legal.cjs`. It serves the local build temporarily, allows only local GET requests and writes screenshots in a private temporary directory. It tries valid synthetic submissions in both forms with fetch intercepted and checks that the disabled destination stops each attempt before any request. Keep those files out of the repository.
 
 ### Evidence and release checklist
 

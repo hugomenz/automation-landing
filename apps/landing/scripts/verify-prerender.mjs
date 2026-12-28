@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasLegalFixture, isLegalPreviewLink, legalPaths } from './legal-hold.mjs';
 
 const SITE_ORIGIN = 'https://www.hugomenz.de';
 const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.url));
@@ -554,13 +555,31 @@ function validateRedirect({ from, to }) {
 
 // WEB83 stays on hold even if a local build accidentally targets the Pages directory.
 function checkLegalHold() {
-  const paths = ['/impressum/', '/datenschutz/', '/en/legal/', '/en/privacy/'];
-  const failures = paths.filter(path => existsSync(pageFile(path)) || sitemap.includes(path))
+  const sitemapLinks = pages.flatMap(page => [page.canonical, ...page.alternates.map(link => link.href)]);
+  const failures = legalPaths.filter(path => existsSync(pageFile(path)))
     .map(path => 'Unexpected legal preview route in public output ' + path);
-  for (const file of readdirSync(DIST_ROOT).filter(name => name.endsWith('.js'))) {
-    const bundle = readFileSync(join(DIST_ROOT, file), 'utf8');
-    if (bundle.includes('Local preview with sample data') || bundle.includes('kontakt@example.invalid')) {
-      failures.push('Local legal fixture in public bundle ' + file);
+  if (sitemapLinks.some(href => isLegalPreviewLink(href, SITE_ORIGIN, SITE_ORIGIN))) {
+    failures.push('Unexpected legal preview link in public sitemap');
+  }
+  for (const file of readdirSync(DIST_ROOT, { recursive: true })) {
+    if (!/\.(js|html)$/i.test(file)) continue;
+    const content = readFileSync(join(DIST_ROOT, file), 'utf8');
+    if (/\.js$/i.test(file)) {
+      if (hasLegalFixture(content)) failures.push('Local legal fixture in public bundle ' + file);
+      continue;
+    }
+    if (hasLegalFixture(decodeHtml(content).replace(/\s+/g, ' '))) {
+      failures.push('Local legal fixture in public HTML ' + file);
+    }
+    const documentUrl = new URL(file.replaceAll('\\', '/'), SITE_ORIGIN + '/');
+    const baseHref = attributes(content.match(/<base\b[^>]*>/i)?.[0] ?? '').get('href');
+    const base = URL.parse(baseHref ?? '', documentUrl) ?? documentUrl;
+    for (const tag of content.match(/<(?:a|area|link)\b[^>]*>/gi) ?? []) {
+      const href = attributes(tag).get('href');
+      if (href && isLegalPreviewLink(href, base, SITE_ORIGIN)) {
+        failures.push('Local legal preview link in public HTML ' + file);
+        break;
+      }
     }
   }
   return failures;

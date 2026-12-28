@@ -187,7 +187,25 @@ async function run() {
             await page.locator('button[data-cta="contact-process-automation-' + lang + '"]').first().click();
             assert.equal(await field.inputValue(), draft);
           }
-          console.log(lang, width, mode, 'privacy contrast', contrast);
+          // No fetch can reach the network, even if a future build wires a destination by mistake.
+          await page.evaluate(() => {
+            window.previewFetches = 0;
+            window.fetch = async () => {
+              window.previewFetches++;
+              throw new Error('Unexpected preview fetch');
+            };
+          });
+          await form.locator('input[type="text"]').fill('Local QA');
+          await email.fill('qa@example.invalid');
+          assert(await form.evaluate(el => el.checkValidity()));
+          await form.locator('button[type="submit"]').click();
+          const alert = form.locator('[role="alert"]');
+          await alert.waitFor();
+          assert.match(await alert.innerText(), lang === 'de' ? /derzeit nicht verfügbar/ : /currently unavailable/);
+          assert.equal(await page.evaluate(() => window.previewFetches), 0);
+          assert.equal(blocked, 0);
+          assert.equal(await field.inputValue(), draft);
+          console.log(lang, width, mode, 'privacy contrast', contrast, 'valid submit: 0 fetches, 0 outbound requests');
         }
       }
       assert.equal(blocked, 0, 'unexpected outbound request or non-GET attempt');
