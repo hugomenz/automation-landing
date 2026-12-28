@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EDITORIAL_PAGES } from './wissen';
-import { getPageByPath } from './page.registry';
+import { getPageByPath, PAGE_REGISTRY } from './page.registry';
+import { EAGER_PAGE_REGISTRY } from './runtime-pages';
+import { PAGE_PAIRS } from './page.helpers';
 
 const PAIRS = [
   ['order-review', '/wissen/bestellungen-sicher-pruefen/', '/en/insights/check-orders-safely/'],
@@ -15,6 +17,17 @@ const PAIRS = [
 ] as const;
 
 describe('editorial pages', () => {
+  it('keeps both reading sections out of the eager routes and in the public inventory', () => {
+    const isReadingPath = (path: string) => PAGE_PAIRS.wissen.some(prefix => path.startsWith(prefix));
+    expect(EAGER_PAGE_REGISTRY.some(page => isReadingPath(page.path))).toBe(false);
+    expect(PAGE_REGISTRY.filter(page => isReadingPath(page.path))).toEqual(EDITORIAL_PAGES);
+    for (const prefix of PAGE_PAIRS.wissen) {
+      const pages = EDITORIAL_PAGES.filter(page => page.path.startsWith(prefix));
+      expect(pages).toHaveLength(PAIRS.length + 1);
+      expect(pages.filter(page => page.path === prefix)).toHaveLength(1);
+    }
+  });
+
   it('lists all eight article pairs and preserves the original Make evidence', () => {
     expect(EDITORIAL_PAGES).toHaveLength(2 + 2 * PAIRS.length);
     for (const language of ['de', 'en']) {

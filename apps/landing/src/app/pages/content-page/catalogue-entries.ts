@@ -1,7 +1,8 @@
 import { selectedWorkflow, studioInvoiceCard } from '../../content/case-gallery';
 import { mistralWorkflowCards } from '../../content/mistral-cases';
 import { PAGE_PAIRS } from '../../content/page.helpers';
-import { getPageByKey } from '../../content/page.registry';
+import { ACCOUNTING_DE, ACCOUNTING_EN } from '../../content/accounting';
+import { MCP_PROJECTS_DE, MCP_PROJECTS_EN } from '../../content/mcp-projects';
 import type { PageLanguage, SectionItem } from '../../content/page.types';
 import type { CatalogueEntry } from './catalogue-filters';
 
@@ -47,9 +48,9 @@ export function mistralEntries(studio: readonly SectionItem[], lang: PageLanguag
 export function specialistEntries(lang: PageLanguage): CatalogueEntry[] {
   const de = lang === 'de';
   const i = de ? 0 : 1;
-  const accounting = getPageByKey(`buchhaltung-${lang}`);
+  const accounting = de ? ACCOUNTING_DE : ACCOUNTING_EN;
   const expense = accounting.sections.flatMap(s => s.items ?? []).find(item => item.id === 'sevdesk');
-  const projects = getPageByKey(`mcp-projects-${lang}`);
+  const projects = de ? MCP_PROJECTS_DE : MCP_PROJECTS_EN;
   return [
     { category: 'communication', platform: 'HubSpot',
       evidence: de ? 'Vorschau im Testkonto' : 'Test account preview', item: selectedWorkflow('hubspot', lang) },

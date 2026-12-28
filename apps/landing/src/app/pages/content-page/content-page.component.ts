@@ -5,8 +5,7 @@ import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-vie
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-home-cases';
-import { getPageByKey } from '../../content/page.registry';
-import { PageImage, PageKey, PageSection, SectionItem } from '../../content/page.types';
+import type { PageDefinition, PageImage, PageSection, SectionItem } from '../../content/page.types';
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import { dolibarrCard } from '../../content/dolibarr';
 import { favaCard } from '../../content/fava';
@@ -41,7 +40,7 @@ export class ContentPageComponent {
 
   private readonly changeDetector = inject(ChangeDetectorRef);
 
-  readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
+  readonly page: PageDefinition = this.route.snapshot.data['page'];
   readonly workflowPreview = input<TemplateRef<unknown>>();
   readonly workflowEvidence = input<TemplateRef<{ $implicit: PageSection }>>();
   readonly de = this.page.lang === 'de';

@@ -170,6 +170,8 @@ Avoid exposing internal implementation states, archived research, old RFQ termin
 
 ## Wissen and Insights, reading a result before acting
 
+Visitors to either index or an article receive the full text, navigation and metadata in the initial HTML. The router loads the bilingual reading data on entry to this section. Keep the existing editorial component and focus order throughout hydration.
+
 A reader deciding whether to send a request again, clear an invoice or accept an order starts with the relevant question. Keep Make as the illustrated opening example. Follow it with four compact text entries. Use a single linked heading for each and a short description, with neither a date nor an author line. Retain the existing links to case studies. On phones, stack each question above its description. A gallery of repeated captures would bury the question. A second set of navigation buttons would duplicate the links.
 
 Keep the existing Angular editorial component, local IBM Plex fonts, surface and border tokens, colours, 72ch reading column, focus outlines and motion preferences. The native contents disclosure must work even without a hero image. Use selectable amounts, row headers and descriptive captions. A reader can check the numbers if an image cannot load. Link to the existing original only when it documents that specific example. Do not embed the WISO test date or an invoice UI in the KoSIT story.

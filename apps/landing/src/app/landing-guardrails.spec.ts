@@ -123,8 +123,9 @@ describe('Angular architecture guardrails', () => {
     expect(appConfig).toContain('provideClientHydration(withEventReplay())');
     expect(appComponent).toContain('RouterOutlet');
     expect(appTemplate).toContain('<router-outlet />');
-    expect(browserRoutes).toContain('PAGE_REGISTRY.map');
-    expect(browserRoutes).toContain('data: { pageKey: page.key }');
+    expect(browserRoutes).toContain('EAGER_PAGE_REGISTRY.map');
+    expect(browserRoutes).toContain('data: { pageKey: page.key, page }');
+    expect(browserRoutes).toContain("import('./content/wissen')");
     expect(browserRoutes).toContain('legacyRedirects.map');
     expect(browserRoutes).toContain("pathMatch: 'full'");
     expect(browserRoutes).toMatch(/\{\s*path:\s*'\*\*',\s*component:\s*NotFoundComponent\s*\}/);
