@@ -493,7 +493,9 @@ const visibleControls=()=>{
       const caseRows=page.locator('article[data-technologies]');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       // The public marketing strip omits Mistral, which requires written clearance.
-      assert.deepEqual([...names].sort(),toolsOnCases.filter(n=>n!=='Mistral'),'only documented workflow tools');
+      const additionalTools=['DATEV','Google Drive','Playwright','Slack','WhatsApp'];
+      assert.deepEqual([...names].sort(),[...toolsOnCases.filter(n=>n!=='Mistral'),...additionalTools].sort(),'documented tools plus exactly the approved additional platform names');
+      assert(!names.includes('Angular') && !names.includes('MCP'),'exclude framework and protocol from strip');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
