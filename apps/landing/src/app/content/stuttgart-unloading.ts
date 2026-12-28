@@ -74,7 +74,7 @@ function unloadingPage(lang: PageLanguage) {
         labImage('unloading-rule', 1422, 193,
           de ? 'Warum sieht die Disposition R03 und R04?' : 'Why does dispatch see R03 and R04?'),
         labImage('unloading-input', 567, 704,
-          de ? 'Eingabe für die Prüfung von R04 mit Zeitfenster und Ankunft' : 'R04 review input with slot and arrival'),
+          de ? 'Berechnete Entscheidung R04 vor der Wiederholungsprüfung' : 'Calculated R04 decision before the repeat check'),
       ],
       featuredPart: 1,
       caption: de

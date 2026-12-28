@@ -23,7 +23,7 @@ describe('n8n lab evidence in German and English', () => {
         expect(shots.every(item => item.caption?.trim())).toBe(true);
         const images = [flow.image, ...flow.parts, ...shots];
         const expected = ['', '-branch', '-rule', '-input'];
-        if (slug === 'handover') expected.push('-error');
+        if (slug === 'handover') expected.push('-missing', '-error');
         expected.push(...outputs.map(output => '-' + output));
         expect(images.map(image => image.src)).toEqual(
           expected.map(suffix => `/workflow-evidence/n8n-lab/${slug}${suffix}.png`),

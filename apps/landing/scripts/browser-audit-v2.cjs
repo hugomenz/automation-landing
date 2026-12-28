@@ -21,6 +21,7 @@ const originalEvidence={
  'n8n-lab/handover-branch.png':'5e83195ef4ab886fe46dd20d735650d2581cf4fbf37f693d047fcdb558e52b50',
  'n8n-lab/handover-error.png':'6ac9158548f82049435bb0f42ddba190cc1167410cd495e007bd4766a64ed8e3',
  'n8n-lab/handover-input.png':'379202761cd38a391f15ee8a5abec579bf5ffaf0594e090838f17822e8209cb6',
+ 'n8n-lab/handover-missing.png':'6d051a01048224c9df91bc8eefeb36b6a0d38aff5823bccd5b4d31dcf474efbd',
  'n8n-lab/handover-open.png':'7596460318584fb64b17b2abdaefb9a3fe917fffc619bef076fae069e71b66a1',
  'n8n-lab/handover-ready.png':'46e763b19f7cd709ee52bc0f2a81dce0e57c53004ef9246460dfc8037ac91092',
  'n8n-lab/handover-rule.png':'d76f7512fe87a0ed692b61b02887a3503c28254a5728cff9b563419f185b5c43',
@@ -435,7 +436,7 @@ const visibleControls=()=>{
       const checkLabEvidence = async slug => {
         const flow = page.locator('#workflow .node-evidence');
         assert.equal(await flow.locator('.flow-map img').getAttribute('src'), '/workflow-evidence/n8n-lab/' + slug + '.png');
-        assert.equal(await flow.locator('.flow-parts details').count(), slug === 'handover' ? 4 : 3);
+        assert.equal(await flow.locator('.flow-parts details').count(), slug === 'handover' ? 5 : 3);
         assert.equal(await flow.locator('details[open] img').getAttribute('src'), '/workflow-evidence/n8n-lab/' + slug + '-branch.png');
         assert.equal(await page.locator('.hero-result-panel dl > div').count(), 3);
         assert.equal(await page.locator('#result .workflow-captures img').count(), 2);
@@ -464,6 +465,20 @@ const visibleControls=()=>{
       assert.equal(await page.locator('app-header .language-link').getAttribute('href'), de ? '/en/cases/n8n/property-handover/' : '/faelle/n8n/verwalterwechsel/');
       await shot('property-handover');
       await handoverShot('property-handover');
+      const missingRecord = page.locator('#workflow details').filter({hasText: 'C04'});
+      const recordSummary = missingRecord.locator('summary');
+      await recordSummary.press('Enter');
+      const recordSource = missingRecord.locator('button');
+      await recordSource.press('Enter');
+      const recordView = page.locator('dialog.capture-viewer[open]');
+      await recordView.waitFor();
+      assert.equal(await recordView.locator('img').getAttribute('src'), '/workflow-evidence/n8n-lab/handover-missing.png');
+      await recordView.locator('.capture-zoom-button').click();
+      await recordView.locator('.capture-viewport.actual-size').waitFor();
+      await page.keyboard.press('Escape');
+      await recordView.waitFor({state: 'hidden'});
+      assert(await recordSource.evaluate(e => e === document.activeElement));
+      await recordSummary.press('Enter');
       await page.locator('#workflow a[href$="#result"]').click();
       await page.waitForURL(origin + handover + '#result');
       assert.equal(await page.locator('#result a[href="' + catalogue + '"]').count(), 1);
@@ -556,6 +571,38 @@ const visibleControls=()=>{
         }
         if (url === unloadingPath) {
           await checkLabEvidence('unloading');
+          if (width === 390) {
+            const shots = page.locator('#workflow .flow-map, #workflow .flow-parts button, #result .workflow-captures button');
+            assert.equal(await shots.count(), 6);
+            for (const trigger of await shots.all()) {
+              const detail = trigger.locator('xpath=ancestor::details[1]');
+              const expand = await detail.count() && !await detail.evaluate(el => el.open);
+              if (expand) await detail.locator('summary').press('Enter');
+              await trigger.press('Enter');
+              const viewer = page.locator('dialog.capture-viewer[open]');
+              await viewer.waitFor();
+              await viewer.locator('img').evaluate(img => img.decode());
+              assert.equal(await viewer.locator('img').getAttribute('src'), await trigger.getAttribute('data-capture-src'));
+              assert(await viewer.locator('.capture-close').evaluate(el => el === document.activeElement));
+              await viewer.locator('.capture-zoom-button').press('Enter');
+              const viewport = viewer.locator('.capture-viewport.actual-size');
+              const edges = await viewport.evaluate(box => {
+                const image = box.querySelector('img');
+                const frame = box.getBoundingClientRect();
+                box.scrollLeft = 0;
+                const left = image.getBoundingClientRect().left - frame.left;
+                box.scrollLeft = box.scrollWidth;
+                const right = frame.right - image.getBoundingClientRect().right;
+                return { left, right, width: image.clientWidth, original: image.naturalWidth };
+              });
+              assert.equal(edges.width, edges.original);
+              assert(edges.left >= -1 && edges.right >= -1, 'Both image edges must be reachable at 100%');
+              await page.keyboard.press('Escape');
+              await viewer.waitFor({ state: 'hidden' });
+              await page.waitForFunction(el => el === document.activeElement, await trigger.elementHandle());
+              if (expand) await detail.locator('summary').press('Enter');
+            }
+          }
           assert.match(await page.locator('#workflow figcaption').innerText(), de ? /35 Meldungen/ : /35 updates/);
           await checkLayout('Stuttgart unloading slot');
           await shot('stuttgart-unloading');

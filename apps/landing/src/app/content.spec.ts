@@ -366,7 +366,7 @@ describe('workflow catalogue and evidence', () => {
         if ([bundle, unloading, handover].includes(path)) {
           expect(overview.evidenceKind).toBe('n8n-editor');
           expect(overview).toHaveProperty('image');
-          expect(overview).toHaveProperty('parts.length', path === handover ? 4 : 3);
+          expect(overview).toHaveProperty('parts.length', path === handover ? 5 : 3);
           expect(overview.resultPanel?.rows).toHaveLength(3);
           expect(results.captures).toHaveLength(2);
           expect(results.items).toHaveLength(path === handover ? 5 : 3);

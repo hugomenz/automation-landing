@@ -43,6 +43,9 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
           de ? 'Wann liegen alle Belege vor?' : 'When are all records accounted for?'),
         labImage('handover-input', 472, 944,
           de ? 'Eingabe C02 · Vertrag im Hausordner H1' : 'Input C02 · contract in building folder H1'),
+        labImage('handover-missing', 579, 787,
+          de ? 'C04 · Bericht fehlt nach Prüfung aller drei Ordner · separater Kontrolllauf 7'
+            : 'C04 · Report missing after all three checks · separate verification run 7'),
         labImage('handover-error', 725, 141,
           de ? 'Eigener Fehlertest mit zweimal C01 im selben Lauf' : 'Separate failure test with C01 twice in one batch'),
       ],
@@ -70,12 +73,12 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
         : 'An empty folder tree and two document types are enough. Please omit tenant data.',
     },
     steps: de ? [
-      ['Nur der Hausordner ist geprüft', 'Der Vertrag liegt vor. Einheit und Unterordner sind noch offen.'],
-      ['Alle drei Ordner sind geprüft', 'Fehlt der Bericht jetzt noch im Verzeichnis, erscheint er auf der Prüfliste.'],
+      ['C02 · Nur der Hausordner ist geprüft', 'Der Vertrag liegt vor. A1 und K1 sind noch offen. Die Liste fehlender Belege bleibt leer.'],
+      ['C04 · Alle drei Ordner sind geprüft', 'Der Vertrag steht in H1. Weder A1 noch K1 enthält den Bericht. Erst jetzt steht WARTUNG auf der Liste fehlender Belege.'],
       ['Der Bericht liegt im Unterordner', 'Ist der Ort vereinbart, muss das Team den Bericht nicht erneut anfordern.'],
     ] : [
-      ['Only the building folder was checked', 'The contract is there. The unit and subfolder remain unchecked.'],
-      ['All three folders were checked', 'Only now does an absent report go on the missing records list.'],
+      ['C02 · Only the building folder was checked', 'The contract is there. A1 and K1 remain unchecked. The list of missing records stays empty.'],
+      ['C04 · All three folders were checked', 'H1 lists the contract. Neither A1 nor K1 lists the report. Only now does WARTUNG appear on the missing records list.'],
       ['The report is in the subfolder', 'If this location was agreed, the team can skip the request.'],
     ],
     sections: [{
@@ -97,13 +100,13 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
         : 'Adding the ID check preserved all 20 results from three earlier runs. n8n read the inventory only.',
       items: de ? [
         { title: '8 Prüfungen offen', body: 'Ungelesene Seiten oder abweichende Eintragszahlen halten den Fall offen. Nur vereinbarte Ordner lassen sich prüfen.' },
-        { title: '2 Übergaben mit fehlenden Belegen', body: 'Einmal fehlte der Bericht, einmal auch der Vertrag. Alle Ordner waren geprüft.' },
+        { title: '2 Übergaben mit fehlenden Belegen', body: 'Bei C04 fehlte der Bericht, bei C17 auch der Vertrag. Alle Ordner waren geprüft.' },
         { title: '6 weitere Abweichungen', body: 'Zwei Dublettenfälle, ein falscher Ablageort und drei ungültige Eingaben.' },
         { title: '4 Fälle bereit zur Sichtprüfung', body: 'Die Freigabe blieb selbst bei einer Zusage in den Eingabedaten offen.' },
         { title: 'Was bei einer doppelten Fallnummer passiert', body: 'Im Fehlertest stoppte die doppelte Fallnummer C01 die Ausgabe. Danach lief der Originalstapel wieder durch.' },
       ] : [
         { title: '8 checks still open', body: 'Unread pages or conflicting counts keep cases open. Only listed folders can be checked.' },
-        { title: '2 handovers with missing records', body: 'One report was missing. Another case lacked both documents. All folders were checked.' },
+        { title: '2 handovers with missing records', body: 'C04 lacked the report. C17 lacked both records. All folders were checked.' },
         { title: '6 other issues', body: 'Two cases with duplicate records or IDs, one misplaced record and three invalid inputs.' },
         { title: '4 ready for a person to review', body: 'Even prior approval in the input left the decision pending.' },
         { title: 'What happens if two cases share an ID?', body: 'In the failure test, two C01 entries stopped all output. The original batch then succeeded.' },
