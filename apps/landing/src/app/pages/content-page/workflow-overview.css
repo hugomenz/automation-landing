@@ -66,7 +66,7 @@
 /* The label and original form one zoom target, with no icon covering a node. */
 .workflow-overview button.flow-map { width: 100%; }
 .workflow-overview button.flow-map::after { display: none; }
-.flow-map img { max-width: 100%; width: auto; height: auto; max-height: min(36rem, 66vh); margin: auto; }
+.flow-map img { max-width: 100%; object-fit: contain; height: auto; max-height: min(36rem, 66vh); margin: auto; }
 .map-label {
   display: flex;
   align-items: center;
