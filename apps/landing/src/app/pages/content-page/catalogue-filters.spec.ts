@@ -43,7 +43,7 @@ describe('workflow directory', () => {
       expect(mistral).toHaveLength(9);
       expect(mistral.filter(e => e.evidence?.includes('Studio'))).toHaveLength(3);
       expect(mistral.filter(e => e.evidence?.includes(lang === 'de' ? 'ohne' : 'without'))).toHaveLength(6);
-      expect(extra.map(e => e.platform)).toEqual(['HubSpot', 'sevdesk', 'MCP', 'MCP', 'MCP']);
+      expect(extra.map(e => e.platform)).toEqual(['HubSpot', 'sevdesk']);
       for (const choice of technologyIndex(entries)) {
         const selected = filterCases(entries, { task: 'all', technology: choice });
         expect(selected.matches.size).toBe(filterCases(entries, allCases).technologies.get(choice));

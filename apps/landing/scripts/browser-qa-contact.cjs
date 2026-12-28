@@ -15,7 +15,7 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
   const testing = page.locator('[data-cta="contact-qa-' + lang + '"]');
   const development = page.locator('.final-cta [data-cta="contact-angular-' + lang + '"]');
   const filter = page.locator('select.catalogue-filter');
-  const evidence = page.locator('#qa-own-site a');
+  const evidence = page.locator('main a[href="' + qa + '"]');
   const posts = [];
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -73,7 +73,7 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
   };
   try {
     await page.goto(origin + services, { waitUntil: 'networkidle' });
-    await page.locator('main a[href="' + qa + '"]').click();
+    await evidence.click();
     await page.waitForURL(origin + qa);
     await page.locator('#navigation-qa').waitFor();
     await page.locator('.final-cta').scrollIntoViewIfNeeded();
@@ -110,28 +110,21 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     await close(testing);
     assert.equal(posts.length, 0, 'opening, switching, editing, discarding and invalid submission');
 
-    await page.goto(origin + catalogue, { waitUntil: 'networkidle' });
-    await page.locator('.task-toggle').press('Enter');
-    await filter.selectOption('software');
-    await page.locator('.complete-list').waitFor();
+    await page.goto(origin + services, { waitUntil: 'networkidle' });
     for (let i = 0; i < 2; i++) {
       await evidence.waitFor();
-      assert.equal(await filter.inputValue(), 'software');
       await evidence.press('Enter');
       await page.waitForURL(origin + qa);
       await activate(testing);
       await verifyTesting();
       await close(testing);
       await page.goBack({ waitUntil: 'networkidle' });
-      assert.equal(page.url(), origin + catalogue);
+      assert.equal(page.url(), origin + services);
       await evidence.waitFor();
-      assert.equal(await filter.inputValue(), 'software');
-      assert.equal(await page.locator('.stitch-catalogue article[data-category]:visible').count(), 1);
     }
     await capture('back');
     await page.reload({ waitUntil: 'networkidle' });
     await evidence.waitFor();
-    assert.equal(await filter.inputValue(), 'software');
     await page.goto(origin + catalogue + '#power-automate-form-intake');
     await page.locator('#power-automate-form-intake a').waitFor();
     if (!await filter.isVisible()) await page.locator('.task-toggle').click();
@@ -147,8 +140,9 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     await page.goto(origin + catalogue, { waitUntil: 'networkidle' });
     await page.locator('.task-toggle').click();
     assert.equal(await filter.inputValue(), 'all', 'a fresh visit starts unfiltered');
-    await filter.selectOption('software');
-    await page.locator('.complete-list').waitFor();
+    assert.equal(await filter.locator('option[value="software"]').count(), 0);
+    assert.equal(await evidence.count(), 0);
+    await page.goto(origin + services, { waitUntil: 'networkidle' });
     await evidence.click();
     await page.waitForURL(origin + qa);
     await activate(testing);
@@ -176,7 +170,7 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     assert.deepEqual(posts[1], posts[0]);
     assert.equal(await message.inputValue(), '');
     assert.deepEqual(errors, []);
-    return { entryPoints: ['services', 'catalogue'], browserBacks: 2, restoredFilter: 'QA',
+    return { entryPoints: ['services'], browserBacks: 2,
       focusContrast: { qa: qaFocus, angular: angularFocus },
       beforeValidSubmit, interceptedOnly: [503, 202], developmentTopic: 'angular', testTopic: 'qa' };
   } catch (error) {

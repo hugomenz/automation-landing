@@ -5,7 +5,7 @@ module.exports = async function checkDirectory(page, categories, de) {
   const path = de ? '/faelle/' : '/en/cases/';
   assert.equal((await page.locator('app-header #primary-nav a[href="' + path + '"]').textContent()).trim(), 'Workflows');
   assert.equal(await page.locator('.catalog-archive, .catalog-anchors a, [data-designer-archive]').count(), 0);
-  for (const platform of ['Mistral', 'MCP', 'Power Automate']) {
+  for (const platform of ['Mistral', 'Power Automate']) {
     const group = page.locator('.workflow-group[data-platform="' + platform + '"]');
     assert(await group.locator('h2').isVisible(), platform);
     assert.equal(await group.locator('article:visible').count(), 3);
@@ -43,7 +43,17 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(make.filter(row => row.task === 'orders').length, 4);
   assert.equal(make.find(row => row.id === 'make-document-review')?.task, 'accounting');
   assert.equal(make.find(row => row.id === 'make-drying')?.task, 'property');
-  assert.equal(total, 51);
+  const retired = ['qa-own-site', 'runbook-search', 'csv-reconcile', 'action-review'];
+  assert.equal((await page.locator('.view-all').innerText()).trim(), (de ? 'Alle' : 'All') + ' (' + total + ')');
+  for (const row of inventory) {
+    assert(!retired.includes(row.id), row.id);
+    assert.doesNotMatch(row.href, /\/mcp\/|#navigation-qa$/);
+    assert.notEqual(row.task, 'software');
+  }
+  for (const name of ['Angular', 'MCP', 'Playwright']) {
+    assert(!inventory.some(row => row.tools.includes(name)), name);
+    assert.equal(await page.locator('.workflow-group[data-platform="' + name + '"]').count(), 0);
+  }
   const partial = inventory.find(row => row.id === 'dolibarr-partial');
   assert.equal(partial?.task, 'orders');
   assert.deepEqual(partial.tools, ['Dolibarr', 'n8n']);
@@ -158,7 +168,7 @@ module.exports = async function checkDirectory(page, categories, de) {
     }
     await choose(filters,'all');
   }
-  await choose(filters,'software');
+  await choose(filters,'repair');
   assert.equal(await badge.innerText(), '(2)');
   await filters.press('Escape');
   await panel.waitFor({state:'hidden'});
@@ -171,7 +181,7 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(await shown.count(), 9);
   assert.equal(await badge.innerText(), '(1)');
   await toggle.click();
-  await choose(filters,'software');
+  await choose(filters,'repair');
   await toggle.click();
   await panel.waitFor({state:'hidden'});
   await page.locator('.remove-filter').last().press('Enter');
@@ -241,5 +251,21 @@ module.exports = async function checkDirectory(page, categories, de) {
     const restored = await page.evaluate(() => scrollY);
     assert(Math.abs(position - restored) < 8, fragment + ' scroll ' + position + ' -> ' + restored);
   }
+  // A visitor may return with a retired fragment or filter state from a previous release.
+  for (const id of retired) {
+    await page.goto(base.origin + base.pathname + '#' + id, { waitUntil: 'networkidle' });
+    assert.equal(await shown.count(), overview);
+    assert.equal(await badge.count(), 0);
+  }
+  await page.evaluate(() => history.replaceState({
+    menzCatalogueFilter: 'software', menzTechnology: 'Angular', menzGroups: ['MCP'],
+    menzReturn: { id: 'qa-own-site', top: 1000 },
+  }, '', location.pathname));
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await shown.count(), overview);
+  assert.equal(await filters.inputValue(), 'all');
+  assert.equal(await tech.inputValue(), 'all');
+  assert.equal(await badge.count(), 0);
+  assert.equal(await page.evaluate(() => history.state.menzReturn), null);
   return { total, overview, technologies: [...expectedTools] };
 };
