@@ -24,6 +24,7 @@ export const PAGE_PAIRS = {
   cases: ['/faelle/', '/en/cases/'],
   wissen: ['/wissen/', '/en/insights/'],
   dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],
+  dolibarrPartial: ['/faelle/dolibarr/teillieferung/', '/en/cases/dolibarr/partial-delivery/'],
   lexware: ['/faelle/n8n/lexware-zugriff/', '/en/cases/n8n/lexware-access/'],
   trytonComplaint: ['/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/'],
   trytonReceipt: ['/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/'],
