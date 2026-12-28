@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageTopic, resolveTopic } from '../contact-intent';
+import { resolveTopic } from '../contact-intent';
 import { getPageByKey, PAGE_REGISTRY } from './page.registry';
 
 describe('workflow contact band', () => {
@@ -24,9 +24,14 @@ describe('workflow contact band', () => {
       );
     });
 
+    it(`asks for an anonymised order example in the ${lang} retry case`, () => {
+      const { finalCta } = getPageByKey(`workflow-retry-repair-${lang}`);
+      expect(finalCta.body).toContain(lang === 'de' ? 'anonymisiertes Beispiel' : 'anonymised example');
+    });
+
     it(`opens the right topic from the ${lang} contact button`, () => {
       for (const [id, topic] of [
-        ['invoice-review', 'invoice-review'], ['wiso', 'invoice-review'], ['retry-repair', pageTopic(`workflow-retry-repair-${lang}`)],
+        ['invoice-review', 'invoice-review'], ['wiso', 'invoice-review'], ['retry-repair', 'process-automation'],
         ['dolibarr-order', 'erp-order'], ['lexware-access', 'process-automation'],
       ] as const) {
         const page = getPageByKey(`workflow-${id}-${lang}`);

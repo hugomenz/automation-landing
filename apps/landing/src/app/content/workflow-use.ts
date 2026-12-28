@@ -66,12 +66,12 @@ export const WORKFLOW_USE = {
     de: {
       situation: 'Ein System speichert den Auftrag, meldet aber einen Fehler. Beim nächsten Sendeversuch könnte derselbe Auftrag ein zweites Mal entstehen.',
       finalStep: ['Einträge zählen', 'Die HTTP-Antwort allein sagt wenig über den Bestand aus. Ein Blick in die SQLite-Tabelle zeigt, wie oft der Auftrag tatsächlich gespeichert wurde.'],
-      integration: 'Wie gelangen Bestellungen in Ihr System? An welcher Nummer erkennt Ihr Team einen bereits erfassten Auftrag?',
+      integration: 'Woran erkennen Sie eine doppelte Bestellung? Ein anonymisiertes Beispiel genügt.',
     },
     en: {
       situation: 'A system saves an order but reports an error. Sending the order again could create a duplicate.',
       finalStep: ['Count the stored orders', 'An HTTP response alone cannot tell you how many records exist. The SQLite table shows how many times the order was saved.'],
-      integration: 'How do orders reach your system? Which reference tells your team that an order is already on file?',
+      integration: 'How do you spot a duplicate order? One anonymised example is enough.',
     },
   },
   'webhook-replay': {
