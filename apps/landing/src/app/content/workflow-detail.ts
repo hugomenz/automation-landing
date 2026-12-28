@@ -14,7 +14,7 @@ export const N8N_WORKFLOW_PATHS = {
 
 export interface WorkflowDetail {
   readonly id: string;
-  readonly platform: 'Dolibarr' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate' | 'Make' | 'WISO MeinBüro';
+  readonly platform: 'Dolibarr' | 'Tryton' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate' | 'Make' | 'WISO MeinBüro';
   readonly manualTest?: boolean;
   readonly paths: readonly [PagePath, PagePath];
   readonly title: string;

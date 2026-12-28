@@ -92,6 +92,7 @@ export class ContentPageComponent {
   private readonly catalogueSource = this.isCatalogue ? this.page.sections.find(s => s.id === 'cases')?.items ?? [] : [];
   private readonly catalogueMake = this.isCatalogue ? this.page.sections.find(s => s.id === 'make-workflows')?.items ?? [] : [];
   private readonly catalogueLexware = this.isCatalogue ? this.page.sections.find(s => s.id === 'lexware-access')?.items ?? [] : [];
+  private readonly catalogueTryton = this.isCatalogue ? this.page.sections.find(s => s.id === 'tryton-drafts')?.items ?? [] : [];
   private readonly catalogueWiso = this.isCatalogue ? this.page.sections.find(s => s.id === 'wiso-manual')?.items ?? [] : [];
   private readonly catalogueMistral = this.isCatalogue ? this.page.sections.find(s => s.id === 'mistral-workflows')?.items ?? [] : [];
   readonly catalogueArchive = this.isCatalogue ? this.page.sections.find(s => s.id === 'power-automate-workflows')?.items ?? [] : [];
@@ -108,6 +109,7 @@ export class ContentPageComponent {
     ...this.catalogueMake.map(item => ({ category: item.id === 'make-order-review' ? 'orders' : 'accounting', platform: 'Make', item })),
     ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'Lexware Office · n8n', item })),
     { category: 'accounting', platform: 'Fava / Beancount', item: favaCard(this.page.lang) },
+    ...this.catalogueTryton.map(item => ({ category: 'orders', platform: 'Tryton · Proteus', item })),
     ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', item })),
     ...(this.page.sections.find(s => s.id === 'service-reports')?.items ?? [])
       .map(item => ({ category: 'orders', platform: 'n8n', item })),

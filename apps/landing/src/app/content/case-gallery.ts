@@ -5,6 +5,7 @@ import { unloadingSection } from './stuttgart-unloading';
 import { workReportCard } from './work-reports';
 import { handoverCard } from './property-handover';
 import { werk17Card } from './werk-17';
+import { trytonCard } from './tryton';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
@@ -438,6 +439,12 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: 'lexware-access',
         heading: de ? 'Zugriff auf Lexware Office prüfen' : 'Check access to Lexware Office',
         items: [lexwareCard(lang)],
+        layout: 'cards',
+      },
+      {
+        id: 'tryton-drafts',
+        heading: de ? 'Auftragsentwürfe in Tryton' : 'Sales order drafts in Tryton',
+        items: [trytonCard(lang)],
         layout: 'cards',
       },
       {

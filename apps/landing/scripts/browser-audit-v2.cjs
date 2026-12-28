@@ -75,6 +75,7 @@ const routePairs=[
  ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
  ...(!before ? [['lexware','/faelle/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
+ ...(!before ? [['tryton','/faelle/tryton/auftragsentwurf/','/en/cases/tryton/order-draft/']] : []),
  ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
  ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
  ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
@@ -374,6 +375,11 @@ const visibleControls=()=>{
       assert.equal(await lexwareRow.getAttribute('data-category'),'accounting');
       assert.equal(await lexwareRow.locator('a').getAttribute('href'),de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/');
       assert.equal(await lexwareRow.locator('img').getAttribute('src'),'/workflow-evidence/lexware-contacts.png');
+      const trytonRow=page.locator('.stitch-catalogue article#tryton-drafts');
+      const trytonPath=de?'/faelle/tryton/auftragsentwurf/':'/en/cases/tryton/order-draft/';
+      assert.equal(await trytonRow.getAttribute('data-category'),'orders');
+      assert.equal(await trytonRow.locator('a').getAttribute('href'),trytonPath);
+      assert.equal(await trytonRow.locator('img').getAttribute('src'),'/workflow-evidence/tryton-drafts.jpg');
       const catalogueCovers={
         'invoice-review':'cover-invoice-reconciliation.webp','dolibarr-order':'cover-order-replay.webp',
         'retry-repair':'cover-workflow-retry.webp','receipt-journal':'cover-receipt-journal.webp',
@@ -496,6 +502,27 @@ const visibleControls=()=>{
       }
       result.propertyHandover = {path: handover, checked: ['catalogue', 'diagram', 'result', 'email correction', 'reopen']};
 
+      // Reach the draft report from the orders filter and switch to the same case.
+      await open(catalogue);
+      await filters.nth(categories.indexOf('orders')).click();
+      const trytonLink=trytonRow.locator('a');
+      await trytonLink.waitFor({state:'visible'});
+      await trytonLink.focus();await trytonLink.press('Enter');await page.waitForURL(origin+trytonPath);
+      await checkLayout('Tryton from orders');await checkImages(page.locator('main'));
+      const report=page.locator('main');
+      for(const reference of ['MENZ-PO-025','MENZ-PO-001','LAB-2026-001'])assert((await report.innerText()).includes(reference),reference);
+      for(const image of ['tryton-drafts.jpg','tryton-readback.jpg']){
+        const proof=report.locator('img[src="/workflow-evidence/'+image+'"]');
+        assert.equal(await proof.count(),1);
+        assert((await proof.getAttribute('alt')).trim());
+      }
+      await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});
+      await page.waitForFunction(()=>window.scrollY===0);
+      await page.screenshot({path:path.join(out,lang+'-'+width+'-tryton-order.png'),fullPage:true,animations:'disabled'});
+      if(await menu.isVisible())await menu.click();
+      await page.locator('app-header .language-link').click();
+      await page.waitForURL(origin+(de?'/en/cases/tryton/order-draft/':'/faelle/tryton/auftragsentwurf/'));
+      assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
       // Verify contextual CTA entry points, not just the topic picker.
       await open(home);
       const proofPaths={
@@ -530,7 +557,7 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation']]) {
+      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
         await open(url);
         if (url === unloadingPath) {
           assert.equal(await page.locator('ol.workflow-diagram.local-check > li').count(), 4);
@@ -849,7 +876,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,115,'candidate inventory including unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,117,'candidate inventory including Tryton, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -873,7 +900,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?58:57,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?59:58,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
