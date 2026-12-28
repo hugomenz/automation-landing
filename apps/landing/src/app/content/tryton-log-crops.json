@@ -1,0 +1,32 @@
+{
+  "archiveSha256": "ce765acf0188af9f3a4b49ec290083a608fba45a843998ce5ac6e0edb2a1b383",
+  "pixelFormat": "RGBA8 row-major, no padding",
+  "crops": {
+    "conflict-log": {
+      "source": "GP09-conflict-event.png",
+      "sourceWidth": 1280,
+      "sourceHeight": 900,
+      "sourceSha256": "e0aea6855a5c31b6f3cd7ae150df7975615935a27b64631ac416cbb292b6f5c6",
+      "sourcePixelSha256": "80f2bd316f3897523669758ea86d803ade6d0887f762e7eaa10cb36d83e51ffa",
+      "x": 0,
+      "y": 0,
+      "width": 585,
+      "height": 210,
+      "pixelSha256": "fd32cca36914eb9d8a993eb9e9c23bf206862eb75fff7397b4378104c61e2913",
+      "pngSha256": "5c3197029e37e87579c1dc8da58e850c4115a2bd8d482ccc1662c68d44d8c89d"
+    },
+    "balance-log": {
+      "source": "GP10-partial-event.png",
+      "sourceWidth": 1280,
+      "sourceHeight": 900,
+      "sourceSha256": "c6fe8fc7840ef52af5949a4d5a0c691b2972d16a09d522bf70cb67767a7744e5",
+      "sourcePixelSha256": "14400c07ffb57c6d68eed22082836ce51786d93937ec0714cd643f907240e962",
+      "x": 0,
+      "y": 0,
+      "width": 334,
+      "height": 645,
+      "pixelSha256": "d61d71d85b5db2d586990760f4b84048b0fae0363b1fe692db97922ba84d6540",
+      "pngSha256": "4af2000992725ed4637b84dfb66c72f627da15743a07fb8e589dc8043f1caa0d"
+    }
+  }
+}

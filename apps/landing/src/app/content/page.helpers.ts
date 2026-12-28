@@ -25,6 +25,8 @@ export const PAGE_PAIRS = {
   wissen: ['/wissen/', '/en/insights/'],
   dolibarr: ['/faelle/dolibarr/kundenauftrag/', '/en/cases/dolibarr/customer-order/'],
   lexware: ['/faelle/n8n/lexware-zugriff/', '/en/cases/n8n/lexware-access/'],
+  trytonComplaint: ['/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/'],
+  trytonReceipt: ['/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/'],
   tryton: ['/faelle/tryton/auftragsentwurf/', '/en/cases/tryton/order-draft/'],
   fava: ['/faelle/buchhaltung/buchung-stornieren/', '/en/cases/accounting/reverse-entry/'],
   wiso: ['/faelle/buchhaltung/wiso-buchungssaetze/', '/en/cases/accounting/wiso-posting-check/'],

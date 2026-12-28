@@ -4,6 +4,7 @@ import { PROPERTY_HANDOVER_PAGES } from './property-handover';
 import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
+import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
 import { FAVA_PAGES } from './fava';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
@@ -56,6 +57,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...DOLIBARR_PAGES.map(({ key }) => key),
   ...LEXWARE_PAGES.map(({ key }) => key),
   ...TRYTON_PAGES.map(({ key }) => key),
+  ...TRYTON_OPERATIONS_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
   ...BUNDLE_STOCK_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),

@@ -36,6 +36,8 @@ const REQUIRED_PATHS = [
   '/faelle/n8n/verwalterwechsel/',
   '/faelle/n8n/lexware-zugriff/',
   '/faelle/tryton/auftragsentwurf/',
+  '/faelle/tryton/reklamation/',
+  '/faelle/tryton/wareneingang/',
   '/faelle/dolibarr/kundenauftrag/',
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
@@ -65,6 +67,8 @@ const REQUIRED_PATHS = [
   '/en/cases/n8n/property-handover/',
   '/en/cases/n8n/lexware-access/',
   '/en/cases/tryton/order-draft/',
+  '/en/cases/tryton/duplicate-complaint/',
+  '/en/cases/tryton/goods-receipt/',
   '/en/cases/dolibarr/customer-order/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
@@ -220,10 +224,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(124);
-    expect(PAGE_REGISTRY).toHaveLength(125);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(63);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(62);
+    expect(translated).toHaveLength(128);
+    expect(PAGE_REGISTRY).toHaveLength(129);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(65);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(64);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -328,21 +332,21 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 32 cases to a walkthrough and their recorded results', () => {
+  it('links all 34 cases to a walkthrough and their recorded results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(32);
+      expect(new Set(destinations).size).toBe(34);
       const unloading = getPageByKey(`workflow-stuttgart-unloading-${language}`).path;
       expect(destinations.filter(path => path === unloading)).toHaveLength(1);
-      expect(destinations.filter(path => path !== unloading)).toHaveLength(31);
+      expect(destinations.filter(path => path !== unloading)).toHaveLength(33);
       const bundle = getPageByKey(`workflow-bundle-stock-${language}`).path;
       expect(destinations.filter(path => path === bundle)).toHaveLength(1);
       const handover = getPageByKey(`workflow-property-handover-${language}`).path;
       expect(destinations.filter(path => path === handover)).toHaveLength(1);
-      expect(destinations.filter(path => path !== handover)).toHaveLength(31);
-      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(31);
+      expect(destinations.filter(path => path !== handover)).toHaveLength(33);
+      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(33);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -408,7 +412,11 @@ describe('workflow catalogue and evidence', () => {
         const captures = detail.sections.flatMap((section) => section.captures ?? []);
         const batch = ['make-installation', 'make-extra-cleaning', 'make-drying', 'make-rental']
           .some(id => detail.key === `workflow-${id}-${language}`);
-        if (batch) {
+        if (detail.key === 'workflow-tryton-complaint-' + language) {
+          expect(captures.map(({ src }) => src)).toEqual([
+            '/workflow-evidence/tryton/complaint-list.png', '/workflow-evidence/tryton/conflict-log.png',
+          ]);
+        } else if (batch) {
           expect(captures).toHaveLength(1);
           expect(results.editorialProof?.length).toBeGreaterThanOrEqual(4);
           expect(overview.evidenceKind).toBe('make-editor');
