@@ -1,0 +1,130 @@
+<app-content-page [workflowPreview]="preview" [workflowEvidence]="evidence" />
+
+<ng-template #preview>
+  @if (graph; as image) {
+    <section class="container" id="workflow">
+      <header>
+        <h2>{{ de ? 'Hauptworkflow' : 'Main workflow' }}</h2>
+        <button class="btn btn-primary capture-text-trigger" [appCapture]="image" [captureLang]="page.lang">
+          {{ de ? 'Bild vergrößern' : 'Enlarge image' }}
+        </button>
+      </header>
+      <figure>
+        <div class="window graph" tabindex="0" role="region" [attr.aria-label]="image.alt">
+          <img [src]="image.src" [alt]="image.alt" [width]="image.width / 2" [height]="image.height / 2" fetchpriority="high" />
+        </div>
+        <figcaption>
+          {{ overview.caption }} · <a [href]="image.src">{{ de ? 'Original öffnen' : 'Open original' }}</a>
+        </figcaption>
+      </figure>
+      <nav [attr.aria-label]="de ? 'Werk 17 im Detail' : 'Werk 17 in detail'">
+        <a [href]="page.path + '#steps'">{{ de ? 'Ablauf' : 'Steps' }}</a>
+        <a [href]="page.path + '#outputs'">{{ de ? 'Knotenausgaben' : 'Node outputs' }}</a>
+        <a [href]="page.path + '#result'">{{ de ? 'Testergebnisse' : 'Test results' }}</a>
+        <a [href]="page.path + '#screenshots'">{{ de ? 'Teilworkflows' : 'Sub-workflows' }}</a>
+      </nav>
+      @for (segment of segments; track segment.src) {
+        <details #part (toggle)="reveal(part)">
+          <summary>{{ segment.alt }}</summary>
+          <ng-container *ngTemplateOutlet="picture; context: { $implicit: segment }" />
+        </details>
+      }
+    </section>
+  }
+</ng-template>
+
+<ng-template #evidence let-section>
+  @if (section.id === 'steps') {
+    <section id="outputs">
+      <h2>{{ de ? 'W17-1001 in vier Läufen' : 'W17-1001 across four runs' }}</h2>
+      <table>
+        <caption>{{ de
+          ? 'Neue Einträge je Aufruf laut lokalem Journal. Nur #1 erzeugt einen Vorschlag. Bei #10 kommt eine Aufgabe für den Vertrieb hinzu.'
+          : 'New entries per request in the local journal. Only #1 creates a proposal. Run #10 adds a task for sales.' }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ de ? 'Lauf' : 'Run' }}</th>
+            <th scope="col">HTTP</th>
+            <th scope="col">{{ de ? 'Vorschläge' : 'Proposals' }}</th>
+            <th scope="col">{{ de ? 'Aufgaben' : 'Tasks' }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of runs; track row.run) {
+            <tr><th scope="row">#{{ row.run }}</th><td>{{ row.http }}</td><td>{{ row.drafts }}</td><td>{{ row.tasks }}</td></tr>
+          }
+        </tbody>
+      </table>
+      <p>{{ de
+        ? 'Die Ausschnitte zeigen Eingaben und Ausgaben der gespeicherten n8n-Läufe. Jeder Teilworkflow hat eine eigene Nummer.'
+        : 'These excerpts show inputs and outputs from saved n8n runs. Each sub-workflow has its own run number.' }}</p>
+      @for (record of records; track record.title) {
+        <details [attr.open]="$first ? '' : null">
+          <summary>{{ record.title }}</summary>
+          <p>{{ record.text }}</p>
+          <div class="pair">
+            @for (shot of record.shots; track shot.src) {
+              <ng-container *ngTemplateOutlet="picture; context: { $implicit: shot, panel: true }" />
+            }
+          </div>
+        </details>
+      }
+    </section>
+  }
+  @if (section.evidence; as report) {
+    <details>
+      <summary>{{ de ? 'W17-1010 nach der Zeitüberschreitung' : 'W17-1010 after the timeout' }}</summary>
+      <p>{{ de
+        ? 'Bei #69 verzögert das Testlager seine Antwort. Das Zeitlimit von 800 ms greift. Der Webhook antwortet mit HTTP 504. Erst der erneute Aufruf #74 erzeugt P-W17-1010.'
+        : 'In #69, the test warehouse delays its reply. The 800 ms limit triggers an HTTP 504 response from the webhook. The next request, #74, creates P-W17-1010.' }}</p>
+      <div class="pair">
+        @for (shot of recovery; track shot.src) {
+          <ng-container *ngTemplateOutlet="picture; context: { $implicit: shot, panel: true }" />
+        }
+      </div>
+    </details>
+    <details>
+      <summary>{{ de ? 'W17-1003 mit 0 Stück und 0 Cent' : 'W17-1003 with zero units and zero cents' }}</summary>
+      <p>{{ de
+        ? 'In #39 gibt „Felder prüfen“ den Status INVALID zurück. Der Webhook antwortet in #38 mit HTTP 422. Es entsteht weder ein Entwurf noch ein Prüfauftrag.'
+        : 'In #39, “Felder prüfen” returns INVALID. The webhook in #38 responds with HTTP 422. No draft or review task is created.' }}</p>
+      <div class="pair">
+        @for (shot of rejected; track shot.src) {
+          <ng-container *ngTemplateOutlet="picture; context: { $implicit: shot, panel: true }" />
+        }
+      </div>
+    </details>
+    <details>
+      <summary>{{ de ? 'Rechnungsentwurf und Schadensmeldung' : 'Invoice draft and damage report' }}</summary>
+      <p>{{ de
+        ? 'Für die vier Stück in W17-1002 reicht der Bestand. In #17 entsteht ein Rechnungsentwurf. In einem anderen Fall meldet T17-0001 einen Schaden zu W17-1001. Lauf #22 schlägt vor, das Teil zu prüfen. Beide Entwürfe bleiben gesperrt.'
+        : 'Stock covers all four units of W17-1002, so #17 drafts an invoice. In a separate case, T17-0001 reports damage on W17-1001. Run #22 proposes an inspection. Both drafts remain blocked.' }}</p>
+      <div class="pair">
+        @for (shot of otherDrafts; track shot.src) {
+          <ng-container *ngTemplateOutlet="picture; context: { $implicit: shot, panel: true }" />
+        }
+      </div>
+    </details>
+    <p>{{ report.caption }}</p>
+    <ng-container *ngTemplateOutlet="picture; context: { $implicit: report }" />
+  }
+  @for (item of section.captures; track item.src) {
+    <details #flow (toggle)="reveal(flow)" [attr.open]="$index === 2 ? '' : null">
+      <summary>{{ item.title }}</summary>
+      <p>{{ item.caption }}</p>
+      <ng-container *ngTemplateOutlet="picture; context: { $implicit: item }" />
+    </details>
+  }
+</ng-template>
+
+<ng-template #picture let-image let-panel="panel">
+  <figure>
+    <figcaption><a [href]="image.src">{{ image.alt }}</a></figcaption>
+    <div class="window" [class.panel]="panel" tabindex="0" role="region" [attr.aria-label]="image.alt">
+      <button [appCapture]="image" [captureLang]="page.lang">
+        <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async"
+          [width]="panel ? image.width : image.width / 2" [height]="panel ? image.height : image.height / 2" />
+      </button>
+    </div>
+  </figure>
+</ng-template>

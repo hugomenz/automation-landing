@@ -300,7 +300,9 @@
   }
 
   </ng-template>
-  @if (isInvoiceDetail) {
+  @if (workflowPreview(); as preview) {
+    <ng-container *ngTemplateOutlet="preview" />
+  } @else if (isInvoiceDetail) {
     <div class="container compact-disclosure"><details><summary>{{ de ? 'Gesamten Workflow und Knoten öffnen' : 'Open complete workflow and nodes' }}</summary><ng-container *ngTemplateOutlet="fullOverview" /></details></div>
   } @else { <ng-container *ngTemplateOutlet="fullOverview" /> }
 
@@ -590,7 +592,9 @@
           }
 
           @let captures = section.captures ?? (section.evidence ? [section.evidence] : []);
-          @if (captures.length) {
+          @if (workflowEvidence(); as evidenceTemplate) {
+            <ng-container *ngTemplateOutlet="evidenceTemplate; context: { $implicit: section }" />
+          } @else if (captures.length) {
             <div [class.workflow-captures]="captures.length > 1" [class.batch-proof]="section.editorialProof">
               @for (evidence of captures; track evidence.src) {
                 <figure class="section-evidence">
