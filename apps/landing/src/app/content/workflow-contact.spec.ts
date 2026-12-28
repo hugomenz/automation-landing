@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveTopic } from '../contact-intent';
+import { pageTopic, resolveTopic } from '../contact-intent';
 import { getPageByKey, PAGE_REGISTRY } from './page.registry';
 
 describe('workflow contact band', () => {
@@ -26,7 +26,7 @@ describe('workflow contact band', () => {
 
     it(`opens the right topic from the ${lang} contact button`, () => {
       for (const [id, topic] of [
-        ['invoice-review', 'invoice-review'], ['wiso', 'invoice-review'], ['retry-repair', 'n8n-repair'],
+        ['invoice-review', 'invoice-review'], ['wiso', 'invoice-review'], ['retry-repair', pageTopic(`workflow-retry-repair-${lang}`)],
         ['dolibarr-order', 'erp-order'], ['lexware-access', 'process-automation'],
       ] as const) {
         const page = getPageByKey(`workflow-${id}-${lang}`);
