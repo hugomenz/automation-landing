@@ -46,6 +46,10 @@ const REQUIRED_PATHS = [
   '/faelle/n8n/messe-stuttgart-zeitfenster/',
   '/faelle/make/bestellungen-pruefen/',
   '/faelle/make/rechnungsdaten-pruefen/',
+  '/faelle/make/montagetermin/',
+  '/faelle/make/sonderreinigung/',
+  '/faelle/make/trocknungsbelege/',
+  '/faelle/make/mietbuehne/',
   '/en/',
   '/en/services/',
   '/en/angular-development/',
@@ -71,6 +75,10 @@ const REQUIRED_PATHS = [
   '/en/cases/n8n/stuttgart-unloading-slot/',
   '/en/cases/make/order-review/',
   '/en/cases/make/invoice-data-review/',
+  '/en/cases/make/installation-date/',
+  '/en/cases/make/extra-cleaning/',
+  '/en/cases/make/drying-records/',
+  '/en/cases/make/shared-lift/',
   '/wissen/',
   '/wissen/bestellungen-sicher-pruefen/',
   '/wissen/wiso-buchungssaetze-lesen/',
@@ -126,13 +134,15 @@ describe('public service page registry', () => {
       PUBLIC_PAGE_PATHS,
       PAGE_REGISTRY.map((page) => page.seo.title),
       PAGE_REGISTRY.map((page) => page.seo.description),
-      PAGE_REGISTRY.map((page) => page.hero.h1),
+      PAGE_REGISTRY.map((page) => page.hero.h1).filter(h1 => h1 !== 'Workflows'),
       PAGE_REGISTRY.map(getCanonicalUrl),
     ];
     for (const values of uniqueFields) {
       expect(new Set(values).size).toBe(values.length);
       expect(values.every((value) => value.trim().length > 0)).toBe(true);
     }
+    expect(PAGE_REGISTRY.filter(page => page.hero.h1 === 'Workflows').map(page => page.path).sort())
+      .toEqual(['/en/cases/', '/faelle/']);
     for (const page of PAGE_REGISTRY) {
       expect(page.seo.canonicalPath, page.key).toBe(page.path);
       expect(getCanonicalUrl(page)).toBe(new URL(page.path, 'https://www.hugomenz.de/').href);
@@ -140,6 +150,13 @@ describe('public service page registry', () => {
       expect(page.locale).toBe(page.lang === 'de' ? 'de_DE' : 'en_GB');
       expect(page.seo.robots).toBe('index,follow');
     }
+  });
+
+  it('rejects a third page with the bilingual directory heading', () => {
+    const pages = PAGE_REGISTRY.map(page => page.key === 'home-de'
+      ? { ...page, hero: { ...page.hero, h1: 'Workflows' } }
+      : page);
+    expect(validatePageRegistry(pages)).toContain('Duplicate H1: Workflows');
   });
 
   it('rejects an intermediate breadcrumb without a crawlable destination', () => {
@@ -203,8 +220,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(116);
-    expect(PAGE_REGISTRY).toHaveLength(117);
+    expect(translated).toHaveLength(124);
+    expect(PAGE_REGISTRY).toHaveLength(125);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(63);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(62);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -309,21 +328,21 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 28 cases to a walkthrough and their recorded results', () => {
+  it('links all 32 cases to a walkthrough and their recorded results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(28);
+      expect(new Set(destinations).size).toBe(32);
       const unloading = getPageByKey(`workflow-stuttgart-unloading-${language}`).path;
       expect(destinations.filter(path => path === unloading)).toHaveLength(1);
-      expect(destinations.filter(path => path !== unloading)).toHaveLength(27);
+      expect(destinations.filter(path => path !== unloading)).toHaveLength(31);
       const bundle = getPageByKey(`workflow-bundle-stock-${language}`).path;
       expect(destinations.filter(path => path === bundle)).toHaveLength(1);
       const handover = getPageByKey(`workflow-property-handover-${language}`).path;
       expect(destinations.filter(path => path === handover)).toHaveLength(1);
-      expect(destinations.filter(path => path !== handover)).toHaveLength(27);
-      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(27);
+      expect(destinations.filter(path => path !== handover)).toHaveLength(31);
+      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(31);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -333,14 +352,17 @@ describe('workflow catalogue and evidence', () => {
         expect(detail.lang, path).toBe(language);
         expect(overview.caption, path).toBeTruthy();
         const [steps, results] = detail.sections;
-        expect(steps.id, path).toBe('steps');
-        expect(steps.ordered, path).toBe(true);
-        expect(steps.intro, path).toBeTruthy();
-        expect(steps.items?.length, path).toBeGreaterThanOrEqual(4);
-        expect(steps.items?.every(({ title, body }) => title && body), path).toBe(true);
-        expect(results.id, path).toBe('result');
-        expect(results.intro, path).toBeTruthy();
-        expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
+        const isAccessCheck = detail.key === `workflow-lexware-access-${language}`;
+        if (!isAccessCheck) {
+          expect(steps.id, path).toBe('steps');
+          expect(steps.ordered, path).toBe(true);
+          expect(steps.intro, path).toBeTruthy();
+          expect(steps.items?.length, path).toBeGreaterThanOrEqual(4);
+          expect(steps.items?.every(({ title, body }) => title && body), path).toBe(true);
+          expect(results.id, path).toBe('result');
+          expect(results.intro, path).toBeTruthy();
+          expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
+        }
         if (path === bundle) {
           expect(overview.evidenceKind).toBe('local-check');
           expect(overview).toHaveProperty('stages.length', 4);
@@ -375,9 +397,12 @@ describe('workflow catalogue and evidence', () => {
           expect(results.items?.[0].body).toContain('B-11');
           continue;
         }
-        if (detail.key === `workflow-lexware-access-${language}`) {
+        if (isAccessCheck) {
+          expect(detail.sections).toHaveLength(0);
           expect(overview).toHaveProperty('image.src', '/workflow-evidence/lexware-contacts.png');
-          expect(results.evidence?.src).toBe('/workflow-evidence/lexware-key-list.png');
+          expect(overview.accessCheck?.rows.map(row => row.http)).toEqual([401, 200, 200]);
+          expect(overview.accessCheck?.decision).toBeTruthy();
+          expect(overview.accessCheck?.keyList.src).toBe('/workflow-evidence/lexware-key-list.png');
           continue;
         }
         if (detail.key === 'workflow-tryton-drafts-' + language) {
@@ -386,7 +411,15 @@ describe('workflow catalogue and evidence', () => {
           continue;
         }
         const captures = detail.sections.flatMap((section) => section.captures ?? []);
-        expect(new Set(captures.map(({ src }) => src)).size, path).toBeGreaterThanOrEqual(path.includes('/dolibarr/') ? 2 : 5);
+        const batch = ['make-installation', 'make-extra-cleaning', 'make-drying', 'make-rental']
+          .some(id => detail.key === `workflow-${id}-${language}`);
+        if (batch) {
+          expect(captures).toHaveLength(1);
+          expect(results.editorialProof?.length).toBeGreaterThanOrEqual(4);
+          expect(overview.evidenceKind).toBe('make-editor');
+        } else {
+          expect(new Set(captures.map(({ src }) => src)).size, path).toBeGreaterThanOrEqual(path.includes('/dolibarr/') ? 2 : 5);
+        }
         for (const { src, alt, caption, width, height } of captures) {
           expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src).toBe(true);
           expect([alt, caption].every((text) => text.trim()), src).toBe(true);
@@ -600,7 +633,7 @@ describe('workflow catalogue and evidence', () => {
 });
 
 describe('MCP projects', () => {
-  it('links from the agent service to all three documented proofs in each language', () => {
+  it('links from the automation test notes to all three documented proofs in each language', () => {
     for (const language of ['de', 'en'] as const) {
       const page = getPageByKey(`mcp-projects-${language}`);
       expect(page.sections.map(({ id }) => id)).toEqual([
@@ -645,12 +678,13 @@ describe('service positioning and contact intent', () => {
 
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Leistungen', 'Praxisbeispiele', 'Wissen', 'Kontakt']],
-      ['en', ['Services', 'Case studies', 'Insights', 'Contact']],
+      ['de', ['Leistungen', 'Workflows', 'Wissen', 'Kontakt']],
+      ['en', ['Services', 'Workflows', 'Insights', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
       const cases = getPageByKey(`cases-${lang}`);
+      expect(cases.hero.h1).toBe('Workflows');
       const about = getPageByKey(`about-hugo-martin-${lang}`);
       const navigation = home.header?.navigation.filter((link) => !link.lang);
       expect(navigation?.map((link) => link.label)).toEqual(labels);
@@ -662,7 +696,7 @@ describe('service positioning and contact intent', () => {
 
       const accounting = getPageByKey(`buchhaltung-${lang}`);
       expect(home.hero.services?.map(link => link.href)).toEqual([
-        automation.path, accounting.path, getPageByKey(`mistral-cases-${lang}`).path,
+        automation.path,
         getPageByKey(`angular-development-${lang}`).path,
         getPageByKey(`angular-development-${lang}`).path + '#navigation-qa',
       ]);
@@ -679,14 +713,30 @@ describe('service positioning and contact intent', () => {
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));
         expect(destinations.has(cases.path), parent.key).toBe(true);
-        expect(destinations.has(getPageByKey(parent === home ? `mistral-cases-${lang}` : `github-copilot-${lang}`).path), parent.key).toBe(true);
+      }
+      const notes = getPageByKey(`github-copilot-${lang}`);
+      expect(getPageLinks(automation).map(link => link.href)).toContain(notes.path);
+      expect(getPageLinks(notes).map(link => link.href)).toContain(getPageByKey(`mistral-cases-${lang}`).path);
+      expect(notes.breadcrumbs.at(-2)?.path).toBe(automation.path);
+      expect(notes.schemaKinds).toContain('CollectionPage');
+      expect(notes.schemaKinds).not.toContain('Service');
+      const titles = lang === 'de' ? ['Prozessautomatisierung', 'Anwendungen', 'QA & Testautomatisierung']
+        : ['Process automation', 'Applications', 'QA & test automation'];
+      expect(home.hero.services?.map(link => link.label)).toEqual(titles);
+      for (const page of [getPageByKey(`services-overview-${lang}`), about]) {
+        const items = page.sections.find(section => ['angebot','offer','leistungen','services'].includes(section.id))!.items!;
+        expect(items.map(item => item.title)).toEqual(titles);
+        expect(items.map(item => item.link?.href)).toEqual(home.hero.services?.map(link => link.href));
+      }
+      for (const page of [home, about, automation, notes, getPageByKey(`services-overview-${lang}`)]) {
+        expect(indexableText(page)).not.toMatch(/GitHub Copilot|Wann MCP sinnvoll ist|When MCP is useful|KI-Agenten & MCP|AI agents & MCP/i);
       }
     }
   });
 
   it('opens the shared contact form with the right service context', () => {
     const serviceContexts = [
-      ['github-copilot-de', 'copilot'], ['github-copilot-en', 'copilot'],
+      ['github-copilot-de', 'process-automation'], ['github-copilot-en', 'process-automation'],
       ['process-automation-de', 'process-automation'], ['process-automation-en', 'process-automation'],
     ] as const;
     for (const lang of ['de', 'en'] as const) {
@@ -745,6 +795,14 @@ describe('service positioning and contact intent', () => {
 describe('content trust guardrails', () => {
   // Match a specific proof row exactly once, on its own route. Other amounts stay in scope.
   const confirmedRows: Partial<Record<PageKey, {label: string; value: string}[]>> = {
+    'workflow-make-drying-de': [
+      { label: 'S7 D1/T1 · 120 kWh', value: '0,32 EUR/kWh' },
+      { label: 'S7 D6/T6 · 120 kWh', value: '0,32 EUR/kWh' },
+    ],
+    'workflow-make-drying-en': [
+      { label: 'S7 D1/T1 · 120 kWh', value: '0.32 EUR/kWh' },
+      { label: 'S7 D6/T6 · 120 kWh', value: '0.32 EUR/kWh' },
+    ],
     'article-order-review-de': [{ label: 'Betrag (vorgegebene Eingabe)', value: '170,00 €' }],
     'article-order-review-en': [{ label: 'Amount (supplied input)', value: '170.00 €' }],
     'article-belegjournal-de': [{ label: 'Gesamtbetrag laut Journal', value: '595,00 €' }],
@@ -762,12 +820,15 @@ describe('content trust guardrails', () => {
   };
   const content = PAGE_REGISTRY.map(page => {
     let raw = indexableText(page);
-    for (const row of confirmedRows[page.key] ?? []) {
+    const verified = confirmedRows[page.key] ?? [];
+    for (const { value } of verified) {
+      expect(raw.split(value)).toHaveLength(1 + verified.filter(row => row.value === value).length);
+    }
+    for (const row of verified) {
       const token = JSON.stringify(row);
       const proof = page.sections.flatMap(section => section.editorialProof ?? []);
       expect(proof.filter(entry => JSON.stringify(entry) === token)).toHaveLength(1);
       expect(raw.split(token)).toHaveLength(2);
-      expect(raw.split(row.value)).toHaveLength(2);
       raw = raw.replace(token, '');
     }
     // A word boundary after € misses a trailing currency symbol before a space.

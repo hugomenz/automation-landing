@@ -49,7 +49,7 @@
  .stitch-home .service-links .desktop-service-copy{display:none;}
  .stitch-home .service-links .mobile-service-copy{display:block;text-align:right;}
  .services-overview-link{display:inline-flex;min-height:44px;align-items:center;margin-top:6px;font-size:.875rem;font-weight:500;}
- .home-case-list,.catalog-featured{grid-template-columns:1fr;gap:16px;}
+ .home-case-list{grid-template-columns:1fr;gap:16px;}
  .stitch-evidence-card{padding:16px;gap:8px;}
  .home-case-list .lead-case{grid-column:auto;grid-template-columns:1fr;gap:8px;}
  .home-case-list .lead-case .proof-copy{display:contents;}
@@ -64,11 +64,6 @@
  .stitch-home-close .home-profile{grid-template-columns:64px minmax(0,1fr);gap:12px;}
  .stitch-home-close .home-profile>img{width:64px;height:64px;align-self:start;}
  .home-profile app-content-link{grid-column:1/-1;}
- .catalogue-filter{gap:7px;padding-bottom:16px;}
- .catalogue-filter button{padding:8px 12px;min-height:44px;}
- .catalog-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px;}
- .catalog-thumbnail{height:auto;min-height:90px;max-height:160px;}
- .catalog-row>a{justify-self:start;text-align:left;}
  .page .order-ledger .item-card {grid-template-columns:1fr;gap:6px;}
  .page .order-ledger .item-card h3,.page .order-ledger .item-card p,.page .order-ledger .item-card ul,.page .order-ledger .item-card app-content-link{grid-column:1;}
  .page .hero-portrait{max-width:100px;}

@@ -12,7 +12,14 @@ export const siteConfig = {
     jobTitle: 'UX Engineer',
   },
   socialImage: {
-    src: '/og-ai-services.png',
+    de: {
+      src: '/og-ai-services.png',
+      alt: 'Hugo Martin · Prozessautomatisierung · Anwendungen · QA & Testautomatisierung',
+    },
+    en: {
+      src: '/og-ai-services-en.png',
+      alt: 'Hugo Martin · Process automation · Applications · QA & test automation',
+    },
     width: 1200,
     height: 630,
   },

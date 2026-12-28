@@ -56,7 +56,7 @@ const GENERAL_CONTACT_COPY = {
     eyebrow: 'Kontakt mit Hugo Martin',
     title: 'Wobei brauchen Sie Unterstützung?',
     body:
-      'Beschreiben Sie kurz Ihr Vorhaben: KI-Agenten, eine MCP- oder API-Anbindung, ein automatisierter Ablauf oder eine individuelle Web-Anwendung.',
+      'Welchen Ablauf möchten Sie automatisieren? Oder geht es um die Entwicklung oder den Test einer Anwendung?',
     confidentiality:
       'Eine kurze Beschreibung genügt. Bitte senden Sie keine Passwörter oder vertraulichen Daten.',
     closeLabel: 'Kontaktformular schließen',
@@ -88,7 +88,7 @@ const GENERAL_CONTACT_COPY = {
     eyebrow: 'Contact Hugo Martin',
     title: 'How can I help?',
     body:
-      'Briefly describe your project: AI agents, an MCP or API connection, an automated workflow or a custom web application.',
+      'Which process would you like to automate? Or do you need help building or testing an application?',
     confidentiality:
       'A short description is enough. Please do not send passwords or confidential data.',
     closeLabel: 'Close contact form',
@@ -140,50 +140,25 @@ const QA_CONTACT_COPY = {
 const ANGULAR_CONTACT_COPY = {
   de: {
     ...GENERAL_CONTACT_COPY.de,
-    eyebrow: 'Angular-Entwicklung',
+    eyebrow: 'Anwendungen',
     title: 'Was möchten Sie mit Angular umsetzen?',
     body:
       'Geht es um eine Webanwendung, ein internes Tool oder eine bestehende Komponentenbibliothek? Beschreiben Sie die Aufgabe und den aktuellen Stand.',
-    message: 'Angular-Aufgabe',
+    message: 'Aufgabe',
     messagePlaceholder:
       'Welche Anwendung oder Komponenten sind betroffen? Was funktioniert bereits, und wobei benötigen Sie Unterstützung?',
-    messageRequired: 'Bitte beschreiben Sie kurz Ihre Angular-Aufgabe.',
+    messageRequired: 'Bitte beschreiben Sie kurz Ihre Aufgabe.',
   },
   en: {
     ...GENERAL_CONTACT_COPY.en,
-    eyebrow: 'Angular development',
+    eyebrow: 'Applications',
     title: 'What would you like to build with Angular?',
     body:
       'Tell me about your web application, internal tool or existing component library, and where you need technical support.',
-    message: 'Angular task',
+    message: 'Task',
     messagePlaceholder:
       'Which application or components are involved? What already works, and where do you need support?',
-    messageRequired: 'Please briefly describe your Angular task.',
-  },
-} as const;
-
-const COPILOT_CONTACT_COPY = {
-  de: {
-    ...GENERAL_CONTACT_COPY.de,
-    eyebrow: 'KI-Agenten & MCP',
-    title: 'Welche Aufgabe möchten Sie mit KI unterstützen?',
-    body:
-      'Beschreiben Sie die Aufgabe und die Tools und Daten, die ein Agent nutzen soll. Auch bestehende Copilot-Einrichtungen, Skills und Entwicklungsabläufe können der Ausgangspunkt sein.',
-    message: 'Aufgabe, Tools und Ziel',
-    messagePlaceholder:
-      'Welche Daten und Tools soll der Agent nutzen? Gibt es bereits MCP-Server, APIs oder eine Copilot-Einrichtung?',
-    messageRequired: 'Bitte beschreiben Sie kurz die Aufgabe für den Agenten.',
-  },
-  en: {
-    ...GENERAL_CONTACT_COPY.en,
-    eyebrow: 'AI agents & MCP',
-    title: 'Which task would you like AI to support?',
-    body:
-      'Describe the task and the tools and data an agent should use. Existing Copilot setups, skills and development workflows can also be the starting point.',
-    message: 'Task, tools and goal',
-    messagePlaceholder:
-      'Which data and tools should the agent use? Do you already have MCP servers, APIs or a Copilot setup?',
-    messageRequired: 'Please briefly describe the task for the agent.',
+    messageRequired: 'Please briefly describe your task.',
   },
 } as const;
 
@@ -273,11 +248,11 @@ export class ContactDialogComponent implements OnDestroy {
   readonly topics = TOPICS;
   readonly de = computed(() => this.pageLocale.language() === 'de');
   readonly topicLabel = (t:ContactTopic) => ({
-    general: this.de()?'Allgemeine Anfrage':'General enquiry', 'process-automation':this.de()?'Prozessautomatisierung':'Workflow automation',
+    general: this.de()?'Allgemeine Anfrage':'General enquiry', 'process-automation':this.de()?'Prozessautomatisierung':'Process automation',
     'invoice-review':this.de()?'Rechnungsprüfung':'Invoice review','n8n-repair':this.de()?'n8n-Reparatur':'n8n repair',
-    'erp-order':this.de()?'ERP-Auftrag':'ERP order', copilot:this.de()?'KI-Agenten':'AI agents',
+    'erp-order':this.de()?'ERP-Auftrag':'ERP order',
     qa: this.de() ? 'Webanwendung testen (QA)' : 'Web application testing (QA)',
-    angular: this.de() ? 'Angular-Entwicklung' : 'Angular development',
+    angular: this.de() ? 'Anwendungen' : 'Applications',
   })[t];
   private activeTopic: ContactTopic | null = null;
   readonly failure = signal('');
@@ -301,7 +276,6 @@ export class ContactDialogComponent implements OnDestroy {
     const copyByContext = {
       general: GENERAL_CONTACT_COPY,
       angular: ANGULAR_CONTACT_COPY,
-      copilot: COPILOT_CONTACT_COPY,
       'process-automation': PROCESS_AUTOMATION_CONTACT_COPY,
     } as const;
 

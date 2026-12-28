@@ -1,3 +1,4 @@
+import { siteConfig } from '../site.config';
 import type {
   ContactContext,
   ContentLink,
@@ -47,13 +48,13 @@ export const SITE_SUBTITLE: Record<PageLanguage, string> = {
 export const PRIMARY_NAVIGATION: Record<PageLanguage, readonly NavigationItem[]> = {
   de: [
     { label: 'Leistungen', href: PAGE_PAIRS.services[0], pageKey: 'services-overview-de' },
-    { label: 'Praxisbeispiele', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
+    { label: 'Workflows', href: PAGE_PAIRS.cases[0], pageKey: 'cases-de' },
     { label: 'Wissen', href: PAGE_PAIRS.wissen[0], pageKey: 'wissen-de' },
     { label: 'Kontakt', href: PAGE_PAIRS.contact[0], pageKey: 'contact-de' },
   ],
   en: [
     { label: 'Services', href: PAGE_PAIRS.services[1], pageKey: 'services-overview-en' },
-    { label: 'Case studies', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
+    { label: 'Workflows', href: PAGE_PAIRS.cases[1], pageKey: 'cases-en' },
     { label: 'Insights', href: PAGE_PAIRS.wissen[1], pageKey: 'wissen-en' },
     { label: 'Contact', href: PAGE_PAIRS.contact[1], pageKey: 'contact-en' },
   ],
@@ -76,11 +77,7 @@ export function pageSeo(
   description: string,
   pair?: readonly [PagePath, PagePath],
 ): PageSeo {
-  const imagePath = lang === 'de' ? '/og-ai-services.png' : '/og-ai-services-en.png';
-  const imageAlt =
-    lang === 'de'
-      ? 'Hugo Martin: KI-Agenten, Prozessautomatisierung, MCP-Integration und Web-Anwendungen'
-      : 'Hugo Martin: AI agents, process automation, MCP integration and web applications';
+  const { src: imagePath, alt: imageAlt } = siteConfig.socialImage[lang];
 
   return {
     title,

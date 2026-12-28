@@ -5,10 +5,10 @@ import { MAKE_WORKFLOW_PAGES, MAKE_WORKFLOW_PATHS, makeWorkflowCards } from './m
 import proof from './make-proof.json';
 
 describe('Make Cloud test evidence', () => {
-  it('links both cases to their language-specific details from the catalogue dataset', () => {
+  it('links all six cases to their language-specific details from the catalogue dataset', () => {
     for (const lang of ['de', 'en'] as const) {
       const cards = makeWorkflowCards(lang);
-      expect(cards).toHaveLength(2);
+      expect(cards).toHaveLength(6);
       for (const item of cards) {
         const path = MAKE_WORKFLOW_PATHS[item.id as keyof typeof MAKE_WORKFLOW_PATHS][lang === 'de' ? 0 : 1];
         expect(item.link?.href).toBe(path);
@@ -16,7 +16,9 @@ describe('Make Cloud test evidence', () => {
         expect(page.hero.kicker).toContain('Make');
         expect(page.workflowOverview).toHaveProperty('image', item.preview);
         expect(page.workflowOverview?.evidenceKind).toBe('make-editor');
-        expect(page.sections.find(section => section.id === 'result')?.captures?.length).toBeGreaterThanOrEqual(5);
+        const count = page.sections.find(section => section.id === 'result')?.captures?.length;
+        if (item.id! in proof) expect(count).toBeGreaterThanOrEqual(5);
+        else expect(count).toBe(1);
         expect(page.sections.find(section => section.id === 'result')?.items?.length).toBe(3);
       }
     }

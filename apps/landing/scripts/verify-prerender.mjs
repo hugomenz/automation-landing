@@ -232,6 +232,17 @@ function validatePage(page) {
     errors.push('expected complete Twitter card metadata');
   }
 
+  if (page.socialImage === SOCIAL_IMAGE_PATH[page.lang]) {
+    const expectedAlt = page.lang === 'de'
+      ? 'Hugo Martin · Prozessautomatisierung · Anwendungen · QA & Testautomatisierung'
+      : 'Hugo Martin · Process automation · Applications · QA & test automation';
+    for (const [attribute, key] of [['property', 'og:image:alt'], ['name', 'twitter:image:alt']]) {
+      if (singleAttributeValue(matchingTags(html, 'meta', attribute, key), 'content') !== expectedAlt) {
+        errors.push(`expected the localized service names in ${key}`);
+      }
+    }
+  }
+
   const favicon = matchingTags(html, 'link', 'rel', 'icon');
   if (singleAttributeValue(favicon, 'href') !== FAVICON_PATH || !existsSync(join(DIST_ROOT, FAVICON_PATH.slice(1)))) {
     errors.push('expected the Hugo Martin favicon and its local asset');
@@ -252,7 +263,11 @@ function validatePage(page) {
   } else if (!h1s[0]) {
     errors.push('H1 is empty');
   } else {
-    verifyUnique('H1', h1s[0], page.path, seenHeadings, errors);
+    const previous = seenHeadings.get(h1s[0]);
+    const directoryPair = h1s[0] === 'Workflows' &&
+      ((page.path === '/faelle/' && previous === '/en/cases/') ||
+       (page.path === '/en/cases/' && previous === '/faelle/'));
+    if (!directoryPair) verifyUnique('H1', h1s[0], page.path, seenHeadings, errors);
   }
 
   for (const imageTag of imageTags) {
@@ -334,6 +349,8 @@ function validatePage(page) {
         '/faelle/buchhaltung/': 'CollectionPage',
         '/en/cases/accounting/': 'CollectionPage',
         '/en/cases/': 'CollectionPage',
+        '/leistungen/github-copilot/': 'CollectionPage',
+        '/en/github-copilot/': 'CollectionPage',
         '/faelle/mcp/': 'CollectionPage',
         '/en/cases/mcp/': 'CollectionPage',
         '/faelle/mistral/': 'CollectionPage',
@@ -413,6 +430,8 @@ function validatePage(page) {
     }
     // Only strip a documented proof row if both the row and its text occur once.
     const expectedTestRows = {
+      '/faelle/make/trocknungsbelege/': ['S7 D1/T1 · 120 kWh 0,32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0,32 EUR/kWh'],
+      '/en/cases/make/drying-records/': ['S7 D1/T1 · 120 kWh 0.32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0.32 EUR/kWh'],
       '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 €'],
       '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 €'],
       '/wissen/belegfotos-journal-erfassen/': ['Gesamtbetrag laut Journal 595,00 €'],

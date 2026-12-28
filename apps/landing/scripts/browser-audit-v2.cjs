@@ -6,7 +6,7 @@ const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolv
 const defaultWidths=[320,360,390,430,768,1024,1366,1440,1920];
 const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
 assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
-const shots=new Set([320,390,768,1366,1440]),results=[];
+const shots=new Set([320,375,390,768,1366,1440]),results=[];
 assert(widths.length,'empty viewport matrix')
 // Exact SHA-256 from the PR42 originals: changing proof bytes requires updating this manifest
 // with verified source evidence, never replacing them with a generated UI look-alike.
@@ -156,7 +156,8 @@ const visibleControls=()=>{
   const proofLink=(pg,id)=>pg.locator('#examples #'+id+' a[href]');
   const openInvoiceFromCatalogue=async pg=>{
     await pg.goto(origin+catalogue,{waitUntil:'networkidle'});
-    await pg.locator('.catalogue-filter button').nth(1).click();
+    await pg.locator('.task-toggle').click();
+    await pg.locator('select.catalogue-filter').selectOption('accounting');
     const link=pg.locator('.stitch-catalogue a[href="'+invoiceDetail+'"]:visible');
     await link.waitFor({state:'visible'});await link.click();await pg.waitForURL(origin+invoiceDetail);
   };
@@ -215,12 +216,13 @@ const visibleControls=()=>{
     });
     assert.equal(result.h1FirstWordRects,1,'first word must not be split by responsive heading width');
     assert.doesNotMatch(await page.locator('.page-hero').innerText(),/Stuttgart.{0,12}remote/i);
-    assert.deepEqual(await page.locator('.home-technologies li').allTextContents(),['n8n','Make','Mistral Studio','Angular','Playwright'],'visible technology names without fabricated logos');
-    assert.equal(await page.locator('.home-technologies a,.home-technologies button').count(),0,'technology strip is static');
+    assert.equal(await page.locator('.home-technologies').count(),0,'no duplicate technology strip in the hero');
     assert.equal(await page.locator('#examples .proof-intro').count(),0,'no design/test-data housekeeping subtitle');
     assert(await page.locator('.stitch-platform .platform-names').first().getByText('Make',{exact:true}).isVisible(),'Make belongs in the tested tier');
-    await checkImages(page.locator('.home-technologies'));
-    assert.equal(await page.locator('.service-links li').count(),5);
+    const areas = de ? ['Prozessautomatisierung','Anwendungen','QA & Testautomatisierung']
+      : ['Process automation','Applications','QA & test automation'];
+    assert.equal(await page.locator('.service-links li').count(),areas.length);
+    assert.deepEqual(await page.locator('.service-links li strong').allTextContents(),areas);
     assert.equal(await page.locator('.service-links a,.service-links button').count(),0,'static capability list');
     assert.equal(await page.locator('.services-overview-link').getAttribute('href'),services);
     assert.equal(await page.locator('#examples .stitch-evidence-card').count(),3);
@@ -270,9 +272,20 @@ const visibleControls=()=>{
     const galleryBox=await page.locator('#examples').boundingBox(), bandBox=await band.boundingBox();
     assert(width<=760 ? galleryBox.y<bandBox.y : bandBox.y<galleryBox.y,'platform placement according to mobile/desktop V4');
 
-    assert.deepEqual((await pending.locator(':scope > span').allTextContents()).map(s=>s.trim()),
-      ['WhatsApp','Google Drive','Slack','DATEV'],'named non-integrated platforms');
-    assert(await band.locator('.manual-platforms').getByText('WISO MeinBüro',{exact:true}).isVisible(),'WISO belongs to UI tests, not connected platforms');
+    assert.equal(await band.count(),1,'one platform evidence band');
+    assert.deepEqual((await band.locator('.platform-layout > div > strong').allTextContents()).map(s=>s.trim()),de?
+      ['Mit Beispieldaten getestet','Manuell in der Oberfläche geprüft','Mögliche Anbindungen, ungeprüft']:
+      ['Tested with sample data','Checked manually in the app','Possible connections, untested']);
+    const testedNames=await band.locator('.platform-names:not(.pending-platforms) > span').evaluateAll(elements=>elements.map(e=>
+      Array.from(e.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim()));
+    const manualNames=(await band.locator('.manual-platforms > span').allTextContents()).map(s=>s.trim());
+    const pendingNames=(await pending.locator(':scope > span').allTextContents()).map(s=>s.trim());
+    assert.deepEqual(testedNames,['n8n','Make','Dolibarr','Fava','Gmail','Telegram','Lexware Office'],'tested platforms only');
+    assert.deepEqual(manualNames,['Mistral Studio','sevdesk','WISO MeinBüro'],'manual UI evidence only');
+    assert.deepEqual(pendingNames,['WhatsApp','Google Drive','Slack','DATEV'],'named non-integrated platforms');
+    const names=[...testedNames,...manualNames,...pendingNames];
+    assert.equal(new Set(names.map(s=>s.toLowerCase())).size,names.length,'no repeated platform across evidence tiers');
+    await checkImages(band);
     const tested=await band.locator('.platform-layout > div:first-child').innerText();
     assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
     for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
@@ -322,6 +335,22 @@ const visibleControls=()=>{
     assert.equal(intercepted.length,requestsBefore,'no contact submission');
     result.processHeroCta={path:heroOrderService,viewport:width,button:orderBox,topic:'process-automation',noDuplicate:true};
     if (width === 390 || width === 1440) {
+      const sector = de ? '#branchen' : '#industries';
+      await open(services + sector);
+      assert.equal(await page.locator('.page-hero .hero-actions button').count(),1);
+      assert.equal(await page.locator('.page-hero .hero-actions a, main .supporting-details').count(),0);
+      assert.deepEqual(await page.locator('main :is(#angebot,#offer) .item-card h3').allTextContents(),areas);
+      const sectorLinks = page.locator(sector + ' .item-card a');
+      assert.equal(await sectorLinks.count(),5);
+      await page.keyboard.press('Tab');
+      assert(await sectorLinks.first().evaluate(el=>el.matches(':focus-visible')),'first example reachable by keyboard');
+      const examplePath = await sectorLinks.first().getAttribute('href');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(origin + examplePath);
+      await page.goBack();
+      await page.waitForURL(origin + services + sector);
+      await page.waitForFunction(id => document.querySelector(id)?.getBoundingClientRect().top < innerHeight && document.querySelector(id)?.getBoundingClientRect().bottom > 0, sector);
+      assert.equal(await page.locator('.final-cta #' + (de ? 'zusammenarbeit' : 'working-together')).count(),1);
       result.qaContact = await require('./browser-qa-contact.cjs')({ ctx, origin, services, catalogue, lang, width, out });
     }
     if(deepView){
@@ -348,100 +377,34 @@ const visibleControls=()=>{
       await open(catalogue);
       const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
       const categories=['all','accounting','orders','communication','repair','software','property'];
-      const filters=page.locator('.catalogue-filter button');
-      const catalogueRows=page.locator('.stitch-catalogue article[data-category]');
-      const initialRows=await catalogueRows.count();assert(initialRows>6,'full case inventory');
-      assert.equal(await page.locator('.catalog-featured article:visible').count(),2,'two featured cases');
-      const more=page.locator('.catalog-more');
-      const visibleRows=()=>catalogueRows.filter({visible:true});
-      const waitRows=async count=>page.waitForFunction(n=>[...document.querySelectorAll('.stitch-catalogue article[data-category]')].filter(e=>e.checkVisibility({checkVisibilityCSS:true})).length===n,count);
-      assert.equal(await visibleRows().count(),6,'two featured and four more, not an endless catalogue');
+      const filters=page.locator('select.catalogue-filter');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
-      assert.equal(await workshop.locator('img').getAttribute('src'),'/workflow-evidence/werk-17/Werk17Main.png');
-      assert.equal(await more.getAttribute('aria-expanded'),'false');
-      await more.focus();await more.press('Enter');await waitRows(initialRows);
-      assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
-      await checkImages(page.locator('.stitch-catalogue'));
-      // The Lexware access test uses a real report excerpt. Existing editorial covers stay unchanged.
+      assert.equal(await workshop.locator('img').count(),0,'Werk 17 original is on the detail page');
       const bundleRow=page.locator('.stitch-catalogue article#bundle-stock');
       assert.equal(await bundleRow.getAttribute('data-category'),'orders');
       assert.equal(await bundleRow.locator('a').getAttribute('href'),bundlePaths[de?0:1]);
-      assert.equal(await bundleRow.locator('img').getAttribute('src'),'/workflow-evidence/captures/bundle-stock-readback.png');
       const reportRow=page.locator('.stitch-catalogue article#work-reports[data-category=orders]');
       assert.equal(await reportRow.locator('a').getAttribute('href'),de?'/faelle/n8n/arbeitsnachweise/':'/en/cases/n8n/work-reports/');
       const lexwareRow=page.locator('.stitch-catalogue article#lexware-access');
       assert.equal(await lexwareRow.getAttribute('data-category'),'accounting');
       assert.equal(await lexwareRow.locator('a').getAttribute('href'),de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/');
-      assert.equal(await lexwareRow.locator('img').getAttribute('src'),'/workflow-evidence/lexware-contacts.png');
       const trytonRow=page.locator('.stitch-catalogue article#tryton-drafts');
       const trytonPath=de?'/faelle/tryton/auftragsentwurf/':'/en/cases/tryton/order-draft/';
       assert.equal(await trytonRow.getAttribute('data-category'),'orders');
       assert.equal(await trytonRow.locator('a').getAttribute('href'),trytonPath);
-      assert.equal(await trytonRow.locator('img').getAttribute('src'),'/workflow-evidence/tryton-drafts.jpg');
-      const catalogueCovers={
-        'invoice-review':'cover-invoice-reconciliation.webp','dolibarr-order':'cover-order-replay.webp',
-        'retry-repair':'cover-workflow-retry.webp','receipt-journal':'cover-receipt-journal.webp',
-        'e-invoice':'cover-xrechnung.webp','invoice-mail':'cover-invoice-inbox.webp',
-        'invoice-intake':'cover-duplicate-invoices.webp','webhook-replay':'cover-order-replay.webp',
-      };
-      for(const [id,file] of Object.entries(catalogueCovers)){
-        const row=page.locator('.stitch-catalogue article#'+id),cover=row.locator('.brand-cover-art');
-        assert.equal(await cover.count(),1,'one specific editorial cover: '+id);
-        assert.equal(await cover.getAttribute('src'),'/case-evidence/'+file,'correct original cover: '+id);
-        assert.equal(await cover.getAttribute('alt'),'','decorative cover: '+id);
-        assert.equal(await row.locator('a[href]').count(),1,'case links to its evidence: '+id);
-        assert(await row.locator('a[href]').getAttribute('href'),'detail link missing: '+id);
-      }
-      for(const card of await page.locator('.catalog-featured article').all()){
-        const original=card.locator('details.catalog-proof-disclosure'),summary=original.locator('summary');
-        assert.equal(await original.count(),1,'separate evidence on catalogue featured card');
-        assert.equal(await original.evaluate(e=>e.open),false,'catalogue stays compact');
-        await summary.focus();await summary.press('Enter');
-        assert.equal(await original.evaluate(e=>e.open),true,'catalogue evidence opens by keyboard');
-        await checkImages(card);
-        const img=original.locator('.proof-picture img');
-        const expected=(await card.getAttribute('id'))==='invoice-review'?'/workflow-evidence/n8n-invoice-review-nodes.png':'/workflow-evidence/dolibarr-order.png';
-        assert.equal(await img.getAttribute('src'),expected,'catalogue actual evidence');
-        await summary.press('Enter');assert.equal(await original.evaluate(e=>e.open),false);
-      }
-      await more.press('Enter');await waitRows(6);assert.equal(await more.getAttribute('aria-expanded'),'false');
-      assert.equal(await filters.count(),categories.length);
-      assert.equal(await filters.first().getAttribute('aria-pressed'),'true');
-      for(const [i,category] of categories.entries()){
-        await filters.nth(i).click();
-        await page.waitForFunction(i=>document.querySelectorAll('.catalogue-filter button')[i]?.getAttribute('aria-pressed')==='true',i);
-        assert.equal(await filters.nth(i).getAttribute('aria-pressed'),'true',category+' selected');
-        assert.equal(await page.locator('.catalogue-filter button[aria-pressed=true]').count(),1);
-        const expected=category==='all'?6:await catalogueRows.evaluateAll((els,c)=>els.filter(e=>e.dataset.category===c).length,category);
-        await waitRows(expected);
-        const actual=await visibleRows().evaluateAll(els=>els.map(e=>e.dataset.category));
-        if(category==='all')assert.equal(actual.length,6);
-        else{
-          assert(actual.length>0&&actual.length<initialRows,'filtered subset: '+category);
-          assert(actual.every(c=>c===category),'wrong filter: '+category);
-          assert.equal(actual.length,expected,'all matches of selected category');
-          if (category === 'orders') {
-            const unloading = page.locator('#stuttgart-unloading a:visible');
-            assert.equal(await unloading.getAttribute('href'), unloadingPath, 'unloading slot in Orders');
-          }
-          if(category==='repair')assert.equal(await page.locator('.stitch-catalogue a[href="'+(de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/')+'"]:visible').count(),1,'retry repair remains discoverable in catalogue');
-          assert(!await more.isVisible(),'no extra disclosure inside a filtered category');
-        }
-        assert(await filters.nth(i).evaluate(e=>document.activeElement===e),'filter keyboard focus retained');
-      }
-      await filters.first().click();await page.waitForFunction(()=>document.querySelector('.catalogue-filter button')?.getAttribute('aria-pressed')==='true');await waitRows(6);
-      assert.equal(await page.locator('[data-designer-archive]').evaluate(e=>e.open),false);
-      assert.equal(await page.locator('[data-designer-archive] a:visible').count(),0);
+      assert.equal(await page.locator('#stuttgart-unloading[data-category=orders] a').getAttribute('href'), unloadingPath);
+      result.directory = await require('./browser-directory.cjs')(page, categories, de);
       for(const id of ['cases','dolibarr','mistral-workflows','power-automate-workflows']){
-        await open(catalogue+'#'+id);assert.equal(await page.locator('#'+id).count(),1,'legacy catalogue fragment '+id);
+        await open(catalogue+'#'+id);
+        assert.equal(await page.locator('#'+id).count(),1,'legacy catalogue fragment '+id);
       }
-      assert.equal(await page.locator('[data-designer-archive] a:visible').count(),8);
-      // A filtered-out historical hash link must bring the original target back.
-      await filters.last().click();await page.waitForFunction(()=>document.querySelector('.catalogue-filter button:last-child')?.getAttribute('aria-pressed')==='true');
+      assert.equal(await page.locator('[data-platform="Power Automate"] article:visible').count(),8);
+      if(!await page.locator('select.catalogue-filter').isVisible())await page.locator('.task-toggle').click();
+      await filters.selectOption('property');
       await page.evaluate(()=>{location.hash='power-automate-form-intake';});
-      await page.waitForFunction(()=>document.querySelector('details[data-designer-archive]')?.open===true);
+      await page.locator('#power-automate-form-intake a').waitFor();
       assert(await page.locator('#power-automate-form-intake a').isVisible());
       if(width===390) {
         const accounting=de?'/faelle/buchhaltung/':'/en/cases/accounting/';
@@ -452,7 +415,8 @@ const visibleControls=()=>{
       // Follow the property management case on mobile and desktop with reduced motion.
       const handover = de ? '/faelle/n8n/verwalterwechsel/' : '/en/cases/n8n/property-handover/';
       await open(catalogue);
-      await page.getByRole('button', {name: de ? 'Hausverwaltung' : 'Property management', exact: true}).click();
+      await page.locator('.task-toggle').click();
+      await filters.selectOption('property');
       const viewHandover = page.locator('#property-handover a');
       await viewHandover.waitFor();
       assert.equal(await viewHandover.getAttribute('href'), handover);
@@ -504,7 +468,8 @@ const visibleControls=()=>{
 
       // Reach the draft report from the orders filter and switch to the same case.
       await open(catalogue);
-      await filters.nth(categories.indexOf('orders')).click();
+      await page.locator('.task-toggle').click();
+      await filters.selectOption('orders');
       const trytonLink=trytonRow.locator('a');
       await trytonLink.waitFor({state:'visible'});
       await trytonLink.focus();await trytonLink.press('Enter');await page.waitForURL(origin+trytonPath);
@@ -559,6 +524,9 @@ const visibleControls=()=>{
 
       for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
         await open(url);
+        if (url === bundlePaths[de?0:1]) {
+          assert.equal(await page.locator('main img[src="/workflow-evidence/captures/bundle-stock-readback.png"]').count(), 1);
+        }
         if (url === unloadingPath) {
           assert.equal(await page.locator('ol.workflow-diagram.local-check > li').count(), 4);
           assert.equal(await page.locator('#workflow img').count(), 0);
@@ -607,7 +575,12 @@ const visibleControls=()=>{
       }
       // Resolve the detail from the real link (German slug is not assumed).
       await openInvoiceFromCatalogue(page);
-      const original=page.locator('.invoice-original .workflow-original:visible, .flow-intro .btn:visible, .workflow-original:visible').first();await original.click();await page.locator('dialog[open]').waitFor();await shot('original');
+      const original = page.locator('.invoice-original .workflow-original');
+      assert(await original.isVisible());
+      assert.match(await original.locator('img').getAttribute('src'), /n8n-invoice-review-nodes\.png$/);
+      assert.equal(await page.locator('.compact-disclosure details:has(#workflow)').first().evaluate(el => el.open), false);
+      assert.equal(await page.locator('#workflow .flow-map').isVisible(), false);
+      await original.click();await page.locator('dialog[open]').waitFor();await shot('original');
       await page.keyboard.press('Escape');await page.locator('dialog[open]').waitFor({state:'hidden'});assert(await original.evaluate(e=>document.activeElement===e));
       const trigger=contactTrigger(page);await trigger.click();
       const form=page.locator('[role="dialog"] form'),select=form.locator('select'),msg=form.locator('textarea');
@@ -855,7 +828,8 @@ const visibleControls=()=>{
       result.editorial={index:editorialIndex,article:editorialArticle,indexOriginalLinks:0,articleOriginalLinks:4,figures:4,viewport:width,indexReflow,articleReflow};
       // Enter through the catalogue, then inspect the local run at native size.
       await open(catalogue);
-      await page.locator('.catalogue-filter button').nth(2).click();
+      if(!await page.locator('select.catalogue-filter').isVisible())await page.locator('.task-toggle').click();
+      await page.locator('select.catalogue-filter').selectOption('orders');
       const kitPath=de?'/faelle/n8n/montagesets-pruefen/':'/en/cases/n8n/kit-check/';
       const kitLink=page.locator('article#kit-check[data-category="orders"] a[href]');
       assert.equal(await kitLink.getAttribute('href'),kitPath);
@@ -876,7 +850,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,117,'candidate inventory including Tryton, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,125,'candidate inventory including four more Make cases, Tryton, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -900,7 +874,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?59:58,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?63:62,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

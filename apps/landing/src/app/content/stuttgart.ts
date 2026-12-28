@@ -4,17 +4,17 @@ import type { PageDefinition, PageLanguage } from './page.types';
 const copy = {
   de: {
     title: 'Prozessautomatisierung für KMU in Stuttgart | MENZ',
-    description: 'Bestellungen, Eingangsrechnungen und ERP-Abläufe für KMU in Stuttgart automatisieren. n8n, Make, KI-Agenten, Angular und Playwright.',
+    description: 'Bestellungen, Eingangsrechnungen und ERP-Abläufe für KMU in Stuttgart automatisieren. Webanwendungen entwickeln und Bestellabläufe testen.',
     h1: 'Geschäftsprozesse in Stuttgart automatisieren',
     lead: 'Für kleine und mittlere Unternehmen in Stuttgart und Region automatisiere ich wiederkehrende Büroaufgaben. Wir beginnen mit Bestellungen, Rechnungsdaten oder einem anderen kaufmännischen Prozess. Bei Bedarf verbinde ich Ihre Systeme und entwickle Webanwendungen.',
     contact: 'Projekt besprechen',
-    offer: 'Was ich für Ihr Unternehmen umsetze',
+    offer: 'Beispiele aus der Praxis',
     items: [
       { id: 'erp', title: 'Bestellungen und ERP', body: 'Auftragsdaten prüfen, wiederholte Übertragungen erkennen und Entwürfe im ERP anlegen. Im Dolibarr-Test führten zwei Übermittlungen zu einem Entwurf.', link: { label: 'Dolibarr-Praxisfall', href: PAGE_PAIRS.dolibarr[0] } },
       { id: 'buchhaltung', title: 'Rechnungen und Belege', body: 'Rechnungsdaten erfassen, Pflichtfelder prüfen und Abweichungen zur menschlichen Prüfung vorlegen. WISO MeinBüro und sevdesk habe ich in der Oberfläche getestet. Kontierung, Freigabe und Zahlung bleiben bei Ihrer Buchhaltung.', link: { label: 'Beispiele zur Buchhaltung', href: PAGE_PAIRS.accounting[0] } },
-      { id: 'n8n', title: 'Workflows mit n8n und Make', body: 'E-Mail, Formulare und Fachsysteme verbinden. Fehler und doppelte Eingänge kontrollieren. In Make prüften zwei KI-Agenten einen Testauftrag; ein Datensatz blieb zur Prüfung.', link: { label: 'Prozessautomatisierung', href: PAGE_PAIRS.automation[0] } },
-      { id: 'agenten', title: 'KI-Agenten, MCP und APIs', body: 'Dokumente vorsortieren, Informationen auslesen und Entwürfe vorbereiten. Mistral Studio habe ich manuell getestet; MCP-Beispiele liefen lokal. Welche Schnittstellen geeignet sind, prüfen wir für Ihr Projekt.', link: { label: 'Mistral-Praxisbeispiele', href: PAGE_PAIRS.mistralCases[0] } },
-      { id: 'angular-qa', title: 'Angular und QA mit Playwright', body: 'Interne Webanwendungen, Formulare und Komponenten entwickeln oder erweitern. Kritische Nutzerwege und Layouts mit reproduzierbaren Browser-Tests prüfen.', link: { label: 'Angular und QA', href: PAGE_PAIRS.angular[0] } },
+      { id: 'n8n', title: 'Doppelte Eingänge erkennen', body: 'E-Mail, Formulare und Fachsysteme verbinden. Fehler und doppelte Eingänge kontrollieren. In Make prüften zwei KI-Agenten einen Testauftrag; ein Datensatz blieb zur Prüfung.', link: { label: 'Prozessautomatisierung', href: PAGE_PAIRS.automation[0] } },
+      { id: 'agenten', title: 'Angaben aus Belegen lesen', body: 'Dokumente vorsortieren, Informationen auslesen und Entwürfe vorbereiten. Mistral Studio habe ich manuell getestet; MCP-Beispiele liefen lokal. Ob eine API passt, prüfen wir für Ihr Projekt.', link: { label: 'Mistral-Praxisbeispiele', href: PAGE_PAIRS.mistralCases[0] } },
+      { id: 'angular-qa', title: 'Formulare entwickeln und testen', body: 'Interne Webanwendungen und Formulare mit Angular erweitern. Mit Playwright prüfen, ob sich ein Auftrag speichern lässt.', link: { label: 'Anwendungen und QA', href: PAGE_PAIRS.angular[0] } },
     ],
     links: [
       { label: 'Make: Bestellungen prüfen', href: '/faelle/make/bestellungen-pruefen/' },
@@ -34,17 +34,17 @@ const copy = {
   },
   en: {
     title: 'Process Automation for SMEs in Stuttgart | MENZ',
-    description: 'Automate orders, invoice data and ERP workflows for SMEs in Stuttgart. n8n, Make, AI agents, Angular and Playwright.',
+    description: 'Automate orders, invoice data and ERP workflows for SMEs in Stuttgart. Build web applications and test order entry.',
     h1: 'Process automation for SMEs in Stuttgart',
     lead: 'I automate recurring office tasks, connect existing systems and develop web applications. For orders, invoice data and other business processes, we first identify which manual step is worth simplifying.',
     contact: 'Discuss your project',
-    offer: 'What I can build for your business',
+    offer: 'Examples of my work',
     items: [
       { id: 'erp', title: 'Orders and ERP', body: 'Check order data, recognise repeated submissions and create draft orders in the ERP. In the Dolibarr test, two submissions left one draft.', link: { label: 'Dolibarr case', href: PAGE_PAIRS.dolibarr[1] } },
       { id: 'accounting', title: 'Invoices and documents', body: 'Capture invoice data, check required fields and flag discrepancies for human review. I tested WISO MeinBüro and sevdesk manually in their interfaces. Accounting decisions, approvals and payments remain with your team.', link: { label: 'Accounting examples', href: PAGE_PAIRS.accounting[1] } },
-      { id: 'n8n', title: 'Workflows with n8n and Make', body: 'Connect email, forms and business systems. Handle errors and repeated inputs. In Make, two AI agents checked one sample order and left one record awaiting review.', link: { label: 'Process automation', href: PAGE_PAIRS.automation[1] } },
-      { id: 'agents', title: 'AI agents, MCP and APIs', body: 'Sort documents, extract information and prepare drafts. I tested Mistral Studio manually and ran MCP examples locally. We check the available interfaces for your project.', link: { label: 'Mistral examples', href: PAGE_PAIRS.mistralCases[1] } },
-      { id: 'angular-qa', title: 'Angular and QA with Playwright', body: 'Develop or extend internal web applications, forms and components. Check critical user journeys and layouts with reproducible browser tests.', link: { label: 'Angular and QA', href: PAGE_PAIRS.angular[1] } },
+      { id: 'n8n', title: 'Detect duplicate submissions', body: 'Connect email, forms and business systems. Handle errors and repeated inputs. In Make, two AI agents checked one sample order and left one record awaiting review.', link: { label: 'Process automation', href: PAGE_PAIRS.automation[1] } },
+      { id: 'agents', title: 'Read document details', body: 'Sort documents, extract information and prepare drafts. I tested Mistral Studio manually and ran MCP examples locally. We check whether an API fits your project.', link: { label: 'Mistral examples', href: PAGE_PAIRS.mistralCases[1] } },
+      { id: 'angular-qa', title: 'Build and test forms', body: 'Extend internal web applications and forms with Angular. Use Playwright to check that an order can be saved.', link: { label: 'Applications and QA', href: PAGE_PAIRS.angular[1] } },
     ],
     links: [
       { label: 'Make: order review', href: '/en/cases/make/order-review/' },

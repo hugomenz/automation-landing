@@ -16,18 +16,18 @@ export const ANGULAR_DEVELOPMENT_DE = {
   header: pageHeader('de', PAGE_PAIRS.angular[1], 'angular'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
-    { label: 'Angular-Entwicklung', path: '/leistungen/angular-entwicklung/' },
+    { label: 'Anwendungen', path: '/leistungen/angular-entwicklung/' },
   ],
   hero: {
     h1: 'Webanwendungen verbessern und verlässlich prüfen.',
-    lead: 'Gezielte Weiterentwicklung bestehender Angular-Oberflächen und reproduzierbare Playwright-Prüfungen, damit Änderungen im Alltag nicht an anderer Stelle brechen.',
-    primaryCta: contactAction('de', 'angular', 'Angular-Aufgabe besprechen'),
+    lead: 'Ich entwickle Formulare und Datenansichten mit Angular. Mit Playwright teste ich zum Beispiel, ob sich ein Auftrag speichern und wieder öffnen lässt.',
+    primaryCta: contactAction('de', 'angular', 'Anwendung besprechen'),
     secondaryCta: { label: 'Menz UI ansehen', href: '#designsysteme' },
   },
   sections: [
     {
       id: 'aufgaben',
-      heading: 'Angular- & Webanwendungen',
+      heading: 'Anwendungen',
       intro: 'Bestehende Geschäftsanwendungen ausbauen und bereinigen.',
       items: [
         { title: 'Formulare und Datenansichten', body: 'Validierung, verständliche Fehlermeldungen und Anbindung vorhandener APIs.' },
@@ -37,7 +37,7 @@ export const ANGULAR_DEVELOPMENT_DE = {
       layout: 'list',
     },
     { id: 'navigation-qa',
-      heading: 'Reproduzierbare QA mit Playwright',
+      heading: 'QA & Testautomatisierung',
       intro: 'Für einen abgegrenzten Nutzerweg erhalten Sie ein wiederholbares Playwright-Testskript mit Startanleitung und dokumentierten Ergebnissen. Bei einem Fehler prüfen wir den vereinbarten Ablauf anhand eines Traces oder Fehlernachweises. Dafür brauchen wir eine freigegebene Testumgebung und ein erwartetes Ergebnis.',
       items: [
         { title: 'Regressionstests', body: 'Formulare, Routen, Berechnungen und definierte Nutzerwege.' },
@@ -83,7 +83,6 @@ export const ANGULAR_DEVELOPMENT_DE = {
       paragraphs: ['Für einen Test genügen der Ablauf und das erwartete Ergebnis. Für Entwicklungsaufgaben nennen Sie bitte auch Ihre Angular-Version. Umfang, Verfügbarkeit, Kosten und Übergabe stimmen wir vor dem Start ab.'],
       links: [
         { label: 'Mein technischer Hintergrund', href: '/ueber-hugo-martin/' },
-        { label: 'KI-Agenten für Ihre Entwicklungsabläufe', href: '/leistungen/github-copilot/' },
       ],
       layout: 'text',
     },
@@ -127,91 +126,74 @@ export const GITHUB_COPILOT_DE = {
   seo: pageSeo(
     'de',
     '/leistungen/github-copilot/',
-    'KI-Agenten, MCP & GitHub Copilot | Hugo Martin',
-    'KI für Eingänge, Entwürfe und Entwicklungsabläufe mit definierten Werkzeugrechten, dokumentierten Tests und kontrollierter Freigabe.',
+    'KI in der Prozessautomatisierung im Test | Hugo Martin',
+    'Manuelle Tests mit Mistral Studio, drei lokale MCP-Beispiele und ein Test mit KI-Agenten in Make. Was bei Belegen und Bestellungen zu prüfen bleibt.',
     PAGE_PAIRS.copilot,
   ),
-  header: pageHeader('de', PAGE_PAIRS.copilot[1], 'copilot'),
+  header: pageHeader('de', PAGE_PAIRS.copilot[1], 'process-automation'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
-    { label: 'Automatisierung', path: PAGE_PAIRS.automation[0] },
-    { label: 'KI-Agenten & MCP', path: '/leistungen/github-copilot/' },
+    { label: 'Prozessautomatisierung', path: PAGE_PAIRS.automation[0] },
+    { label: 'Tests mit Beispieldaten', path: PAGE_PAIRS.copilot[0] },
   ],
   hero: {
-    h1: 'Anfragen und Dokumente mit KI vorbereiten.',
-    lead: 'KI kann Anfragen und Anhänge vorsortieren und Antwortentwürfe vorbereiten. Rechte und Freigaben legen wir mit Ihrem Team fest.',
-    primaryCta: contactAction('de', 'copilot'),
-    secondaryCta: { label: 'Leistungsumfang ansehen', href: '#umfang' },
+    h1: 'Belege und Bestellungen im Test',
+    lead: 'Kann KI eine Rechnung auslesen? Was passiert bei einer verdächtigen Bestellung? Die folgenden Tests liefen getrennt mit Beispieldaten.',
+    primaryCta: contactAction('de', 'process-automation', 'Ablauf besprechen'),
+    secondaryCta: { label: 'Zur Prozessautomatisierung', href: PAGE_PAIRS.automation[0] },
   },
   sections: [
     {
       id: 'umfang',
-      heading: 'Was getestet wurde',
+      heading: 'Was ich geprüft habe',
       items: [
-        { title: 'Mistral Studio · manuelle UI-Tests', body: 'Musterrechnung und Lieferschein auslesen sowie Audio transkribieren. Keine autonom laufenden Produktiv-Agenten und keine API-Verbindung.', link: { label: 'Originalaufnahmen ansehen', href: PAGE_PAIRS.mistralCases[0] } },
-        { title: 'Drei lokale MCP-Projekte', body: 'Nach Handbuchabschnitten suchen, Daten abgleichen und eine Freigabe protokollieren. Erprobte, lokal ausführbare Tests mit Testdaten.', link: { label: 'Drei MCP-Projekte ansehen', href: PAGE_PAIRS.mcpProjects[0] } },
-        { title: 'Skills und Agenten-Orchestrierung', body: 'Wiederkehrende Aufgaben und Zuständigkeiten beschreiben. Welche Werkzeuge ein Agent nutzen darf, hängt vom Projekt ab.' },
+        {
+          id: 'entwicklung',
+          title: 'Rechnung und Lieferschein auslesen',
+          body: 'Ich habe die Musterbelege in Mistral Studio manuell hochgeladen und auch eine Tonaufnahme transkribieren lassen. Es gab keine API-Anbindung.',
+          link: { label: 'Originalaufnahmen ansehen', href: PAGE_PAIRS.mistralCases[0] },
+        },
+        {
+          id: 'projektbeispiel',
+          title: 'Daten abgleichen und Freigaben festhalten',
+          body: 'In drei lokalen MCP-Tests habe ich eine Arbeitsanweisung gesucht, zwei CSV-Dateien verglichen und eine Freigabe protokolliert.',
+          link: { label: 'Lokale Tests mit Quellcode', href: PAGE_PAIRS.mcpProjects[0] },
+        },
+        {
+          id: 'uebergabe',
+          title: 'Verdächtige Anweisung in einer Bestellung',
+          body: 'Eine feste Regel in Make stoppte den Testauftrag vor dem KI-Aufruf. Es entstand kein neuer Datensatz. Geprüft wurden strukturierte Bestelldaten, keine E-Mails oder PDFs.',
+          link: { label: 'Make-Testergebnis ansehen', href: '/faelle/make/bestellungen-pruefen/#result' },
+        },
       ],
       layout: 'list',
-    },
-    {
-      id: 'entwicklung',
-      heading: 'GitHub Copilot für Entwicklungsabläufe',
-      paragraphs: ['Repository-Konventionen, Dokumentation und eigene Skills für klar abgegrenzte Aufgaben wie Angular-Komponenten oder Tests vorbereiten. Entwickler prüfen das Ergebnis im vereinbarten Ablauf.'],
-      layout: 'text',
-    },
-    {
-      id: 'projektbeispiel',
-      heading: 'Geplanter Ablauf',
-      intro: 'Noch nicht vollständig integriert.',
-      items: [
-        { title: 'Quelle', body: 'Eingang oder Anhang.' },
-        { title: 'Entscheidung', body: 'Vorsortierung und Entwurf.' },
-        { title: 'Freigabe', body: 'Prüfung durch das Team.' },
-        { title: 'Zielsystem', body: 'Geplanter, protokollierter Schreibzugriff nach Freigabe.' },
-      ],
-      layout: 'list',
-    },
-    {
-      id: 'uebergabe',
-      heading: 'Wann MCP sinnvoll ist',
-      paragraphs: [
-        'MCP ist eine Möglichkeit, gezielt auf definierte Werkzeuge und Kontext zuzugreifen. Wo feste Regeln, APIs oder n8n ausreichen, sind sie der einfachere Weg.',
-        'Fremde E-Mails und PDF-Texte können manipulative Anweisungen enthalten. Im Make-Test mit strukturierten Bestelldaten wurde eine verdächtige Anweisung per Musterprüfung vor dem KI-Aufruf abgefangen. Es entstand kein neuer Datensatz. E-Mail- und PDF-Eingang, Rechte und Freigaben prüfen wir für Ihren Ablauf separat.',
-      ],
       links: [
-        { label: 'Make-Testergebnis ansehen', href: '/faelle/make/bestellungen-pruefen/#result' },
         { label: 'Mein technischer Hintergrund', href: '/ueber-hugo-martin/' },
         { label: 'Alle Leistungen', href: '/leistungen/' },
       ],
-      layout: 'text',
     },
   ],
   faq: {
     id: 'fragen',
-    heading: 'Fragen zu Agenten, MCP und Copilot',
+    heading: 'Was bleibt zu prüfen?',
     items: [
       {
-        question: 'Muss bereits eine Agenten- oder Copilot-Einrichtung vorhanden sein?',
-        answer: 'Wir können eine vorhandene Einrichtung erweitern oder mit einer ersten konkreten Aufgabe beginnen. Zuerst klären wir Ihre Umgebung, die verfügbaren Tools und das gewünschte Ergebnis.',
+        question: 'Braucht die Rechnungsprüfung KI?',
+        answer: 'Für den Vergleich zweier Beträge genügt eine feste Regel. Bei unterschiedlich aufgebauten Belegen kann KI helfen, den Betrag zu finden. Eine Person prüft den Vorschlag.',
       },
       {
-        question: 'Wann ist eine MCP-Anbindung sinnvoll?',
-        answer: 'Wenn ein Agent passende Werkzeuge oder Kontext aus einem anderen System nutzen soll. Wir prüfen, ob ein geeigneter MCP-Server vorhanden ist oder eine API-Anbindung besser zum vereinbarten Ablauf passt.',
-      },
-      {
-        question: 'Braucht jede Aufgabe mehrere Agenten?',
-        answer: 'Die Zahl der Agenten richtet sich nach der Aufgabe. Wir teilen Arbeit auf, wenn Zuständigkeiten, Übergaben und Prüfschritte klar beschrieben werden können.',
+        question: 'Laufen diese Schritte bereits zusammen?',
+        answer: 'Nein. Die Tests zeigen einzelne Schritte. Für einen durchgängigen Ablauf müssen wir die Datenquelle, die Zugriffsrechte und die Freigabe vor dem Speichern klären.',
       },
     ],
   },
   finalCta: {
-    heading: 'Sinnvollen KI-Einsatz prüfen',
-    body: 'Wir klären, wo eine feste Regel genügt und wo ein Assistent echte Vorarbeit leisten kann.',
-    action: contactAction('de', 'copilot'),
+    heading: 'Welchen Beleg prüfen Sie heute von Hand?',
+    body: 'Beschreiben Sie kurz, welche Angaben Sie vergleichen und wer Abweichungen klärt. Bitte senden Sie keine echten Belege.',
+    action: contactAction('de', 'process-automation', 'Ablauf besprechen'),
   },
   footer: pageFooter('de'),
-  schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],
+  schemaKinds: ['CollectionPage', 'BreadcrumbList', 'FAQPage'],
 } as const satisfies PageDefinition;
 
 export const PROCESS_AUTOMATION_DE = {
@@ -233,7 +215,7 @@ export const PROCESS_AUTOMATION_DE = {
   ],
   hero: {
     h1: 'Kaufmännische Abläufe automatisieren.',
-    lead: 'Ich automatisiere die Auftragserfassung bis zum Entwurf im ERP. Ihr Team entscheidet über Freigabe und Versand.',
+    lead: 'Ich übernehme Bestellungen automatisch als Entwurf ins ERP und gleiche Rechnungen mit den Bestelldaten ab. Ihr Team entscheidet über Freigabe und Versand.',
     primaryCta: contactAction('de', 'process-automation'),
     secondaryCta: { label: 'Workflows ansehen', href: PAGE_PAIRS.cases[0] },
   },
@@ -266,7 +248,7 @@ export const PROCESS_AUTOMATION_DE = {
       items: [
         { title: 'n8n-Workflow reparieren', body: 'Drei HTTP-Versuche, ein Datensatz: ein lokaler Test zur Wiederholung.', link: { label: 'Zum Reparaturtest', href: '/n8n-beratung-stuttgart/' } },
         { title: 'Belege und E-Rechnungen', body: 'Rechnungen auslesen und Abweichungen zur Freigabe vorlegen.', link: { label: 'Buchhaltung automatisieren', href: PAGE_PAIRS.accounting[0] } },
-        { title: 'KI-Agenten mit Tools verbinden', body: 'Eingänge und Entwürfe mit klarer Aufgabengrenze vorbereiten.', link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] } },
+        { title: 'Angaben aus Dokumenten übernehmen', body: 'Bei wechselnden Belegformaten kann KI Felder vorschlagen. Ihr Team prüft die Werte vor der Übernahme.', link: { label: 'Tests mit Beispieldaten', href: PAGE_PAIRS.copilot[0] } },
       ],
       links: [
         { label: 'Dolibarr-Test ansehen', href: PAGE_PAIRS.dolibarr[0] },

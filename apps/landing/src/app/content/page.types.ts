@@ -116,6 +116,8 @@ export interface HeroDiagram {
 }
 
 export interface PageImage {
+  /** Offer 2× zoom for small original excerpts that already fit at native size. */
+  readonly doubleZoom?: boolean;
   readonly src: `/${string}`;
   readonly alt: string;
   readonly width: number;
@@ -248,6 +250,18 @@ export interface PageFooterCopy {
 export type WorkflowOverview = {
   readonly caption: string;
   readonly resultLinkLabel?: string;
+  readonly accessCheck?: {
+    readonly rows: readonly {
+      readonly test: string;
+      readonly http: number;
+      readonly result: string;
+      readonly detail: string;
+    }[];
+    readonly decision: string;
+    readonly scope: string;
+    readonly limits: string;
+    readonly keyList: PageImage;
+  };
   readonly resultPanel?: {
     readonly label: string;
     readonly outcome: string;
