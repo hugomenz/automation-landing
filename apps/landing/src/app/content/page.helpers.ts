@@ -1,3 +1,4 @@
+import { siteConfig } from '../site.config';
 import type {
   ContactContext,
   ContentLink,
@@ -76,11 +77,7 @@ export function pageSeo(
   description: string,
   pair?: readonly [PagePath, PagePath],
 ): PageSeo {
-  const imagePath = lang === 'de' ? '/og-ai-services.png' : '/og-ai-services-en.png';
-  const imageAlt =
-    lang === 'de'
-      ? 'Hugo Martin: KI-Agenten, Prozessautomatisierung, MCP-Integration und Web-Anwendungen'
-      : 'Hugo Martin: AI agents, process automation, MCP integration and web applications';
+  const { src: imagePath, alt: imageAlt } = siteConfig.socialImage[lang];
 
   return {
     title,

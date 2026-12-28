@@ -1,3 +1,4 @@
+import { serviceAreas } from '../service-areas';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
@@ -47,14 +48,9 @@ export const ABOUT_HUGO_MARTIN_EN = {
     {
       id: 'services',
       heading: 'What you can ask me to build',
-      items: [
-        { title: 'Process & document automation', body: 'Check inputs, transfer draft orders and prevent duplicates.', link: { label: 'Process automation', href: '/en/process-automation/' } },
-        { title: 'Improve Angular interfaces', body: 'Structure forms, navigation and components clearly and maintainably.', link: { label: 'Angular development', href: '/en/angular-development/' } },
-        { title: 'QA & Playwright checks', body: 'Reproducible tests for critical user journeys and layout checks.', link: { label: 'QA automation', href: '/en/angular-development/#navigation-qa' } },
-      ],
+      items: serviceAreas('en'),
       links: [
         { label: 'See documented tests', href: '/en/cases/' },
-        { label: 'AI agents & MCP', href: '/en/github-copilot/' },
       ],
       layout: 'list',
     },

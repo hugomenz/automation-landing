@@ -4,7 +4,7 @@ import { DraftBook,contactPayload,contextFor,emptyDraft,messageLengthOk,pageTopi
 describe('contact intent and privacy',()=>{
   it.each([
     ['workflow-invoice-review-de','invoice-review'],['n8n-consulting-stuttgart','n8n-repair'],['workflow-retry-repair-en','n8n-repair'],
-    ['workflow-dolibarr-order-de','erp-order'],['angular-development-en','angular'],['github-copilot-de','copilot'],['home-en','general']
+    ['workflow-dolibarr-order-de','erp-order'],['angular-development-en','angular'],['github-copilot-de','process-automation'],['github-copilot-en','process-automation'],['mcp-projects-de','process-automation'],['mcp-projects-en','process-automation'],['home-en','general']
   ] as const)('uses %s as the same default at header and close', (key,topic)=>{
     expect(pageTopic(key)).toBe(topic);expect(resolveTopic(key,'general')).toBe(topic);
     expect(resolveTopic(key,contextFor(topic))).toBe(topic);
@@ -26,6 +26,7 @@ describe('contact intent and privacy',()=>{
     });
   });
   it('only accepts known topic overrides',()=>{
+    expect(validTopic('copilot')).toBe('process-automation');
     expect(validTopic('someone@example.invalid')).toBe('general');expect(validTopic('__proto__')).toBe('general');
     expect(resolveTopic('process-automation-en','process-automation','n8n-repair')).toBe('n8n-repair');
   });

@@ -84,10 +84,11 @@ function projectsPage(lang: PageLanguage): PageDefinition {
         : 'Three locally tested TypeScript MCP servers. Search runbooks with citations, reconcile CSV exports and record human approval decisions.',
       PAGE_PAIRS.mcpProjects,
     ),
-    header: pageHeader(lang, alternate, 'copilot'),
+    header: pageHeader(lang, alternate, 'process-automation'),
     breadcrumbs: [
       { label: de ? 'Startseite' : 'Home', path: PAGE_PAIRS.home[index] },
-      { label: de ? 'KI-Agenten & MCP' : 'AI agents & MCP', path: PAGE_PAIRS.copilot[index] },
+      { label: de ? 'Prozessautomatisierung' : 'Process automation', path: PAGE_PAIRS.automation[index] },
+      { label: de ? 'Tests mit Beispieldaten' : 'Tests with sample data', path: PAGE_PAIRS.copilot[index] },
       { label: de ? 'MCP-Projekte' : 'MCP projects', path },
     ],
     hero: {
@@ -99,11 +100,11 @@ function projectsPage(lang: PageLanguage): PageDefinition {
     },
     sections,
     finalCta: {
-      heading: de ? 'Welche Aufgabe soll Ihr Agent übernehmen?' : 'What should your agent handle?',
+      heading: de ? 'Welchen Schritt möchten Sie automatisieren?' : 'Which step would you like to automate?',
       body: de
         ? 'Nennen Sie die Datenquelle, das gewünschte Ergebnis und den Schritt, den eine Person prüfen soll.'
         : 'Tell me the data source, the result you need and the step a person should review.',
-      action: contactAction(lang, 'copilot'),
+      action: contactAction(lang, 'process-automation'),
     },
     footer: pageFooter(lang),
     schemaKinds: ['CollectionPage', 'BreadcrumbList'],

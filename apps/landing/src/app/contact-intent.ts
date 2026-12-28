@@ -1,13 +1,14 @@
 import type { ContactContext, ContactFormVariant, PageKey } from './content/page.types';
 
-export const TOPICS = ['general','process-automation','invoice-review','n8n-repair','erp-order','qa','angular','copilot'] as const;
+export const TOPICS = ['general','process-automation','invoice-review','n8n-repair','erp-order','qa','angular'] as const;
 export type ContactTopic = typeof TOPICS[number];
-export const validTopic = (value: unknown): ContactTopic => TOPICS.find(topic => topic === value) ?? 'general';
-export function contextFor(topic: ContactTopic): ContactContext {
+export const validTopic = (value: unknown): ContactTopic =>
+  value === 'copilot' ? 'process-automation' : TOPICS.find(topic => topic === value) ?? 'general';
+export function contextFor(topic: ContactTopic) {
   // A browser test can concern any web application. Keep the existing routing
   // contexts and distinguish QA via the optional contact_variant field.
   if (topic === 'qa') return 'general';
-  return topic === 'angular' || topic === 'copilot' || topic === 'general' ? topic : 'process-automation';
+  return topic === 'angular' || topic === 'general' ? topic : 'process-automation';
 }
 export const variantFor = (topic: ContactTopic): ContactFormVariant | undefined =>
   topic === 'general' || topic === 'process-automation' ? undefined : topic;
@@ -17,7 +18,7 @@ export function pageTopic(key: PageKey | null): ContactTopic {
   if (/^(workflow-retry-repair-|n8n-consulting-stuttgart)/.test(key)) return 'n8n-repair';
   if (/^workflow-dolibarr-order-/.test(key)) return 'erp-order';
   if (key.startsWith('angular-development-')) return 'angular';
-  if (key.startsWith('github-copilot-')) return 'copilot';
+  if (/^(github-copilot-|mcp-projects-)/.test(key)) return 'process-automation';
   if (/^(process-automation-|buchhaltung-|workflow-)/.test(key)) return 'process-automation';
   return 'general';
 }

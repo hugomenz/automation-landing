@@ -2,15 +2,17 @@
 
 ## Position and visual idea
 
-The site presents Hugo Martin's independent work in process automation. The offer centres on recurring steps between existing tools, troubleshooting n8n workflows and connecting agents for defined tasks. The service pages explain practical work, scope and collaboration.
+A buyer chooses between process automation, applications and QA. Use the same three rows on Home, Services and About. Each names a task a buyer can recognise and a concrete result. Preserve the existing application URL and its separate #navigation-qa entry so a browser test can be requested independently of Angular development.
 
-MCP is explained through its use: connecting AI applications with tools and context. Agent work covers defined tasks, relevant integrations, reusable skills and coordinated steps. Angular work covers web applications, internal tools, component libraries and the technical implementation of existing design systems. GitHub Copilot is a concrete development specialty within this wider offer. Claims must remain grounded in Hugo's actual experience.
+Invoice checks are an example of automation. Link from automation to the existing bilingual test notes at the GitHub Copilot paths. Preserve their deep links, local MCP examples, manual Mistral checks and Make result. Tools describe how a test was run. Keep the buyer’s decision and the limits of each result visible.
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
+Use the existing 1200 × 630 social templates for both languages. Show Hugo Martin above one line of three service names in IBM Plex Sans. Keep the mark, the domain in IBM Plex Mono and the same high-contrast colours as the site. Retain the original images and captions on cases with their own preview.
+
 ## First-screen focus and service examples
 
-A business owner should be able to recognise a manual step, see evidence of a test and ask what a project would involve. Keep one primary enquiry action on the home page and the existing five service rows. The mobile services link and the desktop navigation lead to the same overview. A second action on that overview jumps to `/leistungen/#branchen` or `/en/services/#industries`. The next Tab reaches the first example. Keep the existing catalogue, knowledge section and contact routes.
+A business owner should be able to recognise a manual step, see evidence of a test and ask what a project would involve. Keep one primary enquiry action on the home page and the three service rows. The mobile services link and the desktop navigation lead to the same overview. The overview has one enquiry action in the hero. The five industry examples follow the three service rows. Preserve direct links to `/leistungen/#branchen` and `/en/services/#industries` and keyboard access to the first example. The closing enquiry band summarises scope, cost, acceptance criteria and timing and retains the former collaboration anchor. Keep the existing catalogue, knowledge section and contact routes.
 
 Use IBM Plex Sans, the site's light surfaces, `--border` rules and `--accent-bright` focus ring. Keep the technology names static. Label Lexware Office as a read-only contact search in the sample group. Link to its access test from Services. Separate tests with sample data, manual checks and connections that still need assessment. Names identify tools, without implying partnerships. Retain the assets and credits in `apps/landing/public/workflow-logos/ATTRIBUTION.txt`. On phones, prioritise examples before the status strip. When enlarged text leaves too little room for a decorative cover, let the question use its full width. Keep the original screenshot available in the keyboard-operated disclosure and viewer.
 
@@ -37,7 +39,7 @@ Reuse the current text sections, question controls, type, colours and touch targ
 
 Someone assessing an automation can open Cases from the existing navigation, find a workflow resembling their own and see the input, result and human decision. The gallery uses a simple grid of screenshot previews with a short result and a clear detail link. The E-Rechnung case gets a direct German and English page with the UBL sample, the values read by n8n and the KoSIT check. The other cases use anchored sections or existing proof routes. This keeps small related tests together and lets people link to a specific result.
 
-Open the gallery with the navigation label as the page title and a short note that the tests use sample data. The covers follow immediately. Keep the gallery heading in the reading outline. The AI agents service introduces the MCP projects in context. Keep the existing direct MCP URLs and their language pairs.
+Open the gallery with the navigation label as the page title and a short note that the tests use sample data. The covers follow immediately. Keep the gallery heading in the reading outline. The automation test notes introduce the MCP projects in context. Keep the existing direct MCP URLs and their language pairs.
 
 Reuse the current header, breadcrumbs, buttons, section picker, IBM Plex type, surface colours and focus outline. Use up to three columns and let the grid reflow to one column on narrow screens. Keep the previews and captions tied to actual test evidence. Present the values as HTML next to the screenshots. The cases show what execution and review look like for synthetic data. Use the existing process-automation contact option for a project enquiry.
 
@@ -59,13 +61,13 @@ Each workflow opens from a single cover link and has an address for sharing its 
 
 ### Navigation to services and examples
 
-The main navigation provides direct access to Services, Workflows, Accounting and About. The contact action opens the shared dialog. The footer retains the contact page. The workflow examples link goes to the full gallery. Its detail pages highlight the same section. Angular evidence and checked training records are linked from About on their existing dedicated route. Keep the existing paths, language pairs, focus behaviour and direct links.
+The main navigation provides direct access to Services, Case studies, Insights and Contact. The enquiry action opens the shared dialog. The footer retains the contact page. The workflow examples link goes to the full gallery. Its detail pages highlight the same section. Angular evidence and checked training records are linked from About on their existing dedicated route. Keep the existing paths, language pairs, focus behaviour and direct links.
 
 Verify direct access from the home and service pages, then check the covers in the gallery and the Angular link from About with keyboard and touch.
 
 ### Mistral workflow examples
 
-A visitor starts in Praxisbeispiele or on AI agents & MCP and wants to find a task they recognise, open its result and see what they could run. The published gallery already exposes n8n cases, then the evidence sections. Keep that reading order and add one links row at the gallery introduction for the Mistral collection. Give the collection paired German and English URLs, with the eight covers above their individual shareable sections. Link to it from the agent service in both languages.
+A visitor starts in Praxisbeispiele or in the automation test notes and wants to find a task they recognise, open its result and see what they could run. The published gallery already exposes n8n cases, then the evidence sections. Keep that reading order and add one links row at the gallery introduction for the Mistral collection. Give the collection paired German and English URLs, with the eight covers above their individual shareable sections. Link to it from the automation test notes in both languages.
 
 Use the existing gallery grid, IBM Plex type, spacing and focus behaviour. New photography follows the flyer’s navy field, cobalt props, hard sidelight and warm paper accents. Put the current official Mistral and n8n marks on the appropriate covers as platform identifiers, beside the existing MENZ signature. Keep the labels and actions in the HTML. The HubSpot cover represents a preview in the CRM test account.
 
@@ -75,7 +77,7 @@ The eight covers serve as the Mistral page’s index. Each detail has a link bac
 
 ## MCP projects
 
-Visitors start on AI agents & MCP and look for a concrete task they recognise. The examples show what the server receives, what it returns and where a person stays in control. A technical reviewer can open the captured request and result, follow a direct link to the project and run it with sample data.
+Visitors start in the automation test notes and look for a concrete task they recognise. The examples show what the server receives, what it returns and where a person stays in control. A technical reviewer can open the captured request and result, follow a direct link to the project and run it with sample data.
 
 The service page links to the three projects next to the integration explanation. The two locale pages use the service breadcrumb and the existing section layout. After checking the mobile build, use three direct links below the introduction in place of the floating index on these pages. An open transcript needs the full screen width and height for reading. The shared page gives each project its own shareable anchor.
 

@@ -16,18 +16,18 @@ export const ANGULAR_DEVELOPMENT_EN = {
   header: pageHeader('en', PAGE_PAIRS.angular[0], 'angular'),
   breadcrumbs: [
     { label: 'Home', path: '/en/' },
-    { label: 'Angular development', path: '/en/angular-development/' },
+    { label: 'Applications', path: '/en/angular-development/' },
   ],
   hero: {
     h1: 'Improve web applications and test them reliably.',
-    lead: 'Focused development of existing Angular applications and reproducible Playwright checks so changes do not break other parts of the application.',
-    primaryCta: contactAction('en', 'angular', 'Discuss your Angular project'),
+    lead: 'I build forms and data views with Angular. I use Playwright to check, for example, that users can save and reopen an order.',
+    primaryCta: contactAction('en', 'angular', 'Discuss your application'),
     secondaryCta: { label: 'Explore Menz UI', href: '#design-systems' },
   },
   sections: [
     {
       id: 'tasks',
-      heading: 'Angular & web applications',
+      heading: 'Applications',
       intro: 'Improve and maintain existing business applications.',
       items: [
         { title: 'Forms and data views', body: 'Validation, clear errors and existing API connections.' },
@@ -37,7 +37,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
       layout: 'list',
     },
     { id: 'navigation-qa',
-      heading: 'Reproducible QA with Playwright',
+      heading: 'QA & test automation',
       intro: 'For an agreed user journey, you receive a repeatable Playwright test script with instructions to run it and documented results. If a test fails, we investigate the agreed journey using a trace or other failure evidence. We need an authorised test environment and the expected outcome.',
       items: [
         { title: 'Regression tests', body: 'Forms, routes, calculations and defined user journeys.' },
@@ -83,7 +83,6 @@ export const ANGULAR_DEVELOPMENT_EN = {
       paragraphs: ['For a test, describe the steps and expected result. For development work, please include your Angular version too. We agree on scope, availability, cost and handover before starting.'],
       links: [
         { label: 'My technical background', href: '/en/about/' },
-        { label: 'AI agents for your development workflows', href: '/en/github-copilot/' },
       ],
       layout: 'text',
     },
@@ -127,91 +126,74 @@ export const GITHUB_COPILOT_EN = {
   seo: pageSeo(
     'en',
     '/en/github-copilot/',
-    'AI Agents, MCP & GitHub Copilot | Hugo Martin',
-    'Use AI for incoming requests, draft responses and development workflows with defined tool permissions, documented tests and controlled approval.',
+    'Testing AI in process automation | Hugo Martin',
+    'Manual Mistral Studio checks, three local MCP examples and a Make test with AI agents. See what still needs human review for invoices and orders.',
     PAGE_PAIRS.copilot,
   ),
-  header: pageHeader('en', PAGE_PAIRS.copilot[0], 'copilot'),
+  header: pageHeader('en', PAGE_PAIRS.copilot[0], 'process-automation'),
   breadcrumbs: [
     { label: 'Home', path: '/en/' },
-    { label: 'Automation', path: PAGE_PAIRS.automation[1] },
-    { label: 'AI agents & MCP', path: '/en/github-copilot/' },
+    { label: 'Process automation', path: PAGE_PAIRS.automation[1] },
+    { label: 'Tests with sample data', path: PAGE_PAIRS.copilot[1] },
   ],
   hero: {
-    h1: 'Prepare requests and documents with AI.',
-    lead: 'AI can sort incoming requests and attachments and draft replies. We agree permissions and approvals with your team.',
-    primaryCta: contactAction('en', 'copilot'),
-    secondaryCta: { label: 'Explore the service', href: '#scope' },
+    h1: 'Testing document and order checks',
+    lead: 'Can AI read an invoice? What happens when an order contains a suspicious instruction? I ran the following tests separately using sample data.',
+    primaryCta: contactAction('en', 'process-automation', 'Discuss your workflow'),
+    secondaryCta: { label: 'Back to process automation', href: PAGE_PAIRS.automation[1] },
   },
   sections: [
     {
       id: 'scope',
-      heading: 'What was tested',
+      heading: 'What I tested',
       items: [
-        { title: 'Mistral Studio · manual UI tests', body: 'Read a sample invoice and delivery note, and transcribe audio. No autonomous production agent or API connection.', link: { label: 'See original screenshots', href: PAGE_PAIRS.mistralCases[1] } },
-        { title: 'Three local MCP projects', body: 'Search handbook passages, compare data and record approval. Locally runnable tests using synthetic data.', link: { label: 'See three MCP projects', href: PAGE_PAIRS.mcpProjects[1] } },
-        { title: 'Skills and agent coordination', body: 'Define recurring tasks and responsibilities. Tool access depends on the project.' },
+        {
+          id: 'development',
+          title: 'Reading an invoice and a delivery note',
+          body: 'I uploaded sample documents manually in Mistral Studio and also tested audio transcription. I did not connect an API.',
+          link: { label: 'See original screenshots', href: PAGE_PAIRS.mistralCases[1] },
+        },
+        {
+          id: 'project-example',
+          title: 'Comparing records and logging approvals',
+          body: 'In three local MCP tests I looked up a procedure, compared two CSV files and recorded an approval.',
+          link: { label: 'Local tests and source code', href: PAGE_PAIRS.mcpProjects[1] },
+        },
+        {
+          id: 'handover',
+          title: 'A suspicious instruction in an order',
+          body: 'A rule in Make stopped the sample order before the AI call. No new record was created. The test covered structured order data only. It did not cover emails or PDFs.',
+          link: { label: 'See the Make test result', href: '/en/cases/make/order-review/#result' },
+        },
       ],
       layout: 'list',
-    },
-    {
-      id: 'development',
-      heading: 'GitHub Copilot for development workflows',
-      paragraphs: ['Prepare repository conventions, documentation and custom skills for focused tasks such as Angular components or tests. Developers review results at the agreed points.'],
-      layout: 'text',
-    },
-    {
-      id: 'project-example',
-      heading: 'Proposed workflow',
-      intro: 'Not fully integrated.',
-      items: [
-        { title: 'Source', body: 'Incoming request or attachment.' },
-        { title: 'Decision', body: 'Sorting and drafting.' },
-        { title: 'Approval', body: 'Human review by your team.' },
-        { title: 'Target system', body: 'Planned logged write access after approval.' },
-      ],
-      layout: 'list',
-    },
-    {
-      id: 'handover',
-      heading: 'When MCP is useful',
-      paragraphs: [
-        'MCP is one way to provide targeted access to defined tools and context. Where fixed rules, APIs or n8n are enough, they are the simpler choice.',
-        'External emails and PDFs can contain manipulative instructions. In the Make test with structured order data, a pattern check blocked a suspicious instruction before the AI call. No new record was created. We check email and PDF intake, permissions and approvals separately for your workflow.',
-      ],
       links: [
-        { label: 'See the Make test result', href: '/en/cases/make/order-review/#result' },
         { label: 'My technical background', href: '/en/about/' },
         { label: 'All services', href: '/en/services/' },
       ],
-      layout: 'text',
     },
   ],
   faq: {
     id: 'questions',
-    heading: 'Questions about agents, MCP and Copilot',
+    heading: 'What still needs checking?',
     items: [
       {
-        question: 'Do I need an existing agent or Copilot setup?',
-        answer: 'We can extend an existing setup or start with a first specific task. We first clarify your environment, available tools and intended result.',
+        question: 'Do invoice checks need AI?',
+        answer: 'A simple rule can compare two amounts. When invoice layouts vary, AI can help locate the amount. A person checks the suggested value.',
       },
       {
-        question: 'When is an MCP connection useful?',
-        answer: 'When an agent needs suitable tools or context from another system. We check whether an appropriate MCP server is available or an API connection fits the agreed workflow better.',
-      },
-      {
-        question: 'Does every task need several agents?',
-        answer: 'The number of agents depends on the task. We split work when responsibilities, handovers and review steps can be described clearly.',
+        question: 'Do these steps already run together?',
+        answer: 'No. The tests cover separate steps. We would first need to agree on the data source, access rights and who approves each entry before it is saved.',
       },
     ],
   },
   finalCta: {
-    heading: 'Identify a useful role for AI',
-    body: 'We can identify where fixed rules are enough and where an assistant can prepare useful work.',
-    action: contactAction('en', 'copilot'),
+    heading: 'Which document do you check by hand?',
+    body: 'Tell me which details you compare and who reviews discrepancies. Please leave out real documents.',
+    action: contactAction('en', 'process-automation', 'Discuss your workflow'),
   },
   footer: pageFooter('en'),
-  schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],
+  schemaKinds: ['CollectionPage', 'BreadcrumbList', 'FAQPage'],
 } as const satisfies PageDefinition;
 
 export const PROCESS_AUTOMATION_EN = {
@@ -233,7 +215,7 @@ export const PROCESS_AUTOMATION_EN = {
   ],
   hero: {
     h1: 'Automate business and administrative processes.',
-    lead: 'I automate order entry up to the point where a draft is ready in your ERP. Your team decides whether to approve and send it.',
+    lead: 'I automate draft order entry in your ERP and match invoices to orders. Your team decides what to approve and send.',
     primaryCta: contactAction('en', 'process-automation'),
     secondaryCta: { label: 'See workflows', href: PAGE_PAIRS.cases[1] },
   },
@@ -266,7 +248,7 @@ export const PROCESS_AUTOMATION_EN = {
       items: [
         { title: 'n8n workflow repair', body: 'Three HTTP attempts, one record: a local retry test.', link: { label: 'See the repair test', href: '/en/process-automation/#n8n-repair-test' } },
         { title: 'Receipts and e-invoices', body: 'Read invoice information and flag discrepancies for approval.', link: { label: 'Accounting automation', href: PAGE_PAIRS.accounting[1] } },
-        { title: 'Connect AI agents to tools', body: 'Prepare incoming requests and drafts with clear task boundaries.', link: { label: 'AI agents & MCP', href: PAGE_PAIRS.copilot[1] } },
+        { title: 'Extract details from documents', body: 'When document layouts vary, AI can suggest field values. Your team checks them before import.', link: { label: 'Tests with sample data', href: PAGE_PAIRS.copilot[1] } },
       ],
       links: [
         { label: 'View the Dolibarr test', href: PAGE_PAIRS.dolibarr[1] },

@@ -232,6 +232,17 @@ function validatePage(page) {
     errors.push('expected complete Twitter card metadata');
   }
 
+  if (page.socialImage === SOCIAL_IMAGE_PATH[page.lang]) {
+    const expectedAlt = page.lang === 'de'
+      ? 'Hugo Martin · Prozessautomatisierung · Anwendungen · QA & Testautomatisierung'
+      : 'Hugo Martin · Process automation · Applications · QA & test automation';
+    for (const [attribute, key] of [['property', 'og:image:alt'], ['name', 'twitter:image:alt']]) {
+      if (singleAttributeValue(matchingTags(html, 'meta', attribute, key), 'content') !== expectedAlt) {
+        errors.push(`expected the localized service names in ${key}`);
+      }
+    }
+  }
+
   const favicon = matchingTags(html, 'link', 'rel', 'icon');
   if (singleAttributeValue(favicon, 'href') !== FAVICON_PATH || !existsSync(join(DIST_ROOT, FAVICON_PATH.slice(1)))) {
     errors.push('expected the Hugo Martin favicon and its local asset');
@@ -338,6 +349,8 @@ function validatePage(page) {
         '/faelle/buchhaltung/': 'CollectionPage',
         '/en/cases/accounting/': 'CollectionPage',
         '/en/cases/': 'CollectionPage',
+        '/leistungen/github-copilot/': 'CollectionPage',
+        '/en/github-copilot/': 'CollectionPage',
         '/faelle/mcp/': 'CollectionPage',
         '/en/cases/mcp/': 'CollectionPage',
         '/faelle/mistral/': 'CollectionPage',

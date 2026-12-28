@@ -1,3 +1,4 @@
+import { serviceAreas } from '../service-areas';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import { sectorExamples } from '../sector-examples';
 import type { PageDefinition } from '../page.types';
@@ -10,8 +11,8 @@ export const SERVICES_OVERVIEW_DE = {
   seo: pageSeo(
     'de',
     '/leistungen/',
-    'Prozessautomatisierung, Buchhaltung, Angular & QA | Hugo Martin',
-    'Automatisierung, Angular und QA für Unternehmen. Beispiele mit Testdaten aus n8n, Make und Mistral Studio für Handwerk, Steuerkanzleien, Handel und Logistik.',
+    'Prozessautomatisierung, Webanwendungen & QA | Hugo Martin',
+    'Aufträge erfassen, Rechnungen für die Buchhaltung prüfen, Angular-Anwendungen erweitern und Tests automatisieren. Beispiele nach Branche mit Testdaten.',
     PAGE_PAIRS.services,
   ),
   header: pageHeader('de', PAGE_PAIRS.services[1]),
@@ -21,39 +22,21 @@ export const SERVICES_OVERVIEW_DE = {
   ],
   hero: {
     h1: 'Leistungen',
-    lead: 'Ich automatisiere wiederkehrende Büroarbeit und teste Webanwendungen. An einem Beispiel klären wir, welche Schritte Ihr Team freigibt.',
-    secondaryCta: { label: 'Beispiele nach Branche', href: '#branchen' },
-    primaryCta: contactAction('de', 'process-automation', 'Projekt besprechen'),
+    lead: 'Ich automatisiere Büroabläufe, entwickle Webanwendungen und teste, ob sie nach einem Update noch funktionieren.',
+    primaryCta: contactAction('de', 'general', 'Projekt besprechen'),
   },
   sections: [
     {
       id: 'angebot',
-      heading: 'Leistungsbereiche',
-      items: [
-        { title: 'Aufträge und Freigaben', body: 'Angenommene Aufträge ohne Dubletten ins ERP überführen und interne Freigaben vorbereiten.', link: { label: 'Geschäftsprozesse', href: PAGE_PAIRS.automation[0] } },
-        { title: 'Rechnungen und Belege', body: 'Belege gegen Bestellungen prüfen, Abweichungen zur Freigabe vorlegen und E-Rechnungen auslesen.', link: { label: 'Buchhaltung', href: PAGE_PAIRS.accounting[0] } },
-        { title: 'KI-Agenten & MCP', body: 'Eingänge und Belege vorsortieren sowie Entwürfe erstellen. Werkzeuge und Freigabegrenzen legen wir vorab fest.', link: { label: 'KI-Agenten & MCP', href: PAGE_PAIRS.copilot[0] } },
-        { title: 'Angular-Entwicklung', body: 'Bestehende Geschäftsanwendungen, Formulare und Navigation wartbar ausbauen.', link: { label: 'Angular & Technik', href: PAGE_PAIRS.angular[0] } },
-        { title: 'QA & Playwright-Tests', body: 'Mit Playwright prüfen, ob Formulare und Bestellabläufe nach einer Änderung noch funktionieren.', link: { label: 'QA Automation', href: PAGE_PAIRS.angular[0] + '#navigation-qa' } },
-      ],
+      heading: 'Was Sie beauftragen können',
+      items: serviceAreas('de'),
       layout: 'list',
-      links: [{ label: 'Zu den Praxisbeispielen', href: PAGE_PAIRS.cases[0] }],
     },
     sectorExamples('de'),
-    {
-      id: 'zusammenarbeit',
-      heading: 'Zusammenarbeit',
-      paragraphs: ['Sie arbeiten direkt mit mir. Wir vereinbaren den Umfang, die Prüfkriterien, Kosten und Verfügbarkeit vor dem Start.'],
-      links: [
-        { label: 'Über Hugo Martin', href: '/ueber-hugo-martin/' },
-        { label: 'n8n reparieren', href: '/n8n-beratung-stuttgart/' },
-      ],
-      layout: 'text',
-    },
   ],
   finalCta: {
     heading: 'Wo bleibt Arbeit liegen?',
-    body: 'Ein Beispiel genügt. Was kommt an, welches Programm nutzen Sie und wer prüft das Ergebnis?',
+    body: 'Beschreiben Sie kurz die Aufgabe. Vor dem Start vereinbaren wir Umfang, Prüfkriterien, Kosten und Termine.',
     action: contactAction('de', 'general', 'Projekt besprechen'),
   },
   footer: pageFooter('de'),
