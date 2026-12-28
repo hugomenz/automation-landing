@@ -240,10 +240,7 @@ const visibleControls=()=>{
    result.overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
    await shot('home');await page.locator('#examples').evaluate(el=>el.scrollIntoView({block:'start'}));await shot('examples');
    if(!before){
-    // The reduced-motion run has two navigation buttons. Keep the existing budget for all other controls.
-    const stripControls=await page.locator('.platform-band button:visible').count();
-    assert.equal(stripControls,2);
-    assert(result.controls-stripControls<=(width<=760?13:16),'control budget: '+result.controls);
+    assert(result.controls<=(width<=760?13:16),'control budget: '+result.controls);
     await checkLayout('home');
     // Do not accept a broken compound word just because the page technically fits.
     result.h1FirstWordRects=await page.locator('.stitch-home .hero-copy h1').evaluate(e=>{
@@ -325,10 +322,27 @@ const visibleControls=()=>{
     assert.equal(status.get('Power Automate'),'Simulation');
     assert.equal(status.get('HubSpot'),de?'Testvorschau':'Trial preview');
     assert.equal(status.get('DATEV'),de?'Nur XML-Schema':'XML schema only');
-    assert.equal(await band.locator('.motion').isVisible(),false,'reduced motion is static');
-    assert(await band.locator('button:visible').evaluateAll(btns=>btns.every(b=>b.offsetWidth>=44 && b.offsetHeight>=44 && b.getAttribute('aria-label'))));
+    assert.deepEqual([...status.keys()].slice(0,3),['n8n','Make','Mistral Studio']);
+    assert.equal(await band.locator('button, [role="button"], .motion').count(),0,'no player or decorative controls');
+    assert.equal(await band.locator('[tabindex="0"]').count(),1,'one keyboard stop');
     await checkImages(band);
+    assert.deepEqual(await rail.locator('img').evaluateAll(images=>images.map(img=>[
+      img.closest('strong').textContent.trim(),img.getAttribute('alt')
+    ])),['n8n','Make','Telegram','Dolibarr','Angular'].map(name=>[name,'']));
     await rail.press('Home');
+    const view=await rail.evaluate(el=>{
+      const rect=el.getBoundingClientRect();
+      const boxes=[...el.children].map(item=>item.getBoundingClientRect());
+      return {
+        full:boxes.filter(b=>b.left>=rect.left-1 && b.right<=rect.right+1).length,
+        peek:boxes.some(b=>b.left<rect.right-2 && b.right>rect.right+2),
+        focused:document.activeElement===el,
+        motion:el.getAnimations({subtree:true}).length,
+      };
+    });
+    assert(view.focused && !view.motion,'static list focused');
+    if(width===375 || width===390)assert(view.full>=3 && view.peek,'at least three brands plus a hint of the next');
+    if(width===1440)assert(view.full>=8 && view.peek,'desktop inventory must be discoverable');
     await rail.press('ArrowRight');
     await page.waitForFunction(()=>document.querySelector('#platforms').scrollLeft>0);
     await rail.press('ArrowLeft');
