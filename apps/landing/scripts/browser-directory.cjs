@@ -17,6 +17,7 @@ module.exports = async function checkDirectory(page, categories, de) {
     await page.waitForFunction(([element,key,wanted]) => element.getAttribute(key) === wanted, [el,attr,value]);
   };
   const choose = async (locator,value) => {
+    await locator.waitFor({state:'visible'});
     await locator.focus();
     await locator.selectOption(value);
     await page.waitForFunction(() => {
