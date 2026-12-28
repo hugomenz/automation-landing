@@ -1,6 +1,6 @@
 import { XRECHNUNG_STEPS } from './n8n-walkthroughs';
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
-import { allWorkflowsLink, N8N_WORKFLOW_PATHS } from './workflow-detail';
+import { pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
+import { allWorkflowsLink, N8N_WORKFLOW_PATHS, workflowContact } from './workflow-detail';
 import { n8nCaptures, n8nNodeParts } from './workflow-captures';
 import { WORKFLOW_USE } from './workflow-use';
 import { workflowSteps } from './workflow-walkthrough';
@@ -105,11 +105,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
         layout: 'text',
       },
     ],
-    finalCta: {
-      heading: german ? 'Wo stockt Ihre Rechnungsübergabe?' : 'Where does your invoice handover get stuck?',
-      body: WORKFLOW_USE['e-invoice'][lang].integration,
-      action: contactAction(lang, 'process-automation', german ? 'Ablauf besprechen' : 'Discuss your workflow'),
-    },
+    finalCta: workflowContact(lang, WORKFLOW_USE['e-invoice'][lang].integration),
     footer: pageFooter(lang),
     schemaKinds: ['WebPage', 'BreadcrumbList'],
   };

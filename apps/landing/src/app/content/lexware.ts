@@ -1,4 +1,5 @@
-import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
+import { pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
+import { workflowContact } from './workflow-detail';
 import type { PageDefinition, PageImage, PageLanguage, SectionItem } from './page.types';
 
 function contactReport(lang: PageLanguage): PageImage {
@@ -75,12 +76,11 @@ export const LEXWARE_PAGES = (['de', 'en'] as const).map((lang, index): PageDefi
       },
     },
     sections: [],
-    finalCta: {
-      heading: de ? 'Wie läuft Ihre Kontaktsuche ab?' : 'How do you look up customers?',
-      body: de ? 'Nennen Sie mir die beteiligten Systeme und den Schritt, der Ihnen Probleme macht. Bitte keine Kundendaten oder Schlüssel senden.'
-        : 'Tell me which systems you use and where the process breaks down. Please leave out customer data and keys.',
-      action: contactAction(lang, 'process-automation'),
-    },
+    finalCta: workflowContact(
+      lang,
+      de ? 'Wo suchen Sie heute nach Kontakten? Bitte keine Kundendaten oder Schlüssel senden.'
+        : 'Where do you look up contacts today? Please leave out customer data and keys.',
+    ),
     footer: pageFooter(lang),
     schemaKinds: ['WebPage', 'BreadcrumbList'],
   };

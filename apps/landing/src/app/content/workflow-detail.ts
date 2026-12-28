@@ -1,6 +1,6 @@
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from './page.helpers';
 import { workflowSteps, type WorkflowUse, type WorkflowWalkthrough } from './workflow-walkthrough';
-import type { ContentLink, PageDefinition, PageLanguage, PagePath, PageSection, WorkflowOverview } from './page.types';
+import type { ContactFormVariant, ContentLink, FinalCta, PageDefinition, PageLanguage, PagePath, PageSection, WorkflowOverview } from './page.types';
 
 export const N8N_WORKFLOW_PATHS = {
   'invoice-mail': ['/faelle/n8n/rechnungspostfach/', '/en/cases/n8n/invoice-mail/'],
@@ -31,6 +31,16 @@ export function allWorkflowsLink(lang: PageLanguage): ContentLink {
   return {
     label: lang === 'de' ? 'Alle Workflows' : 'All workflows',
     href: PAGE_PAIRS.cases[lang === 'de' ? 0 : 1],
+  };
+}
+
+export function workflowContact(lang: PageLanguage, body: string, variant?: ContactFormVariant): FinalCta {
+  const de = lang === 'de';
+  const action = contactAction(lang, 'process-automation', de ? 'Hugo schreiben' : 'Message Hugo');
+  return {
+    heading: de ? 'Diesen Ablauf an Ihren Betrieb anpassen' : 'Adapt this workflow to your business',
+    body,
+    action: variant ? { ...action, contactFormVariant: variant } : action,
   };
 }
 
@@ -79,14 +89,11 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
         ? { ...section, links: [...(section.links ?? []), gallery] }
         : section),
     ],
-    finalCta: {
-      heading: detail.manualTest ? (de ? 'Belegprüfung besprechen' : 'Discuss document checks') : (de ? 'Workflow besprechen' : 'Discuss a workflow'),
-      body: detail.use.integration,
-      action: {
-        ...contactAction(lang, 'process-automation'),
-        ...((detail.id === 'invoice-review' || detail.id === 'wiso') && { contactFormVariant: 'invoice-review' as const }),
-      },
-    },
+    finalCta: workflowContact(
+      lang,
+      detail.use.integration,
+      detail.id === 'invoice-review' || detail.id === 'wiso' ? 'invoice-review' : undefined,
+    ),
     footer: pageFooter(lang),
     schemaKinds: ['WebPage', 'BreadcrumbList'],
   };
