@@ -1,18 +1,16 @@
-<aside class="platform-band" [attr.aria-label]="de() ? 'Plattformen und Teststand' : 'Platforms and test status'">
+<aside class="platform-band" id="studio" [attr.aria-label]="de() ? 'Plattformen aus den Beispielen' : 'Platforms in the examples'">
   <div class="container">
-    <ul #list id="platforms" role="list" tabindex="0" (keydown)="navigate($event, list)"
-      [attr.aria-label]="de() ? 'Plattformen durchsuchen' : 'Browse platforms'">
-      @for (tool of platforms; track tool.name) {
-        <li [attr.id]="tool.name === 'Mistral Studio' ? 'studio' : null"
-            [attr.tabindex]="tool.name === 'Mistral Studio' ? -1 : null">
-          <strong>
-            @if (tool.icon) {
-              <img [src]="'/workflow-logos/' + tool.icon" alt=""
-                [class.wordmark]="tool.wordmark" [width]="tool.wordmark ? 80 : 22" [height]="tool.wordmark ? 16 : 22" />
-            }
-            <span [class.visually-hidden]="tool.wordmark">{{ tool.name }}</span>
-          </strong>
-          <small>{{ de() ? tool.de : tool.en }}</small>
+    <ul #rail id="platforms" role="list" tabindex="0"
+        [attr.aria-label]="de() ? 'Plattformen durchsuchen' : 'Browse platforms'"
+        [attr.aria-description]="de() ? 'Berühren oder fokussieren stoppt die Bewegung. Mit den Pfeiltasten blättern.' : 'Touch or focus to stop movement. Browse with the arrow keys.'"
+        (focusin)="stop()" (pointerdown)="stop()" (wheel)="stop()" (keydown)="navigate($event)">
+      @for (tool of items; track tool.name) {
+        <li>
+          @if (tool.icon) {
+            <img [src]="'/workflow-logos/' + tool.icon" alt="" [width]="tool.width ?? 22" [height]="tool.height ?? 22"
+                 [class.wordmark]="tool.wordmark" [class.lexware]="tool.name === 'Lexware Office'" />
+          }
+          <span [class.visually-hidden]="tool.wordmark">{{ tool.name }}</span>
         </li>
       }
     </ul>

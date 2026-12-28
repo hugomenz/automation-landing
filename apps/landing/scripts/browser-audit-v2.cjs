@@ -306,29 +306,18 @@ const visibleControls=()=>{
     if(width>=375)assert(bandBox.height<=90 && bandBox.y+bandBox.height+await page.evaluate(()=>scrollY)<=height+1,'compact first screen strip');
 
     const rail=band.locator('#platforms');
-    const entriesByTool=await rail.locator('li').evaluateAll(items=>items.map(li=>[
-      li.querySelector('strong').textContent.trim(),li.querySelector('small').textContent.trim()
-    ]));
-    const status=new Map(entriesByTool);
-    assert.equal(status.size,22,'platforms, technical skills, schema check and possibilities');
-    assert.equal(status.size,entriesByTool.length,'no repeated name');
-    for(const [name,note] of status)assert(name && note,'every name travels with its own scope');
-    for(const name of ['Mistral Studio','sevdesk','WISO MeinBüro'])assert.equal(status.get(name),de?'Manuell geprüft':'Manual check');
-    for(const name of ['WhatsApp','Google Drive','Slack'])assert.equal(status.get(name),de?'Ungeprüft':'Untested');
-    assert.equal(status.get('Gmail'),de?'Testpostfach':'Test inbox');
-    assert.equal(status.get('Telegram'),de?'Testeingang':'Test intake');
-    assert.equal(status.get('Make'),de?'Cloud-Test':'Cloud test');
-    assert.equal(status.get('Lexware Office'),de?'Kontaktsuche, nur lesend':'Read-only contact search');
-    assert.equal(status.get('Power Automate'),'Simulation');
-    assert.equal(status.get('HubSpot'),de?'Testvorschau':'Trial preview');
-    assert.equal(status.get('DATEV'),de?'Nur XML-Schema':'XML schema only');
-    assert.deepEqual([...status.keys()].slice(0,3),['n8n','Make','Telegram']);
+    const names=await rail.locator('li').evaluateAll(items=>items.map(li=>li.textContent.trim()));
+    assert.equal(names.length,14);
+    assert.equal(new Set(names).size,names.length,'one item per name, including during the loop');
+    assert.deepEqual(names.slice(0,4),['n8n','Make','Telegram','Dolibarr']);
+    assert.equal(await rail.locator('small, br, li > :not(img, span)').count(),0,'no status row');
+    assert.equal(await rail.evaluate(el=>el.getAnimations({subtree:true}).length),0,'reduced motion is static on load');
     assert.equal(await band.locator('button, [role="button"], .motion').count(),0,'no player or decorative controls');
     assert.equal(await band.locator('[tabindex="0"]').count(),1,'one keyboard stop');
     await checkImages(band);
     assert.deepEqual(await rail.locator('img').evaluateAll(images=>images.map(img=>[
-      img.closest('strong').textContent.trim(),img.getAttribute('alt')
-    ])),['n8n','Make','Telegram','Dolibarr','Angular'].map(name=>[name,'']));
+      img.closest('li').textContent.trim(),img.getAttribute('alt')
+    ])),['n8n','Make','Telegram','Dolibarr','Lexware Office','Tryton','Fava'].map(name=>[name,'']));
     await rail.press('Home');
     const view=await rail.evaluate(el=>{
       const rect=el.getBoundingClientRect();
@@ -353,7 +342,7 @@ const visibleControls=()=>{
     assert(view.focused && !view.motion,'static list focused');
     assert(view.proportional,'n8n lockup follows root text size at 5:1');
     if(width===375 || width===390)assert(view.full>=3 && view.marks>=3 && view.peek,'three complete marks plus a hint of the next');
-    if(width===1440)assert(view.full>=8 && view.marks===5 && view.peek,'all five marks and at least eight names on desktop');
+    if(width===1440)assert(view.full>=8 && view.marks>=5 && view.peek,'at least five marks and eight names on desktop');
     await rail.press('ArrowRight');
     await page.waitForFunction(()=>document.querySelector('#platforms').scrollLeft>0);
     await rail.press('ArrowLeft');
@@ -362,6 +351,20 @@ const visibleControls=()=>{
     assert(await rail.evaluate(el=>Math.abs(el.scrollLeft+el.clientWidth-el.scrollWidth)<=1),'last name reachable');
     await rail.press('Home');
     await band.scrollIntoViewIfNeeded();await shot('platforms');
+    if(width===390 || width===1440){
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await open(home);
+      const position=()=>rail.locator('li').first().evaluate(el=>el.getBoundingClientRect().left);
+      const start=await position();
+      await page.waitForFunction(x=>document.querySelector('#platforms li').getBoundingClientRect().left<x-6,start);
+      assert.equal(await rail.locator('li').count(),names.length);
+      await rail.focus();
+      const stopped=await position();
+      await page.waitForTimeout(350);
+      assert(Math.abs(await position()-stopped)<1,'focus must permanently stop motion');
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await open(home);
+    }
     if(deepView){await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
 
     assert.equal(await nav.locator('a').count(),5,'one conventional navigation');
@@ -475,8 +478,8 @@ const visibleControls=()=>{
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
-      assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack','Angular','Playwright','MCP'].includes(n))
-        .map(n=>n==='Mistral Studio'?'Mistral':n).sort(),toolsOnCases,'all and only catalogue technologies');
+      // The public marketing strip omits Mistral, which requires written clearance.
+      assert.deepEqual([...names].sort(),toolsOnCases.filter(n=>n!=='Mistral'),'only documented workflow tools');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
