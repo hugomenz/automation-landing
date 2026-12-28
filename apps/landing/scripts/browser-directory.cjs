@@ -43,7 +43,11 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(make.filter(row => row.task === 'orders').length, 4);
   assert.equal(make.find(row => row.id === 'make-document-review')?.task, 'accounting');
   assert.equal(make.find(row => row.id === 'make-drying')?.task, 'property');
-  assert.equal(total, 50);
+  assert.equal(total, 51);
+  const partial = inventory.find(row => row.id === 'dolibarr-partial');
+  assert.equal(partial?.task, 'orders');
+  assert.deepEqual(partial.tools, ['Dolibarr', 'n8n']);
+  assert.equal(partial.href, path + 'dolibarr/' + (de ? 'teillieferung/' : 'partial-delivery/'));
   const tryton = inventory.filter(row => row.tools.includes('Tryton'));
   assert.equal(tryton.length, 4);
   for (const [id, slug] of [

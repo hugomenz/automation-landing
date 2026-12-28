@@ -72,6 +72,8 @@ const REQUIRED_PATHS = [
   '/en/cases/tryton/goods-receipt/',
   '/en/cases/tryton/reverse-supplier-invoice/',
   '/en/cases/dolibarr/customer-order/',
+  '/faelle/dolibarr/teillieferung/',
+  '/en/cases/dolibarr/partial-delivery/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
   '/en/cases/mistral/',
@@ -226,10 +228,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(130);
-    expect(PAGE_REGISTRY).toHaveLength(131);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(66);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(65);
+    expect(translated).toHaveLength(132);
+    expect(PAGE_REGISTRY).toHaveLength(133);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(67);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(66);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -361,23 +363,23 @@ describe('workflow catalogue and evidence', () => {
     }
   });
 
-  it('links all 35 cases to a walkthrough and their recorded results', () => {
+  it('links all 36 cases to a walkthrough and their recorded results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(35);
+      expect(new Set(destinations).size).toBe(36);
       const reversal = getPageByKey(`workflow-tryton-invoice-reversal-${language}`).path;
       expect(destinations.filter(path => path === reversal)).toHaveLength(1);
       const unloading = getPageByKey(`workflow-stuttgart-unloading-${language}`).path;
       expect(destinations.filter(path => path === unloading)).toHaveLength(1);
-      expect(destinations.filter(path => path !== unloading)).toHaveLength(34);
+      expect(destinations.filter(path => path !== unloading)).toHaveLength(35);
       const bundle = getPageByKey(`workflow-bundle-stock-${language}`).path;
       expect(destinations.filter(path => path === bundle)).toHaveLength(1);
       const handover = getPageByKey(`workflow-property-handover-${language}`).path;
       expect(destinations.filter(path => path === handover)).toHaveLength(1);
-      expect(destinations.filter(path => path !== handover)).toHaveLength(34);
-      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(34);
+      expect(destinations.filter(path => path !== handover)).toHaveLength(35);
+      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(35);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();

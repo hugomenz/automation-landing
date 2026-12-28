@@ -7,7 +7,6 @@ import { ActivatedRoute } from '@angular/router';
 import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-home-cases';
 import type { PageDefinition, PageImage, PageSection, SectionItem } from '../../content/page.types';
 import { PAGE_PAIRS } from '../../content/page.helpers';
-import { dolibarrCard } from '../../content/dolibarr';
 import { favaCard } from '../../content/fava';
 import { allCases, CatalogueEntry, filterCases, groupCases, Selection, technologiesOf, technologyIndex } from './catalogue-filters';
 import { designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
@@ -93,7 +92,11 @@ export class ContentPageComponent {
   private readonly localTest = this.de ? 'Lokaler Test' : 'Local test';
   readonly catalogue: readonly CatalogueEntry[] = !this.isCatalogue ? [] : [
     { category: 'accounting', platform: 'n8n', evidence: this.de ? 'Archivierter Testlauf' : 'Archived test run', item: this.catalogueSource.find(item => item.id === 'invoice-review')! },
-    { category: 'orders', platform: 'Dolibarr', evidence: this.de ? 'Lokaler API-Test' : 'Local API test', item: dolibarrCard(this.page.lang) },
+    ...(this.page.sections.find(s => s.id === 'dolibarr')?.items ?? []).map(item => ({
+      category: 'orders', platform: 'Dolibarr', item,
+      also: item.id === 'dolibarr-partial' ? ['n8n'] : [],
+      evidence: this.de ? 'Lokaler API-Test' : 'Local API test',
+    })),
     ...(this.page.sections.find(s => s.id === 'workshop')?.items ?? [])
       .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
     ...this.catalogueMake.map(item => ({

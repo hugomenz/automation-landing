@@ -980,7 +980,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,131,'candidate inventory including four more Make cases, four Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,133,'candidate inventory including four more Make cases, four Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 work reports and the Dolibarr partial delivery in both languages');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
@@ -1011,7 +1011,7 @@ const visibleControls=()=>{
         result.sitemapRoutes.push(route);
       }
       assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
-      assert.equal(result.sitemapRoutes.length,de?66:65,'candidate locale inventory (German-only n8n automation)');
+      assert.equal(result.sitemapRoutes.length,de?67:66,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

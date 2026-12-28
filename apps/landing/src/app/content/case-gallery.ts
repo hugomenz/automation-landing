@@ -10,6 +10,7 @@ import { trytonOperationsCards } from './tryton-operations';
 import { trytonInvoiceCard } from './tryton-invoice';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
+import { partialDeliveryCard } from './dolibarr-partial';
 import { makeWorkflowCards } from './make-cases';
 import { mistralWorkflowCards } from './mistral-cases';
 import { N8N_WALKTHROUGHS } from './n8n-walkthroughs';
@@ -435,7 +436,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: 'dolibarr',
         heading: de ? 'Auftragsbearbeitung im ERP' : 'ERP order processing',
         layout: 'cards',
-        items: [dolibarrCard(lang)],
+        items: [dolibarrCard(lang), partialDeliveryCard(lang)],
       },
       {
         id: 'lexware-access',

@@ -15,6 +15,8 @@ const ORIGINAL_SOCIAL_IMAGES = new Map([
   ['/en/cases/accounting/reverse-entry/', '/workflow-evidence/fava-journal.png'],
   ['/faelle/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],
   ['/en/cases/dolibarr/customer-order/', '/workflow-evidence/dolibarr-order.png'],
+  ['/faelle/dolibarr/teillieferung/', '/workflow-evidence/dolibarr-lines/flow.png'],
+  ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
 ]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
 const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|tryton|make)\/[^/]+\/$/;
