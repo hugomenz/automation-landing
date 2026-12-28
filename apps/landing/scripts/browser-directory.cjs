@@ -171,6 +171,23 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(await filters.inputValue(), 'all');
   assert(await toggle.evaluate(el => el === document.activeElement));
 
+  // Long choices can overflow the chip strip. A focused removal button must be fully visible.
+  await toggle.press('Enter');
+  await choose(tech,'WISO MeinBüro');
+  await choose(filters,'property');
+  await filters.press('Escape');
+  await panel.waitFor({state:'hidden'});
+  for (const i of [1,0]) {
+    await page.keyboard.press('Shift+Tab');
+    assert(await page.locator('.remove-filter').nth(i).evaluate(el => {
+      const chip = el.getBoundingClientRect();
+      const strip = el.parentElement.getBoundingClientRect();
+      return el === document.activeElement && chip.left >= strip.left - 1 && chip.right <= strip.right + 1;
+    }), 'show the complete focused choice');
+  }
+  await page.locator('.reset-filters').click();
+  await page.locator('.platform-groups').waitFor();
+
   // Exercise a fresh fragment, then follow a different row far enough down to expose
   // a mistaken jump back to the original anchor. Use the browser history, not a mocked state.
   const base = new URL(page.url());

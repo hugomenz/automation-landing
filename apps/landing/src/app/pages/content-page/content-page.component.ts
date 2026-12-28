@@ -235,6 +235,14 @@ export class ContentPageComponent {
     }, '', location.pathname + location.search + (id ? location.hash : ''));
   }
 
+  protected revealPill(event: FocusEvent): void {
+    // Browsers can leave a partially visible button clipped when tabbing backwards.
+    const button = event.target;
+    if (button instanceof HTMLButtonElement && button.matches(':focus-visible')) {
+      button.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
+    }
+  }
+
   protected closeFilters(): void {
     if (!this.filtersOpen()) return;
     this.filtersOpen.set(false);

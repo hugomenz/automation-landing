@@ -80,6 +80,9 @@
 }
 .case-facets .filter-pills button:focus-visible { outline-offset: -4px; }
 .case-facets .filter-pills :is(.remove-filter,[aria-pressed=true]):focus-visible:not(:hover) { outline-color: #ffdc78; }
+@media (max-width: 350px) {
+  .filter-pills .remove-filter { padding-inline: 5px; }
+}
 @media (min-width: 601px) {
   .filter-options, .filter-summary { max-width: 38rem; }
 }

@@ -308,7 +308,7 @@
     <section class="container case-facets" [attr.aria-label]="de ? 'Workflows filtern' : 'Filter workflows'"
       (keydown.escape)="closeFilters()">
       <div class="directory-actions">
-        <div class="filter-pills">
+        <div class="filter-pills" (focusin)="revealPill($event)">
           @if (unfiltered()) {
             <button type="button" class="view-groups" [attr.aria-pressed]="grouped()" aria-controls="cases" (click)="showDirectory(false)">
               {{ de ? 'Gruppen' : 'Groups' }}
