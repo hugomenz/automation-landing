@@ -36,7 +36,21 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(await page.locator('.stitch-catalogue img').count(), 0);
   assert.equal(await page.locator('#lexware-access a').getAttribute('href'),
     de ? '/faelle/n8n/lexware-zugriff/' : '/en/cases/n8n/lexware-access/');
-  const tech = page.locator('.technology-filter');
+  const toggle = page.locator('.task-toggle');
+  const badge = toggle.locator('.filter-count');
+  const panel = page.locator('#filter-options');
+  const tech = panel.locator('.technology-filter');
+  assert.equal(await toggle.getAttribute('aria-controls'), 'filter-options');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(await panel.isVisible(), false);
+  assert.equal(await badge.innerText(), '0');
+  assert(await page.locator('.case-facets').evaluate(el => el.offsetHeight <= 60));
+  assert(await shown.first().evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+  await toggle.press('Enter');
+  await panel.waitFor();
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(await panel.getByRole('group').count(), 2);
+  assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
   const byName = name => tech.getByRole('button', { name, exact: true });
   const buttons = tech.locator('button');
   const expectedTools = new Set(inventory.flatMap(r => r.tools));
@@ -46,6 +60,15 @@ module.exports = async function checkDirectory(page, categories, de) {
     assert(await option.isVisible(), name);
     assert.equal(Number(await option.locator('span').innerText()), inventory.filter(r => r.tools.includes(name)).length);
   }
+  const selected = panel.locator('button[aria-pressed=true]');
+  assert.equal(await selected.count(), 2);
+  assert(await selected.evaluateAll(buttons => buttons.every(button => {
+    const style = getComputedStyle(button);
+    return style.color !== style.backgroundColor && style.backgroundColor !== getComputedStyle(button.nextElementSibling).backgroundColor;
+  })), 'active filter labels must remain legible');
+  await byName('Power Automate').press('Escape');
+  await panel.waitFor({state:'hidden'});
+  assert(await toggle.evaluate(el => el === document.activeElement));
   const groups = page.locator('.workflow-group');
   const counts = await groups.evaluateAll(nodes => nodes.map(group => group.querySelectorAll('article').length));
   const overview = counts.reduce((sum,n) => sum + Math.min(3,n), 0);
@@ -74,7 +97,7 @@ module.exports = async function checkDirectory(page, categories, de) {
   await page.locator('.complete-list').waitFor();
   assert.deepEqual(await visibleIds(), inventory.map(row => row.id));
   assert.equal(await page.locator('.expand-group').count(), 0);
-  await view.click();
+  await page.locator('.view-groups').click();
   await page.locator('.platform-groups').waitFor();
   await page.locator('.task-toggle').click();
   const filters = page.locator('.catalogue-filter button');
@@ -109,10 +132,27 @@ module.exports = async function checkDirectory(page, categories, de) {
     await choose(filters.first());
   }
   await choose(filters.nth(categories.indexOf('software')));
+  assert.equal(await badge.innerText(), '2');
+  await filters.nth(categories.indexOf('software')).press('Escape');
+  await panel.waitFor({state:'hidden'});
+  assert(await toggle.evaluate(el => el === document.activeElement));
+  assert.equal(await page.locator('.remove-filter').count(), 2);
+  assert.equal(await page.locator('.empty-results').isVisible(), true);
   await page.locator('.empty-results button').click();
   await waitForState(filters.first(),'aria-pressed','true');
   assert.equal(await shown.count(), 9);
+  assert.equal(await badge.innerText(), '1');
+  await toggle.click();
+  await choose(filters.nth(categories.indexOf('software')));
+  await panel.locator('.show-results').click();
+  await panel.waitFor({state:'hidden'});
+  await page.locator('.remove-filter').last().press('Enter');
+  await waitForState(filters.first(),'aria-pressed','true');
+  assert.equal(await shown.count(), 9);
+  assert.equal(await badge.innerText(), '1');
+  assert(await toggle.evaluate(el => el === document.activeElement));
   await page.locator('.reset-filters').click();
+  assert.equal(await badge.innerText(), '0');
   await page.locator('.platform-groups').waitFor();
   assert.equal(await shown.count(), overview);
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true');
