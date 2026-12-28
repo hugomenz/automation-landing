@@ -18,6 +18,7 @@ import { FAVA_PAGES } from './fava';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
 import { WERK17_PAGES } from './werk-17';
+import { UNLOADING_PAGES } from './stuttgart-unloading';
 import { WORK_REPORT_PAGES } from './work-reports';
 import { WISO_PAGES } from './wiso';
 import { EDITORIAL_PAGES } from './wissen';
@@ -75,6 +76,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...FAVA_PAGES.map(({ key }) => key),
   ...BUNDLE_STOCK_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
+  ...UNLOADING_PAGES.map(({ key }) => key),
   ...WORK_REPORT_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
   ...EDITORIAL_PAGES.map(({ key }) => key),
@@ -118,6 +120,7 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   ...FAVA_PAGES,
   ...BUNDLE_STOCK_PAGES,
   ...KIT_PAGES,
+  ...UNLOADING_PAGES,
   ...WORK_REPORT_PAGES,
   ...WISO_PAGES,
   ...EDITORIAL_PAGES,

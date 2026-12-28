@@ -260,3 +260,9 @@ Use the current IBM Plex Sans and Mono, surface and border tokens, blue links, f
 Dispatch staff use Orders to compare A-02 and B-02. The case follows the existing Werk 17 and Lexware entries, preserving the four initially visible catalogue rows. Its local-check diagram shows a manual correction to the building number. The walkthrough and result explain why the two versions of one report need a single review. Keep run dates in the private evidence.
 
 Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and the existing narrow-screen stacking. Keep both language links, result anchors and return navigation. The example is a local run with fictional data and has no new controls, dependencies or animation.
+
+## Unloading slot at Messe Stuttgart
+
+Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Keep the featured rows intact. Place this case after the work reports in Orders. Use the existing catalogue row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
+
+Keep IBM Plex Sans and Mono, existing surface and text tokens, and the standard focus outline. Stack the four stages on narrow screens. The evidence is static HTML. Reuse the dialog's validation, retry and confirmation states without adding motion or dependencies.

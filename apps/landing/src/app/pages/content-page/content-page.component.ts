@@ -111,6 +111,8 @@ export class ContentPageComponent {
     ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', item })),
     ...(this.page.sections.find(s => s.id === 'service-reports')?.items ?? [])
       .map(item => ({ category: 'orders', platform: 'n8n', item })),
+    ...(this.page.sections.find(s => s.id === 'trade-fair')?.items ?? [])
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
     ...(this.page.sections.find(s => s.id === 'property-management')?.items ?? [])
       .map(item => ({ category: 'property', platform: 'n8n', item })),
     { category: 'repair', platform: 'n8n', item: { ...this.catalogueSource.find(x=>x.id==='retry-repair')!, preview: n8nCaptures('retry-repair', this.page.lang)[3] } },

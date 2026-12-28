@@ -1,6 +1,7 @@
 import { bundleStockCard } from './bundle-stock';
 import { kitCard } from './kit-check';
 import { lexwareCard } from './lexware';
+import { unloadingSection } from './stuttgart-unloading';
 import { workReportCard } from './work-reports';
 import { handoverCard } from './property-handover';
 import { werk17Card } from './werk-17';
@@ -414,6 +415,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
         items: [workReportCard(lang)],
         layout: 'cards',
       },
+      unloadingSection(lang),
       {
         id: 'property-management',
         heading: de ? 'Hausverwaltung' : 'Property management',

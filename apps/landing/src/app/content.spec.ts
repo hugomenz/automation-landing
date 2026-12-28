@@ -42,6 +42,7 @@ const REQUIRED_PATHS = [
   '/faelle/n8n/montagesets-pruefen/',
   '/faelle/n8n/werk-17/',
   '/faelle/n8n/arbeitsnachweise/',
+  '/faelle/n8n/messe-stuttgart-zeitfenster/',
   '/faelle/make/bestellungen-pruefen/',
   '/faelle/make/rechnungsdaten-pruefen/',
   '/en/',
@@ -65,6 +66,7 @@ const REQUIRED_PATHS = [
   '/en/cases/n8n/kit-check/',
   '/en/cases/n8n/werk-17/',
   '/en/cases/n8n/work-reports/',
+  '/en/cases/n8n/stuttgart-unloading-slot/',
   '/en/cases/make/order-review/',
   '/en/cases/make/invoice-data-review/',
   '/wissen/',
@@ -199,8 +201,8 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(112);
-    expect(PAGE_REGISTRY).toHaveLength(113);
+    expect(translated).toHaveLength(114);
+    expect(PAGE_REGISTRY).toHaveLength(115);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -305,18 +307,21 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 26 cases to a walkthrough and their recorded results', () => {
+  it('links all 27 cases to a walkthrough and their recorded results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(26);
+      expect(new Set(destinations).size).toBe(27);
+      const unloading = getPageByKey(`workflow-stuttgart-unloading-${language}`).path;
+      expect(destinations.filter(path => path === unloading)).toHaveLength(1);
+      expect(destinations.filter(path => path !== unloading)).toHaveLength(26);
       const bundle = getPageByKey(`workflow-bundle-stock-${language}`).path;
       expect(destinations.filter(path => path === bundle)).toHaveLength(1);
       const handover = getPageByKey(`workflow-property-handover-${language}`).path;
       expect(destinations.filter(path => path === handover)).toHaveLength(1);
-      expect(destinations.filter(path => path !== handover)).toHaveLength(25);
-      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(25);
+      expect(destinations.filter(path => path !== handover)).toHaveLength(26);
+      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(26);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -340,6 +345,15 @@ describe('workflow catalogue and evidence', () => {
           expect(results.items).toHaveLength(3);
           expect(results.evidence?.src).toBe('/workflow-evidence/captures/bundle-stock-readback.png');
           expect(results.evidence?.caption).toContain('SQLite');
+          continue;
+        }
+        if (path === unloading) {
+          expect(overview.evidenceKind).toBe('local-check');
+          expect(overview).not.toHaveProperty('image');
+          expect(overview).toHaveProperty('stages.length', 4);
+          expect(overview.caption).toContain(language === 'de' ? 'Keine Aufnahme' : 'not an n8n editor screenshot');
+          expect(results.items).toHaveLength(3);
+          expect(results.intro).toContain('n8n 2.50.7');
           continue;
         }
         if (path === handover) {
