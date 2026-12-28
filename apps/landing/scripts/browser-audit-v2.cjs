@@ -58,7 +58,9 @@ const originalCovers={
  'power-automate-reconciliation.webp':'7cbfb5d0312ffb634f78910545b12b1956fa850f2522cdef1dc45588f016b693',
  'power-automate-review-queue.webp':'b63ff457fd819c706eff14ebf3f0506ce82c158c09288553d140e4aef3624cbf',
 };
+const bundlePaths=['/faelle/n8n/sets-je-lager/','/en/cases/n8n/bundle-stock-by-location/'];
 const routePairs=[
+ ...(!before ? [['bundle-stock',...bundlePaths]] : []),
  ['services','/leistungen/','/en/services/'],
  ['catalogue','/faelle/','/en/cases/'],
  ['accounting','/faelle/buchhaltung/','/en/cases/accounting/'],
@@ -361,6 +363,10 @@ const visibleControls=()=>{
       assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
       await checkImages(page.locator('.stitch-catalogue'));
       // The Lexware access test uses a real report excerpt. Existing editorial covers stay unchanged.
+      const bundleRow=page.locator('.stitch-catalogue article#bundle-stock');
+      assert.equal(await bundleRow.getAttribute('data-category'),'orders');
+      assert.equal(await bundleRow.locator('a').getAttribute('href'),bundlePaths[de?0:1]);
+      assert.equal(await bundleRow.locator('img').getAttribute('src'),'/workflow-evidence/captures/bundle-stock-readback.png');
       const reportRow=page.locator('.stitch-catalogue article#work-reports[data-category=orders]');
       assert.equal(await reportRow.locator('a').getAttribute('href'),de?'/faelle/n8n/arbeitsnachweise/':'/en/cases/n8n/work-reports/');
       const lexwareRow=page.locator('.stitch-catalogue article#lexware-access');
@@ -519,7 +525,7 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation']]) {
+      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation']]) {
         await open(url);
         const entry=contactTrigger(page);await entry.click();
         const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
@@ -831,7 +837,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,111,'candidate inventory including property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,113,'candidate inventory including bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -852,7 +858,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?56:55,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?57:56,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

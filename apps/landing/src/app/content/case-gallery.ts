@@ -1,3 +1,4 @@
+import { bundleStockCard } from './bundle-stock';
 import { kitCard } from './kit-check';
 import { lexwareCard } from './lexware';
 import { workReportCard } from './work-reports';
@@ -404,7 +405,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
       {
         id: 'workshop',
         heading: de ? 'Aufträge und Lagerbestand' : 'Orders and stock',
-        items: [werk17Card(lang)],
+        items: [werk17Card(lang), bundleStockCard(lang)],
         layout: 'cards',
       },
       {
