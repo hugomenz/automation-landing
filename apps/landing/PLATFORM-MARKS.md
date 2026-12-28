@@ -1,6 +1,6 @@
 # Platform names on the home page
 
-The strip identifies tools featured in documented workflow examples. It makes
+The strip identifies platforms and tools relevant to MENZ automation and QA. It makes
 no assertion about access to a visitor's accounts, production integrations
 or commercial partnerships. The case pages and this inventory keep the scope
 of each test. The page displays a single line of names without badges or captions.
@@ -22,7 +22,7 @@ All images are local and decorative in the accessibility tree. Each list item
 exposes its product name once. Text for n8n and Lexware Office is visually
 hidden because their images already contain the name.
 
-## Products identified in type
+## Products identified in type with neutral MENZ pictograms
 
 | Name | Evidence and reason for text |
 | --- | --- |
@@ -34,15 +34,17 @@ hidden because their images already contain the name.
 | HubSpot | One published workflow. Read-only access to a HubSpot developer test portal, followed by a manual handoff to n8n. No writeback. No written logo permission under the [trade mark guidelines](https://legal.hubspot.com/tm-usage-guidelines). |
 | Beancount | Same local journal. [Project source](https://github.com/beancount/beancount). No approved standalone mark identified. |
 
+## Additional tools identified by name and neutral pictograms
+
+DATEV (schema validation only), WhatsApp, Google Drive, Slack (no tested connection),
+and Playwright (site testing) use generic MENZ-owned document, message, folder,
+and check icons. No brand marks or partnership claims. Neutral icons in this
+folder are newly drawn line pictograms, not substitutes purporting to be brand logos.
+
 ## Excluded from this promotional strip
 
 | Name | Scope |
 | --- | --- |
 | Mistral Studio | Three manual checks. Six exercises ran offline. [Commercial terms §§ 1 and 14.4](https://legal.mistral.ai/terms/commercial-terms-of-service/) address use of the name as well as logos. No written clearance for this placement is on record. Workflow pages are unchanged. |
 | Angular | Site framework. Its [press kit](https://angular.dev/press-kit) and attribution remain relevant to existing pages. |
-| DATEV | XML schema validation only. No import or posting. [DATEV logo rules](https://www.datev.de/web/de/berufsgruppenuebergreifend/ueber-datev/das-unternehmen/unternehmensprofil/logos). |
 | MCP | Local protocol tools. [Specification](https://modelcontextprotocol.io/) and [trade mark policy](https://www.linuxfoundation.org/legal/trademark-usage). No certification implied. |
-| Playwright | Site testing. The [source licence](https://github.com/microsoft/playwright) does not by itself grant trade mark rights. |
-| WhatsApp | Untested. No association claimed under the [brand guidelines](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/). |
-| Google Drive | Untested. No product icon approval or compatibility claim under [Google guidance](https://about.google/brand-resource-center/guidance/). |
-| Slack | Untested. The [media kit](https://slack.com/media-kit) does not substantiate a connection. |
