@@ -13,6 +13,7 @@ import {
 } from './de/services';
 import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
+import { PARTIAL_DELIVERY_PAGES } from './dolibarr-partial';
 import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
 import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
@@ -66,6 +67,7 @@ export const EAGER_PAGE_REGISTRY: readonly PageDefinition[] = [
   MISTRAL_CASES_EN,
   ...PROPERTY_HANDOVER_PAGES,
   ...DOLIBARR_PAGES,
+  ...PARTIAL_DELIVERY_PAGES,
   ...LEXWARE_PAGES,
   ...TRYTON_PAGES,
   ...TRYTON_OPERATIONS_PAGES,

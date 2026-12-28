@@ -92,6 +92,7 @@ const routePairs=[
  ['e-invoice','/faelle/e-rechnung/','/en/cases/e-invoicing/'],
  ['invoice-review','/faelle/n8n/rechnungsabgleich/','/en/cases/n8n/invoice-review/'],
  ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
+ ...(!before ? [['dolibarr-partial','/faelle/dolibarr/teillieferung/','/en/cases/dolibarr/partial-delivery/']] : []),
  ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
  ...(!before ? [['lexware','/faelle/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
@@ -448,7 +449,7 @@ const visibleControls=()=>{
       const categories=['all','accounting','orders','communication','repair','software','property'];
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
-      assert.equal(await caseRows.count(),50);
+      assert.equal(await caseRows.count(),51,'catalogue including the Dolibarr partial delivery');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       assert.equal(toolsOnCases.length,18);
       assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack'].includes(n))
@@ -980,7 +981,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,131,'candidate inventory including four more Make cases, four Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,133,'candidate inventory including four more Make cases, four Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 work reports and the Dolibarr partial delivery in both languages');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
@@ -1011,7 +1012,7 @@ const visibleControls=()=>{
         result.sitemapRoutes.push(route);
       }
       assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
-      assert.equal(result.sitemapRoutes.length,de?66:65,'candidate locale inventory (German-only n8n automation)');
+      assert.equal(result.sitemapRoutes.length,de?67:66,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

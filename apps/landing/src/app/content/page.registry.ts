@@ -2,6 +2,7 @@ import { EAGER_PAGE_REGISTRY } from './runtime-pages';
 import { N8N_WORKFLOW_PAGES } from './case-gallery';
 import { PROPERTY_HANDOVER_PAGES } from './property-handover';
 import { DOLIBARR_PAGES } from './dolibarr';
+import { PARTIAL_DELIVERY_PAGES } from './dolibarr-partial';
 import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
 import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
@@ -56,6 +57,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'mistral-cases-en',
   ...PROPERTY_HANDOVER_PAGES.map(({ key }) => key),
   ...DOLIBARR_PAGES.map(({ key }) => key),
+  ...PARTIAL_DELIVERY_PAGES.map(({ key }) => key),
   ...LEXWARE_PAGES.map(({ key }) => key),
   ...TRYTON_PAGES.map(({ key }) => key),
   ...TRYTON_OPERATIONS_PAGES.map(({ key }) => key),
