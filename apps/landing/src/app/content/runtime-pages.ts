@@ -15,6 +15,7 @@ import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
+import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
 import { FAVA_PAGES } from './fava';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
@@ -66,6 +67,7 @@ export const EAGER_PAGE_REGISTRY: readonly PageDefinition[] = [
   ...DOLIBARR_PAGES,
   ...LEXWARE_PAGES,
   ...TRYTON_PAGES,
+  ...TRYTON_OPERATIONS_PAGES,
   ...FAVA_PAGES,
   ...BUNDLE_STOCK_PAGES,
   ...KIT_PAGES,

@@ -6,6 +6,7 @@ import { workReportCard } from './work-reports';
 import { handoverCard } from './property-handover';
 import { werk17Card } from './werk-17';
 import { trytonCard } from './tryton';
+import { trytonOperationsCards } from './tryton-operations';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
@@ -443,8 +444,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       },
       {
         id: 'tryton-drafts',
-        heading: de ? 'Auftragsentwürfe in Tryton' : 'Sales order drafts in Tryton',
-        items: [trytonCard(lang)],
+        heading: de ? 'Aufträge und Wareneingang in Tryton' : 'Orders and goods receipt in Tryton',
+        items: [trytonCard(lang), ...trytonOperationsCards(lang)],
         layout: 'cards',
       },
       {
