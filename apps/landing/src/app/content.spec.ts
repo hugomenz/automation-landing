@@ -492,7 +492,12 @@ describe('workflow catalogue and evidence', () => {
       for (const account of ['4930', '1576', '70010']) expect(text).toContain(account);
       expect(text).toMatch(/kein API-Import|no API import/i);
       expect(text).toMatch(/17[,.]85/);
-      expect(text).toMatch(/77[,.]11/);
+      const rows = detail.sections.find(section => section.id === 'result')!.items!;
+      const separate = rows.filter(row => /77[,.]11/.test(row.body ?? ''));
+      expect(separate).toHaveLength(1);
+      expect(separate[0].title).toMatch(lang === 'de' ? /Früherer.*ohne Screenshot/ : /Earlier.*no screenshot/);
+      expect(separate[0].body).toMatch(lang === 'de' ? /nicht gebucht/ : /was not posted/);
+      expect(separate[0].body).not.toMatch(/4930|1576|70010|REST/);
       expect(text).not.toMatch(/docs\.google|app\.meinbuero\.de|6086109|RG2024027/);
     }
   });
@@ -630,6 +635,14 @@ describe('workflow catalogue and evidence', () => {
       expect(results?.items?.[1]?.body).toContain('TESTMAIL_GEFUNDEN');
       expect(results?.captures?.map(({ src }) => src)).toContain('/workflow-evidence/n8n-gmail-execution.webp');
       expect(results?.captures?.map(({ src }) => src)).toContain('/workflow-evidence/captures/gmail-json.webp');
+      const label = language === 'de' ? 'Konfiguration im Überblick' : 'Configuration summary';
+      const summaries = results!.captures!.filter(image => image.title?.startsWith(label));
+      expect(summaries.map(image => image.src)).toEqual(
+        ['search', 'rule', 'fallback'].map(key => `/workflow-evidence/captures/gmail-${key}.webp`),
+      );
+      for (const image of summaries) expect(image.alt).toBe(image.title);
+      expect(summaries[2].caption).toContain('TESTMAIL_FEHLT');
+      expect(summaries[2].caption).toMatch(language === 'de' ? /Lauf 5.*nicht/ : /Run 5 did not/);
     }
   });
 

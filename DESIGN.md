@@ -205,6 +205,8 @@ Check a first visit from a workflow card, a direct link to the result, the retur
 
 ### Evidence for evaluating a workflow
 
+Keep evidence labels visible in the case and in the image viewer. For Gmail, use the same configuration summary label in the title and alt text of each settings table. Run 5 shows only the matching branch. For WISO, keep the earlier inbox test in a separate row marked as having no screenshot. The ledger image supports only the two entries totalling €17.85.
+
 An operations lead arrives from a card or from a shared case URL. They need enough context to decide if the workflow fits their records and handoff, and enough proof to verify the result. The current pages have three short lines and, in six Mistral examples, no test picture. The cases stay on their current URLs and in the current bilingual catalogue.
 
 After the complete canvas, add a short use-case introduction and four or more substantive steps. Name the business object, the transformation, the branch condition, and the next person or system. Give each case a short integration note that states the input or system needed and the decision still owned by the team. The project discussion uses the existing contact flow with a prompt about that case.
