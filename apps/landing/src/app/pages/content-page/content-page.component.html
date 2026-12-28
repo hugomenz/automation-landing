@@ -779,7 +779,10 @@
     @if (isServices) { <span class="anchor-alias" [id]="de ? 'zusammenarbeit' : 'working-together'"></span> }
     <span id="contact-form" class="anchor-alias" tabindex="-1"></span>
     <div class="container final-cta-inner">
-      <div>
+      <div [attr.class]="page.workflowOverview ? 'workflow-contact' : null">
+        @if (page.workflowOverview) {
+          <img [src]="portrait.portraitSrc" alt="" width="64" height="64" loading="lazy" decoding="async" />
+        }
         @if (page.finalCta.eyebrow) { <p class="eyebrow">{{ page.finalCta.eyebrow }}</p> }
         <h2 [attr.id]="isAccounting ? 'next' : null">{{ page.finalCta.heading }}</h2>
         <p>{{ page.finalCta.body }}</p>

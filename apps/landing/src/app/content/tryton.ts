@@ -56,8 +56,8 @@ export const TRYTON_PAGES = (['de', 'en'] as const).map(lang => {
         ? ['Bei einer Änderung stoppen', 'Dann änderte ich fünf Stück auf sechs. Die lokale Prüfung stoppte den Import vor dem Speichern. Der Entwurf blieb unverändert. Jetzt muss jemand klären, welche Menge der Kunde meint.']
         : ['Stop on a change', 'I changed five units to six. The local check stopped the import before saving. The draft stayed as it was. Someone now needs to confirm which quantity the customer intended.'],
       integration: de
-        ? 'Woran erkennen Sie eine korrigierte Bestellung? Beschreiben Sie kurz, welche Angaben Sie vergleichen und wer bei Abweichungen entscheidet. Bitte lassen Sie Kundendaten weg.'
-        : 'How do you recognise a corrected order? Describe the fields you compare and who resolves changes. Please leave out customer data.',
+        ? 'Woran erkennen Sie eine korrigierte Bestellung? Bitte lassen Sie Kundendaten weg.'
+        : 'How do you recognise a corrected order? Please leave out customer data.',
     },
     sections: [{
       id: 'result', layout: 'list',

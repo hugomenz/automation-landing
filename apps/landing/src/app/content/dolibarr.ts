@@ -65,8 +65,8 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
         : 'An accepted order needs to move from another system to the ERP. The order processing team can review discrepancies and approve drafts.',
       finalStep: de ? ['Im ERP nachsehen', 'Die API liefert die gespeicherte ID 1. In der Auftragsliste steht ein Entwurf, der von einer Person freigegeben werden kann.']
         : ['Read back from the ERP', 'The API returns stored ID 1. The order list shows one draft awaiting human approval.'],
-      integration: de ? 'Sie erhalten Aufträge in einem anderen System? Wir besprechen Ihren Eingang, die Schnittstelle und die Fälle, die zur Prüfung vorgelegt werden sollen.'
-        : 'Do you receive orders in another system? We can discuss the source, the interface and which cases should go for review.',
+      integration: de ? 'Wie kommen Ihre Kundenaufträge heute in Dolibarr?'
+        : 'How do customer orders get into Dolibarr today?',
     },
     sections: [
       {
