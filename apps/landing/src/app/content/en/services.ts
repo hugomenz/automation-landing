@@ -270,8 +270,8 @@ export const PROCESS_AUTOMATION_EN = {
     {
       id: 'tools',
       heading: 'Communication & storage',
-      intro: 'WhatsApp, Gmail, Google Drive and Slack: options after project review rather than end-to-end live integrations.',
-      paragraphs: ['Gmail was tested separately with a specified test subject. Telegram intake and the receipt journal were tested in separate runs. Run 51 shows a sample delivery note reaching the journal, not a production ERP connection.'],
+      intro: 'WhatsApp, Google Drive and Slack are possible connections that still need testing.',
+      paragraphs: ['In a Gmail test inbox, n8n searched for a specific subject line. Telegram intake and the receipt journal were tested in separate runs. Run 51 shows a sample delivery note reaching the journal, not a production ERP connection.'],
       evidence: {
         src: '/workflow-evidence/captures/telegram-run51.webp',
         width: 565,

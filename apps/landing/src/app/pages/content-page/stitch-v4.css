@@ -38,8 +38,6 @@
  .page .final-cta{padding-block:24px;}
  .page .final-cta-inner{grid-template-columns:1fr;gap:16px;}
  .stitch-home .page-hero{order:1;padding-block:24px;}
- .stitch-home .stitch-home-proofs{order:2;}
- .stitch-home .stitch-platform{order:3;}
  .stitch-home .stitch-home-hero{grid-template-columns:1fr;gap:16px;}
  .stitch-home .hero-copy h1{max-width:14ch;}
  .stitch-home .service-links{padding:6px 15px;max-width:unset;}
@@ -59,8 +57,6 @@
  .home-case-list .lead-case .proof-action{grid-row:5;}
  .proof-picture.picture-cut{padding:10px;}
  .proof-picture.picture-cut img{max-height:190px;}
- .platform-layout{grid-template-columns:1fr;gap:16px;}
- .stitch-home .platform-layout>div+div{border-top:1px solid var(--border);padding-top:12px;}
  .stitch-home-close .home-profile{grid-template-columns:64px minmax(0,1fr);gap:12px;}
  .stitch-home-close .home-profile>img{width:64px;height:64px;align-self:start;}
  .home-profile app-content-link{grid-column:1/-1;}

@@ -270,8 +270,8 @@ export const PROCESS_AUTOMATION_DE = {
     {
       id: 'werkzeuge',
       heading: 'Kommunikation & Ablage',
-      intro: 'WhatsApp, Gmail, Google Drive und Slack: Optionen nach Projektprüfung, keine durchgängige Live-Integration.',
-      paragraphs: ['Gmail wurde separat mit einem festgelegten Testbetreff geprüft. Telegram-Eingang und Journal wurden in getrennten Tests geprüft. Lauf 51 zeigt die Übergabe eines Testlieferscheins an das Journal, nicht eine produktive ERP-Anbindung.'],
+      intro: 'WhatsApp, Google Drive und Slack kommen infrage. Die Anbindungen sind noch ungeprüft.',
+      paragraphs: ['In einem Gmail-Testpostfach suchte n8n nach einem festgelegten Betreff. Telegram-Eingang und Journal wurden in getrennten Tests geprüft. Lauf 51 zeigt die Übergabe eines Testlieferscheins an das Journal, nicht eine produktive ERP-Anbindung.'],
       evidence: {
         src: '/workflow-evidence/captures/telegram-run51.webp',
         width: 565,

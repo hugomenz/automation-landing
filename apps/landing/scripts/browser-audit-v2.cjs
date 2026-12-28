@@ -238,7 +238,10 @@ const visibleControls=()=>{
    result.overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
    await shot('home');await page.locator('#examples').evaluate(el=>el.scrollIntoView({block:'start'}));await shot('examples');
    if(!before){
-    assert(result.controls<=(width<=760?13:16),'control budget: '+result.controls);
+    // The reduced-motion run has two navigation buttons. Keep the existing budget for all other controls.
+    const stripControls=await page.locator('.platform-band button:visible').count();
+    assert.equal(stripControls,2);
+    assert(result.controls-stripControls<=(width<=760?13:16),'control budget: '+result.controls);
     await checkLayout('home');
     // Do not accept a broken compound word just because the page technically fits.
     result.h1FirstWordRects=await page.locator('.stitch-home .hero-copy h1').evaluate(e=>{
@@ -249,7 +252,6 @@ const visibleControls=()=>{
     assert.doesNotMatch(await page.locator('.page-hero').innerText(),/Stuttgart.{0,12}remote/i);
     assert.equal(await page.locator('.home-technologies').count(),0,'no duplicate technology strip in the hero');
     assert.equal(await page.locator('#examples .proof-intro').count(),0,'no design/test-data housekeeping subtitle');
-    assert(await page.locator('.stitch-platform .platform-names').first().getByText('Make',{exact:true}).isVisible(),'Make belongs in the tested tier');
     const areas = de ? ['Prozessautomatisierung','Anwendungen','QA & Testautomatisierung']
       : ['Process automation','Applications','QA & test automation'];
     assert.equal(await page.locator('.service-links li').count(),areas.length);
@@ -297,29 +299,41 @@ const visibleControls=()=>{
 
     const dolibarr=page.locator('#examples #dolibarr-order');
     if(shots.has(width)){await dolibarr.scrollIntoViewIfNeeded();await dolibarr.screenshot({path:path.join(out,lang+'-'+width+'-order.png'),animations:'disabled'});}
-    assert.equal(await page.locator('.platform-band a,.platform-band button').count(),0);
     const band=page.locator('.platform-band');
-    const pending=band.locator('.pending-platforms');
-    const galleryBox=await page.locator('#examples').boundingBox(), bandBox=await band.boundingBox();
-    assert(width<=760 ? galleryBox.y<bandBox.y : bandBox.y<galleryBox.y,'platform placement according to mobile/desktop V4');
-
     assert.equal(await band.count(),1,'one platform evidence band');
-    assert.deepEqual((await band.locator('.platform-layout > div > strong').allTextContents()).map(s=>s.trim()),de?
-      ['Mit Beispieldaten getestet','Manuell in der Oberfläche geprüft','Mögliche Anbindungen, ungeprüft']:
-      ['Tested with sample data','Checked manually in the app','Possible connections, untested']);
-    const testedNames=await band.locator('.platform-names:not(.pending-platforms) > span').evaluateAll(elements=>elements.map(e=>
-      Array.from(e.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim()));
-    const manualNames=(await band.locator('.manual-platforms > span').allTextContents()).map(s=>s.trim());
-    const pendingNames=(await pending.locator(':scope > span').allTextContents()).map(s=>s.trim());
-    assert.deepEqual(testedNames,['n8n','Make','Dolibarr','Fava','Gmail','Telegram','Lexware Office'],'tested platforms only');
-    assert.deepEqual(manualNames,['Mistral Studio','sevdesk','WISO MeinBüro'],'manual UI evidence only');
-    assert.deepEqual(pendingNames,['WhatsApp','Google Drive','Slack','DATEV'],'named non-integrated platforms');
-    const names=[...testedNames,...manualNames,...pendingNames];
-    assert.equal(new Set(names.map(s=>s.toLowerCase())).size,names.length,'no repeated platform across evidence tiers');
+    assert.equal(await band.locator('a').count(),0,'no duplicate destinations');
+    const galleryBox=await page.locator('#examples').boundingBox(), bandBox=await band.boundingBox();
+    assert(bandBox.y<galleryBox.y,'show platforms before examples on all viewports');
+    if(width>=375)assert(bandBox.height<=90 && bandBox.y+bandBox.height+await page.evaluate(()=>scrollY)<=height+1,'compact first screen strip');
+
+    const rail=band.locator('#platforms');
+    const entriesByTool=await rail.locator('li').evaluateAll(items=>items.map(li=>[
+      li.querySelector('strong').textContent.trim(),li.querySelector('small').textContent.trim()
+    ]));
+    const status=new Map(entriesByTool);
+    assert.equal(status.size,22,'18 catalogue tools, one schema check and three possibilities');
+    assert.equal(status.size,entriesByTool.length,'no repeated name');
+    for(const [name,note] of status)assert(name && note,'every name travels with its own scope');
+    for(const name of ['Mistral Studio','sevdesk','WISO MeinBüro'])assert.equal(status.get(name),de?'Manuell geprüft':'Manual check');
+    for(const name of ['WhatsApp','Google Drive','Slack'])assert.equal(status.get(name),de?'Ungeprüft':'Untested');
+    assert.equal(status.get('Gmail'),de?'Testpostfach':'Test inbox');
+    assert.equal(status.get('Telegram'),de?'Testeingang':'Test intake');
+    assert.equal(status.get('Make'),de?'Cloud-Test':'Cloud test');
+    assert.equal(status.get('Lexware Office'),de?'Kontaktsuche, nur lesend':'Read-only contact search');
+    assert.equal(status.get('Power Automate'),'Simulation');
+    assert.equal(status.get('HubSpot'),de?'Testvorschau':'Trial preview');
+    assert.equal(status.get('DATEV'),de?'Nur XML-Schema':'XML schema only');
+    assert.equal(await band.locator('.motion').isVisible(),false,'reduced motion is static');
+    assert(await band.locator('button:visible').evaluateAll(btns=>btns.every(b=>b.offsetWidth>=44 && b.offsetHeight>=44 && b.getAttribute('aria-label'))));
     await checkImages(band);
-    const tested=await band.locator('.platform-layout > div:first-child').innerText();
-    assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
-    for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
+    await rail.press('Home');
+    await rail.press('ArrowRight');
+    await page.waitForFunction(()=>document.querySelector('#platforms').scrollLeft>0);
+    await rail.press('ArrowLeft');
+    await page.waitForFunction(()=>document.querySelector('#platforms').scrollLeft===0);
+    await rail.press('End');
+    assert(await rail.evaluate(el=>Math.abs(el.scrollLeft+el.clientWidth-el.scrollWidth)<=1),'last name reachable');
+    await rail.press('Home');
     await band.scrollIntoViewIfNeeded();await shot('platforms');
     if(deepView){await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});await page.waitForFunction(()=>window.scrollY===0);await page.screenshot({path:path.join(out,lang+'-'+width+'-home-full.png'),fullPage:true,animations:'disabled'});}
 
@@ -432,6 +446,12 @@ const visibleControls=()=>{
       const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
       const categories=['all','accounting','orders','communication','repair','software','property'];
       const filters=page.locator('select.catalogue-filter');
+      const caseRows=page.locator('article[data-technologies]');
+      assert.equal(await caseRows.count(),47);
+      const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
+      assert.equal(toolsOnCases.length,18);
+      assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack'].includes(n))
+        .map(n=>n==='Mistral Studio'?'Mistral':n).sort(),toolsOnCases,'all and only catalogue technologies');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');

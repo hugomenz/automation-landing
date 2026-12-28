@@ -21,6 +21,7 @@
           </div>
         </div>
       </header>
+      <app-platform-strip [de]="de" />
       <section class="section stitch-home-proofs" id="examples" tabindex="-1">
         <div class="container">
           <h2>{{ page.sections[0].heading }}</h2>
@@ -52,28 +53,6 @@
           @for (id of legacyHomeCases; track id) { <span [id]="id" class="anchor-alias" aria-hidden="true"></span> }
         </div>
       </section>
-      <aside class="platform-band stitch-platform" [attr.aria-label]="de ? 'Plattformen und Teststand' : 'Platforms and test status'">
-        <div class="container platform-layout">
-          <div>
-            <strong>{{ de ? 'Mit Beispieldaten getestet' : 'Tested with sample data' }}</strong>
-            <div class="platform-names">
-              <span><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</span><span>Make</span>
-              <span><img src="/workflow-logos/dolibarr.png" alt="" width="20" height="20" />Dolibarr</span>
-              <span>Fava</span><span>Gmail <small>({{ de ? 'Testpostfach' : 'test inbox' }})</small></span>
-              <span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20" />Telegram <small>({{ de ? 'Testeingang' : 'test intake' }})</small></span>
-              <span>Lexware Office <small>({{ de ? 'Kontaktsuche mit Leserecht' : 'read-only contact search' }})</small></span>
-            </div>
-          </div>
-          <div id="studio" tabindex="-1">
-            <strong>{{ de ? 'Manuell in der Oberfläche geprüft' : 'Checked manually in the app' }}</strong>
-            <div class="manual-platforms"><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</span><span>sevdesk</span><span>WISO MeinBüro</span></div>
-          </div>
-          <div>
-            <strong>{{ de ? 'Mögliche Anbindungen, ungeprüft' : 'Possible connections, untested' }}</strong>
-            <div class="platform-names pending-platforms"><span>WhatsApp</span><span>Google Drive</span><span>Slack</span><span>DATEV</span></div>
-          </div>
-        </div>
-      </aside>
     </div>
     <section class="section final-cta stitch-home-close" id="contact">
       <span class="anchor-alias" id="contact-form" tabindex="-1"></span>
@@ -700,22 +679,6 @@
             <aside class="callout"><p>{{ section.callout }}</p></aside>
           }
 
-          @if (isHome && section.id === 'examples') {
-            @for (id of legacyHomeCases; track id) { <span [id]="id" class="anchor-alias" aria-hidden="true"></span> }
-            <aside class="platform-band"  [attr.aria-label]="page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status'">
-              <h3>{{ page.lang === 'de' ? 'Plattformen und Teststand' : 'Platforms and test status' }}</h3>
-              <dl class="platform-rows">
-                <dt>{{ page.lang === 'de' ? 'Im Ablauf getestet' : 'Workflow tests' }}</dt>
-                <dd><span><img src="/workflow-logos/n8n.svg" alt="" width="40" height="16">n8n</span><span><img src="/workflow-logos/dolibarr.png" alt="" width="20" height="20">Dolibarr</span><span>Fava / Beancount</span><span><img src="/workflow-logos/telegram.svg" alt="" width="20" height="20">{{page.lang === 'de' ? 'Telegram-Testeingang' : 'Telegram test intake'}}</span></dd>
-                <dt id="studio" tabindex="-1">{{ page.lang === 'de' ? 'Manuell getestet' : 'Manual tests' }}</dt>
-                <dd><span><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16">Mistral Studio</span><span>sevdesk</span></dd>
-                <dt>{{ page.lang === 'de' ? 'Nur Designeraufnahme' : 'Designer capture only' }}</dt>
-                <dd><span><img src="/workflow-logos/power-automate.svg" alt="" width="16" height="16">Power Automate</span></dd>
-                <dt>{{ page.lang === 'de' ? 'Anbindung nicht getestet' : 'Connection not tested' }}</dt><dd>WISO MeinBüro · DATEV</dd>
-                <dt>{{ page.lang === 'de' ? 'Mögliche Kanäle' : 'Possible channels' }}</dt><dd>WhatsApp · Slack</dd>
-              </dl>
-            </aside>
-          }
           @if (section.relatedWorkflows; as workflows) {
             <details class="case-index">
               <summary>{{ page.lang === 'de' ? 'Weitere Workflows nach Aufgabe' : 'More workflows by task' }}</summary>
