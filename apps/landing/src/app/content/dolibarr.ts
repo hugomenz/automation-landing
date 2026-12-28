@@ -46,16 +46,16 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
     status: de ? 'Lokaler API-Test' : 'Local API test',
     overview: {
       image: { ...ORDER, alt: orderAlt(de) },
-      caption: de ? 'Dolibarr 24.0.4 · echter API-Test mit Testdaten, Aufnahme zugeschnitten'
-        : 'Dolibarr 24.0.4 · real API test with sample data, cropped screenshot',
+      caption: de ? 'Dolibarr 24.0.4 · Auftragsentwurf, Bildausschnitt'
+        : 'Dolibarr 24.0.4 · order draft, cropped screenshot',
     },
     steps: de ? [
-      ['Auftrag übernehmen', 'Die Testdaten enthalten eine Auftragsreferenz und zwei Positionen. Es handelt sich um einen bereits vereinbarten Auftrag.'],
+      ['Auftrag übernehmen', 'Der vereinbarte Auftrag hat eine Referenz und zwei Positionen.'],
       ['Daten prüfen', 'Die Logik vergleicht Referenz, Preise und Mengen. Abweichungen werden zur Prüfung markiert.'],
       ['Entwurf anlegen', 'Die Dolibarr-API speichert MENZ-PO-001 als Kundenauftrag: 170,00 € netto und 202,30 € brutto.'],
       ['Erneut übergeben', 'Beim nächsten Versuch findet die Logik denselben Auftrag. Es wird kein zweiter angelegt.'],
     ] : [
-      ['Take the order', 'The sample data contains a customer reference and two line items. The order has already been agreed.'],
+      ['Take the order', 'The agreed order has a customer reference and two line items.'],
       ['Check the data', 'The logic compares the reference, prices and quantities. Discrepancies are flagged for review.'],
       ['Create a draft', 'The Dolibarr API saves MENZ-PO-001 as a customer order: 170.00 € net and 202.30 € gross.'],
       ['Submit again', 'The next attempt finds the same order. No second order is created.'],

@@ -109,7 +109,7 @@ export const N8N_WALKTHROUGHS = {
   'retry-repair': {
     de: {
       steps: [
-        ['Musterauftrag senden', 'Ein lokaler n8n-Lauf sendet den Auftrag O-123 an einen Testempfänger mit SQLite. Der Empfänger speichert die erste Lieferung und antwortet absichtlich mit 503.'],
+        ['Musterauftrag senden', 'n8n sendet den Auftrag O-123. Der Empfänger speichert ihn und meldet danach absichtlich HTTP 503.'],
         ['Mit derselben Kennung wiederholen', 'Der HTTP-Knoten sendet bei der Korrektur immer denselben Idempotency-Key. Der Empfänger prüft die Kennung und gibt bei Wiederholung die schon vorhandene ID zurück.'],
         ['Versuche mit Einträgen abgleichen', 'Der Check zählt die HTTP-Versuche und liest danach die gespeicherten Lieferungen. Eine Antwort mit 200 bestätigt für sich allein noch keine einmalige Ablage.'],
       ],
@@ -121,7 +121,7 @@ export const N8N_WALKTHROUGHS = {
     },
     en: {
       steps: [
-        ['Send a sample order', 'A local n8n run sends order O-123 to a test receiver backed by SQLite. The receiver stores the first delivery and deliberately responds with 503.'],
+        ['Send a sample order', 'n8n sends order O-123. The receiver saves it and deliberately returns HTTP 503.'],
         ['Retry with the same key', 'The corrected HTTP node sends the same Idempotency-Key each time. The receiver checks the key and returns the existing ID on replay.'],
         ['Reconcile attempts with stored records', 'The check counts HTTP attempts and then reads the stored deliveries. A 200 response alone cannot confirm that there was exactly one record.'],
       ],

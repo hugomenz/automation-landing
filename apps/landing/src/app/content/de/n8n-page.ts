@@ -1,10 +1,7 @@
 import { contactAction, pageFooter, pageHeader, pageSeo } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
-const REPAIR_CONTACT = {
-  ...contactAction('de', 'process-automation', 'Fehler beschreiben'),
-  contactFormVariant: 'n8n-repair',
-} as const;
+const PROCESS_CONTACT = contactAction('de', 'process-automation', 'Ablauf besprechen');
 
 export const N8N_CONSULTING_STUTTGART = {
   key: 'n8n-consulting-stuttgart',
@@ -14,38 +11,38 @@ export const N8N_CONSULTING_STUTTGART = {
   seo: pageSeo(
     'de',
     '/n8n-beratung-stuttgart/',
-    'n8n-Workflow reparieren lassen | MENZ',
-    'n8n-Support für bestehende Workflows: Webhook-Fehler, doppelte Datensätze und fehlerhafte API-Übertragungen eingrenzen und testen. Remote aus Stuttgart.',
+    'Aufträge mit n8n automatisieren | MENZ Stuttgart',
+    'Bestellungen aus E-Mails oder Formularen prüfen und ins ERP übertragen. Ich plane und teste den Ablauf mit Ihnen. Remote aus Stuttgart.',
   ),
   header: pageHeader('de', '/en/process-automation/#n8n-repair-test', 'process-automation'),
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
-    { label: 'n8n-Workflow-Reparatur', path: '/n8n-beratung-stuttgart/' },
+    { label: 'Aufträge mit n8n', path: '/n8n-beratung-stuttgart/' },
   ],
   hero: {
-    h1: 'Fehler in bestehenden n8n-Workflows beheben',
-    lead: 'Bestellungen oder Rechnungsdaten landen doppelt im Zielsystem, ein Webhook bricht ab oder eine API-Übertragung schlägt fehl? Ich grenze den Fehler ein, prüfe die Korrektur mit Testdaten und dokumentiere die Änderung.',
-    primaryCta: REPAIR_CONTACT,
+    h1: 'Aufträge mit n8n automatisieren',
+    lead: 'Übertragen Sie Bestellungen von Hand ins ERP? Ich prüfe mit Ihnen, wie n8n die Angaben aus dem Formular übernehmen und einen Entwurf im ERP anlegen kann. Ihr Team gibt den Auftrag frei.',
+    primaryCta: PROCESS_CONTACT,
   },
   heroOnlyContact: true,
   serviceAreaServed: ['Stuttgart', 'Region Stuttgart'],
   sections: [
     {
       id: 'n8n-reparatur-test',
-      heading: 'Warum entstehen bei einem n8n-Retry doppelte Einträge?',
-      navigationLabel: 'n8n-Reparaturtest',
-      intro: 'Wenn das Zielsystem einen Datensatz speichert und danach HTTP 503 meldet, kann der nächste Versuch denselben Datensatz erneut anlegen. Im Test erkannte der Empfänger die Wiederholung an einer festen Ereigniskennung und gab den bereits gespeicherten Eintrag zurück.',
+      heading: 'Doppelte Einträge bei Wiederholungen vermeiden',
+      navigationLabel: 'Wiederholungen in n8n',
+      intro: 'Ein System kann einen Auftrag speichern und trotzdem einen Fehler melden. Sendet n8n den Auftrag erneut, erkennt der Empfänger ihn an einer festen Kennung und gibt den vorhandenen Eintrag zurück.',
       paragraphs: [
-        'Pro Variante lief dasselbe fiktive Ereignis zweimal durch n8n 2.50.7. Das Ziel war ein lokaler SQLite-Empfänger, kein produktives ERP.',
+        'Ich habe den fiktiven Auftrag O-123 mit n8n 2.50.7 je Variante zweimal an einen lokalen SQLite-Empfänger gesendet. Ein ERP war nicht angeschlossen.',
       ],
       items: [
         {
           title: 'Vor der Korrektur',
-          body: 'Der Empfänger speicherte den ersten Eintrag und antwortete danach mit HTTP 503. Ein automatischer Neuversuch und eine zweite Ausführung legten weitere Einträge an. Die Antworten 503, 201 und 201 führten so zu drei Einträgen, davon zwei Duplikate.',
+          body: 'Der Empfänger speicherte den Auftrag und meldete HTTP 503. Der automatische Neuversuch und der zweite Durchlauf legten je einen weiteren Eintrag an. Ergebnis bei 503 → 201 → 201: drei Einträge, davon zwei Duplikate.',
         },
         {
           title: 'Nach der Korrektur',
-          body: 'n8n übermittelte eine feste Kennung für dasselbe Ereignis. Der Empfänger erkannte Wiederholungen und gab den gespeicherten Eintrag zurück. Drei HTTP-Versuche (503 → 200 → 200) ergaben einen Eintrag und null Duplikate.',
+          body: 'n8n sendete bei jedem Versuch denselben Schlüssel (Idempotency-Key). Der Empfänger fand den Auftrag wieder. Drei HTTP-Versuche (503 → 200 → 200) ergaben einen Eintrag und null Duplikate.',
         },
         {
           title: 'Rückkehr zur vorherigen Version',
@@ -57,10 +54,10 @@ export const N8N_CONSULTING_STUTTGART = {
         width: 426,
         height: 298,
         alt: 'Darstellung des Tests mit einem HTTP 503 und zwei erfolgreichen Antworten.',
-        caption: 'Zusammenfassung der drei Versuche mit synthetischen Daten.',
+        caption: 'Drei Versuche für O-123, ein gespeicherter Auftrag.',
       },
       links: [
-        { label: 'n8n-Praxisfall ansehen', href: '/faelle/n8n/retry-reparatur/' },
+        { label: 'Protokoll und Aufnahmen zu O-123', href: '/faelle/n8n/retry-reparatur/' },
         {
           label: 'Automatische Neuversuche in der n8n-Dokumentation (Englisch)',
           href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',
@@ -72,31 +69,31 @@ export const N8N_CONSULTING_STUTTGART = {
     },
     {
       id: 'aufgaben',
-      heading: 'Mit einem überschaubaren Ablauf beginnen',
+      heading: 'Welche Schritte kann n8n übernehmen?',
       items: [
         {
-          title: 'Einen bestehenden Workflow reparieren',
-          body: 'Einen konkreten Fehler nachstellen, die Ursache eingrenzen und die Korrektur am gleichen Beispiel prüfen.',
+          title: 'Bestellungen erfassen',
+          body: 'n8n übernimmt die Auftragsnummer und die Positionen aus dem Formular. Bei Bestellungen per E-Mail klären wir zuerst, wie die Angaben vorliegen.',
         },
         {
-          title: 'Bestellungen und Rechnungsdaten verarbeiten',
-          body: 'Eingänge prüfen, Daten zuordnen und bei Abweichungen stoppen. Ob ein Entwurf im vorhandenen ERP angelegt werden kann, hängt von der verfügbaren Schnittstelle ab.',
+          title: 'Fehlende Angaben erkennen',
+          body: 'Fehlt eine Artikelnummer oder stimmt die Menge nicht, geht der Auftrag zur Prüfung an Ihr Team.',
         },
         {
-          title: 'Daten über APIs austauschen',
-          body: 'Informationen aus einem bestehenden System abrufen, umwandeln und an ein anderes System übergeben. Wir klären die vorhandenen Schnittstellen und Zugänge.',
+          title: 'Entwürfe ins ERP übertragen',
+          body: 'Wir prüfen, ob Ihr ERP Entwürfe über seine Schnittstelle annimmt und woran es einen bereits erfassten Auftrag erkennt.',
         },
       ],
       layout: 'list',
     },
     {
       id: 'vorgehen',
-      heading: 'Vom aktuellen Ablauf zur überprüfbaren Umsetzung',
+      heading: 'So prüfen wir den Ablauf',
       items: [
         {
           label: '01',
-          title: 'Einen testbaren Fall eingrenzen',
-          body: 'Wir klären Auslöser, beteiligte Systeme und das gewünschte Ergebnis. Bei einem Fehler halten wir fest, wie er sich mit Testdaten nachstellen lässt.',
+          title: 'Einen Auftrag auswählen',
+          body: 'Sie zeigen mir an einem anonymisierten Beispiel, wo die Bestellung eingeht und welche Angaben Sie heute übertragen.',
         },
         {
           label: '02',
@@ -105,8 +102,8 @@ export const N8N_CONSULTING_STUTTGART = {
         },
         {
           label: '03',
-          title: 'Dokumentieren und übergeben',
-          body: 'Sie erhalten die vereinbarte Änderung mit Testergebnis und Schritten zur Rückkehr auf die vorherige Fassung. Sie entscheiden über die Übernahme in Ihr System.',
+          title: 'Ablauf übergeben',
+          body: 'Sie erhalten den Workflow, die Testergebnisse und eine Anleitung zur Rückkehr zur vorherigen Version. Sie entscheiden, wann Sie den Ablauf einsetzen.',
         },
       ],
       ordered: true,
@@ -114,12 +111,12 @@ export const N8N_CONSULTING_STUTTGART = {
     },
     {
       id: 'werkzeugwahl',
-      heading: 'Das Werkzeug muss zu Ihrem Arbeitsablauf passen',
+      heading: 'Passt n8n zu Ihren Systemen?',
       paragraphs: [
-        'Wenn Sie bereits n8n verwenden, prüfen wir den vorhandenen Aufbau und die konkrete Aufgabe. Wenn Sie noch kein Werkzeug gewählt haben, berücksichtigen wir Ihre Systeme, Zugänge und die spätere Betreuung.',
-        'Je nach Ausgangslage kann Make oder eine direkte API-Anbindung besser passen. Die Entscheidung treffen wir anhand Ihres Ablaufs und der freigegebenen Schnittstellen.',
+        'Nutzen Sie n8n schon, prüfe ich, welche Schritte sich ergänzen lassen. Sonst vergleichen wir n8n, Make und eine direkte API-Anbindung.',
+        'Entscheidend ist, welche Schnittstellen Sie nutzen dürfen und wer den Ablauf später betreut.',
       ],
-      links: [{ label: 'Mehr zur Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' }],
+      links: [{ label: 'Weitere Abläufe automatisieren', href: '/leistungen/prozessautomatisierung/' }],
       layout: 'text',
     },
     {
@@ -138,26 +135,26 @@ export const N8N_CONSULTING_STUTTGART = {
   ],
   faq: {
     id: 'fragen',
-    heading: 'Fragen zur n8n-Unterstützung',
+    heading: 'Fragen zu Bestellungen mit n8n',
     items: [
       {
-        question: 'Können Sie einen vorhandenen n8n-Workflow übernehmen?',
-        answer: 'Ich kann einen bestehenden Ablauf prüfen und eine klar beschriebene Erweiterung oder Fehlerbehebung übernehmen. Zuerst klären wir den Aufbau, die verbundenen Systeme und den gewünschten Umfang.',
+        question: 'Kann ich mit einem einzelnen Schritt beginnen?',
+        answer: 'Ja. Sie können zum Beispiel zuerst prüfen lassen, ob jede Position eine Artikelnummer und eine Menge enthält. Die Übertragung ins ERP kann später folgen.',
       },
       {
         question: 'Was brauchen Sie für eine erste Einschätzung?',
-        answer: 'Nennen Sie den fehlerhaften Knoten, die Fehlermeldung und das erwartete Ergebnis. Ein Beispiel mit Testdaten hilft mir, den Fehler nachzustellen.',
+        answer: 'Beschreiben Sie, wo der Auftrag eingeht, welche Angaben Sie übertragen und wer ihn freigibt. Bitte senden Sie keine Zugangsdaten oder Kundendaten.',
       },
       {
         question: 'Wer betreut den Workflow nach der Übergabe?',
-        answer: 'Das vereinbaren wir vor dem Start. Die Übergabe enthält die besprochene Dokumentation. Weiterentwicklung und laufende Betreuung sind separate Aufgaben, die wir bei Bedarf abstimmen.',
+        answer: 'Wir klären vorab, wer Änderungen übernimmt. Sie erhalten eine Anleitung für Ihr Team. Laufende Betreuung vereinbaren wir bei Bedarf gesondert.',
       },
     ],
   },
   finalCta: {
-    heading: 'Wo tritt der Fehler in Ihrem Workflow auf?',
-    body: 'Nennen Sie die beteiligten Tools, das erwartete Ergebnis und was stattdessen passiert. Für den ersten Kontakt genügt eine kurze Beschreibung.',
-    action: REPAIR_CONTACT,
+    heading: 'Welchen Schritt möchten Sie automatisieren?',
+    body: 'Wo geht die Bestellung ein und was soll danach in Ihrem System stehen?',
+    action: PROCESS_CONTACT,
   },
   footer: pageFooter('de'),
   schemaKinds: ['Service', 'BreadcrumbList', 'FAQPage'],

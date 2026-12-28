@@ -344,16 +344,35 @@ const visibleControls=()=>{
     const orderBox=await orderContact.boundingBox();
     assert(orderBox && orderBox.x>=0 && orderBox.x+orderBox.width<=width && orderBox.y>=0 && orderBox.y+orderBox.height<=height && orderBox.height>=44,'process CTA fully visible in first viewport at '+width+'px');
     assert.equal(await page.locator('#contact-form').count(),1,'legacy contact fragment remains');
-    if(!de)assert.equal(await page.locator('#n8n-repair-test button[data-cta="contact-process-automation-en"]').count(),1,'independent repair enquiry retained');
+    if(!de){
+      const retryCta=page.locator('#n8n-repair-test button[data-cta="contact-process-automation-en"]');
+      assert.equal(await retryCta.count(),1,'one automation enquiry in the retry evidence');
+      assert.equal((await retryCta.textContent()).trim(),'Discuss your workflow');
+    }
     await shot('process-hero-cta');
     const requestsBefore=intercepted.length;
     await orderContact.focus();await orderContact.press('Enter');
     const orderDialog=page.locator('[role="dialog"]');await orderDialog.waitFor();
     assert.equal(await orderDialog.locator('select').inputValue(),'process-automation','same contact topic');
+    assert.equal(await orderDialog.locator('option[value="n8n-repair"]').count(),0,'no separate repair offer');
     await page.keyboard.press('Escape');await orderDialog.waitFor({state:'hidden'});
     await page.waitForFunction(el=>document.activeElement===el,await orderContact.elementHandle());
     assert.equal(intercepted.length,requestsBefore,'no contact submission');
     result.processHeroCta={path:heroOrderService,viewport:width,button:orderBox,topic:'process-automation',noDuplicate:true};
+    if (width === 320 || width === 1440) {
+      const trigger = await require('./n8n-order-entry.cjs')(page,origin,de);
+      await checkLayout('n8n order automation');
+      await shot('n8n-order-entry');
+      await trigger.press('Enter');
+      await orderDialog.waitFor();
+      assert.equal(await orderDialog.locator('select').inputValue(),'process-automation');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(el => document.activeElement === el, await trigger.elementHandle());
+      await page.addStyleTag({content:'html {font-size:200% !important}'});
+      await page.evaluate(() => document.fonts.ready);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'n8n automation at 200% text');
+      assert.equal(intercepted.length,requestsBefore,'regional journey does not submit');
+    }
     if (width === 390 || width === 1440) {
       const sector = de ? '#branchen' : '#industries';
       await open(services + sector);
@@ -563,7 +582,7 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
+      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'process-automation'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
         await open(url);
         if (url === bundlePaths[de?0:1]) {
           await checkLabEvidence('bundles');
@@ -673,17 +692,19 @@ const visibleControls=()=>{
       await page.keyboard.press('Tab');assert(await page.locator('[role=dialog] .contact-dialog-close').evaluate(e=>document.activeElement===e),'pending Tab wraps to close');
       assert(await page.locator('main').evaluate(e=>e.inert),'modal background inert');
       await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('main').inert);await page.waitForFunction(el=>document.activeElement===el,await trigger.elementHandle());
-      await trigger.click();await select.selectOption('n8n-repair');
+      await trigger.click();await select.selectOption('process-automation');
       const retained='A different n8n draft while the old request is pending.';
       await msg.fill(retained);assert(await form.locator('[type=submit]').isDisabled());await msg.focus();
       finishOld();await page.waitForFunction(()=>!document.querySelector('[role=dialog] [type=submit]').disabled);
-      assert.equal(await select.inputValue(),'n8n-repair');assert.equal(await msg.inputValue(),retained);
+      assert.equal(await select.inputValue(),'process-automation');assert.equal(await msg.inputValue(),retained);
       assert(await msg.evaluate(e=>document.activeElement===e));assert.equal(await form.locator('[role=status]').count(),0);
       await page.keyboard.press('Escape');
       // Header's normal contact link navigates to the inline page (no modal).
       if(await menu.isVisible())await menu.click();
       await nav.locator('a[href="'+contactPath+'"]').click();await page.waitForURL(origin+contactPath);
       assert.equal(await page.locator('[role="dialog"]').count(),0);
+      await open(contactPath+'?topic=n8n-repair');
+      assert.equal(await page.locator('.contact-dialog.embedded select').inputValue(),'process-automation','legacy n8n query');
       await open(contactPath+'?topic=erp-order&unused=omit-this#private');
       const inline=page.locator('.contact-dialog.embedded');assert.equal(await page.locator('form').count(),1);
       assert.equal(await page.locator('[role="dialog"]').count(),0);
@@ -929,7 +950,7 @@ const visibleControls=()=>{
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
       const stuttgartAlternates=['de-DE:https://www.hugomenz.de'+stuttgartDe,'en:https://www.hugomenz.de'+stuttgartEn,'x-default:https://www.hugomenz.de'+stuttgartDe].sort();
       for(const [entry] of stuttgartEntries.slice(0,2)) assert.deepEqual(entry.alternate,stuttgartAlternates,'reciprocal Stuttgart locale pair '+entry.canonical);
-      assert.deepEqual(stuttgartEntries[2][0].alternate,[],'German n8n repair is distinct, not a Stuttgart translation');
+      assert.deepEqual(stuttgartEntries[2][0].alternate,[],'German n8n automation is distinct, not a Stuttgart translation');
       for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
       for(const route of ['/faelle/n8n/arbeitsnachweise/','/en/cases/n8n/work-reports/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'work report canonical inventory '+route);
       for (const route of ['/faelle/n8n/messe-stuttgart-zeitfenster/', '/en/cases/n8n/stuttgart-unloading-slot/']) {
@@ -947,7 +968,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?63:62,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?63:62,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

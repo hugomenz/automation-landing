@@ -10,15 +10,15 @@ const copy = {
     contact: 'Projekt besprechen',
     offer: 'Beispiele aus der Praxis',
     items: [
-      { id: 'erp', title: 'Bestellungen und ERP', body: 'Auftragsdaten prüfen, wiederholte Übertragungen erkennen und Entwürfe im ERP anlegen. Im Dolibarr-Test führten zwei Übermittlungen zu einem Entwurf.', link: { label: 'Dolibarr-Praxisfall', href: PAGE_PAIRS.dolibarr[0] } },
+      { id: 'erp', title: 'Bestellungen und ERP', body: 'Auftragsdaten prüfen, wiederholte Übertragungen erkennen und Entwürfe im ERP anlegen. Im Dolibarr-Test führten zwei Übermittlungen zu einem Entwurf.', link: { label: 'Auftragsentwurf in Dolibarr', href: PAGE_PAIRS.dolibarr[0] } },
       { id: 'buchhaltung', title: 'Rechnungen und Belege', body: 'Rechnungsdaten erfassen, Pflichtfelder prüfen und Abweichungen zur menschlichen Prüfung vorlegen. WISO MeinBüro und sevdesk habe ich in der Oberfläche getestet. Kontierung, Freigabe und Zahlung bleiben bei Ihrer Buchhaltung.', link: { label: 'Beispiele zur Buchhaltung', href: PAGE_PAIRS.accounting[0] } },
       { id: 'n8n', title: 'Doppelte Eingänge erkennen', body: 'E-Mail, Formulare und Fachsysteme verbinden. Fehler und doppelte Eingänge kontrollieren. In Make prüften zwei KI-Agenten einen Testauftrag; ein Datensatz blieb zur Prüfung.', link: { label: 'Prozessautomatisierung', href: PAGE_PAIRS.automation[0] } },
-      { id: 'agenten', title: 'Angaben aus Belegen lesen', body: 'Dokumente vorsortieren, Informationen auslesen und Entwürfe vorbereiten. Mistral Studio habe ich manuell getestet; MCP-Beispiele liefen lokal. Ob eine API passt, prüfen wir für Ihr Projekt.', link: { label: 'Mistral-Praxisbeispiele', href: PAGE_PAIRS.mistralCases[0] } },
+      { id: 'agenten', title: 'Angaben aus Belegen lesen', body: 'Dokumente vorsortieren, Informationen auslesen und Entwürfe vorbereiten. Mistral Studio habe ich manuell getestet; MCP-Beispiele liefen lokal. Ob eine API passt, prüfen wir für Ihr Projekt.', link: { label: 'Belege mit Mistral Studio lesen', href: PAGE_PAIRS.mistralCases[0] } },
       { id: 'angular-qa', title: 'Formulare entwickeln und testen', body: 'Interne Webanwendungen und Formulare mit Angular erweitern. Mit Playwright prüfen, ob sich ein Auftrag speichern lässt.', link: { label: 'Anwendungen und QA', href: PAGE_PAIRS.angular[0] } },
     ],
     links: [
       { label: 'Make: Bestellungen prüfen', href: '/faelle/make/bestellungen-pruefen/' },
-      { label: 'n8n: Workflow reparieren', href: '/n8n-beratung-stuttgart/' },
+      { label: 'Aufträge mit n8n automatisieren', href: '/n8n-beratung-stuttgart/' },
       { label: 'Lokale MCP-Tests', href: PAGE_PAIRS.mcpProjects[0] },
     ],
     cooperationId: 'zusammenarbeit',
@@ -48,7 +48,7 @@ const copy = {
     ],
     links: [
       { label: 'Make: order review', href: '/en/cases/make/order-review/' },
-      { label: 'n8n: workflow repair', href: '/en/process-automation/#n8n-repair-test' },
+      { label: 'Prevent duplicate orders with n8n', href: '/en/process-automation/#n8n-repair-test' },
       { label: 'Local MCP tests', href: PAGE_PAIRS.mcpProjects[1] },
     ],
     cooperationId: 'working-together',

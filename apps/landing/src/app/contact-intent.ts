@@ -1,9 +1,9 @@
 import type { ContactContext, ContactFormVariant, PageKey } from './content/page.types';
 
-export const TOPICS = ['general','process-automation','invoice-review','n8n-repair','erp-order','qa','angular'] as const;
+export const TOPICS = ['general','process-automation','invoice-review','erp-order','qa','angular'] as const;
 export type ContactTopic = typeof TOPICS[number];
 export const validTopic = (value: unknown): ContactTopic =>
-  value === 'copilot' ? 'process-automation' : TOPICS.find(topic => topic === value) ?? 'general';
+  value === 'copilot' || value === 'n8n-repair' ? 'process-automation' : TOPICS.find(topic => topic === value) ?? 'general';
 export function contextFor(topic: ContactTopic) {
   // A browser test can concern any web application. Keep the existing routing
   // contexts and distinguish QA via the optional contact_variant field.
@@ -15,7 +15,7 @@ export const variantFor = (topic: ContactTopic): ContactFormVariant | undefined 
 export function pageTopic(key: PageKey | null): ContactTopic {
   if (!key) return 'general';
   if (/^(workflow-invoice-review-|e-invoice-|buchhaltung-)/.test(key)) return 'invoice-review';
-  if (/^(workflow-retry-repair-|n8n-consulting-stuttgart)/.test(key)) return 'n8n-repair';
+  if (key === 'n8n-consulting-stuttgart' || key.startsWith('article-n8n-retry-')) return 'process-automation';
   if (/^workflow-dolibarr-order-/.test(key)) return 'erp-order';
   if (key.startsWith('angular-development-')) return 'angular';
   if (/^(github-copilot-|mcp-projects-)/.test(key)) return 'process-automation';
@@ -29,7 +29,7 @@ export const resolveTopic = (key: PageKey | null, context?: ContactContext, vari
 };
 export interface ContactDraft {name:string; email:string; phone:string; message:string}
 export const emptyDraft = (): ContactDraft => ({name:'',email:'',phone:'',message:''});
-const SAFE_ANCHORS = new Set(['contact','contact-form','examples','studio','result','screenshots','steps','workflow','retry-repair','n8n-repair-test','einstieg','starting-point','zusammenarbeit','working-together','beleg','weg','pruefung','n8n','fava','dolibarr','services','leistungen']);
+const SAFE_ANCHORS = new Set(['contact','contact-form','examples','studio','result','screenshots','steps','workflow','retry-repair','n8n-reparatur-test','n8n-repair-test','einstieg','starting-point','zusammenarbeit','working-together','beleg','weg','pruefung','n8n','fava','dolibarr','services','leistungen']);
 export function contactPayload(draft: ContactDraft, topic: ContactTopic, location: string, pagePath: string) {
   const url = new URL(location);
   const anchor = url.hash.slice(1);

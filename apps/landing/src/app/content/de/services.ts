@@ -134,7 +134,7 @@ export const GITHUB_COPILOT_DE = {
   breadcrumbs: [
     { label: 'Startseite', path: '/' },
     { label: 'Prozessautomatisierung', path: PAGE_PAIRS.automation[0] },
-    { label: 'Tests mit Beispieldaten', path: PAGE_PAIRS.copilot[0] },
+    { label: 'Belege und Aufträge prüfen', path: PAGE_PAIRS.copilot[0] },
   ],
   hero: {
     h1: 'Belege und Bestellungen im Test',
@@ -235,7 +235,7 @@ export const PROCESS_AUTOMATION_DE = {
       heading: 'Was passiert, wenn derselbe Auftrag zweimal eingeht?',
       intro: '2 Übermittlungen · 1 Entwurf',
       paragraphs: [
-        'Im lokalen Dolibarr-Test ging dieselbe Bestellung zweimal nacheinander ein. Es blieb ein Entwurf mit zwei Positionen und 170,00 € netto. Es wurde nichts versendet, bezahlt oder gebucht. Parallele Anfragen wurden nicht getestet.',
+        'Im lokalen Dolibarr-Test ging dieselbe fiktive Bestellung zweimal nacheinander ein. Es blieb ein Entwurf mit zwei Positionen und 170,00 € netto. Es wurde nichts versendet, bezahlt oder gebucht. Parallele Anfragen wurden nicht getestet.',
         'In einem separaten Make-Test prüften zwei KI-Agenten einen strukturierten Testauftrag. Er blieb zur manuellen Prüfung vorgemerkt.',
       ],
       evidence: {
@@ -243,12 +243,12 @@ export const PROCESS_AUTOMATION_DE = {
         width: 1290,
         height: 691,
         alt: 'Dolibarr: Testauftrag MENZ-PO-001, zwei Positionen und Status Entwurf.',
-        caption: 'Originalaufnahme aus dem lokalen Dolibarr-API-Test mit Testdaten.',
+        caption: 'Dolibarr · Auftragsentwurf MENZ-PO-001 mit zwei Positionen.',
       },
       items: [
-        { title: 'n8n-Workflow reparieren', body: 'Drei HTTP-Versuche, ein Datensatz: ein lokaler Test zur Wiederholung.', link: { label: 'Zum Reparaturtest', href: '/n8n-beratung-stuttgart/' } },
+        { title: 'Doppelte Aufträge vermeiden', body: 'Im lokalen n8n-Test blieb nach drei Sendeversuchen ein Auftrag gespeichert.', link: { label: 'So erkennt der Empfänger Wiederholungen', href: '/n8n-beratung-stuttgart/#n8n-reparatur-test' } },
         { title: 'Belege und E-Rechnungen', body: 'Rechnungen auslesen und Abweichungen zur Freigabe vorlegen.', link: { label: 'Buchhaltung automatisieren', href: PAGE_PAIRS.accounting[0] } },
-        { title: 'Angaben aus Dokumenten übernehmen', body: 'Bei wechselnden Belegformaten kann KI Felder vorschlagen. Ihr Team prüft die Werte vor der Übernahme.', link: { label: 'Tests mit Beispieldaten', href: PAGE_PAIRS.copilot[0] } },
+        { title: 'Angaben aus Dokumenten übernehmen', body: 'Bei wechselnden Belegformaten kann KI Felder vorschlagen. Ihr Team prüft die Werte vor der Übernahme.', link: { label: 'Belege und Aufträge prüfen', href: PAGE_PAIRS.copilot[0] } },
       ],
       links: [
         { label: 'Dolibarr-Test ansehen', href: PAGE_PAIRS.dolibarr[0] },
@@ -281,7 +281,7 @@ export const PROCESS_AUTOMATION_DE = {
       },
       links: [
         { label: 'Belege aus Telegram testen', href: '/faelle/n8n/telegram-belegjournal/' },
-        { label: 'n8n-Workflow reparieren in Stuttgart', href: '/n8n-beratung-stuttgart/' },
+        { label: 'Aufträge mit n8n automatisieren', href: '/n8n-beratung-stuttgart/' },
         { label: 'XRechnung mit n8n auslesen', href: PAGE_PAIRS.eInvoice[0] },
       ],
       layout: 'text',

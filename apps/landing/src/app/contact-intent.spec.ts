@@ -1,9 +1,11 @@
 import { describe,it,expect } from 'vitest';
-import { DraftBook,contactPayload,contextFor,emptyDraft,messageLengthOk,pageTopic,resolveTopic,validTopic } from './contact-intent';
+import { DraftBook,TOPICS,contactPayload,contextFor,emptyDraft,messageLengthOk,pageTopic,resolveTopic,validTopic } from './contact-intent';
 
 describe('contact intent and privacy',()=>{
   it.each([
-    ['workflow-invoice-review-de','invoice-review'],['n8n-consulting-stuttgart','n8n-repair'],['workflow-retry-repair-en','n8n-repair'],
+    ['workflow-invoice-review-de','invoice-review'],['n8n-consulting-stuttgart','process-automation'],
+    ['workflow-retry-repair-en','process-automation'],['workflow-retry-repair-de','process-automation'],
+    ['article-n8n-retry-de','process-automation'],['article-n8n-retry-en','process-automation'],
     ['workflow-dolibarr-order-de','erp-order'],['angular-development-en','angular'],['github-copilot-de','process-automation'],['github-copilot-en','process-automation'],['mcp-projects-de','process-automation'],['mcp-projects-en','process-automation'],['home-en','general']
   ] as const)('uses %s as the same default at header and close', (key,topic)=>{
     expect(pageTopic(key)).toBe(topic);expect(resolveTopic(key,'general')).toBe(topic);
@@ -28,7 +30,18 @@ describe('contact intent and privacy',()=>{
   it('only accepts known topic overrides',()=>{
     expect(validTopic('copilot')).toBe('process-automation');
     expect(validTopic('someone@example.invalid')).toBe('general');expect(validTopic('__proto__')).toBe('general');
-    expect(resolveTopic('process-automation-en','process-automation','n8n-repair')).toBe('n8n-repair');
+    expect(TOPICS).not.toContain('n8n-repair');
+    expect(validTopic('n8n-repair')).toBe('process-automation');
+    expect(resolveTopic('process-automation-en','process-automation','n8n-repair')).toBe('process-automation');
+  });
+  it.each([
+    ['/n8n-beratung-stuttgart/', 'n8n-reparatur-test'],
+    ['/en/process-automation/', 'n8n-repair-test'],
+  ])('retains the technical fragment on %s without sending a repair variant', (path, anchor) => {
+    const url = 'https://example.invalid' + path;
+    const payload = contactPayload(emptyDraft(), validTopic('n8n-repair'), url + '?topic=n8n-repair#' + anchor, path);
+    expect(payload).toMatchObject({ contact_context: 'process-automation', page_url: url + '#' + anchor });
+    expect(payload).not.toHaveProperty('contact_variant');
   });
   it('preserves the original contract and does not transmit query, unknown hash or raw path',()=>{
     const draft={name:' A ',email:' a@example.invalid ',phone:'',message:' A sample process for a test. '};

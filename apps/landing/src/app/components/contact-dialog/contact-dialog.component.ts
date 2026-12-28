@@ -171,7 +171,7 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
       'Nennen Sie die beteiligten Tools, das gewünschte Ergebnis und was derzeit passiert.',
     message: 'Ablauf und gewünschtes Ergebnis',
     messagePlaceholder:
-      'Was soll der Ablauf tun? Was schlägt fehl oder soll sich ändern?',
+      'Welchen Schritt erledigen Sie heute von Hand? Was soll danach im System stehen?',
     messageRequired: 'Bitte beschreiben Sie kurz den Ablauf.',
   },
   en: {
@@ -182,7 +182,7 @@ const PROCESS_AUTOMATION_CONTACT_COPY = {
       'Tell me which tools you use, what you expect to happen and what happens today.',
     message: 'Workflow and intended outcome',
     messagePlaceholder:
-      'What should the workflow do? What is failing or needs to change?',
+      'Which step do you handle by hand? What should appear in your system afterwards?',
     messageRequired: 'Please briefly describe the workflow.',
   },
 } as const;
@@ -201,29 +201,6 @@ const INVOICE_REVIEW_CONTACT_COPY = {
     title: 'Where does invoice review get stuck?',
     body: 'Which details do you compare and who checks discrepancies?',
     messagePlaceholder: 'Describe the process using sample data. Please leave out real invoice details.',
-  },
-} as const;
-
-const N8N_REPAIR_CONTACT_COPY = {
-  de: {
-    ...PROCESS_AUTOMATION_CONTACT_COPY.de,
-    eyebrow: 'n8n-Reparatur',
-    title: 'Wo tritt der Fehler im Workflow auf?',
-    body: 'Beschreiben Sie den betroffenen Schritt, das erwartete Ergebnis und was stattdessen passiert.',
-    message: 'Fehlerbeschreibung',
-    messagePlaceholder: 'Beispiel: Beim erneuten Versuch legt der Workflow den Eintrag doppelt an.',
-    messageRequired: 'Bitte beschreiben Sie den Fehler im Workflow.',
-    submit: 'Anfrage senden',
-  },
-  en: {
-    ...PROCESS_AUTOMATION_CONTACT_COPY.en,
-    eyebrow: 'n8n repair',
-    title: 'Where does the workflow fail?',
-    body: 'Describe the step that fails, what you expected and what happens instead.',
-    message: 'Workflow error',
-    messagePlaceholder: 'Example: On retry, the workflow creates a duplicate record.',
-    messageRequired: 'Please describe the workflow error.',
-    submit: 'Send enquiry',
   },
 } as const;
 
@@ -249,7 +226,7 @@ export class ContactDialogComponent implements OnDestroy {
   readonly de = computed(() => this.pageLocale.language() === 'de');
   readonly topicLabel = (t:ContactTopic) => ({
     general: this.de()?'Allgemeine Anfrage':'General enquiry', 'process-automation':this.de()?'Prozessautomatisierung':'Process automation',
-    'invoice-review':this.de()?'Rechnungsprüfung':'Invoice review','n8n-repair':this.de()?'n8n-Reparatur':'n8n repair',
+    'invoice-review':this.de()?'Rechnungsprüfung':'Invoice review',
     'erp-order':this.de()?'ERP-Auftrag':'ERP order',
     qa: this.de() ? 'Webanwendung testen (QA)' : 'Web application testing (QA)',
     angular: this.de() ? 'Anwendungen' : 'Applications',
@@ -268,9 +245,6 @@ export class ContactDialogComponent implements OnDestroy {
     }
     if (this.contactDialog.topic() === 'invoice-review') {
       return INVOICE_REVIEW_CONTACT_COPY[language];
-    }
-    if (this.contactDialog.topic() === 'n8n-repair') {
-      return N8N_REPAIR_CONTACT_COPY[language];
     }
 
     const copyByContext = {
