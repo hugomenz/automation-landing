@@ -816,4 +816,60 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/tryton/order-draft/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/tryton/auftragsentwurf/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/make/montagetermin/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/montagetermin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/installation-date/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/montagetermin/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/make/installation-date/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/montagetermin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/installation-date/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/montagetermin/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/make/sonderreinigung/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/sonderreinigung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/extra-cleaning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/sonderreinigung/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/make/extra-cleaning/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/sonderreinigung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/extra-cleaning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/sonderreinigung/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/make/trocknungsbelege/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/trocknungsbelege/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/drying-records/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/trocknungsbelege/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/make/drying-records/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/trocknungsbelege/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/drying-records/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/trocknungsbelege/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/make/mietbuehne/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/mietbuehne/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/shared-lift/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/mietbuehne/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/make/shared-lift/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/make/mietbuehne/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/make/shared-lift/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/make/mietbuehne/" />
+  </url>
 </urlset>

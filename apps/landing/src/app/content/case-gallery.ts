@@ -423,7 +423,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
       },
       {
         id: 'make-workflows',
-        heading: de ? 'Bestellungen und Rechnungsdaten in Make prüfen' : 'Check orders and invoice data in Make',
+        heading: de ? 'Aufträge und Nachweise in Make prüfen' : 'Check jobs and records in Make',
         items: makeWorkflowCards(lang),
         layout: 'cards',
       },

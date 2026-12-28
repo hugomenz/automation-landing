@@ -417,6 +417,8 @@ function validatePage(page) {
     }
     // Only strip a documented proof row if both the row and its text occur once.
     const expectedTestRows = {
+      '/faelle/make/trocknungsbelege/': ['S7 D1/T1 · 120 kWh 0,32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0,32 EUR/kWh'],
+      '/en/cases/make/drying-records/': ['S7 D1/T1 · 120 kWh 0.32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0.32 EUR/kWh'],
       '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 €'],
       '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 €'],
       '/wissen/belegfotos-journal-erfassen/': ['Gesamtbetrag laut Journal 595,00 €'],

@@ -104,7 +104,10 @@ export class ContentPageComponent {
     { category: 'orders', platform: 'Dolibarr', evidence: this.de ? 'Lokaler API-Test' : 'Local API test', item: dolibarrCard(this.page.lang) },
     ...(this.page.sections.find(s => s.id === 'workshop')?.items ?? [])
       .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
-    ...this.catalogueMake.map(item => ({ category: item.id === 'make-order-review' ? 'orders' : 'accounting', platform: 'Make', evidence: this.de ? 'Cloud-Test mit Testdaten' : 'Cloud test with sample data', item })),
+    ...this.catalogueMake.map(item => ({
+      category: item.id === 'make-document-review' ? 'accounting' : item.id === 'make-drying' ? 'property' : 'orders',
+      platform: 'Make', evidence: this.de ? 'Cloud-Test mit Testdaten' : 'Cloud test with sample data', item,
+    })),
     { category: 'accounting', platform: 'Fava', also: ['Beancount'], evidence: this.localTest, item: favaCard(this.page.lang) },
     ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'n8n', also: ['Lexware Office'], evidence: this.de ? 'Lesezugriff im Testkonto' : 'Read-only trial account test', item })),
     ...this.catalogueTryton.map(item => ({

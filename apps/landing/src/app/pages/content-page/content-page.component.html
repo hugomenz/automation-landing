@@ -598,7 +598,7 @@
 
           @let captures = section.captures ?? (section.evidence ? [section.evidence] : []);
           @if (captures.length) {
-            <div [class.workflow-captures]="captures.length > 1">
+            <div [class.workflow-captures]="captures.length > 1" [class.batch-proof]="section.editorialProof">
               @for (evidence of captures; track evidence.src) {
                 <figure class="section-evidence">
                   <button [appCapture]="evidence" [captureLang]="page.lang">
@@ -616,6 +616,22 @@
                     {{ evidence.caption }}
                   </figcaption>
                 </figure>
+              }
+              @if (section.editorialProof; as rows) {
+                <table>
+                  <caption>{{ section.editorialProofTitle }}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ de ? 'Referenz' : 'Reference' }}</th>
+                      <th scope="col">{{ de ? 'Ergebnis' : 'Result' }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of rows; track row.label) {
+                      <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+                    }
+                  </tbody>
+                </table>
               }
             </div>
           }
