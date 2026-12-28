@@ -702,7 +702,9 @@ describe('service positioning and contact intent', () => {
       expect(examples.items?.map(item => item.id)).toEqual(['dolibarr-order', 'e-invoice-home', 'journal-delivery-home']);
       expect(getPageLinks(home).some(link => link.href === getPageByKey(`workflow-receipt-journal-${lang}`).path)).toBe(true);
       expect(getPageLinks(cases).some(link => link.href === getPageByKey(`workflow-retry-repair-${lang}`).path)).toBe(true);
-      expect(examples.links?.map(link => link.href)).toContain(cases.path);
+      expect(home.hero.primaryCta).toEqual({ href: cases.path, label: lang === 'de' ? 'Workflows ansehen' : 'View workflows' });
+      expect(home.hero.secondaryCta).toMatchObject({ href: '#contact-form', contactContext: 'general' });
+      expect((examples.links ?? []).map(link => link.href)).not.toContain(cases.path);
       expect(automation.sections.flatMap(section => section.items ?? []).some(i => i.link?.href === accounting.path)).toBe(true);
 
       for (const parent of [home, automation]) {

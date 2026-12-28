@@ -27,7 +27,8 @@ function home(lang: PageLanguage): PageDefinition {
       lead: de ? 'Tippen Sie Rechnungen, Aufträge und Anfragen von Hand ab? Ich verbinde Ihre Systeme und zeige im Test, was Ihr Team noch prüfen muss.'
         : 'Still retyping invoices, orders and requests? I connect your systems and use a sample run to show what your team still needs to review.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
-      primaryCta: action,
+      primaryCta: { label: de ? 'Workflows ansehen' : 'View workflows', href: catalogue },
+      secondaryCta: action,
       services: serviceLinks(lang),
     },
     sections: [
@@ -56,7 +57,7 @@ function home(lang: PageLanguage): PageDefinition {
             body: de ? 'Das Betragsfeld blieb im Testjournal leer. Den Fotoeingang über Telegram und den Eintrag im Journal habe ich getrennt getestet.' : 'The amount field stayed blank in the test journal. I tested photo intake via Telegram and the journal entry separately.',
             link: { label: de ? 'Lieferschein-Test ansehen' : 'See the delivery note test', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
           },
-        ], layout: 'cards', links: [{ label: de ? 'Alle Praxisbeispiele ansehen' : 'See all case studies', href: catalogue }],
+        ], layout: 'cards',
       },
       {
         id: de ? 'zusammenarbeit' : 'working-together', layout: 'text',

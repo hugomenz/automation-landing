@@ -69,7 +69,6 @@
 .home-case-list .lead-case .proof-result {font-size:1.75rem;}
 .home-case-list .lead-case h3 {font-size:1.125rem;margin:0;}
 .home-case-list .lead-case .proof-picture {grid-column:2;grid-row:1;}
-.all-cases-link{margin-top:24px;}
 .stitch-home-close .home-profile{display:grid;grid-template-columns:80px minmax(0,1fr) max-content;gap:24px;align-items:center;}
 .home-profile>img{width:80px;height:80px;border:1px solid #d5d8dc;border-radius:7px;object-fit:cover;}
 .home-profile>div{max-width:550px;}

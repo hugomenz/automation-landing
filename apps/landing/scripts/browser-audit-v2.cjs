@@ -223,6 +223,17 @@ const visibleControls=()=>{
      await cdp.detach();
      assert.equal(externalFontRequests.size,0,'candidate must not request external font resources');
    }
+   if(!before){
+    const actions=page.locator('.stitch-home-hero .hero-actions');
+    const workflows=actions.getByRole('link',{name:de?'Workflows ansehen':'View workflows',exact:true});
+    assert.equal(await workflows.getAttribute('href'),catalogue);
+    assert.equal(await page.locator('main a[href="'+catalogue+'"]').count(),1,'one direct catalogue link in the home content');
+    assert.equal(await page.evaluate(()=>window.scrollY),0);
+    for(const action of [workflows,actions.getByRole('button')]){
+      const box=await action.boundingBox();
+      assert(box&&box.height>=44&&box.y>=0&&box.y+box.height<=height,'both home actions fit the first viewport');
+    }
+   }
    result.controls=(await page.evaluate(visibleControls)).length;
    result.overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
    await shot('home');await page.locator('#examples').evaluate(el=>el.scrollIntoView({block:'start'}));await shot('examples');
@@ -320,6 +331,10 @@ const visibleControls=()=>{
     assert(await skip.evaluate(e=>document.activeElement===e),'skip link is first focus');
     await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash==='#content');
     assert.equal(await page.evaluate(()=>document.activeElement?.id),'content');
+    await page.keyboard.press('Tab');
+    assert(await page.locator('.stitch-home-hero .hero-actions a').evaluate(e=>document.activeElement===e),'Workflows is first after skip');
+    await page.keyboard.press('Enter');await page.waitForURL(origin+catalogue);
+    await page.goBack();await page.waitForURL(origin+home+'#content');
     if(await menu.isVisible()){
       assert.equal(await menu.getAttribute('aria-expanded'),'false');assert(!await nav.isVisible());
       await menu.focus();await menu.press('Enter');await nav.waitFor({state:'visible'});assert.equal(await menu.getAttribute('aria-expanded'),'true');

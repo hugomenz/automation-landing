@@ -104,7 +104,7 @@ describe('accounting evidence', () => {
     for(const lang of ['de','en'] as const) {
       const home=getPageByKey(`home-${lang}`), gallery=getPageByKey(`buchhaltung-${lang}`).sections[0];
       expect(home.hero.platforms).toBeUndefined();
-      expect(home.sections[0].links!.map(x=>x.href)).toEqual([getPageByKey(`cases-${lang}`).path]);
+      expect(home.hero.primaryCta?.href).toBe(getPageByKey(`cases-${lang}`).path);
       const draft=gallery.items!.find(x=>x.id==='sevdesk')!;
       expect(draft.preview).toMatchObject({src:'/workflow-evidence/sevdesk-entwurf.jpg',width:1250,height:250});
       expect(draft.body).toMatch(/23456.*68[,.]76.*Muster/); expect(draft.body).toMatch(/ohne API|no API/i);
