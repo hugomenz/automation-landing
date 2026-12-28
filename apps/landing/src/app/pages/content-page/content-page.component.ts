@@ -1,4 +1,5 @@
-import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, input, signal, TemplateRef } from '@angular/core';
+import { input, type TemplateRef } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
