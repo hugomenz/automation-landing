@@ -1,3 +1,4 @@
+import { amountCheck } from './dolibarr-amount';
 import { PAGE_PAIRS } from './page.helpers';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
 import type { PageLanguage, SectionItem } from './page.types';
@@ -41,8 +42,8 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
     id: 'dolibarr-order', platform: 'Dolibarr', paths: PAGE_PAIRS.dolibarr,
     title: de ? 'Kundenaufträge automatisch in Dolibarr erfassen' : 'Enter customer orders automatically in Dolibarr',
     summary: de
-      ? 'Ein Testauftrag wird per API als Entwurf erfasst. Eine Wiederholung ergibt keinen zweiten Auftrag; Preis- oder Mengenänderungen werden zur Prüfung markiert.'
-      : 'A sample order is entered via API as a draft. A repeat creates no duplicate; price or quantity changes are flagged for review.',
+      ? 'Bleibt es bei einem Entwurf? Stimmt der Betrag? Zwei lokale Tests zeigen, wie Dolibarr und n8n bei der Auftragsprüfung helfen.'
+      : 'Does a repeat create another draft? Does the total match? Two local tests show how Dolibarr and n8n help check customer orders.',
     status: de ? 'Lokaler API-Test' : 'Local API test',
     overview: {
       image: { ...ORDER, alt: orderAlt(de) },
@@ -71,7 +72,7 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
     sections: [
       {
         id: 'result', layout: 'list',
-        heading: de ? 'Was der Test gezeigt hat' : 'What the test showed',
+        heading: de ? 'MENZ-PO-001 · Ein Entwurf trotz Wiederholung' : 'MENZ-PO-001 · One draft after a repeat',
         links: [{
           label: de ? 'Auftragserfassung automatisieren' : 'Automate order entry',
           href: PAGE_PAIRS.automation[index],
@@ -91,7 +92,7 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
       },
       {
         id: 'screenshots', layout: 'list',
-        heading: de ? 'Auftragsliste und API-Ausgabe' : 'Order list and API output',
+        heading: de ? 'MENZ-PO-001 · Auftragsliste und API-Ausgabe' : 'MENZ-PO-001 · Order list and API output',
         captures: [
           { ...LIST, alt: de ? 'Dolibarr-Auftragsliste: ein Entwurf, Referenz MENZ-PO-001, 170,00 € netto.' : 'Dolibarr order list with one draft, reference MENZ-PO-001 and 170.00 € net.',
             title: de ? 'Ein gespeicherter Auftrag' : 'One stored order',
@@ -107,6 +108,7 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
         intro: de ? 'Eine Anbindung dieses Auftragsablaufs an E-Mail oder Telegram ist noch nicht geprüft. Die verlinkten Beispiele sind eigenständige n8n-Tests.'
           : 'Connecting this order flow to email or Telegram has not yet been tested. The linked examples are independent n8n tests.',
       },
+      ...amountCheck(de),
     ],
   });
 });
