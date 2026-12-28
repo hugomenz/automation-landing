@@ -231,6 +231,46 @@
   <ng-template #fullOverview>
   @if (page.workflowOverview; as overview) {
     <div class="container">
+      @if ('image' in overview && overview.accessCheck; as check) {
+        <section class="access-check" id="workflow" aria-labelledby="steps">
+          <table>
+            <caption id="steps">{{ overview.caption }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ de ? 'Anfrage' : 'Request' }}</th>
+                <th scope="col">HTTP</th>
+                <th scope="col">{{ de ? 'Ergebnis' : 'Result' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of check.rows; track row.test) {
+                <tr>
+                  <th scope="row">{{ row.test }}</th>
+                  <td class="mono">{{ row.http }}</td>
+                  <td><strong>{{ row.result }}</strong> {{ row.detail }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <div class="access-decision" id="result">
+            <h2>{{ de ? 'Vor dem Anlegen eines Kunden' : 'Before creating a customer record' }}</h2>
+            <p>{{ check.decision }}</p>
+          </div>
+          <details>
+            <summary>{{ de ? 'Testaufbau und Originalaufnahmen' : 'Test setup and original screenshots' }}</summary>
+            <p>{{ check.scope }}</p>
+            <p>{{ check.limits }}</p>
+            <div class="access-sources">
+              <button class="capture-text-trigger" [appCapture]="overview.image" [captureLang]="page.lang">
+                {{ de ? 'Testprotokoll' : 'Test report' }}
+              </button>
+              <button class="capture-text-trigger" [appCapture]="check.keyList" [captureLang]="page.lang">
+                {{ de ? 'Schlüsselverwaltung' : 'Key manager' }}
+              </button>
+            </div>
+          </details>
+        </section>
+      } @else {
       <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
           <div class="flow-designer" [class.designer-capture]="page.key.startsWith('workflow-power-automate-')"
@@ -296,6 +336,7 @@
           }
         </figcaption>
       </figure>
+      }
     </div>
   }
 

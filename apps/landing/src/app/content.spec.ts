@@ -352,14 +352,17 @@ describe('workflow catalogue and evidence', () => {
         expect(detail.lang, path).toBe(language);
         expect(overview.caption, path).toBeTruthy();
         const [steps, results] = detail.sections;
-        expect(steps.id, path).toBe('steps');
-        expect(steps.ordered, path).toBe(true);
-        expect(steps.intro, path).toBeTruthy();
-        expect(steps.items?.length, path).toBeGreaterThanOrEqual(4);
-        expect(steps.items?.every(({ title, body }) => title && body), path).toBe(true);
-        expect(results.id, path).toBe('result');
-        expect(results.intro, path).toBeTruthy();
-        expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
+        const isAccessCheck = detail.key === `workflow-lexware-access-${language}`;
+        if (!isAccessCheck) {
+          expect(steps.id, path).toBe('steps');
+          expect(steps.ordered, path).toBe(true);
+          expect(steps.intro, path).toBeTruthy();
+          expect(steps.items?.length, path).toBeGreaterThanOrEqual(4);
+          expect(steps.items?.every(({ title, body }) => title && body), path).toBe(true);
+          expect(results.id, path).toBe('result');
+          expect(results.intro, path).toBeTruthy();
+          expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
+        }
         if (path === bundle) {
           expect(overview.evidenceKind).toBe('local-check');
           expect(overview).toHaveProperty('stages.length', 4);
@@ -394,9 +397,12 @@ describe('workflow catalogue and evidence', () => {
           expect(results.items?.[0].body).toContain('B-11');
           continue;
         }
-        if (detail.key === `workflow-lexware-access-${language}`) {
+        if (isAccessCheck) {
+          expect(detail.sections).toHaveLength(0);
           expect(overview).toHaveProperty('image.src', '/workflow-evidence/lexware-contacts.png');
-          expect(results.evidence?.src).toBe('/workflow-evidence/lexware-key-list.png');
+          expect(overview.accessCheck?.rows.map(row => row.http)).toEqual([401, 200, 200]);
+          expect(overview.accessCheck?.decision).toBeTruthy();
+          expect(overview.accessCheck?.keyList.src).toBe('/workflow-evidence/lexware-key-list.png');
           continue;
         }
         if (detail.key === 'workflow-tryton-drafts-' + language) {
