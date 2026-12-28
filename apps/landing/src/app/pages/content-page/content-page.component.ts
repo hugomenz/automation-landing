@@ -5,7 +5,7 @@ import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-vie
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-home-cases';
-import type { PageDefinition, PageImage, PageSection, SectionItem } from '../../content/page.types';
+import type { PageDefinition, PageImage, PageSection } from '../../content/page.types';
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import { favaCard } from '../../content/fava';
 import { allCases, CatalogueEntry, filterCases, groupCases, Selection, technologiesOf, technologyIndex } from './catalogue-filters';
@@ -75,7 +75,6 @@ export class ContentPageComponent {
     { id: 'orders', de: 'Aufträge', en: 'Orders' },
     { id: 'communication', de: 'Kommunikation / KI', en: 'Communication / AI' },
     { id: 'repair', de: 'Reparatur', en: 'Repair' },
-    { id: 'software', de: 'QA', en: 'QA' },
     { id: 'property', de: 'Hausverwaltung', en: 'Property management' },
   ] as const;
   readonly selection = signal<Selection>(allCases);
@@ -130,9 +129,6 @@ export class ContentPageComponent {
     ...mistralEntries(this.catalogueMistral, this.page.lang),
     ...designerEntries(this.catalogueArchive, this.page.lang),
     ...specialistEntries(this.page.lang),
-    { category: 'software', platform: 'Angular', also: ['Playwright'], evidence: this.de ? 'Eigene Website' : 'Own website', item: {
-      id: 'qa-own-site', title: this.de ? 'Webanwendungen reproduzierbar prüfen' : 'Test web applications reproducibly',
-      link: { label: this.de ? 'QA-Nachweis ansehen' : 'See QA evidence', href: PAGE_PAIRS.angular[this.langIndex] + '#navigation-qa' } } as SectionItem },
   ];
   categoryLabel(id: string): string {
     const category = this.categories.find(x=>x.id===id);
@@ -201,13 +197,20 @@ export class ContentPageComponent {
         this.selection.set({ task, technology });
         this.listView.set(saved?.menzList === true);
         this.filtersOpen.set(saved?.menzTasksOpen === true);
-        if (Array.isArray(saved?.menzGroups)) this.expanded.set(saved.menzGroups);
+        if (Array.isArray(saved?.menzGroups)) {
+          this.expanded.set(this.groups.map(group => group.name).filter(name => saved.menzGroups.includes(name)));
+        }
         if (saved?.menzReturn) {
           this.changeDetector.detectChanges();
           const { id, top } = saved.menzReturn;
-          document.getElementById(id)?.querySelector('a')?.focus({ preventScroll: true });
-          window.scrollTo({ top, behavior: 'instant' });
-          return;
+          const link = document.getElementById(id)?.querySelector('a');
+          if (link) {
+            link.focus({ preventScroll: true });
+            window.scrollTo({ top, behavior: 'instant' });
+            return;
+          }
+          // A history entry may refer to an example no longer listed.
+          this.saveIndex();
         }
       }
       this.revealLinkedTest();

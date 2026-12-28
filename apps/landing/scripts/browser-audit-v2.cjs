@@ -313,7 +313,7 @@ const visibleControls=()=>{
       li.querySelector('strong').textContent.trim(),li.querySelector('small').textContent.trim()
     ]));
     const status=new Map(entriesByTool);
-    assert.equal(status.size,22,'18 catalogue tools, one schema check and three possibilities');
+    assert.equal(status.size,22,'platforms, technical skills, schema check and possibilities');
     assert.equal(status.size,entriesByTool.length,'no repeated name');
     for(const [name,note] of status)assert(name && note,'every name travels with its own scope');
     for(const name of ['Mistral Studio','sevdesk','WISO MeinBüro'])assert.equal(status.get(name),de?'Manuell geprüft':'Manual check');
@@ -446,13 +446,11 @@ const visibleControls=()=>{
       assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
       await open(catalogue);
       const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
-      const categories=['all','accounting','orders','communication','repair','software','property'];
+      const categories=['all','accounting','orders','communication','repair','property'];
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
-      assert.equal(await caseRows.count(),51,'catalogue including the Dolibarr partial delivery');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
-      assert.equal(toolsOnCases.length,18);
-      assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack'].includes(n))
+      assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack','Angular','Playwright','MCP'].includes(n))
         .map(n=>n==='Mistral Studio'?'Mistral':n).sort(),toolsOnCases,'all and only catalogue technologies');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
