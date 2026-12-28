@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -8,8 +8,8 @@ import { PageImage, PageKey, SectionItem } from '../../content/page.types';
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import { dolibarrCard } from '../../content/dolibarr';
 import { favaCard } from '../../content/fava';
-import { studioInvoiceCard } from '../../content/case-gallery';
-import { n8nCaptures } from '../../content/workflow-captures';
+import { allCases, CatalogueEntry, filterCases, groupCases, Selection, technologiesOf, technologyIndex } from './catalogue-filters';
+import { designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
 import { SeoService } from '../../core/seo.service';
 import { BreadcrumbsComponent } from '../../shared/breadcrumbs/breadcrumbs.component';
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
@@ -30,7 +30,7 @@ import { EditorialPageComponent } from '../editorial-page/editorial-page.compone
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
-  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css', './home-evidence.css', './stitch-editorial.css', './stitch-v4.css', './stitch-subpages.css', './stitch-covers.css', './stuttgart.css'],
+  styleUrls: ['./content-page.component.css', './case-evidence.css', './mcp-projects.css', './workflow-overview.css', './original-view.css', './platform-band.css', './home-evidence.css', './stitch-editorial.css', './stitch-v4.css', './stitch-subpages.css', './stitch-covers.css', './stuttgart.css', './catalogue-filters.css'],
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
@@ -87,55 +87,73 @@ export class ContentPageComponent {
     { id: 'software', de: 'QA', en: 'QA' },
     { id: 'property', de: 'Hausverwaltung', en: 'Property management' },
   ] as const;
-  readonly catalogueFilter = signal('all');
-  readonly catalogueExpanded = signal(false);
+  readonly selection = signal<Selection>(allCases);
+  readonly listView = signal(false);
+  readonly tasksOpen = signal(false);
+  readonly expanded = signal<readonly string[]>([]);
   private readonly catalogueSource = this.isCatalogue ? this.page.sections.find(s => s.id === 'cases')?.items ?? [] : [];
   private readonly catalogueMake = this.isCatalogue ? this.page.sections.find(s => s.id === 'make-workflows')?.items ?? [] : [];
   private readonly catalogueLexware = this.isCatalogue ? this.page.sections.find(s => s.id === 'lexware-access')?.items ?? [] : [];
   private readonly catalogueTryton = this.isCatalogue ? this.page.sections.find(s => s.id === 'tryton-drafts')?.items ?? [] : [];
   private readonly catalogueWiso = this.isCatalogue ? this.page.sections.find(s => s.id === 'wiso-manual')?.items ?? [] : [];
   private readonly catalogueMistral = this.isCatalogue ? this.page.sections.find(s => s.id === 'mistral-workflows')?.items ?? [] : [];
-  readonly catalogueArchive = this.isCatalogue ? this.page.sections.find(s => s.id === 'power-automate-workflows')?.items ?? [] : [];
-  readonly catalogueFeatured = !this.isCatalogue ? [] : [
-    { category: 'accounting', platform: 'n8n', item: { ...this.catalogueSource.find(x=>x.id==='invoice-review')!,
-      previewResult: this.de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
-      body: this.de ? 'Eingangsrechnung (610 €) gegen Bestellung (595 €) prüfen und vor der Buchung zur menschlichen Freigabe stoppen.' : 'Match an incoming invoice (610 €) to the order (595 €) and stop for human approval before posting.' } },
-    { category: 'orders', platform: 'Dolibarr', item: { ...dolibarrCard(this.page.lang), previewArea: undefined,
-      previewResult: this.de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft' } },
-  ];
-  readonly catalogueRest = !this.isCatalogue ? [] : [
+  private readonly catalogueArchive = this.isCatalogue ? this.page.sections.find(s => s.id === 'power-automate-workflows')?.items ?? [] : [];
+  private readonly localTest = this.de ? 'Lokaler Test' : 'Local test';
+  readonly catalogue: readonly CatalogueEntry[] = !this.isCatalogue ? [] : [
+    { category: 'accounting', platform: 'n8n', evidence: this.de ? 'Archivierter Testlauf' : 'Archived test run', item: this.catalogueSource.find(item => item.id === 'invoice-review')! },
+    { category: 'orders', platform: 'Dolibarr', evidence: this.de ? 'Lokaler API-Test' : 'Local API test', item: dolibarrCard(this.page.lang) },
     ...(this.page.sections.find(s => s.id === 'workshop')?.items ?? [])
-      .map(item => ({ category: 'orders', platform: 'n8n', item })),
-    ...this.catalogueMake.map(item => ({ category: item.id === 'make-order-review' ? 'orders' : 'accounting', platform: 'Make', item })),
-    ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'Lexware Office · n8n', item })),
-    { category: 'accounting', platform: 'Fava / Beancount', item: favaCard(this.page.lang) },
-    ...this.catalogueTryton.map(item => ({ category: 'orders', platform: 'Tryton · Proteus', item })),
-    ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', item })),
+      .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
+    ...this.catalogueMake.map(item => ({ category: item.id === 'make-order-review' ? 'orders' : 'accounting', platform: 'Make', evidence: this.de ? 'Cloud-Test mit Testdaten' : 'Cloud test with sample data', item })),
+    { category: 'accounting', platform: 'Fava', also: ['Beancount'], evidence: this.localTest, item: favaCard(this.page.lang) },
+    ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'n8n', also: ['Lexware Office'], evidence: this.de ? 'Lesezugriff im Testkonto' : 'Read-only trial account test', item })),
+    ...this.catalogueTryton.map(item => ({
+      category: 'orders', platform: 'Tryton', also: ['Proteus', 'n8n'],
+      evidence: this.de ? 'Lokaler Test per Datei' : 'Local test using a file', item,
+    })),
+    ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', evidence: this.de ? 'Manueller Test' : 'Manual test', item })),
     ...(this.page.sections.find(s => s.id === 'service-reports')?.items ?? [])
-      .map(item => ({ category: 'orders', platform: 'n8n', item })),
+      .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
     ...(this.page.sections.find(s => s.id === 'trade-fair')?.items ?? [])
-      .map(item => ({ category: 'orders', platform: 'n8n', item })),
+      .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
     ...(this.page.sections.find(s => s.id === 'property-management')?.items ?? [])
-      .map(item => ({ category: 'property', platform: 'n8n', item })),
-    { category: 'repair', platform: 'n8n', item: { ...this.catalogueSource.find(x=>x.id==='retry-repair')!, preview: n8nCaptures('retry-repair', this.page.lang)[3] } },
-    { category: 'communication', platform: 'Telegram · ' + (this.de ? 'Testeingang isoliert' : 'isolated test intake'), item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram-Testbot empfangen' : 'Receive a receipt photo through a Telegram test bot', body: this.de ? 'Isolierter Telegram-Eingangstest; Journalprüfung separat dokumentiert.' : 'Isolated Telegram intake test; journal checks documented separately.', preview: n8nCaptures('receipt-journal', this.page.lang)[2] } },
-    { category: 'communication', platform: 'Mistral Studio · ' + (this.de ? 'manueller UI-Test' : 'manual UI test'), item: studioInvoiceCard(this.page.lang) },
+      .map(item => ({ category: 'property', platform: 'n8n', evidence: this.localTest, item })),
+    { category: 'repair', platform: 'n8n', evidence: this.localTest, item: this.catalogueSource.find(item => item.id === 'retry-repair')! },
+    { category: 'communication', platform: 'n8n', also: ['Telegram'], evidence: this.de ? 'Isolierter Testeingang' : 'Isolated test intake', item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram-Testbot empfangen' : 'Receive a receipt photo through a Telegram test bot' } },
     ...this.catalogueSource.filter(x=>!['invoice-review','retry-repair','receipt-journal'].includes(x.id!)).map(item=>({
       category: (item.id==='webhook-replay' || item.id==='kit-check') ? 'orders' : item.id==='invoice-mail' ? 'communication' : 'accounting',
       platform: 'n8n', item,
+      ...(item.id === 'invoice-mail'
+        ? { also: ['Gmail'], evidence: this.de ? 'Testpostfach' : 'Test inbox' }
+        : { evidence: item.id === 'kit-check' ? this.localTest : (this.de ? 'Archivierter Testlauf' : 'Archived test run') }),
     })),
-    ...this.catalogueMistral.map(item=>({ category: 'communication', platform: 'Mistral Studio · ' + (this.de ? 'manueller UI-Test' : 'manual UI test'), item })),
-    { category: 'software', platform: 'Angular / Playwright', item: {
+    ...mistralEntries(this.catalogueMistral, this.page.lang),
+    ...designerEntries(this.catalogueArchive, this.page.lang),
+    ...specialistEntries(this.page.lang),
+    { category: 'software', platform: 'Angular', also: ['Playwright'], evidence: this.de ? 'Eigene Website' : 'Own website', item: {
       id: 'qa-own-site', title: this.de ? 'Webanwendungen reproduzierbar prüfen' : 'Test web applications reproducibly',
-      body: this.de ? 'MENZ-Website, PR42: 81 Tests und 16 Sprach- und Bildschirmbreitenprüfungen. Kein Kundenprojekt.' : 'MENZ website, PR42: 81 tests and 16 language and viewport checks. Not a client project.',
-      preview: undefined, link: { label: this.de ? 'QA-Nachweis ansehen' : 'See QA evidence', href: PAGE_PAIRS.angular[this.langIndex] + '#navigation-qa' } } as SectionItem },
+      link: { label: this.de ? 'QA-Nachweis ansehen' : 'See QA evidence', href: PAGE_PAIRS.angular[this.langIndex] + '#navigation-qa' } } as SectionItem },
   ];
   categoryLabel(id: string): string {
     const category = this.categories.find(x=>x.id===id);
     return category ? (this.de ? category.de : category.en) : '';
   }
-  matchesCategory(category: string): boolean {
-    return this.catalogueFilter() === 'all' || this.catalogueFilter() === category;
+  readonly technologies = technologyIndex(this.catalogue);
+  readonly results = computed(() => filterCases(this.catalogue, this.selection()));
+  readonly unfiltered = computed(() => this.selection().technology === 'all' && this.selection().task === 'all');
+  readonly grouped = computed(() => this.unfiltered() && !this.listView());
+  readonly groups = groupCases(this.catalogue);
+  readonly selectedLabels = computed(() => {
+    const { task, technology } = this.selection();
+    return [technology === 'all' ? '' : technology, task === 'all' ? '' : this.categoryLabel(task)].filter(Boolean).join(' · ');
+  });
+  readonly technologiesOf = technologiesOf;
+
+  protected context(entry: CatalogueEntry): string {
+    const tools = entry.platform === 'n8n' && entry.also?.length
+      ? entry.also.join(' · ') + (this.de ? ' mit n8n' : ' with n8n')
+      : technologiesOf(entry).join(' · ');
+    return tools + ' · ' + (entry.evidence || this.categoryLabel(entry.category));
   }
 
   isSupportingSection(id: string): boolean {
@@ -162,39 +180,87 @@ export class ContentPageComponent {
   constructor() {
     this.seo.applyPage(this.page);
     afterNextRender(() => {
-      if (this.isCatalogue && !location.hash) {
-        const saved = history.state?.menzCatalogueFilter;
-        const category = this.categories.find(item => item.id === saved);
-        if (category) this.catalogueFilter.set(category.id);
+      const saved = history.state;
+      // A direct fragment selects a group. Back from a case returns to the exact row instead.
+      const returning = saved?.menzReturn &&
+        (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward';
+      if (this.isCatalogue && (!location.hash || returning)) {
+        const task = this.categories.find(item => item.id === saved?.menzCatalogueFilter)?.id ?? 'all';
+        const technology = this.technologies.find(name => name === saved?.menzTechnology) ?? 'all';
+        this.selection.set({ task, technology });
+        this.listView.set(saved?.menzList === true);
+        this.tasksOpen.set(saved?.menzTasksOpen === true);
+        if (Array.isArray(saved?.menzGroups)) this.expanded.set(saved.menzGroups);
+        if (saved?.menzReturn) {
+          this.changeDetector.detectChanges();
+          const { id, top } = saved.menzReturn;
+          document.getElementById(id)?.querySelector('a')?.focus({ preventScroll: true });
+          window.scrollTo({ top, behavior: 'instant' });
+          return;
+        }
       }
       this.revealLinkedTest();
     });
   }
 
-  protected selectCategory(category: string): void {
-    this.catalogueFilter.set(category);
-    // Keep the selection on this history entry only, including Angular's state.
-    // Once the visitor filters, an older case fragment must not override it on Back.
-    history.replaceState(
-      { ...history.state, menzCatalogueFilter: category },
-      '',
-      location.pathname + location.search,
-    );
+  protected applyFilters(change: Partial<Selection> = allCases): void {
+    this.selection.update(value => ({ ...value, ...change }));
+    this.saveIndex();
+  }
+
+  protected toggleList(): void {
+    this.listView.set(!this.listView() || !this.unfiltered());
+    this.selection.set(allCases);
+    this.tasksOpen.set(false);
+    this.saveIndex();
+  }
+
+  protected toggleGroup(name: string): void {
+    this.expanded.update(groups => groups.includes(name) ? groups.filter(t => t !== name) : [...groups, name]);
+    this.saveIndex();
+  }
+
+  protected saveIndex(id?: string): void {
+    const { task, technology } = this.selection();
+    history.replaceState({
+      ...history.state, menzCatalogueFilter: task, menzTechnology: technology,
+      menzList: this.listView(), menzGroups: this.expanded(), menzTasksOpen: this.tasksOpen(),
+      menzReturn: id ? { id, top: window.scrollY } : null,
+    }, '', location.pathname + location.search + (id ? location.hash : ''));
+  }
+
+  protected resetIndex(): void {
+    this.applyFilters();
+    document.querySelector<HTMLButtonElement>('.technology-filter button')?.focus();
+  }
+
+  protected clearTask(): void {
+    this.applyFilters({ task: 'all' });
+    document.getElementById('cases')?.focus();
   }
 
   // Retain direct links in browsers that leave a fragment inside closed details hidden.
   protected revealLinkedTest(): void {
     if (!location.hash) return;
     const id=location.hash.slice(1);
-    if (this.isCatalogue) { this.catalogueFilter.set("all"); this.catalogueExpanded.set(true); this.changeDetector.detectChanges(); }
+    if (this.isCatalogue) {
+      this.selection.set(allCases);
+      this.listView.set(false);
+      const group = this.groups.find(g => g.rows.some(row => row.item.id === id)
+        || (id === 'power-automate-workflows' && g.name === 'Power Automate')
+        || (id === 'mistral-workflows' && g.name === 'Mistral'));
+      this.expanded.set(group ? [group.name] : []);
+      this.changeDetector.detectChanges();
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    }
     const destination=this.isHome ? legacyHomeDestination(this.page.lang,id) : null;
     if(destination){location.replace(destination);return;}
     const target = document.getElementById(id);
-    const disclosure = target?.closest('details') ?? target?.querySelector<HTMLDetailsElement>(':scope > .container > details.supporting-details') ?? (target?.id === 'power-automate-workflows' ? target.querySelector<HTMLDetailsElement>('[data-designer-archive]') : null);
+    const disclosure = target?.closest('details') ?? target?.querySelector<HTMLDetailsElement>(':scope > .container > details.supporting-details');
     if (!target || !disclosure) return;
     let ancestor: HTMLDetailsElement | null = disclosure;
     while (ancestor) { ancestor.open = true; ancestor = ancestor.parentElement?.closest('details') ?? null; }
-    const focusTarget = target === disclosure || target.id === 'power-automate-workflows' ? disclosure.querySelector('summary') : target;
+    const focusTarget = target === disclosure ? disclosure.querySelector('summary') : target;
     focusTarget?.focus({ preventScroll: true });
     target.scrollIntoView({ block: 'start' });
   }

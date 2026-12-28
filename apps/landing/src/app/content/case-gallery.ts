@@ -205,7 +205,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   };
 }
 
-function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): SectionItem {
+export function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): SectionItem {
   const workflow = workflows.find(item => item.id === id)!;
   const item = workflowCard(workflow, lang);
   const de = lang === 'de';
@@ -381,10 +381,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
       { label: 'Workflows', path },
     ],
     hero: {
-      h1: de ? 'Praxisbeispiele' : 'Case studies',
-      lead: de
-        ? 'Rechnungen prüfen, Auftragsentwürfe anlegen und Fehler bei Wiederholungen erkennen. Die Beispiele zeigen, was im jeweiligen Test überprüft wurde.'
-        : 'Check invoices, create draft orders and detect errors on retries. Each example shows what was verified in its test.',
+      h1: de ? 'Workflow-Verzeichnis' : 'Workflow directory',
+      lead: de ? 'Workflows nach Plattform und Aufgabe' : 'Workflows by platform and task',
 
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
       sectionLinks: [
@@ -475,7 +473,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
       body: de
         ? 'Beschreiben Sie Ihren Eingang, das beteiligte System und das Ergebnis, das Sie brauchen.'
         : 'Describe the input, the system involved and the result you need.',
-      action: contactAction(lang, 'process-automation'),
+      action: contactAction(lang, 'process-automation', de ? 'Eigenen Ablauf besprechen' : 'Discuss your workflow'),
     },
     footer: pageFooter(lang),
     schemaKinds: ['CollectionPage', 'BreadcrumbList'],

@@ -111,7 +111,9 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     assert.equal(posts.length, 0, 'opening, switching, editing, discarding and invalid submission');
 
     await page.goto(origin + catalogue, { waitUntil: 'networkidle' });
+    await page.locator('.task-toggle').press('Enter');
     await filter.press('Enter');
+    await page.locator('.complete-list').waitFor();
     for (let i = 0; i < 2; i++) {
       await evidence.waitFor();
       assert.equal(await filter.getAttribute('aria-pressed'), 'true');
@@ -132,6 +134,7 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     assert.equal(await filter.getAttribute('aria-pressed'), 'true');
     await page.goto(origin + catalogue + '#power-automate-form-intake');
     await page.locator('#power-automate-form-intake a').waitFor();
+    if (!await filter.isVisible()) await page.locator('.task-toggle').click();
     assert.equal(await filter.getAttribute('aria-pressed'), 'false');
 
     await page.goto(origin + services, { waitUntil: 'networkidle' });
@@ -142,8 +145,10 @@ module.exports = async function verifyQaContact({ ctx, origin, services, catalog
     await close(development);
 
     await page.goto(origin + catalogue, { waitUntil: 'networkidle' });
+    await page.locator('.task-toggle').click();
     assert.equal(await filter.getAttribute('aria-pressed'), 'false', 'a fresh visit starts unfiltered');
     await filter.click();
+    await page.locator('.complete-list').waitFor();
     await evidence.click();
     await page.waitForURL(origin + qa);
     await activate(testing);
