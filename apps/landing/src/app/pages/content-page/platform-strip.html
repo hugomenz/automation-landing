@@ -1,34 +1,20 @@
 <aside class="platform-band" [attr.aria-label]="de() ? 'Plattformen und Teststand' : 'Platforms and test status'">
   <div class="container">
-    <div class="strip" (keydown)="key($event)">
-      <button class="motion" #toggle type="button" aria-controls="platforms"
-        [attr.aria-label]="playing() ? (de() ? 'Wechsel pausieren' : 'Pause rotation') : (de() ? 'Wechsel starten' : 'Start rotation')"
-        (focus)="(toggle.matches(':focus-visible') && playing.set(false))"
-        (click)="playing.set(!playing())">
-        <svg aria-hidden="true" viewBox="0 0 20 20"><path [attr.d]="playing() ? 'M5 4h3v12H5zM12 4h3v12h-3z' : 'M5 3l12 7-12 7z'"/></svg>
-      </button>
-      <ul #track role="list" id="platforms" tabindex="0" [attr.aria-label]="de() ? 'Plattformen durchsuchen' : 'Browse platforms'"
-        (focusin)="playing.set(false)" (pointerdown)="playing.set(false)" (wheel)="playing.set(false)">
-        @for (tool of platforms; track tool.name) {
-          <li [attr.id]="tool.name === 'Mistral Studio' ? 'studio' : null" [attr.tabindex]="tool.name === 'Mistral Studio' ? -1 : null">
-            <strong>
-              @if (tool.logo) {
-                <img [src]="'/workflow-logos/' + tool.logo" alt="" [width]="tool.width ?? 16" height="16" />
-              }
-              {{ tool.name }}
-            </strong>
-            <small>{{ de() ? tool.de : tool.en }}</small>
-          </li>
-        }
-      </ul>
-      <button type="button" aria-controls="platforms" [attr.aria-label]="de() ? 'Vorherige Plattformen' : 'Previous platforms'"
-        (focus)="playing.set(false)" (click)="playing.set(false); step(-1)">
-        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg>
-      </button>
-      <button type="button" aria-controls="platforms" [attr.aria-label]="de() ? 'Nächste Plattformen' : 'Next platforms'"
-        (focus)="playing.set(false)" (click)="playing.set(false); step(1)">
-        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg>
-      </button>
-    </div>
+    <ul #list id="platforms" role="list" tabindex="0" (keydown)="navigate($event, list)"
+      [attr.aria-label]="de() ? 'Plattformen durchsuchen' : 'Browse platforms'">
+      @for (tool of platforms; track tool.name) {
+        <li [attr.id]="tool.name === 'Mistral Studio' ? 'studio' : null"
+            [attr.tabindex]="tool.name === 'Mistral Studio' ? -1 : null">
+          <strong>
+            @if (tool.icon) {
+              <img [src]="'/workflow-logos/' + tool.icon" alt=""
+                [class.wordmark]="tool.wordmark" [width]="tool.wordmark ? 80 : 22" [height]="tool.wordmark ? 16 : 22" />
+            }
+            <span [class.visually-hidden]="tool.wordmark">{{ tool.name }}</span>
+          </strong>
+          <small>{{ de() ? tool.de : tool.en }}</small>
+        </li>
+      }
+    </ul>
   </div>
 </aside>
