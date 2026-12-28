@@ -1,3 +1,4 @@
+import { FAVA_CHECK_PAGES } from './fava-checks';
 import { PAGE_PAIRS } from './page.helpers';
 import type { PageLanguage, SectionItem } from './page.types';
 import { workflowDetailPage } from './workflow-detail';
@@ -25,7 +26,7 @@ export function favaCard(lang: PageLanguage): SectionItem {
 
 export const FAVA_JOURNAL = { src: '/workflow-evidence/fava-journal.png', width: 1370, height: 660 } as const;
 
-export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
+const REVERSAL_PAGES = (['de', 'en'] as const).map(lang => {
   const de = lang === 'de';
   return workflowDetailPage(lang, {
     id: 'fava', platform: 'Beancount / Fava', paths: PAGE_PAIRS.fava,
@@ -73,3 +74,5 @@ export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
     }],
   });
 });
+
+export const FAVA_PAGES = [...REVERSAL_PAGES, ...FAVA_CHECK_PAGES];

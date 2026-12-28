@@ -32,6 +32,11 @@ const REQUIRED_PATHS = [
   '/faelle/n8n/sets-je-lager/',
   '/faelle/buchhaltung/',
   '/faelle/buchhaltung/buchung-stornieren/',
+  '/faelle/fava/beleg-zuordnen/',
+  '/faelle/fava/fehlende-lizenzrate/',
+  '/faelle/fava/umbuchung-pruefen/',
+  '/faelle/fava/materialbudget/',
+  '/faelle/fava/restbetrag/',
   '/faelle/buchhaltung/wiso-buchungssaetze/',
   '/faelle/n8n/verwalterwechsel/',
   '/faelle/n8n/lexware-zugriff/',
@@ -64,6 +69,11 @@ const REQUIRED_PATHS = [
   '/en/cases/n8n/bundle-stock-by-location/',
   '/en/cases/accounting/',
   '/en/cases/accounting/reverse-entry/',
+  '/en/cases/fava/missing-receipt-link/',
+  '/en/cases/fava/missing-licence-charge/',
+  '/en/cases/fava/transfer-pairs/',
+  '/en/cases/fava/material-budget/',
+  '/en/cases/fava/overdue-balance/',
   '/en/cases/accounting/wiso-posting-check/',
   '/en/cases/n8n/property-handover/',
   '/en/cases/n8n/lexware-access/',
@@ -228,10 +238,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(132);
-    expect(PAGE_REGISTRY).toHaveLength(133);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(67);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(66);
+    expect(translated).toHaveLength(142);
+    expect(PAGE_REGISTRY).toHaveLength(143);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(72);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(71);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -862,8 +872,18 @@ describe('content trust guardrails', () => {
   const invoiceStatements: Record<string, string[]> = JSON.parse(
     readFileSync(new URL('../../scripts/tryton-invoice-amounts.json', import.meta.url), 'utf8'),
   );
+  // Synthetic ledger amounts are pinned to the complete sentence and its own route.
+  const ledgerAmounts: Record<string, { text: string; source: number }[]> = JSON.parse(
+    readFileSync(new URL('../../scripts/fava-test-amounts.json', import.meta.url), 'utf8'),
+  );
   const content = PAGE_REGISTRY.map(page => {
     let raw = indexableText(page);
+    for (const { text, source } of ledgerAmounts[page.path] ?? []) {
+      const exact = JSON.stringify(text);
+      expect(raw.split(exact), text).toHaveLength(source + 1);
+      raw = raw.replaceAll(exact, '""');
+    }
+    if (ledgerAmounts[page.path]) expect(raw, page.path).not.toMatch(/\d[\d.,]*\s*€/);
     for (const sentence of invoiceStatements[page.path] ?? []) {
       const exact = JSON.stringify(sentence);
       const count = sentence === page.hero.lead ? 4 : 1;

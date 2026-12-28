@@ -1,0 +1,132 @@
+{
+  "/faelle/fava/beleg-zuordnen/": [
+    {
+      "text": "Zwei Bahnfahrten kosten je 35 €. Beide Dateien liegen vor. Im Journal fehlt die Zuordnung für B18.",
+      "source": 4,
+      "rendered": 1
+    }
+  ],
+  "/en/cases/fava/missing-receipt-link/": [
+    {
+      "text": "Two train fares cost €35 each. Both files exist. The journal has no link for B18.",
+      "source": 4,
+      "rendered": 1
+    }
+  ],
+  "/faelle/fava/fehlende-lizenzrate/": [
+    {
+      "text": "Die Ausgaben bleiben bei 24 €. Im Testbuch stehen L1 und L3. Die fällige Rate für L2 fehlt.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "Für L1 und L2 sind jeweils 12 € gebucht.",
+      "source": 1,
+      "rendered": 1
+    }
+  ],
+  "/en/cases/fava/missing-licence-charge/": [
+    {
+      "text": "Spending stays at €24. The ledger lists L1 and L3. The charge due for L2 is missing.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "L1 and L2 each have a €12 charge.",
+      "source": 1,
+      "rendered": 1
+    }
+  ],
+  "/faelle/fava/umbuchung-pruefen/": [
+    {
+      "text": "Das Verrechnungskonto steht auf null. Der Abgang über 80 € trägt T1, der Eingang T2.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "Beide Seiten tragen T1. Die Beträge von +80 € und −80 € gleichen sich aus.",
+      "source": 1,
+      "rendered": 1
+    }
+  ],
+  "/en/cases/fava/transfer-pairs/": [
+    {
+      "text": "The clearing account balances to zero. The €80 going out carries T1 and the €80 coming in carries T2.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "Both sides carry T1. The +€80 and −€80 cancel out.",
+      "source": 1,
+      "rendered": 1
+    }
+  ],
+  "/faelle/fava/materialbudget/": [
+    {
+      "text": "Die Werkstatt gibt insgesamt 170 € aus. Bei J31 kosten Holz und Farbe 120 €. Freigegeben sind 105 €.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "J31 bleibt mit 90 € und J32 mit 80 € im Budget.",
+      "source": 1,
+      "rendered": 1
+    },
+    {
+      "text": "J31 liegt 15 € darüber",
+      "source": 2,
+      "rendered": 3
+    }
+  ],
+  "/en/cases/fava/material-budget/": [
+    {
+      "text": "The workshop spends €170 in total. Wood and paint for J31 cost €120 against a €105 allowance.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "J31 stays within budget at €90, as does J32 at €80.",
+      "source": 1,
+      "rendered": 1
+    },
+    {
+      "text": "J31 is €15 over budget",
+      "source": 2,
+      "rendered": 3
+    }
+  ],
+  "/faelle/fava/restbetrag/": [
+    {
+      "text": "Von 120 € für R81 bleiben nach 40 € Teilzahlung und 20 € Gutschrift noch 60 € offen.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "Eine weitere Zahlung über 60 € gleicht R81 vollständig aus.",
+      "source": 1,
+      "rendered": 1
+    },
+    {
+      "text": "R81 noch 60 € offen",
+      "source": 2,
+      "rendered": 3
+    }
+  ],
+  "/en/cases/fava/overdue-balance/": [
+    {
+      "text": "Invoice R81 started at €120. A €40 payment and a €20 credit leave €60 outstanding.",
+      "source": 4,
+      "rendered": 1
+    },
+    {
+      "text": "A further €60 payment clears R81 in full.",
+      "source": 1,
+      "rendered": 1
+    },
+    {
+      "text": "R81 has €60 overdue",
+      "source": 2,
+      "rendered": 3
+    }
+  ]
+}

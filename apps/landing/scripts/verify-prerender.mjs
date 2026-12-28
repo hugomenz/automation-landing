@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE_ORIGIN = 'https://www.hugomenz.de';
 const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.url));
+const ledgerAmounts = JSON.parse(readFileSync(new URL('./fava-test-amounts.json', import.meta.url), 'utf8'));
 const invoiceStatements = JSON.parse(readFileSync(new URL('./tryton-invoice-amounts.json', import.meta.url), 'utf8'));
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
@@ -19,7 +20,7 @@ const ORIGINAL_SOCIAL_IMAGES = new Map([
   ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
 ]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
-const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|tryton|make)\/[^/]+\/$/;
+const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|tryton|make|fava)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(
@@ -451,6 +452,13 @@ function validatePage(page) {
       ],
     }[page.path] ?? [];
     let priceCheckText = mainText;
+    for (const { text, rendered } of ledgerAmounts[page.path] ?? []) {
+      if (mainText.split(text).length !== rendered + 1) errors.push('Unexpected Fava ledger evidence: ' + text);
+      else priceCheckText = priceCheckText.replaceAll(text, '');
+    }
+    if (ledgerAmounts[page.path] && /\d[\d.,]*\s*€/.test(priceCheckText)) {
+      errors.push('Undocumented amount outside the Fava ledger evidence');
+    }
     // Match each complete statement once on its own case page. Other amounts still fail.
     for (const statement of invoiceStatements[page.path] ?? []) {
       if (mainText.split(statement).length !== 2) {
