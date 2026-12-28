@@ -92,6 +92,7 @@ const routePairs=[
  ['e-invoice','/faelle/e-rechnung/','/en/cases/e-invoicing/'],
  ['invoice-review','/faelle/n8n/rechnungsabgleich/','/en/cases/n8n/invoice-review/'],
  ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
+ ...(!before ? [['dolibarr-partial','/faelle/dolibarr/teillieferung/','/en/cases/dolibarr/partial-delivery/']] : []),
  ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
  ...(!before ? [['lexware','/faelle/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
@@ -448,7 +449,7 @@ const visibleControls=()=>{
       const categories=['all','accounting','orders','communication','repair','software','property'];
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
-      assert.equal(await caseRows.count(),50);
+      assert.equal(await caseRows.count(),51,'catalogue including the Dolibarr partial delivery');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       assert.equal(toolsOnCases.length,18);
       assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack'].includes(n))
