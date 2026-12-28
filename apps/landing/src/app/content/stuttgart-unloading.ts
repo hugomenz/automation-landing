@@ -1,3 +1,4 @@
+import { labImage } from './n8n-lab-image';
 import { workflowDetailPage } from './workflow-detail';
 import { workflowChecks, type WorkflowWalkthrough } from './workflow-walkthrough';
 import type { PageLanguage, PageSection } from './page.types';
@@ -25,28 +26,28 @@ export function unloadingSection(lang: PageLanguage): PageSection {
 const walkthroughs: Record<PageLanguage, WorkflowWalkthrough> = {
   de: {
     steps: [
-      ['Ankunft vergleichen', 'Im Testfall R04 verschiebt sich die Ankunft um 50 Minuten. Die neue Zeit liegt 15 Minuten nach dem Ende des Zeitfensters. Der Test zählt 09:00 Uhr noch als pünktlich, 10:00 Uhr bereits als zu spät.'],
-      ['Belege prüfen', 'Stimmen Halle und Buchung überein? Liegt ein Einfahrtsschein vor? Ein Reservierungsschein allein oder Daten, die älter als 30 Minuten sind, führen zur Prüfung. Diese Altersgrenze gilt im Test für beide Quellen.'],
-      ['Grund anzeigen', 'Bei R04 vermerkt n8n den Grund LATE. Die Disposition sieht Projekt, Buchungsreferenz, beide Ankunftszeiten und die verbleibenden 30 Minuten bis zum Beginn des Zeitfensters.'],
+      ['Ankunft vergleichen', 'R04 verspätet sich um 50 Minuten. 09:00 Uhr gilt als pünktlich, 10:00 Uhr als zu spät.'],
+      ['Belege prüfen', 'Halle und Buchung müssen passen. Ein Reservierungsschein ersetzt keinen Einfahrtsschein. Beide Quellen dürfen im Test höchstens 30 Minuten alt sein.'],
+      ['Grund anzeigen', 'R04 erscheint mit LATE, Buchungsreferenz, beiden Ankunftszeiten und 30 Minuten Vorlauf.'],
     ],
-    run: 'In 3 getrennten lokalen Profilen lief derselbe Test je zweimal. Alle 6 Ausführungen mit 8 Knoten wurden aus der Datenbank von n8n 2.50.7 ausgelesen.',
+    run: 'In 3 getrennten lokalen Profilen ergaben 6 Ausführungen mit 8 Knoten dieselben Ergebnisse wie die zwei gezeigten Läufe mit 9 Knoten in n8n 2.50.7.',
     checks: [
-      ['35 Eingaben, 32 Entscheidungen', 'Bei jedem ersten Lauf zählte ein identisches Paar nur einmal. Zwei weitere Paare enthielten je zwei verschiedene Ankunftszeiten für dieselbe Version. Jedes dieser Paare ergab einen Prüffall.'],
-      ['27 zur Prüfung, 5 ohne Hinweis', 'Die Testdaten enthielten absichtlich viele Fehler. Die Verteilung sagt nichts darüber aus, wie oft solche Probleme im Betrieb auftreten.'],
-      ['0 neue Hinweise bei der Wiederholung', 'Beim zweiten Lauf im selben Profil erkannte n8n alle 32 Entscheidungen wieder. Auch nach dem Neustart entstand kein neuer Prüffall.'],
+      ['35 Eingaben, 32 Entscheidungen', 'Ein identisches Paar zählt einmal. Zwei Paare mit widersprüchlichen Zeiten für dieselbe Version ergeben je einen Prüffall.'],
+      ['27 zur Prüfung, 5 ohne Hinweis', 'Die vielen Fehler sind Teil des Tests. Daraus lässt sich keine Fehlerquote ableiten.'],
+      ['0 neue Hinweise bei der Wiederholung', 'Der Knoten speichert bis zu 10.000 Werte. Alle 32 Schlüssel waren noch vorhanden.'],
     ],
   },
   en: {
     steps: [
-      ['Compare arrival times', 'In test case R04 the truck is running 50 minutes late. Its new arrival time falls 15 minutes after the slot ends. For this test, 09:00 is on time and 10:00 is already late.'],
-      ['Check the documents', 'Does the hall match the booking? Is there an entry pass? A reservation slip alone triggers a review, as does information older than 30 minutes. This age limit is a test rule for both sources.'],
-      ['Show the reason', 'For R04, n8n records the reason LATE. Dispatch can see the project, booking reference, both arrival times and the 30 minutes left before the slot starts.'],
+      ['Compare arrival times', 'R04 slips by 50 minutes. The test accepts 09:00 but flags 10:00 as late.'],
+      ['Check the documents', 'The hall must match the booking. An entry pass is required. The test flags either source if older than 30 minutes.'],
+      ['Show the reason', 'Dispatch sees LATE for R04, the booking reference, both arrival times and 30 minutes to act.'],
     ],
-    run: 'The same test ran twice in each of 3 separate local profiles. We read all 6 executions of the workflow with 8 nodes back from the n8n 2.50.7 database.',
+    run: 'Across 3 separate local profiles, 6 executions with 8 nodes matched the two runs shown here with 9 nodes in n8n 2.50.7.',
     checks: [
-      ['35 inputs, 32 decisions', 'On each first run, an identical pair counted once. Two other pairs each gave conflicting arrival times for the same revision. Each of those pairs produced one review item.'],
-      ['27 for review, 5 without a flag', 'The test set deliberately included many errors. These counts tell us little about how often such problems occur in practice.'],
-      ['0 new flags on replay', 'On the second run in the same profile, n8n recognised all 32 decisions. Even after a restart, none generated a new review item.'],
+      ['35 inputs, 32 decisions', 'An identical pair counts once. Two pairs with conflicting times for the same revision each need one review.'],
+      ['27 for review, 5 without a flag', 'Deliberate errors in this sample cannot predict real error rates.'],
+      ['0 new flags on replay', 'The node stores up to 10,000 values. All 32 keys were still present.'],
     ],
   },
 };
@@ -64,13 +65,28 @@ function unloadingPage(lang: PageLanguage) {
       : 'At 08:30, dispatch learns that a truck due at Messe Stuttgart at 09:25 will arrive at 10:15. Its unloading slot runs from 09:00 to 10:00.',
     status: de ? 'Lokaler Test mit fiktiven Daten' : 'Local test with synthetic data',
     overview: {
-      evidenceKind: 'local-check',
+      evidenceKind: 'n8n-editor',
+      image: labImage('unloading', 2029, 809,
+        de ? 'n8n prüft Zeitmeldungen und erkennt Wiederholungen' : 'n8n checks arrival updates and detects repeats'),
+      parts: [
+        labImage('unloading-branch', 609, 501,
+          de ? '27 Fälle zur Prüfung, 5 ohne Hinweis' : '27 for review, 5 without a flag'),
+        labImage('unloading-rule', 1422, 193,
+          de ? 'Warum sieht die Disposition R03 und R04?' : 'Why does dispatch see R03 and R04?'),
+        labImage('unloading-input', 567, 704,
+          de ? 'Berechnete Entscheidung R04 vor der Wiederholungsprüfung' : 'Calculated R04 decision before the repeat check'),
+      ],
+      featuredPart: 1,
       caption: de
-        ? 'Schematische Darstellung der gespeicherten Testergebnisse je Profil. Keine Aufnahme des n8n-Editors.'
-        : 'Diagram based on the saved results for each profile. This is not an n8n editor screenshot.',
-      stages: de
-        ? [['35 Eingaben'], ['32 Entscheidungen'], ['27 zur Prüfung', '5 ohne Hinweis'], ['Wiederholung', '0 neue Hinweise']]
-        : [['35 inputs'], ['32 decisions'], ['27 for review', '5 without a flag'], ['Replay', '0 new flags']],
+        ? '35 Meldungen ergeben 32 Entscheidungen. Wiederholungen folgen dem unteren Zweig.'
+        : '35 updates lead to 32 decisions. Repeats take the lower branch.',
+      resultPanel: {
+        label: de ? 'R04 · Messe Stuttgart' : 'R04 · Messe Stuttgart',
+        outcome: de ? '15 Minuten zu spät' : '15 minutes too late',
+        rows: de
+          ? [['Zeitfenster', '09:00–10:00'], ['Neue Ankunft', '10:15'], ['Grund', 'LATE']]
+          : [['Slot', '09:00–10:00'], ['New arrival', '10:15'], ['Reason', 'LATE']],
+      },
     },
     steps: walkthrough.steps,
     use: {
@@ -81,11 +97,21 @@ function unloadingPage(lang: PageLanguage) {
         ? ['Verfügbarkeit selbst klären', 'Rentman und VisiFair waren nicht angebunden. Der Test nahm keine Buchungen vor, verschickte keine Nachrichten und erteilte keine Einfahrtserlaubnis.']
         : ['Check availability manually', 'Rentman and VisiFair were not connected. The test made no bookings, sent no messages and did not authorise entry.'],
       integration: de
-        ? 'Wie erfährt Ihre Disposition von einer Verspätung? Für einen Test mit Ihrem Ablauf klären wir, wo die Ankunft am Gelände steht und wie Sie eine geänderte Buchung erkennen.'
-        : 'How does your team find out about delays? To test your process, we first identify where you record arrival at the venue and how you recognise a revised booking.',
+        ? 'Wo sieht Ihre Disposition die neue Ankunftszeit und Änderungen an der Buchung?'
+        : 'Where can dispatch check delays, new arrival times and booking changes?',
     },
     sections: [{
       ...workflowChecks(lang, walkthrough),
+      captures: [
+        labImage('unloading-late', 885, 537,
+          de ? 'R03 und R04 mit LATE' : 'R03 and R04 flagged LATE',
+          de ? 'R03 kommt um 10:00 Uhr, R04 um 10:15 Uhr. Beide verpassen das Zeitfenster.'
+            : 'R03 at 10:00 and R04 at 10:15 both miss the slot.'),
+        labImage('unloading-replay', 1148, 552,
+          de ? '32 Wiederholungen im Verlauf' : '32 matching entries in the node history',
+          de ? 'Im zweiten Lauf kommt kein neuer Prüffall hinzu.'
+            : 'The second run adds no new review items.'),
+      ],
       links: [{
         label: de ? 'VisiFair-Leitfaden der Messe Stuttgart' : 'Messe Stuttgart VisiFair guide (German)',
         href: guide,

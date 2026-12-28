@@ -1,3 +1,4 @@
+import { labImage } from './n8n-lab-image';
 import type { PageEvidence, PageLanguage, SectionItem } from './page.types';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
 
@@ -10,11 +11,11 @@ function readback(lang: PageLanguage): PageEvidence {
     width: 1520,
     height: 880,
     alt: de
-      ? 'Testbericht mit drei erfolgreichen n8n-Läufen. K02 ergibt vor Ort kein Set, K05 je eines pro Lager.'
-      : 'Test report showing three successful n8n runs. K02 has no complete bundles on site and K05 has one per warehouse.',
+      ? 'Drei lokale Läufe mit K02 und K05'
+      : 'Three local runs with K02 and K05',
     caption: de
-      ? 'Die n8n-Konsolenausgabe stimmte in allen drei Läufen mit den gespeicherten Ergebnissen in SQLite überein. Die Spalten zeigen den Gesamtbestand in Sets (All), die vor Ort packbaren Sets (Local) und das Maximum an einem Standort (Single).'
-      : 'The n8n command line output matched the results stored in SQLite in all three runs. The columns show bundles from pooled stock (All), bundles packable on site (Local) and the most any one warehouse can pack (Single).',
+      ? 'Die Konsole und SQLite stimmten dreimal überein. All zählt Sets insgesamt, Local vor Ort, Single im stärksten Lager.'
+      : 'Console and SQLite matched three times. All counts pooled bundles, Local those packable on site and Single the most at one warehouse.',
   };
 }
 
@@ -43,33 +44,48 @@ function bundlePage(lang: PageLanguage) {
       : 'Each bundle needs two cups and a pot. This n8n test compares total stock with the number of complete bundles each warehouse can pack on site.',
     status: de ? 'Lokaler Test mit fiktiven Daten' : 'Local test with synthetic data',
     overview: {
-      evidenceKind: 'local-check',
-      stages: de
-        ? [['2 Sets bestellt'], ['Nord · 1 Set', 'Süd · 1 Set'], ['2 Sets packbar'], ['2 Versandorte']]
-        : [['2 bundles ordered'], ['North · 1 bundle', 'South · 1 bundle'], ['2 ready to pack'], ['2 dispatch sites']],
+      evidenceKind: 'n8n-editor',
+      image: labImage('bundles', 2049, 629,
+        de ? 'n8n teilt zwölf Aufträge in zwei Gruppen' : 'n8n routes twelve orders into two groups'),
+      parts: [
+        labImage('bundles-branch', 801, 553,
+          de ? 'Welche Aufträge kommen auf die Packliste?' : 'Which orders make the packing list?'),
+        labImage('bundles-rule', 1698, 229,
+          de ? '6 von 12 Aufträgen haben gültige Bestandsdaten' : '6 of 12 orders have usable stock data'),
+        labImage('bundles-input', 508, 1092,
+          de ? 'Eingabe für K05 mit Stückliste und Lagerbeständen' : 'K05 input with parts list and stock by location'),
+      ],
+      featuredPart: 1,
       caption: de
-        ? 'Im Testfall K05 liegt in jedem Lager ein komplettes Set. Ohne Umlagerung müssten beide Standorte liefern.'
-        : 'In test K05, each warehouse holds one complete bundle. Unless stock moves, both sites would need to ship.',
+        ? 'Sechs Aufträge lassen sich berechnen. Fünf brauchen eine Prüfung, einer ist doppelt.'
+        : 'Six orders can be calculated. Five need review and one is a repeat.',
+      resultPanel: {
+        label: de ? 'K05 · 2 Sets bestellt' : 'K05 · 2 bundles ordered',
+        outcome: de ? 'Beide Lager müssten liefern' : 'Both warehouses would need to ship',
+        rows: de
+          ? [['Nordlager', '1 Set'], ['Südlager', '1 Set'], ['Ein Lager allein', 'max. 1 Set']]
+          : [['North warehouse', '1 bundle'], ['South warehouse', '1 bundle'], ['Single warehouse', '1 bundle max.']],
+      },
     },
     use: {
       situation: de
-        ? 'Vor einer Verkaufsaktion will das Versandteam wissen, welche Bestellungen ein Standort allein übernehmen kann.'
-        : 'Before a promotion, the dispatch team needs to know which orders a single warehouse can handle.',
+        ? 'Welche Bestellungen kann ein Lager allein übernehmen?'
+        : 'Which orders can one site fill on its own?',
       finalStep: de
-        ? ['Versandentscheidung vorbereiten', 'Reicht kein einzelnes Lager aus, sieht das Team, ob Teile fehlen oder komplette Sets verteilt sind. Es entscheidet selbst, ob es umlagert oder getrennt versendet.']
-        : ['Leave the shipping decision to the team', 'If no site can cover the order, the team can see whether parts are missing or complete bundles sit in different warehouses. It decides whether to move stock or ship separately.'],
+        ? ['Versandentscheidung vorbereiten', 'Bei verteiltem Bestand entscheidet das Team über Umlagerung oder getrennten Versand.']
+        : ['Leave the shipping decision to the team', 'The team decides whether to move stock or split the shipment.'],
       integration: de
-        ? 'Welche Sets sollen aus einem Lager kommen? Für ein erstes Gespräch reichen ein fiktives Set, die Bestellmenge und der Bestand je Standort. Bitte keine Kundendaten oder Zugangsdaten senden.'
-        : 'Which bundles need to ship from one site? A fictional bundle, the order quantity and stock per location are enough for a first discussion. Please leave out customer details and credentials.',
+        ? 'Für den Vergleich genügen Stückliste, Menge und Bestand je Lager. Bitte keine Kundendaten oder Passwörter senden.'
+        : 'Send a sample parts list, quantity and stock per site. Please leave out customer details and credentials.',
     },
     steps: de ? [
-      ['Bestellung prüfen', 'Der Workflow liest die Stückliste, die Bestellmenge und den verfügbaren Bestand der zugelassenen Lager. Unklare Mengen oder doppelte Standortzuordnungen gehen zur Prüfung.'],
-      ['Gesamtbestand berechnen', 'Vier Becher reichen für zwei Sets, zwei Kannen ebenfalls. Zusammen ergibt das höchstens zwei vollständige Sets.'],
-      ['Jedes Lager einzeln zählen', 'n8n wiederholt die Rechnung je Standort. Es addiert die vor Ort packbaren Sets und vergleicht den höchsten Einzelwert mit der Bestellmenge.'],
+      ['Bestellung prüfen', 'n8n prüft Stückliste, Mengen und Lager. Unklare Mengen oder doppelte Standorte gehen zur Klärung.'],
+      ['Gesamtbestand berechnen', 'Vier Becher und zwei Kannen ergeben zusammen zwei Sets.'],
+      ['Jedes Lager einzeln zählen', 'n8n vergleicht die Bestellmenge mit der höchsten Zahl packbarer Sets je Lager.'],
     ] : [
-      ['Check the order', 'The workflow reads the parts list, order quantity and available stock at eligible sites. Unclear quantities or duplicate location assignments go to review.'],
-      ['Pool the stock', 'Four cups cover two bundles and two pots cover two bundles. Together the parts can make at most two complete bundles.'],
-      ['Count each warehouse separately', 'n8n repeats the calculation for each site. It adds up the bundles each site can pack and compares the highest single count with the order quantity.'],
+      ['Check the order', 'n8n checks parts, quantities and sites. Unclear quantities or duplicate sites need review.'],
+      ['Pool the stock', 'Four cups and two pots make two complete bundles.'],
+      ['Count each warehouse separately', 'n8n compares the order with the most bundles any single site can pack.'],
     ],
     sections: [
       {
@@ -77,29 +93,39 @@ function bundlePage(lang: PageLanguage) {
         layout: 'list',
         heading: de ? 'Gleicher Bestand, drei verschiedene Ergebnisse' : 'The same stock, three different results',
         intro: de
-          ? 'In drei lokalen Durchläufen mit n8n 2.50.7 ergaben dieselben 12 Testfälle jeweils die gleichen Entscheidungen.'
-          : 'Three local runs of n8n 2.50.7 produced identical decisions for the same 12 test cases.',
+          ? 'In drei lokalen Durchläufen mit n8n 2.50.7 lieferten die 12 Testfälle dieselben Ergebnisse wie in zwei Läufen mit dem neuen Prüfzweig.'
+          : 'Three local runs of 12 test cases in n8n 2.50.7 matched both runs with the new review branch.',
         items: de ? [
-          { title: 'K01 · Ein Lager reicht', body: 'Alle vier Becher und beide Kannen liegen im Nordlager. Es kann die zwei bestellten Sets allein packen.' },
-          { title: 'K02 · Die Teile liegen getrennt', body: 'Alle Becher liegen im Norden, alle Kannen im Süden. Obwohl nur ein Set bestellt ist, kann kein Lager es allein packen.' },
-          { title: 'K05 · Die Sets liegen getrennt', body: 'Jedes Lager hat zwei Becher und eine Kanne. Beide Sets sind vollständig, aber kein Lager kann beide zusammen versenden.' },
+          { title: 'K01 · Ein Lager reicht', body: 'Das Nordlager hat alle vier Becher und beide Kannen.' },
+          { title: 'K02 · Die Teile liegen getrennt', body: 'Becher im Norden, Kannen im Süden. Kein Lager kann ein Set packen.' },
+          { title: 'K05 · Die Sets liegen getrennt', body: 'Jedes Lager hat zwei Becher und eine Kanne, genug für je ein Set.' },
         ] : [
-          { title: 'K01 · One warehouse is enough', body: 'All four cups and both pots are in the north warehouse. It can pack both bundles in the order.' },
-          { title: 'K02 · Parts are split', body: 'All the cups are in the north and all the pots are in the south. The order is for just one bundle, yet neither site can pack it alone.' },
-          { title: 'K05 · Complete bundles are split', body: 'Each warehouse holds two cups and one pot. Both bundles are complete, but neither site can ship both together.' },
+          { title: 'K01 · One warehouse is enough', body: 'The north warehouse holds all four cups and both pots.' },
+          { title: 'K02 · Parts are split', body: 'Cups are in the north and pots in the south. Neither site can pack a bundle.' },
+          { title: 'K05 · Complete bundles are split', body: 'Each warehouse has two cups and a pot, enough for one bundle each.' },
         ],
-        evidence: readback(lang),
+        captures: [
+          labImage('bundles-output', 1059, 419,
+            de ? 'Packliste mit sechs Aufträgen' : 'Packing list with six orders',
+            de ? 'K02 ergibt rechnerisch zwei Sets, vor Ort keines. K05 ergibt zwei, je eines pro Lager.'
+              : 'K02 has enough parts for two bundles but neither site can pack one. K05 has one complete bundle per site.'),
+          labImage('bundles-errors', 875, 419,
+            de ? 'Prüfliste mit K08 als Wiederholung' : 'Review list with K08 marked as a repeat',
+            de ? 'Bei K06 fehlt eine gültige Menge. K11 und K12 widersprechen sich. K08 wiederholt K02.'
+              : 'K06 lacks a valid quantity. K11 and K12 conflict. K08 repeats K02.'),
+        ],
       },
       {
         id: 'limits',
+        evidence: readback(lang),
         layout: 'text',
         heading: de ? 'Was der Test abdeckt' : 'What the test covers',
         paragraphs: de ? [
-          'Pro Lauf reichte in einem Fall ein Lager. Zweimal waren die Teile verteilt, einmal die vollständigen Sets. Zweimal fehlte Bestand. Fünf Fälle erforderten eine Prüfung. Der Workflow erkannte eine Wiederholung innerhalb desselben Laufs.',
-          'Der Test nutzte fiktive Daten ohne Verbindung zu Shopify. Er änderte keine Bestände, reservierte keine Ware und löste keinen Versand aus. Paketgröße, Lieferzeit und Versandkosten blieben offen.',
+          'Bei zwei Aufträgen fehlt Bestand, bei zwei weiteren liegen die Teile getrennt. n8n erkennt Wiederholungen nur innerhalb desselben Laufs.',
+          'Test ohne Verbindung zu Shopify. Keine Bestandsänderung, Reservierung oder Lieferung. Paketgröße, Laufzeit und Kosten blieben offen.',
         ] : [
-          'In each run, one order fit at a single site. Two cases had split parts and one had split bundles. Two had insufficient stock. Five needed review. The workflow detected one repeat within the same batch.',
-          'The test used synthetic data with no Shopify connection. It made no inventory changes, reservations or shipments. It did not calculate parcel sizes, delivery times or shipping costs.',
+          'Two orders lack stock and two have split parts. n8n detects repeats only within the same batch.',
+          'The test had no Shopify connection. No stock changes, reservations or shipments. Parcel size, timing and costs remain open.',
         ],
         links: [{
           label: de ? 'Wiederholte Bestellungen in n8n prüfen' : 'Check repeated orders in n8n',

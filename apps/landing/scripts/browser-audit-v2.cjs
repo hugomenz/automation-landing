@@ -8,9 +8,29 @@ const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').
 assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
 const shots=new Set([320,375,390,768,1366,1440]),results=[];
 assert(widths.length,'empty viewport matrix')
-// Exact SHA-256 from the PR42 originals: changing proof bytes requires updating this manifest
+// SHA-256 of original evidence and lossless n8n lab crops: changing proof bytes requires updating this manifest
 // with verified source evidence, never replacing them with a generated UI look-alike.
 const originalEvidence={
+ 'n8n-lab/bundles.png':'2e5bfd8eefd99e3a5fd9cc51e97118d30902fbd6dcd7154c45282bd83d510b72',
+ 'n8n-lab/bundles-branch.png':'b1354746627be24111dfb6682c7e2352f94517f7be93bd45b260750521643ffa',
+ 'n8n-lab/bundles-errors.png':'7557d67f6cc84a8b1526b0be05f823cc74c9024abff8d183b5f3804fcf2d7e03',
+ 'n8n-lab/bundles-input.png':'20b032bf43c273a828f5a4b9c478c66167a963930c4bbccc1af809f97a7e1055',
+ 'n8n-lab/bundles-output.png':'0d03439dd173771836484faa5f3342998292c888a43fa59c1dffb2251cda204a',
+ 'n8n-lab/bundles-rule.png':'cfdcaac2ae6dc7ea4f888a9e84c8e0d5ec8c06a71e9a120f7895a2aa9e5974ee',
+ 'n8n-lab/handover.png':'6bbbc0d6d3cd7f88fde323db161d041c5b9fb98a60a440e8ffdc089398d2e7a1',
+ 'n8n-lab/handover-branch.png':'5e83195ef4ab886fe46dd20d735650d2581cf4fbf37f693d047fcdb558e52b50',
+ 'n8n-lab/handover-error.png':'6ac9158548f82049435bb0f42ddba190cc1167410cd495e007bd4766a64ed8e3',
+ 'n8n-lab/handover-input.png':'379202761cd38a391f15ee8a5abec579bf5ffaf0594e090838f17822e8209cb6',
+ 'n8n-lab/handover-missing.png':'6d051a01048224c9df91bc8eefeb36b6a0d38aff5823bccd5b4d31dcf474efbd',
+ 'n8n-lab/handover-open.png':'7596460318584fb64b17b2abdaefb9a3fe917fffc619bef076fae069e71b66a1',
+ 'n8n-lab/handover-ready.png':'46e763b19f7cd709ee52bc0f2a81dce0e57c53004ef9246460dfc8037ac91092',
+ 'n8n-lab/handover-rule.png':'d76f7512fe87a0ed692b61b02887a3503c28254a5728cff9b563419f185b5c43',
+ 'n8n-lab/unloading.png':'4d7e06e710771e1e8ba67659156e6c6d2af5ea0282aff8b8ad1a9f623412508a',
+ 'n8n-lab/unloading-branch.png':'645e8367d0ad613c74e169e54c16b9548265e8d355a2e08e9de552dd5cbbe297',
+ 'n8n-lab/unloading-input.png':'ebdde99b88b17c1df3fae115553228945105bf1b58e5c5877961513271ace85a',
+ 'n8n-lab/unloading-late.png':'364f033965df5209e61c6110253187be2cb2c13be50a8e61306e7bcfb7191721',
+ 'n8n-lab/unloading-replay.png':'a79f4c968891c985ad237af29f57d5728aa653b0b9f356ecc85053ebf7411020',
+ 'n8n-lab/unloading-rule.png':'30901aafc40d6072588f77b46c23a033d5c10e7b59717db8f7d95f37ae6fe9db',
  'n8n-invoice-review-nodes.png':'55f13ba0ec10db12b785e67622245f2caebefd80c6e2fb16dc7cecfbceb0fe14',
  'dolibarr-order.png':'eabe6ad89bc0eed74926500d564b9f35017b92e6780acc54ebc7b056ee553402',
  'dolibarr-order-list.png':'ce60adb73b97f1a29e471da8ba4dfd2e1c5e4bfcbc457234a942c665a135f6fd',
@@ -413,6 +433,14 @@ const visibleControls=()=>{
         }
       }
       // Follow the property management case on mobile and desktop with reduced motion.
+      const checkLabEvidence = async slug => {
+        const flow = page.locator('#workflow .node-evidence');
+        assert.equal(await flow.locator('.flow-map img').getAttribute('src'), '/workflow-evidence/n8n-lab/' + slug + '.png');
+        assert.equal(await flow.locator('.flow-parts details').count(), slug === 'handover' ? 5 : 3);
+        assert.equal(await flow.locator('details[open] img').getAttribute('src'), '/workflow-evidence/n8n-lab/' + slug + '-branch.png');
+        assert.equal(await page.locator('.hero-result-panel dl > div').count(), 3);
+        assert.equal(await page.locator('#result .workflow-captures img').count(), 2);
+      };
       const handover = de ? '/faelle/n8n/verwalterwechsel/' : '/en/cases/n8n/property-handover/';
       await open(catalogue);
       await page.locator('.task-toggle').click();
@@ -431,13 +459,26 @@ const visibleControls=()=>{
       await viewHandover.press('Enter');
       await page.waitForURL(origin + handover);
       await checkLayout('property handover');
-      assert.equal(await page.locator('#workflow .workflow-diagram.local-check li').count(), 4);
-      assert.equal(await page.locator('#workflow img').count(), 0);
+      await checkLabEvidence('handover');
       assert.match(await page.locator('#workflow figcaption').innerText(), /Keine Verbindung zu etg24|No connection to etg24/);
       await checkImages(page.locator('main'));
       assert.equal(await page.locator('app-header .language-link').getAttribute('href'), de ? '/en/cases/n8n/property-handover/' : '/faelle/n8n/verwalterwechsel/');
       await shot('property-handover');
       await handoverShot('property-handover');
+      const missingRecord = page.locator('#workflow details').filter({hasText: 'C04'});
+      const recordSummary = missingRecord.locator('summary');
+      await recordSummary.press('Enter');
+      const recordSource = missingRecord.locator('button');
+      await recordSource.press('Enter');
+      const recordView = page.locator('dialog.capture-viewer[open]');
+      await recordView.waitFor();
+      assert.equal(await recordView.locator('img').getAttribute('src'), '/workflow-evidence/n8n-lab/handover-missing.png');
+      await recordView.locator('.capture-zoom-button').click();
+      await recordView.locator('.capture-viewport.actual-size').waitFor();
+      await page.keyboard.press('Escape');
+      await recordView.waitFor({state: 'hidden'});
+      assert(await recordSource.evaluate(e => e === document.activeElement));
+      await recordSummary.press('Enter');
       await page.locator('#workflow a[href$="#result"]').click();
       await page.waitForURL(origin + handover + '#result');
       assert.equal(await page.locator('#result a[href="' + catalogue + '"]').count(), 1);
@@ -464,7 +505,7 @@ const visibleControls=()=>{
         await checkLayout('property handover at 200% zoom equivalent');
         await page.setViewportSize({width, height});
       }
-      result.propertyHandover = {path: handover, checked: ['catalogue', 'diagram', 'result', 'email correction', 'reopen']};
+      result.propertyHandover = {path: handover, checked: ['catalogue', 'editor', 'result', 'email correction', 'reopen']};
 
       // Reach the draft report from the orders filter and switch to the same case.
       await open(catalogue);
@@ -525,12 +566,44 @@ const visibleControls=()=>{
       for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
         await open(url);
         if (url === bundlePaths[de?0:1]) {
+          await checkLabEvidence('bundles');
           assert.equal(await page.locator('main img[src="/workflow-evidence/captures/bundle-stock-readback.png"]').count(), 1);
         }
         if (url === unloadingPath) {
-          assert.equal(await page.locator('ol.workflow-diagram.local-check > li').count(), 4);
-          assert.equal(await page.locator('#workflow img').count(), 0);
-          assert.match(await page.locator('#workflow figcaption').innerText(), de ? /Keine Aufnahme/ : /not an n8n editor screenshot/);
+          await checkLabEvidence('unloading');
+          if (width === 390) {
+            const shots = page.locator('#workflow .flow-map, #workflow .flow-parts button, #result .workflow-captures button');
+            assert.equal(await shots.count(), 6);
+            for (const trigger of await shots.all()) {
+              const detail = trigger.locator('xpath=ancestor::details[1]');
+              const expand = await detail.count() && !await detail.evaluate(el => el.open);
+              if (expand) await detail.locator('summary').press('Enter');
+              await trigger.press('Enter');
+              const viewer = page.locator('dialog.capture-viewer[open]');
+              await viewer.waitFor();
+              await viewer.locator('img').evaluate(img => img.decode());
+              assert.equal(await viewer.locator('img').getAttribute('src'), await trigger.getAttribute('data-capture-src'));
+              assert(await viewer.locator('.capture-close').evaluate(el => el === document.activeElement));
+              await viewer.locator('.capture-zoom-button').press('Enter');
+              const viewport = viewer.locator('.capture-viewport.actual-size');
+              const edges = await viewport.evaluate(box => {
+                const image = box.querySelector('img');
+                const frame = box.getBoundingClientRect();
+                box.scrollLeft = 0;
+                const left = image.getBoundingClientRect().left - frame.left;
+                box.scrollLeft = box.scrollWidth;
+                const right = frame.right - image.getBoundingClientRect().right;
+                return { left, right, width: image.clientWidth, original: image.naturalWidth };
+              });
+              assert.equal(edges.width, edges.original);
+              assert(edges.left >= -1 && edges.right >= -1, 'Both image edges must be reachable at 100%');
+              await page.keyboard.press('Escape');
+              await viewer.waitFor({ state: 'hidden' });
+              await page.waitForFunction(el => el === document.activeElement, await trigger.elementHandle());
+              if (expand) await detail.locator('summary').press('Enter');
+            }
+          }
+          assert.match(await page.locator('#workflow figcaption').innerText(), de ? /35 Meldungen/ : /35 updates/);
           await checkLayout('Stuttgart unloading slot');
           await shot('stuttgart-unloading');
         }

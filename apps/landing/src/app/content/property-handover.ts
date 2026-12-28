@@ -1,3 +1,4 @@
+import { labImage } from './n8n-lab-image';
 import { PAGE_PAIRS } from './page.helpers';
 import type { PageLanguage, SectionItem } from './page.types';
 import { workflowDetailPage } from './workflow-detail';
@@ -32,53 +33,83 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
       ? 'Im Hausordner liegt der Vertrag. Fehlt der Wartungsbericht oder liegt er bei der Einheit? Vor der Rückfrage prüft das Team, welche Ordner noch offen sind.'
       : 'The contract is in the building folder. Is the maintenance report missing or filed under a unit? Before requesting it, the team checks which folders remain open.',
     overview: {
-      evidenceKind: 'local-check',
-      stages: de
-        ? [['20 Übergaben'], ['Haus, Einheit und Unterordner'], ['Prüfliste in n8n'], ['4 Fälle zur Sichtprüfung', '16 Fälle zur Klärung']]
-        : [['20 handovers'], ['Building, unit and subfolder'], ['n8n checklist'], ['4 ready for review', '16 need clarification']],
+      evidenceKind: 'n8n-editor',
+      image: labImage('handover', 2206, 769,
+        de ? 'Prüfung der Ordner, Belege und Fallnummern in n8n' : 'n8n checks folders, records and case IDs'),
+      parts: [
+        labImage('handover-branch', 550, 478,
+          de ? '4 zur Sichtprüfung, 16 zur Klärung' : '4 ready for review, 16 still open'),
+        labImage('handover-rule', 1546, 235,
+          de ? 'Wann liegen alle Belege vor?' : 'When are all records accounted for?'),
+        labImage('handover-input', 472, 944,
+          de ? 'Eingabe C02 · Vertrag im Hausordner H1' : 'Input C02 · contract in building folder H1'),
+        labImage('handover-missing', 579, 787,
+          de ? 'C04 · Bericht fehlt nach Prüfung aller drei Ordner · separater Kontrolllauf 7'
+            : 'C04 · Report missing after all three checks · separate verification run 7'),
+        labImage('handover-error', 725, 141,
+          de ? 'Eigener Fehlertest mit zweimal C01 im selben Lauf' : 'Separate failure test with C01 twice in one batch'),
+      ],
+      featuredPart: 1,
       caption: de
-        ? 'Ablaufschema des lokalen Tests mit n8n 2.50.7. Keine Verbindung zu etg24. Alle 20 Entscheidungen bleiben beim Übernahmeteam.'
-        : 'Diagram of the local n8n 2.50.7 test. No connection to etg24. The handover team makes all 20 decisions.',
+        ? '20 fiktive Übergaben in n8n 2.50.7. Keine Verbindung zu etg24.'
+        : '20 fictional handovers in n8n 2.50.7. No connection to etg24.',
+      resultPanel: {
+        label: de ? 'C02 · Wartungsbericht' : 'C02 · Maintenance report',
+        outcome: de ? 'Zwei Ordner noch offen' : 'Two folders left to check',
+        rows: de
+          ? [['Geprüft', '1 von 3'], ['Noch offen', 'A1, K1'], ['Rückfrage', 'zurückgestellt']]
+          : [['Checked', '1 of 3'], ['Unchecked', 'A1, K1'], ['Request', 'on hold']],
+      },
     },
     use: {
       situation: de
-        ? 'Das Team erwartet je einen Wartungsvertrag und einen Bericht. Drei Beispiele zeigen, wann es sich lohnt, noch einmal nachzusehen.'
-        : 'The team expects one maintenance contract and one service report. Three examples show when to keep looking.',
+        ? 'Das Team sucht Wartungsvertrag und Bericht.'
+        : 'The team needs the maintenance contract and report.',
       finalStep: de
-        ? ['Übernahme freigeben', 'Eine Person prüft die Originale und entscheidet außerhalb von n8n über die Freigabe. Der Workflow versendet keine Anfragen.']
-        : ['Sign off the handover', 'A person checks the originals and decides whether to sign off outside n8n. The workflow sends no requests.'],
+        ? ['Übernahme freigeben', 'Das Team prüft die Originale und entscheidet. n8n sendet keine Anfragen.']
+        : ['Sign off the handover', 'Staff check the originals and decide. n8n sends no requests.'],
       integration: de
-        ? 'Welche Unterlagen erwarten Sie bei der Übergabe? Für das erste Gespräch genügen eine leere Ordnerstruktur und zwei Dokumentarten. Bitte keine Mieterdaten senden.'
-        : 'Which records do you expect at handover? An empty folder structure and two document types are enough for a first conversation. Please leave out tenant data.',
+        ? 'Für einen Test genügen eine leere Ordnerstruktur und zwei Belegarten. Bitte keine Mieterdaten senden.'
+        : 'An empty folder tree and two document types are enough. Please omit tenant data.',
     },
     steps: de ? [
-      ['Nur der Hausordner ist geprüft', 'Dort liegt der Vertrag. Solange die Einheit und ihr Unterordner offen sind, bleibt die Suche nach dem Bericht unvollständig.'],
-      ['Alle drei Ordner sind geprüft', 'Ist der Bericht nirgends verzeichnet, erscheint er als fehlend auf der Prüfliste. Das Team gleicht den Eintrag mit den Originalen ab.'],
-      ['Der Bericht liegt im Unterordner', 'Ist dieser Ablageort vereinbart, sind beide Belege im Verzeichnis vorhanden. Eine Rückfrage zum fehlenden Bericht erübrigt sich.'],
+      ['C02 · Nur der Hausordner ist geprüft', 'Der Vertrag liegt vor. A1 und K1 sind noch offen. Die Liste fehlender Belege bleibt leer.'],
+      ['C04 · Alle drei Ordner sind geprüft', 'Der Vertrag steht in H1. Weder A1 noch K1 enthält den Bericht. Erst jetzt steht WARTUNG auf der Liste fehlender Belege.'],
+      ['Der Bericht liegt im Unterordner', 'Ist der Ort vereinbart, muss das Team den Bericht nicht erneut anfordern.'],
     ] : [
-      ['Only the building folder was checked', 'It contains the contract. The unit and its subfolder are still unchecked, so the search for the report remains open.'],
-      ['All three folders were checked', 'If the report is absent from the inventory, the checklist flags it as missing. The team checks the entry against the originals.'],
-      ['The report is in the subfolder', 'If the team agreed to file reports here, both records are accounted for. There is no need to request the report again.'],
+      ['C02 · Only the building folder was checked', 'The contract is there. A1 and K1 remain unchecked. The list of missing records stays empty.'],
+      ['C04 · All three folders were checked', 'H1 lists the contract. Neither A1 nor K1 lists the report. Only now does WARTUNG appear on the missing records list.'],
+      ['The report is in the subfolder', 'If this location was agreed, the team can skip the request.'],
     ],
     sections: [{
       id: 'result',
       layout: 'list',
-      heading: de ? '20 Übergaben in drei Testläufen' : '20 handovers across three runs',
+      captures: [
+        labImage('handover-open', 883, 725,
+          de ? 'C02 wartet auf Prüfung' : 'C02 awaits review',
+          de ? 'Bei C02 ist erst H1 geprüft. Vor der Rückfrage prüft das Team A1 und K1.'
+            : 'Only H1 has been checked for C02. Staff check A1 and K1 before asking for the report.'),
+        labImage('handover-ready', 883, 725,
+          de ? 'C01 und C05 sind für die Sichtprüfung bereit' : 'C01 and C05 are ready for a person to review',
+          de ? 'C01 enthält den Bericht in A1, C05 im Unterordner K1.'
+            : 'The report is in A1 for C01 and in subfolder K1 for C05.'),
+      ],
+      heading: de ? 'Von 20 Übergaben bleiben 16 offen' : '16 of 20 handovers still need work',
       intro: de
-        ? 'Die gespeicherten Ergebnisse waren in allen drei Läufen gleich. n8n verglich die vereinbarte Ordnerstruktur mit einem fiktiven Verzeichnis. Die Dateien selbst wurden nicht geöffnet.'
-        : 'All three saved result sets matched. n8n compared an agreed folder structure with a fictional inventory. It did not open any files.',
+        ? 'Die Prüfung auf doppelte Fallnummern lieferte dieselben 20 Ergebnisse wie die drei ursprünglichen Läufe. n8n las das fiktive Verzeichnis, keine Dateien.'
+        : 'Adding the ID check preserved all 20 results from three earlier runs. n8n read the inventory only.',
       items: de ? [
-        { title: '8 Prüfungen offen', body: 'Bei einer ungelesenen Seite oder einer abweichenden Anzahl von Einträgen bleibt der Fall offen. Einen ausgelassenen Ordner erkennt n8n nur, wenn er auf der vereinbarten Liste steht.' },
-        { title: '2 Übergaben mit fehlenden Belegen', body: 'In einem Verzeichnis fehlte der Bericht. Im zweiten fehlten Vertrag und Bericht. In beiden Fällen waren alle drei Ordner geprüft.' },
-        { title: '6 weitere Abweichungen', body: 'Zwei Fälle mit doppelten Belegen oder Kennungen, ein unerwarteter Ablageort und drei ungültige Eingaben gingen zur Klärung an das Team.' },
-        { title: '4 Fälle bereit zur Sichtprüfung', body: 'Auch eine bereits in den Testdaten eingetragene Freigabe änderte daran nichts. Die Entscheidung blieb offen.' },
-        { title: 'Was bei einer doppelten Fallnummer passiert', body: 'In einem separaten Fehlertest stoppte n8n den gesamten Stapel vor der Ausgabe. Der ursprüngliche Stapel lief danach wieder vollständig durch.' },
+        { title: '8 Prüfungen offen', body: 'Ungelesene Seiten oder abweichende Eintragszahlen halten den Fall offen. Nur vereinbarte Ordner lassen sich prüfen.' },
+        { title: '2 Übergaben mit fehlenden Belegen', body: 'Bei C04 fehlte der Bericht, bei C17 auch der Vertrag. Alle Ordner waren geprüft.' },
+        { title: '6 weitere Abweichungen', body: 'Zwei Dublettenfälle, ein falscher Ablageort und drei ungültige Eingaben.' },
+        { title: '4 Fälle bereit zur Sichtprüfung', body: 'Die Freigabe blieb selbst bei einer Zusage in den Eingabedaten offen.' },
+        { title: 'Was bei einer doppelten Fallnummer passiert', body: 'Im Fehlertest stoppte die doppelte Fallnummer C01 die Ausgabe. Danach lief der Originalstapel wieder durch.' },
       ] : [
-        { title: '8 checks still open', body: 'An unread page or a mismatch in entry counts keeps a case open. An omitted folder can only be detected if it appears on the agreed list.' },
-        { title: '2 handovers with missing records', body: 'One inventory lacked the report. The other lacked both the contract and the report. All three folders had been checked in each case.' },
-        { title: '6 other issues', body: 'Two cases involved duplicate records or identifiers, one involved an unexpected location and three had invalid input. The team reviews each issue.' },
-        { title: '4 ready for a person to review', body: 'Even an approval included in the test input left the decision pending.' },
-        { title: 'What happens if two cases share an ID?', body: 'In a separate failure test, n8n stopped the whole batch before producing a checklist. The original batch then ran successfully again.' },
+        { title: '8 checks still open', body: 'Unread pages or conflicting counts keep cases open. Only listed folders can be checked.' },
+        { title: '2 handovers with missing records', body: 'C04 lacked the report. C17 lacked both records. All folders were checked.' },
+        { title: '6 other issues', body: 'Two cases with duplicate records or IDs, one misplaced record and three invalid inputs.' },
+        { title: '4 ready for a person to review', body: 'Even prior approval in the input left the decision pending.' },
+        { title: 'What happens if two cases share an ID?', body: 'In the failure test, two C01 entries stopped all output. The original batch then succeeded.' },
       ],
       links: [{ label: de ? 'Prozessautomatisierung ansehen' : 'Explore process automation', href: PAGE_PAIRS.automation[de ? 0 : 1] }],
     }],

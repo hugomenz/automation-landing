@@ -363,29 +363,23 @@ describe('workflow catalogue and evidence', () => {
           expect(results.intro, path).toBeTruthy();
           expect(results.items?.length, path).toBeGreaterThanOrEqual(2);
         }
-        if (path === bundle) {
-          expect(overview.evidenceKind).toBe('local-check');
-          expect(overview).toHaveProperty('stages.length', 4);
-          expect(results.items).toHaveLength(3);
-          expect(results.evidence?.src).toBe('/workflow-evidence/captures/bundle-stock-readback.png');
-          expect(results.evidence?.caption).toContain('SQLite');
-          continue;
-        }
-        if (path === unloading) {
-          expect(overview.evidenceKind).toBe('local-check');
-          expect(overview).not.toHaveProperty('image');
-          expect(overview).toHaveProperty('stages.length', 4);
-          expect(overview.caption).toContain(language === 'de' ? 'Keine Aufnahme' : 'not an n8n editor screenshot');
-          expect(results.items).toHaveLength(3);
-          expect(results.intro).toContain('n8n 2.50.7');
-          continue;
-        }
-        if (path === handover) {
-          expect(overview.evidenceKind).toBe('local-check');
-          expect(overview).not.toHaveProperty('image');
-          expect(overview).toHaveProperty('stages.length', 4);
-          expect(overview.caption).toContain(language === 'de' ? 'Keine Verbindung zu etg24' : 'No connection to etg24');
-          expect(results.items).toHaveLength(5);
+        if ([bundle, unloading, handover].includes(path)) {
+          expect(overview.evidenceKind).toBe('n8n-editor');
+          expect(overview).toHaveProperty('image');
+          expect(overview).toHaveProperty('parts.length', path === handover ? 5 : 3);
+          expect(overview.resultPanel?.rows).toHaveLength(3);
+          expect(results.captures).toHaveLength(2);
+          expect(results.items).toHaveLength(path === handover ? 5 : 3);
+          if (path === bundle) {
+            const report = detail.sections.find(section => section.id === 'limits')?.evidence;
+            expect(report?.src).toBe('/workflow-evidence/captures/bundle-stock-readback.png');
+            expect(report?.caption).toContain('SQLite');
+          } else if (path === unloading) {
+            expect(overview.caption).toContain(language === 'de' ? '35 Meldungen' : '35 updates');
+            expect(results.intro).toContain('n8n 2.50.7');
+          } else {
+            expect(overview.caption).toContain(language === 'de' ? 'Keine Verbindung zu etg24' : 'No connection to etg24');
+          }
           continue;
         }
         if (detail.key === `workflow-work-reports-${language}`) {
