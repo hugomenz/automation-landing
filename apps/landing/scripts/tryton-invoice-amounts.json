@@ -1,0 +1,20 @@
+{
+  "/faelle/tryton/eingangsrechnung-stornieren/": [
+    "Die Eingangsrechnung LAB-2026-028 über 124,35 € ist storniert. Im Journal stehen noch sechs Zeilen. Für diesen Vorgang ergibt sich auf jedem der beiden Konten ein Saldo von 0,00 €.",
+    "Die 0,00 € beziehen sich nur auf LAB-2026-028.",
+    "100,00 € und 24,35 € gleichen sich mit −100,00 € und −24,35 € aus.",
+    "124,35 € und −124,35 € gleichen sich aus. Es gab keine Zahlung.",
+    "Zwei Stück zu je 50,00 € und eine zweite Position über 24,35 €.",
+    "100,00 € und 24,35 € für Material stehen 124,35 € auf dem Kreditorenkonto gegenüber.",
+    "In einem separaten Lesetest lieferte eine von neun Anfragen Rechnungsdaten. Die Prüfrolle erhielt beide Positionen und 124,35 € netto. Für dieselbe Referenz erhielt die Erfassungsrolle ROLE_DENIED."
+  ],
+  "/en/cases/tryton/reverse-supplier-invoice/": [
+    "Supplier invoice LAB-2026-028 for €124.35 was cancelled. Six lines remain in the journal. For this transaction, the two entries net to €0.00 on each account.",
+    "The €0.00 result applies only to LAB-2026-028.",
+    "The €100.00 and €24.35 lines cancel out against −€100.00 and −€24.35.",
+    "The €124.35 payable and its −€124.35 reversal cancel out. No payment was made.",
+    "Two units at €50.00 each and a second line for €24.35.",
+    "The €100.00 and €24.35 materials lines correspond to a single €124.35 payable.",
+    "In a separate read test, one of nine requests returned invoice data. The review role received both lines and €124.35 net. The entry role received ROLE_DENIED for the same reference."
+  ]
+}

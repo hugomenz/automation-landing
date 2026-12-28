@@ -96,6 +96,7 @@ const routePairs=[
  ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
  ...(!before ? [['lexware','/faelle/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
  ...(!before ? [['tryton','/faelle/tryton/auftragsentwurf/','/en/cases/tryton/order-draft/']] : []),
+ ...(!before ? [['tryton-reversal','/faelle/tryton/eingangsrechnung-stornieren/','/en/cases/tryton/reverse-supplier-invoice/']] : []),
  ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
  ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
  ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
@@ -447,7 +448,7 @@ const visibleControls=()=>{
       const categories=['all','accounting','orders','communication','repair','software','property'];
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
-      assert.equal(await caseRows.count(),49);
+      assert.equal(await caseRows.count(),50);
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       assert.equal(toolsOnCases.length,18);
       assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack'].includes(n))
@@ -979,7 +980,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,129,'candidate inventory including four more Make cases, three Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,131,'candidate inventory including four more Make cases, four Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
@@ -1009,7 +1010,8 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?65:64,'candidate locale inventory (German-only n8n automation)');
+      assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
+      assert.equal(result.sitemapRoutes.length,de?66:65,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

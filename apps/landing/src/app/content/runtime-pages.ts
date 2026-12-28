@@ -16,6 +16,7 @@ import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
 import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
+import { TRYTON_INVOICE_PAGES } from './tryton-invoice';
 import { FAVA_PAGES } from './fava';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
@@ -68,6 +69,7 @@ export const EAGER_PAGE_REGISTRY: readonly PageDefinition[] = [
   ...LEXWARE_PAGES,
   ...TRYTON_PAGES,
   ...TRYTON_OPERATIONS_PAGES,
+  ...TRYTON_INVOICE_PAGES,
   ...FAVA_PAGES,
   ...BUNDLE_STOCK_PAGES,
   ...KIT_PAGES,

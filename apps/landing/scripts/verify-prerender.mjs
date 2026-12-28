@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE_ORIGIN = 'https://www.hugomenz.de';
 const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.url));
+const invoiceStatements = JSON.parse(readFileSync(new URL('./tryton-invoice-amounts.json', import.meta.url), 'utf8'));
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = { de: '/og-ai-services.png', en: '/og-ai-services-en.png' };
@@ -448,6 +449,17 @@ function validatePage(page) {
       ],
     }[page.path] ?? [];
     let priceCheckText = mainText;
+    // Match each complete statement once on its own case page. Other amounts still fail.
+    for (const statement of invoiceStatements[page.path] ?? []) {
+      if (mainText.split(statement).length !== 2) {
+        errors.push('missing or duplicated supplier invoice statement: ' + statement);
+      } else {
+        priceCheckText = priceCheckText.replace(statement, '');
+      }
+    }
+    if (invoiceStatements[page.path] && /\d[\d.,]*\s*€/.test(priceCheckText)) {
+      errors.push('undocumented amount outside the verified supplier invoice statements');
+    }
     for (const expected of expectedTestRows) {
       const rowCount = [...mainElements[0].matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)]
         .filter(([row]) => normalizeText(row) === expected).length;
