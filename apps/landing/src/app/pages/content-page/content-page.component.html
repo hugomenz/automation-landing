@@ -7,13 +7,6 @@
             <h1>{{ page.hero.h1 }}</h1>
             <p class="hero-lead">{{ page.hero.lead }}</p>
             <div class="hero-actions"><app-content-link [link]="page.hero.primaryCta!" variant="primary" /></div>
-            <ul class="home-technologies" [attr.aria-label]="de ? 'Technologien' : 'Technologies'">
-              <li><img src="/workflow-logos/n8n.svg" alt="" width="42" height="18" />n8n</li>
-              <li>Make</li>
-              <li><img src="/workflow-logos/mistral.svg" alt="" width="24" height="16" />Mistral Studio</li>
-              <li><img src="/workflow-logos/angular.svg" alt="" width="18" height="18" />Angular</li>
-              <li>Playwright</li>
-            </ul>
           </div>
           <div class="home-service-list" [id]="de ? 'leistungen' : 'services'">
             <ul class="service-links">
