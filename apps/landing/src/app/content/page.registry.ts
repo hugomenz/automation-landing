@@ -1,17 +1,6 @@
-import { ACCOUNTING_DE, ACCOUNTING_EN } from './accounting';
-import { CASES_DE, CASES_EN, N8N_WORKFLOW_PAGES } from './case-gallery';
-import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE } from './de/company-pages';
+import { EAGER_PAGE_REGISTRY } from './runtime-pages';
+import { N8N_WORKFLOW_PAGES } from './case-gallery';
 import { PROPERTY_HANDOVER_PAGES } from './property-handover';
-import { STUTTGART_PAGES } from './stuttgart';
-import { HOME_DE, HOME_EN } from './home';
-import { SERVICES_OVERVIEW_DE } from './de/services-overview';
-import { N8N_CONSULTING_STUTTGART } from './de/n8n-page';
-import {
-  ANGULAR_DEVELOPMENT_DE,
-  GITHUB_COPILOT_DE,
-  PROCESS_AUTOMATION_DE,
-} from './de/services';
-import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
@@ -23,17 +12,9 @@ import { UNLOADING_PAGES } from './stuttgart-unloading';
 import { WORK_REPORT_PAGES } from './work-reports';
 import { WISO_PAGES } from './wiso';
 import { EDITORIAL_PAGES } from './wissen';
-import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
-import { MCP_PROJECTS_DE, MCP_PROJECTS_EN } from './mcp-projects';
 import { MAKE_WORKFLOW_PAGES } from './make-cases';
-import { MISTRAL_CASES_DE, MISTRAL_CASES_EN, MISTRAL_WORKFLOW_PAGES } from './mistral-cases';
+import { MISTRAL_WORKFLOW_PAGES } from './mistral-cases';
 import { POWER_AUTOMATE_WORKFLOW_PAGES } from './power-automate-cases';
-import { SERVICES_OVERVIEW_EN } from './en/services-overview';
-import {
-  ANGULAR_DEVELOPMENT_EN,
-  GITHUB_COPILOT_EN,
-  PROCESS_AUTOMATION_EN,
-} from './en/services';
 import type {
   ContentLink,
   HreflangAlternate,
@@ -89,50 +70,8 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...POWER_AUTOMATE_WORKFLOW_PAGES.map(({ key }) => key),
 ];
 
-export const PAGE_REGISTRY: readonly PageDefinition[] = [
-  HOME_DE,
-  SERVICES_OVERVIEW_DE,
-  ANGULAR_DEVELOPMENT_DE,
-  GITHUB_COPILOT_DE,
-  PROCESS_AUTOMATION_DE,
-  ABOUT_HUGO_MARTIN_DE,
-  CONTACT_DE,
-  ...STUTTGART_PAGES,
-  N8N_CONSULTING_STUTTGART,
-  CASES_DE,
-  ACCOUNTING_DE,
-  E_INVOICE_DE,
-  MCP_PROJECTS_DE,
-  MISTRAL_CASES_DE,
-  HOME_EN,
-  SERVICES_OVERVIEW_EN,
-  ANGULAR_DEVELOPMENT_EN,
-  GITHUB_COPILOT_EN,
-  PROCESS_AUTOMATION_EN,
-  ABOUT_HUGO_MARTIN_EN,
-  CONTACT_EN,
-  CASES_EN,
-  ACCOUNTING_EN,
-  E_INVOICE_EN,
-  MCP_PROJECTS_EN,
-  MISTRAL_CASES_EN,
-  ...PROPERTY_HANDOVER_PAGES,
-  ...DOLIBARR_PAGES,
-  ...LEXWARE_PAGES,
-  ...TRYTON_PAGES,
-  ...FAVA_PAGES,
-  ...BUNDLE_STOCK_PAGES,
-  ...KIT_PAGES,
-  ...UNLOADING_PAGES,
-  ...WORK_REPORT_PAGES,
-  ...WISO_PAGES,
-  ...EDITORIAL_PAGES,
-  ...WERK17_PAGES,
-  ...N8N_WORKFLOW_PAGES,
-  ...MAKE_WORKFLOW_PAGES,
-  ...MISTRAL_WORKFLOW_PAGES,
-  ...POWER_AUTOMATE_WORKFLOW_PAGES,
-];
+// The complete inventory is for validation. Browser routes load editorial content on demand.
+export const PAGE_REGISTRY: readonly PageDefinition[] = [...EAGER_PAGE_REGISTRY, ...EDITORIAL_PAGES];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(
   PAGE_REGISTRY.map((page) => [page.key, page] as const),

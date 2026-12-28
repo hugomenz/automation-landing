@@ -1,8 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { getPageByKey } from '../../content/page.registry';
-import type { PageImage } from '../../content/page.types';
+import type { PageDefinition, PageImage } from '../../content/page.types';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { ContentPageComponent } from '../content-page/content-page.component';
 import pictures from './werk-17-panels.json';
@@ -17,7 +16,7 @@ import runs from './werk-17-runs.json';
   styleUrl: './werk-17.component.css',
 })
 export class Werk17Component {
-  readonly page = getPageByKey(inject(ActivatedRoute).snapshot.data['pageKey']);
+  readonly page: PageDefinition = inject(ActivatedRoute).snapshot.data['page'];
   readonly runs = runs;
   readonly de = this.page.lang === 'de';
   readonly overview = this.page.workflowOverview!;
