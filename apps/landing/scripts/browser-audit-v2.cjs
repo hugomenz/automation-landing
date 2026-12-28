@@ -447,7 +447,7 @@ const visibleControls=()=>{
       const categories=['all','accounting','orders','communication','repair','software','property'];
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
-      assert.equal(await caseRows.count(),47);
+      assert.equal(await caseRows.count(),49);
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       assert.equal(toolsOnCases.length,18);
       assert.deepEqual([...status.keys()].filter(n=>!['DATEV','WhatsApp','Google Drive','Slack'].includes(n))
@@ -979,7 +979,13 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,125,'candidate inventory including four more Make cases, Tryton, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      assert.equal(entries.length,129,'candidate inventory including four more Make cases, three Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
+      for (const route of [
+        '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
+        '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
+      ]) {
+        assert(entries.some(entry => new URL(entry.canonical).pathname === route), 'Tryton canonical ' + route);
+      }
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -1003,7 +1009,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?63:62,'candidate locale inventory (German-only n8n automation)');
+      assert.equal(result.sitemapRoutes.length,de?65:64,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.
