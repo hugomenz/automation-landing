@@ -300,8 +300,8 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
     return {
       evidenceKind: 'local-check',
       caption: de
-        ? 'Lokaler Reparaturtest in n8n 2.50.7 · Ablaufschema'
-        : 'Local repair test in n8n 2.50.7 · workflow diagram',
+        ? 'n8n 2.50.7 · Ablauf der Wiederholung'
+        : 'n8n 2.50.7 · retry sequence',
       stages: de
         ? [['Testauftrag O-123'], ['n8n · HTTP-Anfrage mit Idempotency-Key'], ['Empfänger · SQLite'], ['503 → gleicher Schlüssel beim Retry', '200 → gespeicherten Beleg zurückgeben']]
         : [['Sample order O-123'], ['n8n · HTTP request with Idempotency-Key'], ['Receiver · SQLite'], ['503 → retry with the same key', '200 → return the saved receipt']],
@@ -328,7 +328,9 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       id,
       platform: workflow.platform ?? 'HubSpot',
       paths: N8N_WORKFLOW_PATHS[id],
-      title: copy.title,
+      title: id === 'retry-repair'
+        ? (de ? 'Doppelte Einträge bei Wiederholungen vermeiden' : 'Prevent duplicate orders on retry')
+        : copy.title,
       summary: id === 'invoice-review'
         ? (de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n meldet +15 € Differenz. Die KI entwirft eine Rückfrage. Es wurde nichts gebucht.'
           : 'Test invoice F-04 totals 610 € instead of 595 €. n8n flags a +15 € difference. AI drafts a question. No entry was posted.')
@@ -346,7 +348,7 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
           links: [{ label: de ? 'Zur Buchhaltung' : 'Back to accounting', href: PAGE_PAIRS.accounting[de ? 0 : 1] }],
         }),
         ...(id === 'retry-repair' && { links: [{
-          label: de ? 'Zur n8n-Reparaturberatung' : 'About n8n repairs',
+          label: de ? 'Aufträge mit n8n automatisieren' : 'How the receiver detects retries',
           href: de ? '/n8n-beratung-stuttgart/#n8n-reparatur-test' : '/en/process-automation/#n8n-repair-test',
         }] }),
       }],

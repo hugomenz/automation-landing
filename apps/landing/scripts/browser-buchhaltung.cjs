@@ -102,9 +102,11 @@ const checkContrast = async page => {
         const dialog=page.getByRole('dialog');
         await dialog.waitFor();
         await dialog.locator('form').waitFor({state:'visible'});
-        if(name.includes('repair-contact')) {
+        if(name.includes('automation-contact')) {
+          assert.equal(await dialog.locator('select').inputValue(),'process-automation');
+          assert.equal(await dialog.locator('option[value="n8n-repair"]').count(),0);
           assert.equal(await dialog.getByRole('heading').innerText(),
-            lang==='de'?'Wo tritt der Fehler im Workflow auf?':'Where does the workflow fail?');
+            lang==='de'?'Bei welchem Ablauf brauchen Sie Hilfe?':'Which workflow do you need help with?');
         }
         if(['case-contact','hub-contact','pilot-contact'].includes(name)) {
           assert.equal(await dialog.getByRole('heading').innerText(),
@@ -207,18 +209,13 @@ const checkContrast = async page => {
         await page.locator('.offers').evaluate(n=>n.scrollIntoView({block:'center'}));
         await shot('offers');
         await openContact('pilot-contact',offers.first());
-        await openContact('offer-repair-contact',offers.last());
+        await openContact('offer-automation-contact',offers.last());
         await textZoom(page);
-        // Start each task on the home page and use the visible actions.
+        // Follow the regional n8n link. The accounting path below starts on the home page.
         const de=lang==='de';
-        await page.getByRole('link',{name:de?'n8n reparieren':'Repair n8n',exact:true}).press('Enter');
-        await page.waitForURL(origin+(de?'/n8n-beratung-stuttgart/':'/en/process-automation/#n8n-repair-test'));
-        const repair=page.locator(de?'.hero-actions':'#n8n-repair-test')
-          .getByRole('button',{name:de?'Fehler beschreiben':'Describe the error'});
-        await repair.waitFor();
-        if(!de)await page.locator('#n8n-repair-test').scrollIntoViewIfNeeded();
-        await shot('repair');
-        await openContact('repair-contact',repair);
+        const automate=await require('./n8n-order-entry.cjs')(page,origin,de);
+        await shot('n8n-automation');
+        await openContact('automation-contact',automate);
         await page.goto(origin+home);
         await page.locator('.service-links').getByRole('link',{name:de?'Prüfpilot Buchhaltung':'Accounting pilot',exact:true}).press('Enter');
         await page.waitForURL(origin+hub);
@@ -415,7 +412,7 @@ const checkContrast = async page => {
           }
         }
         assert.deepEqual(errors,[]);
-        console.log('PASS',label,'home, n8n repair, contact/Escape, text 100/200%, focus, contrast, 6 continuous previews + 1:1 originals, two offers, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
+        console.log('PASS',label,'home, n8n automation, contact/Escape, text 100/200%, focus, contrast, 6 continuous previews + 1:1 originals, two offers, 3+3, F-04 + contact, Studio, reversal, 11 deep links');
       } catch (error) {
         failures.push(label);
         console.error('FAIL',label,page.url().slice(origin.length),error.stack.slice(0,850));

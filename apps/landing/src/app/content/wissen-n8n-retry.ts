@@ -9,9 +9,9 @@ const copy = {
     title: 'n8n meldet HTTP 503. Soll ich den Auftrag erneut senden?',
     description: 'Der Auftrag ist gespeichert, doch n8n meldet HTTP 503. So prüfen Sie auf Dubletten und entscheiden, wann ein neuer Versuch sinnvoll ist.',
     teaser: 'Ein Auftrag landet dreimal in der Datenbank. Wie erkennt der Empfänger, dass ein neuer Versuch zum selben Auftrag gehört?',
-    lead: 'Suchen Sie vor dem nächsten Versuch im Zielsystem nach der Auftragsnummer. Im lokalen Test war der fiktive Auftrag O-123 schon gespeichert, als n8n den Fehler meldete.',
-    contact: 'Fehler im Workflow beschreiben',
-    question: 'Nennen Sie den betroffenen Schritt, die Fehlermeldung und das erwartete Ergebnis. Ein Beispiel mit fiktiven Daten genügt.',
+    lead: 'Suchen Sie vor dem nächsten Versuch im Zielsystem nach der Auftragsnummer. Bei O-123 war der Auftrag schon gespeichert, als n8n den Fehler meldete.',
+    contact: 'Ablauf besprechen',
+    question: 'Wie kommt der Auftrag bei Ihnen an? Welche Nummer kennzeichnet ihn im Zielsystem?',
     sections: [
       {
         id: 'drei-anfragen',
@@ -76,7 +76,7 @@ const copy = {
         id: 'quellen',
         heading: 'Praxisfall und Anleitung',
         links: [
-          { label: 'Reparaturtest mit O-123', href: '/faelle/n8n/retry-reparatur/' },
+          { label: 'Versuche mit Auftrag O-123', href: '/faelle/n8n/retry-reparatur/' },
           { label: 'Error Trigger bei n8n (Englisch)', href: ERROR_TRIGGER, external: true },
         ],
       },
@@ -86,9 +86,9 @@ const copy = {
     title: 'n8n reports HTTP 503. Should I send the order again?',
     description: 'An order can be saved even when n8n receives HTTP 503. Check for duplicates and decide whether to retry the request.',
     teaser: 'One order ended up in the database three times. How can the receiving system recognise a retry?',
-    lead: 'Look up the order number in the receiving system before trying again. In a local test the fictional order O-123 had already been saved when n8n reported the error.',
-    contact: 'Describe the workflow error',
-    question: 'Tell me which step failed, the error message and the expected result. A fictional example is enough.',
+    lead: 'Look up the order number in the receiving system before trying again. Order O-123 was already on file when n8n reported the error.',
+    contact: 'Discuss your workflow',
+    question: 'How do orders arrive? Which reference identifies an order in your system?',
     sections: [
       {
         id: 'three-requests', heading: 'How one order became three records', navigationLabel: 'Three requests',
@@ -195,8 +195,8 @@ export function retryReading(lang: PageLanguage): { item: SectionItem; page: Pag
       hero: { h1: c.title, lead: c.lead },
       sections: c.sections.map((section, index) => ({ ...section, ...(index === 1 ? { captures: correctedRetryCaptures } : {}) })),
       finalCta: {
-        heading: c.contact, body: c.question,
-        action: { ...contactAction(lang, 'process-automation', c.contact), contactFormVariant: 'n8n-repair' },
+        heading: de ? 'Wie übertragen Sie Ihre Aufträge?' : 'How do you transfer orders?', body: c.question,
+        action: contactAction(lang, 'process-automation', c.contact),
       },
       footer: pageFooter(lang),
       schemaKinds: ['WebPage', 'BreadcrumbList', 'Person'],

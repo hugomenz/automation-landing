@@ -134,7 +134,7 @@ export const GITHUB_COPILOT_EN = {
   breadcrumbs: [
     { label: 'Home', path: '/en/' },
     { label: 'Process automation', path: PAGE_PAIRS.automation[1] },
-    { label: 'Tests with sample data', path: PAGE_PAIRS.copilot[1] },
+    { label: 'Document and order checks', path: PAGE_PAIRS.copilot[1] },
   ],
   hero: {
     h1: 'Testing document and order checks',
@@ -235,7 +235,7 @@ export const PROCESS_AUTOMATION_EN = {
       heading: 'What happens if the same order arrives twice?',
       intro: '2 submissions · 1 draft',
       paragraphs: [
-        'In a local Dolibarr test, two consecutive submissions left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.',
+        'In a local Dolibarr test, submitting the same sample order twice in succession left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.',
         'In a separate Make test, two AI agents checked a structured sample order. It remained pending human review.',
       ],
       evidence: {
@@ -243,12 +243,12 @@ export const PROCESS_AUTOMATION_EN = {
         width: 1290,
         height: 691,
         alt: 'Dolibarr sample order MENZ-PO-001 with two lines and draft status.',
-        caption: 'Original screenshot from the local Dolibarr API test with sample data.',
+        caption: 'Dolibarr · draft order MENZ-PO-001 with two line items.',
       },
       items: [
-        { title: 'n8n workflow repair', body: 'Three HTTP attempts, one record: a local retry test.', link: { label: 'See the repair test', href: '/en/process-automation/#n8n-repair-test' } },
+        { title: 'Prevent duplicate orders', body: 'Three attempts left one order on file in a local n8n test.', link: { label: 'How the receiver detects retries', href: '/en/process-automation/#n8n-repair-test' } },
         { title: 'Receipts and e-invoices', body: 'Read invoice information and flag discrepancies for approval.', link: { label: 'Accounting automation', href: PAGE_PAIRS.accounting[1] } },
-        { title: 'Extract details from documents', body: 'When document layouts vary, AI can suggest field values. Your team checks them before import.', link: { label: 'Tests with sample data', href: PAGE_PAIRS.copilot[1] } },
+        { title: 'Extract details from documents', body: 'When document layouts vary, AI can suggest field values. Your team checks them before import.', link: { label: 'Document and order checks', href: PAGE_PAIRS.copilot[1] } },
       ],
       links: [
         { label: 'View the Dolibarr test', href: PAGE_PAIRS.dolibarr[1] },
@@ -281,18 +281,18 @@ export const PROCESS_AUTOMATION_EN = {
       },
       links: [
         { label: 'See the Telegram receipt test', href: '/en/cases/n8n/telegram-receipt-journal/' },
-        { label: 'n8n workflow repair in Stuttgart (German)', href: '/n8n-beratung-stuttgart/', lang: 'de' },
+        { label: 'Order automation with n8n in Stuttgart (German)', href: '/n8n-beratung-stuttgart/', lang: 'de' },
         { label: 'Read an e-invoice with n8n', href: PAGE_PAIRS.eInvoice[1] },
       ],
       layout: 'text',
     },
     {
       id: 'n8n-repair-test',
-      heading: 'Why can an n8n retry create duplicate records?',
-      navigationLabel: 'n8n repair test',
-      intro: 'If the receiver saves a record and then returns HTTP 503, the next attempt can write the same record again. In the test, a stable event key let the receiver recognise the retry and return the existing record.',
+      heading: 'Prevent duplicate orders when n8n retries a request',
+      navigationLabel: 'Retries in n8n',
+      intro: 'A system can save an order and still report an error. If n8n sends the order again, the receiver can use a stable key to find the original record.',
       paragraphs: [
-        'Hugo Martin ran the same synthetic event twice per variant with n8n 2.50.7 and a local SQLite receiver.',
+        'I sent sample order O-123 twice per version using n8n 2.50.7 and a local SQLite receiver. No ERP was connected.',
       ],
       items: [
         {
@@ -301,7 +301,7 @@ export const PROCESS_AUTOMATION_EN = {
         },
         {
           title: 'After the fix',
-          body: 'n8n sent the same key each time for that event. The receiver recognised repeats and returned the original record. Three HTTP attempts (503 → 200 → 200) left one stored record and zero duplicates.',
+          body: 'n8n sent the same Idempotency-Key for each attempt. The receiver recognised repeats and returned the original record. Three HTTP attempts (503 → 200 → 200) left one stored record and zero duplicates.',
         },
         {
           title: 'Rollback',
@@ -313,15 +313,13 @@ export const PROCESS_AUTOMATION_EN = {
         width: 426,
         height: 298,
         alt: 'Test summary showing one HTTP 503 response and two successful responses.',
-        caption: 'Summary of the three attempts using synthetic data.',
+        caption: 'Three attempts for O-123, one order on file.',
       },
       links: [
+        contactAction('en', 'process-automation', 'Discuss your workflow'),
+        { label: 'Logs and screenshots for O-123', href: '/en/cases/n8n/retry-repair/' },
         {
-          ...contactAction('en', 'process-automation', 'Describe the error'),
-          contactFormVariant: 'n8n-repair',
-        },
-        {
-          label: 'n8n-Reparaturtest auf Deutsch',
+          label: 'Wiederholungen in n8n (Deutsch)',
           href: '/n8n-beratung-stuttgart/#n8n-reparatur-test',
           lang: 'de',
         },
@@ -331,7 +329,7 @@ export const PROCESS_AUTOMATION_EN = {
           external: true,
         },
       ],
-      callout: 'For a repair, we agree on one workflow and a test case. You receive the results and rollback steps so you can decide when to apply the change.',
+      callout: 'Which reference identifies an order in your system? That determines how the receiver can recognise a repeat.',
       layout: 'list',
     },
     {
@@ -355,8 +353,8 @@ export const PROCESS_AUTOMATION_EN = {
         answer: 'An existing setup can be the starting point. If you have not chosen a tool, we first clarify requirements, existing systems and future maintenance.',
       },
       {
-        question: 'What should I share about a failing n8n workflow?',
-        answer: 'Share the failing node, the error message and the result you expected. An example with test data helps me reproduce the failure.',
+        question: 'What do you need to know about our orders?',
+        answer: 'Tell me how orders arrive, which details you copy and who approves the order. Please leave out passwords and customer details.',
       },
       {
         question: 'Who maintains the workflow after handover?',

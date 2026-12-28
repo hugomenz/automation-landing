@@ -79,7 +79,7 @@ function sections(de: boolean): readonly PageSection[] {
     },
     {
       id: 'praxisfall',
-      heading: de ? 'Praxisfall' : 'Case study',
+      heading: de ? 'Lesefehler in n8n' : 'Read errors in n8n',
       links: [{
         label: de ? 'Eine XRechnung mit n8n auslesen: Lesefehler' : 'Read an XRechnung e-invoice with n8n: read errors',
         href: `${PAGE_PAIRS.eInvoice[de ? 0 : 1]}#read-error`,

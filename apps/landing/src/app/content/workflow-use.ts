@@ -64,14 +64,14 @@ export const WORKFLOW_USE = {
   },
   'retry-repair': {
     de: {
-      situation: 'Ein empfangendes System kann einen Auftrag speichern und danach mit einem Fehler antworten. Beim nächsten Sendeversuch darf dabei keine zweite Buchung entstehen. Im Labor wird genau dieser Fall gezielt ausgelöst.',
-      finalStep: ['Dauerhaft gespeicherten Zustand prüfen', 'Für die Abnahme zählt die Zeile im Zielsystem. Der Test spielt den Auftrag erneut ein und vergleicht die HTTP-Antworten mit SQLite. Erst diese Prüfung zeigt, ob die Reparatur eine einzige Buchung hinterlässt.'],
-      integration: 'Bringen Sie ein Beispiel für den fehlerhaften Aufruf, die Kennung und den erwarteten Zustand im Zielsystem mit. Daraus lässt sich ein sicherer Wiederholungstest ableiten.',
+      situation: 'Ein System speichert den Auftrag, meldet aber einen Fehler. Beim nächsten Sendeversuch könnte derselbe Auftrag ein zweites Mal entstehen.',
+      finalStep: ['Einträge zählen', 'Die HTTP-Antwort allein sagt wenig über den Bestand aus. Ein Blick in die SQLite-Tabelle zeigt, wie oft der Auftrag tatsächlich gespeichert wurde.'],
+      integration: 'Wie gelangen Bestellungen in Ihr System? An welcher Nummer erkennt Ihr Team einen bereits erfassten Auftrag?',
     },
     en: {
-      situation: 'A receiver can store an order and then return an error. When the sender tries again, the second request must leave one record for that order. The lab deliberately triggers this situation.',
-      finalStep: ['Inspect the persisted state', 'Acceptance depends on the record in the destination. The test replays the order and compares the HTTP responses with SQLite. The table shows whether the repair leaves exactly one order record.'],
-      integration: 'Bring an example of the failing request, its identifier and the expected state in the destination. Those are the inputs for a controlled replay test.',
+      situation: 'A system saves an order but reports an error. Sending the order again could create a duplicate.',
+      finalStep: ['Count the stored orders', 'An HTTP response alone cannot tell you how many records exist. The SQLite table shows how many times the order was saved.'],
+      integration: 'How do orders reach your system? Which reference tells your team that an order is already on file?',
     },
   },
   'webhook-replay': {

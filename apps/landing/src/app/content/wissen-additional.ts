@@ -53,7 +53,7 @@ function receiptSections(de: boolean): readonly PageSection[] {
       points: de ? ['Einen typischen Rechnungsbeleg und einen Lieferschein ohne personenbezogene Daten auswählen.', 'Das Zielsystem und einen freigegebenen Testzugang festlegen.', 'Pflichtfelder und Zuständigkeit für die Sichtprüfung klären.'] : ['Choose a representative invoice and a delivery note without personal data.', 'Agree on the destination system and an authorised test account.', 'Define required fields and who checks the original documents.'],
       ordered: true, layout: 'steps',
     },
-    { id: 'source', heading: de ? 'Praxisfall' : 'Case study', links: [{ label: de ? 'Telegram-Eingang und Belegjournal' : 'Telegram intake and document journal', href: RECEIPT_CASES[de ? 0 : 1] }] },
+    { id: 'source', heading: de ? 'Belegjournal' : 'Document journal', links: [{ label: de ? 'Telegram-Eingang und Belegjournal' : 'Telegram intake and document journal', href: RECEIPT_CASES[de ? 0 : 1] }] },
   ];
 }
 
@@ -90,7 +90,7 @@ function audioSections(de: boolean): readonly PageSection[] {
       points: de ? ['Wenige kurze, anonymisierte Aufnahmen aus einem Arbeitsablauf auswählen.', 'Typische Meldungen und eine schwer verständliche Aufnahme vergleichen.', 'Festlegen, welche Informationen ein Mensch ergänzen muss. Erst danach die Anbindung an das vorhandene Ticketsystem prüfen.'] : ['Choose a few short, anonymised recordings from one process.', 'Compare typical reports and one difficult-to-understand recording.', 'Decide which fields need human input before assessing the connection to the ticket system.'],
       ordered: true, layout: 'steps',
     },
-    { id: 'source', heading: de ? 'Praxisfall' : 'Case study', links: [{ label: de ? 'Sprachnotiz mit Voxtral transkribieren' : 'Transcribe a service note with Voxtral', href: AUDIO_CASES[de ? 0 : 1] }] },
+    { id: 'source', heading: de ? 'Sprachnotiz' : 'Voice note', links: [{ label: de ? 'Sprachnotiz mit Voxtral transkribieren' : 'Transcribe a service note with Voxtral', href: AUDIO_CASES[de ? 0 : 1] }] },
   ];
 }
 

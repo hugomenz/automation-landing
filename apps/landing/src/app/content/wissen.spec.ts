@@ -130,7 +130,8 @@ describe('editorial pages', () => {
     expect(receiver.intro).toContain('Idempotency-Key');
     expect(trigger.editorialProof!.map(row => row.value[0])).toEqual(['1', '0']);
     expect(decision.callout).toMatch(/ohne ERP-Anbindung|no ERP connection/);
-    expect(article.finalCta.action.contactFormVariant).toBe('n8n-repair');
+    expect(article.finalCta.action.contactContext).toBe('process-automation');
+    expect(article.finalCta.action.contactFormVariant).toBeUndefined();
   });
 
   it.each(['de', 'en'] as const)('keeps Dolibarr draft creation separate from comparison and n8n in %s', lang => {

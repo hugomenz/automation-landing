@@ -51,7 +51,7 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
     ? { imagePath: '/og-mistral.png', imageAlt: detail.title } as const
     : nativeImage ? { imagePath: nativeImage.src, imageAlt: nativeImage.alt } : {};
   const proofDimensions = nativeImage ? { imageWidth: nativeImage.width, imageHeight: nativeImage.height } : {};
-  const gallery = detail.manualTest ? { ...allWorkflowsLink(lang), label: de ? 'Alle Praxisbeispiele' : 'All case studies' } : allWorkflowsLink(lang);
+  const gallery = allWorkflowsLink(lang);
   return {
     key: `workflow-${detail.id}-${lang}`,
     path,

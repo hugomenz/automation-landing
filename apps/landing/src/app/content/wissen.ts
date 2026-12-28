@@ -158,7 +158,7 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
         { id: 'exceptions', heading: c.negativeHeading, navigationLabel: de ? 'Vier abgewiesene Eingaben' : 'Four rejected inputs', intro: c.negativeIntro,
           evidence: { ...MAKE_IMAGES.duplicate, alt: de ? 'Make-Ausgabe DUPLICATE beim erneuten Eingang eines bereits geprüften Vorgangs.' : 'Make output DUPLICATE on a repeated input for an already reviewed record.', caption: de ? 'Abb. 3 · Dubletten-Nachweis: Originaldatensatz bleibt unverändert.' : 'Fig. 3 · Duplicate check: the original record remains unchanged.' },
           editorialCalloutKind: 'limit', callout: c.limit },
-        { id: 'source', heading: de ? 'Praxisfall & Kontakt' : 'Case study & contact', links: [{ label: c.caseLabel, href: ORDER_CASE[i] }] },
+        { id: 'source', heading: de ? 'Auftragsprüfung' : 'Order checks', links: [{ label: c.caseLabel, href: ORDER_CASE[i] }] },
       ],
       schemaKinds: ['WebPage', 'BreadcrumbList', 'Person'],
     },

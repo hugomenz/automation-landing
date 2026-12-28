@@ -27,9 +27,9 @@ On Services, use the existing Angular list, content links and enquiry dialog. Ea
 3. Update the matching entry in `apps/landing/src/app/content/sector-examples.ts` in both languages. Reserve the homepage for three distinct tasks. Keep additional workflows in the catalogue. Do not pre-link draft routes.
 4. Verify the locale pair, the link and the original evidence with `sector-examples.spec.ts`, the full test suite and the prerender check. Exercise both entry points, the gallery, Back and the contact retry with outbound requests intercepted.
 
-## Search and repair test
+## Order automation and retry evidence
 
-A visitor arriving at the n8n test from search or the homepage wants to understand why a retry can create a duplicate and what information Hugo needs to investigate. Keep the existing German and English destinations. Put the cause and the role of the event key immediately under the test heading. Follow it with who ran the synthetic test, its setup, and the before, after and rollback rows. Keep the guidance for a first enquiry in the existing keyboard-accessible questions.
+A buyer comparing automation options can identify a manual order entry step, decide who approves it and see how to avoid duplicate orders on retry. Keep the existing German and English destinations. Put the cause and the role of the event key immediately under the test heading. Follow it with who ran the synthetic test, its setup, and the before, after and rollback rows. Keep the guidance for a first enquiry in the existing keyboard-accessible questions.
 
 Use the short test name in the section picker so people can recognise the destination on narrow screens.
 
@@ -176,18 +176,18 @@ Keep the existing Angular editorial component, local IBM Plex fonts, surface and
 
 Preserve the difference between local HTTP requests, a manual WISO expense, XML checks, a local REST draft and a separate in-memory comparison. The CTA selects the relevant question in the existing dialog. Test the reading path from both indexes, section links, language switching, invalid input, recovery, repeat opening and keyboard focus without sending the form. Do not add a live validation or a service connection.
 
-## Cambio de idioma y consulta sobre la reparación de n8n
+## Cambio de idioma y consulta sobre automatización con n8n
 
 Quien llega a la ficha alemana desde un enlace de trabajo puede leer la misma prueba de reintentos en inglés. Los enlaces EN de cabecera y pie llevan a la sección inglesa. Junto al resultado en inglés, un enlace en alemán devuelve al mismo ensayo. El selector de la página general de automatización conserva su pareja de páginas. Las dos secciones siguen siendo accesibles por enlace directo en el HTML prerenderizado. El ensayo traducido forma parte de una página general y conserva las canónicas y los alternates existentes.
 
-El CTA «Fehler beschreiben» de la ficha y el CTA «Describe the error» junto al ensayo inglés reutilizan el diálogo existente. Piden el paso que falla, lo que se esperaba y lo que ocurrió. El contexto enviado sigue siendo process-automation. El primer campo recibe el foco y Escape devuelve al control de origen. Se conserva IBM Plex, la jerarquía, los tokens, el orden de tabulación, los estados de validación y recuperación y las transiciones del diálogo. Los enlaces y el botón se adaptan con el flujo existente.
+«Ablauf besprechen» en la ficha y «Discuss your workflow» junto al ensayo inglés abren el diálogo de automatización. Piden el paso manual y el resultado deseado. Los enlaces antiguos de reparación también seleccionan process-automation sin enviar una variante. Cada caso identifica una vez el entorno y los límites del ensayo. El primer campo recibe el foco y Escape devuelve al control de origen. Se conserva IBM Plex, la jerarquía, los tokens, el orden de tabulación, los estados de validación y recuperación y las transiciones del diálogo. Los enlaces y el botón se adaptan con el flujo existente.
 
 La comprobación cubre ida y vuelta a la prueba en las dos lenguas, teclado, móvil, reflujo, movimiento reducido, reapertura del diálogo y recuperación ante un error de transporte interceptado en local.
 ### Workflow catalogue and case detail refresh · 2026-12-11
 
 A visitor starts from the home page after hearing about n8n or Mistral. Use the three selected cases and the platform links in the home introduction. The Workflows tab opens one catalogue with direct jump links to n8n and Mistral and their complete sets of cards. The separate HubSpot test remains discoverable under its own name. Use the same flyer covers, IBM Plex type, spacing, surface tokens and visible focus.
 
-Each cover opens one bilingual case page with its own canonical URL. Start with a short title, one line of context and the complete diagram or editor canvas. Preserve the existing e-invoice paths and keep older case fragments on the corresponding cards. Keep the historic language-switch targets on the service page for the repair example. On a case page, use the matching DE/EN case link. The catalogue and proof remain navigable through native links and browser history, including without JavaScript.
+Each cover opens one bilingual case page with its own canonical URL. Start with a short title, one line of context and the complete diagram or editor canvas. Preserve the existing e-invoice paths and keep older case fragments on the corresponding cards. Keep the historic language-switch targets on the service page for the retry example. On a case page, use the matching DE/EN case link. The catalogue and proof remain navigable through native links and browser history, including without JavaScript.
 
 Show a full, enlarged n8n canvas where the original is available, then a short list of the verified results. Diagrams for the local Mistral implementations keep the actual stages and relevant branches in view. Give screen captures from Mistral Studio their own factual captions. A diagram carries its source and a screenshot carries its execution context. Treat node labels, proof status and key results as readable text. Let diagrams reflow on small screens. Link a canvas image to its original resolution for inspection. Keep motion static and use the existing contact and code-disclosure controls.
 

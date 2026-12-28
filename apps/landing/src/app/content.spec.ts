@@ -248,7 +248,7 @@ describe('bilingual pages', () => {
     }
   });
 
-  it('links the same n8n repair test in both languages', () => {
+  it('links the same n8n retry test in both languages', () => {
     const german = getPageByKey('n8n-consulting-stuttgart');
     const english = getPageByKey('process-automation-en');
     const germanTest = german.sections.find((section) => section.id === 'n8n-reparatur-test');
@@ -264,7 +264,7 @@ describe('bilingual pages', () => {
     expect(english.header?.languagePath).toBe('/leistungen/prozessautomatisierung/');
   });
 
-  it('links the real Stuttgart translations and leaves n8n repair DE-only', () => {
+  it('links the real Stuttgart translations and leaves n8n consulting DE-only', () => {
     const de = getPageByKey('stuttgart');
     const en = getPageByKey('stuttgart-en');
     expect(de.header?.languagePath).toBe(en.path);
@@ -759,16 +759,18 @@ describe('service positioning and contact intent', () => {
     }
   });
 
-  it('uses the repair form copy for the repair actions within the automation context', () => {
+  it('routes both n8n enquiries to process automation', () => {
     const german = getPageByKey('n8n-consulting-stuttgart');
     const english = getPageByKey('process-automation-en');
     const englishAction = english.sections
       .find((section) => section.id === 'n8n-repair-test')?.links
       ?.find((link) => link.href === '#contact-form');
 
+    expect(german.hero.primaryCta?.label).toBe('Ablauf besprechen');
+    expect(englishAction?.label).toBe('Discuss your workflow');
     for (const action of [german.hero.primaryCta, german.finalCta.action, englishAction]) {
       expect(action?.contactContext).toBe('process-automation');
-      expect(action?.contactFormVariant).toBe('n8n-repair');
+      expect(action?.contactFormVariant).toBeUndefined();
     }
     expect(english.hero.primaryCta?.contactFormVariant).toBeUndefined();
     expect(english.finalCta.action.contactFormVariant).toBeUndefined();
