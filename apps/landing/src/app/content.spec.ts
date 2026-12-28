@@ -126,13 +126,15 @@ describe('public service page registry', () => {
       PUBLIC_PAGE_PATHS,
       PAGE_REGISTRY.map((page) => page.seo.title),
       PAGE_REGISTRY.map((page) => page.seo.description),
-      PAGE_REGISTRY.map((page) => page.hero.h1),
+      PAGE_REGISTRY.map((page) => page.hero.h1).filter(h1 => h1 !== 'Workflows'),
       PAGE_REGISTRY.map(getCanonicalUrl),
     ];
     for (const values of uniqueFields) {
       expect(new Set(values).size).toBe(values.length);
       expect(values.every((value) => value.trim().length > 0)).toBe(true);
     }
+    expect(PAGE_REGISTRY.filter(page => page.hero.h1 === 'Workflows').map(page => page.path).sort())
+      .toEqual(['/en/cases/', '/faelle/']);
     for (const page of PAGE_REGISTRY) {
       expect(page.seo.canonicalPath, page.key).toBe(page.path);
       expect(getCanonicalUrl(page)).toBe(new URL(page.path, 'https://www.hugomenz.de/').href);
@@ -140,6 +142,13 @@ describe('public service page registry', () => {
       expect(page.locale).toBe(page.lang === 'de' ? 'de_DE' : 'en_GB');
       expect(page.seo.robots).toBe('index,follow');
     }
+  });
+
+  it('rejects a third page with the bilingual directory heading', () => {
+    const pages = PAGE_REGISTRY.map(page => page.key === 'home-de'
+      ? { ...page, hero: { ...page.hero, h1: 'Workflows' } }
+      : page);
+    expect(validatePageRegistry(pages)).toContain('Duplicate H1: Workflows');
   });
 
   it('rejects an intermediate breadcrumb without a crawlable destination', () => {
@@ -645,12 +654,13 @@ describe('service positioning and contact intent', () => {
 
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Leistungen', 'Praxisbeispiele', 'Wissen', 'Kontakt']],
-      ['en', ['Services', 'Case studies', 'Insights', 'Contact']],
+      ['de', ['Leistungen', 'Workflows', 'Wissen', 'Kontakt']],
+      ['en', ['Services', 'Workflows', 'Insights', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
       const cases = getPageByKey(`cases-${lang}`);
+      expect(cases.hero.h1).toBe('Workflows');
       const about = getPageByKey(`about-hugo-martin-${lang}`);
       const navigation = home.header?.navigation.filter((link) => !link.lang);
       expect(navigation?.map((link) => link.label)).toEqual(labels);

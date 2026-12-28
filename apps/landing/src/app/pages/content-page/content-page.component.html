@@ -119,7 +119,7 @@
           <p class="eyebrow">{{ page.hero.kicker }}</p>
         }
         <h1 [attr.id]="isAccounting ? 'beleg' : null">{{ page.hero.h1 }}</h1>
-        @if (page.hero.lead) {
+        @if (page.hero.lead && !isCatalogue) {
           <p class="hero-lead" [attr.id]="isAccounting ? 'weg' : null">{{ page.hero.lead }}</p>
         }
         @if (!isHome && !isCatalogue && page.hero.sectionLinks; as links) {
@@ -240,7 +240,8 @@
     <div class="container">
       <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
-          <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
+          <div class="flow-designer" [class.designer-capture]="page.key.startsWith('workflow-power-automate-')"
+            [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
             <button class="flow-map" [appCapture]="overview.image" [captureLang]="page.lang">
               <img [src]="overview.image.src" [alt]="overview.image.alt"
                 [width]="overview.image.width" [height]="overview.image.height" fetchpriority="high" />
@@ -311,61 +312,99 @@
   } @else { <ng-container *ngTemplateOutlet="fullOverview" /> }
 
   @if (isCatalogue) {
-<section class="container catalogue-filter" [attr.aria-label]="de ? 'Praxisbeispiele filtern' : 'Filter case studies'">
-  @for (category of categories; track category.id) {
-    <button type="button" [attr.aria-pressed]="catalogueFilter() === category.id" (click)="selectCategory(category.id)">{{ de ? category.de : category.en }}</button>
-  }
-</section>
-<section class="section stitch-catalogue" id="cases">
-  <div class="container">
-    <div class="catalog-featured">
-      @for (entry of catalogueFeatured; track entry.item.id) {
-        <article class="stitch-evidence-card" [hidden]="!matchesCategory(entry.category)" [id]="entry.item.id" [attr.data-category]="entry.category">
-          @if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
-          @if (isEditorialArtwork(entry.item.cover?.image?.src) && entry.item.cover; as cover) {
-            <div class="brand-cover"><img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="lazy" /><div class="brand-cover-copy"><span class="brand-platform">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span><h3>{{ entry.item.title }}</h3></div></div>
-          } @else { <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span> }
-          <strong class="proof-result">{{ entry.item.previewResult }}</strong>
-          <p>{{ entry.item.body }}</p>
-          @if (entry.item.preview; as photo) {
-            <details class="catalog-proof-disclosure proof-disclosure"><summary>{{ de ? 'Originalaufnahme ansehen' : 'See original screenshot' }}</summary><button class="proof-picture" [class.picture-cut]="entry.item.id==='invoice-review'" [appCapture]="entry.item.id === 'invoice-review' ? invoiceBranch : photo" [captureLang]="page.lang"><img [src]="entry.item.id === 'invoice-review' ? '/workflow-evidence/n8n-invoice-review-nodes.png' : photo.src" [alt]="photo.alt" [width]="entry.item.id === 'invoice-review' ? 332 : photo.width" [height]="entry.item.id === 'invoice-review' ? 150 : photo.height" /></button></details>
+    <section class="container case-facets" [attr.aria-label]="de ? 'Praxisbeispiele filtern' : 'Filter case studies'">
+      <div class="directory-actions">
+        <button class="view-all btn btn-primary" type="button" aria-controls="cases" (click)="toggleList()">
+          @if (listView() && unfiltered()) {
+            {{ de ? 'Nach Plattform' : 'By platform' }}
+          } @else {
+            {{ de ? 'Alle Workflows' : 'All workflows' }} ({{ catalogue.length }})
           }
-          <a class="text-link" [href]="entry.item.link!.href">{{ entry.item.link!.label }} →</a>
-        </article>
+        </button>
+        <button class="task-toggle" type="button" id="task" [attr.aria-expanded]="tasksOpen()" aria-controls="task-options"
+          (click)="tasksOpen.set(!tasksOpen()); saveIndex()">
+          {{ de ? 'Aufgabe' : 'Task' }} <span aria-hidden="true">{{ tasksOpen() ? '−' : '+' }}</span>
+        </button>
+        @if (!unfiltered()) {
+          <button class="reset-filters" type="button" (click)="resetIndex()">{{ de ? 'Filter zurücksetzen' : 'Reset filters' }}</button>
+        }
+      </div>
+      <div class="catalogue-filter" role="group" id="task-options" [hidden]="!tasksOpen()" aria-labelledby="task">
+        @for (category of categories; track category.id) {
+          <button type="button" [attr.aria-pressed]="selection().task === category.id" aria-controls="cases"
+            [attr.aria-describedby]="'task-total-' + category.id" (click)="applyFilters({ task: category.id })">
+            {{ de ? category.de : category.en }}
+            <span aria-hidden="true" [id]="'task-total-' + category.id">{{ results().tasks.get(category.id) ?? 0 }}</span>
+          </button>
+        }
+      </div>
+      <h2 id="technology">{{ de ? 'Plattformen und Werkzeuge' : 'Platforms and tools' }}</h2>
+      <div class="technology-filter" role="group" aria-labelledby="technology">
+        @for (name of technologies; track name; let i = $index) {
+          <button type="button" [attr.aria-pressed]="selection().technology === name" aria-controls="cases"
+            [attr.aria-describedby]="'tech-total-' + i" (click)="applyFilters({ technology: name })">
+            {{ name === 'all' ? (de ? 'Alle' : 'All') : name }}
+            <span aria-hidden="true" [id]="'tech-total-' + i">{{ results().technologies.get(name) ?? 0 }}</span>
+          </button>
+        }
+      </div>
+      <div class="result-line" role="status" aria-atomic="true">
+        @if (!grouped()) {
+          <span>{{ selectedLabels() || (de ? 'Alle Workflows' : 'All workflows') }}</span>
+          <strong>{{ results().matches.size }}
+            {{ de ? (results().matches.size === 1 ? 'Beispiel' : 'Beispiele') : (results().matches.size === 1 ? 'example' : 'examples') }}
+          </strong>
+        }
+      </div>
+    </section>
+    <section class="container stitch-catalogue" id="cases" tabindex="-1" [attr.aria-label]="de ? 'Ergebnisse' : 'Results'">
+      @if (results().matches.size === 0) {
+        <div class="empty-results">
+          <h2>{{ de ? 'Kein Beispiel für diese Auswahl' : 'No examples match these filters' }}</h2>
+          <p>{{ de ? 'Für „' + categoryLabel(selection().task) + '“ gibt es noch kein Beispiel mit ' + selection().technology + '.'
+                   : 'There is no ' + selection().technology + ' example for “' + categoryLabel(selection().task) + '” yet.' }}</p>
+          <button class="text-link" type="button" (click)="clearTask()">
+            {{ de ? 'Alle Beispiele mit ' + selection().technology + ' anzeigen' : 'Show all ' + selection().technology + ' examples' }} →
+          </button>
+        </div>
       }
-    </div>
-    <h2 class="catalog-list-title">{{ de ? 'Weitere Workflows' : 'More workflows' }}</h2>
-    <div class="stitch-catalog-list">
-      @for (entry of catalogueRest; track entry.item.id; let i = $index) {
-        <article class="catalog-row" [class.no-thumbnail]="!entry.item.preview && !isEditorialArtwork(entry.item.cover?.image?.src)" [hidden]="!matchesCategory(entry.category) || (catalogueFilter() === 'all' && i >= 4 && !catalogueExpanded())" [id]="entry.item.id" [attr.data-category]="entry.category">
-          @if (isEditorialArtwork(entry.item.cover?.image?.src) && entry.item.cover; as cover) {
-            <div class="catalog-thumbnail catalog-art-thumbnail"><img class="brand-cover-art" [src]="cover.image.src" alt="" [width]="cover.image.width" [height]="cover.image.height" loading="lazy" decoding="async" /></div>
-          } @else if (entry.item.preview; as photo) {
-            <button class="catalog-thumbnail" [appCapture]="photo" [captureLang]="page.lang"><img [src]="photo.src" [alt]="photo.alt" [width]="photo.width" [height]="photo.height" loading="lazy" decoding="async" /></button>
-          }
-          <div class="catalog-row-copy">@if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
-          <span class="catalog-metadata">{{ categoryLabel(entry.category) }} · {{ entry.platform }}</span>
-            <h3>{{ entry.item.title }}</h3><p>{{ entry.item.body }}</p>
+      <div [class.platform-groups]="grouped()" [class.complete-list]="!grouped()">
+        @for (group of groups; track group.name) {
+          <div class="workflow-group" [attr.data-platform]="group.name">
+            @if (group.name === 'Mistral') { <span class="catalog-anchor" id="mistral-workflows"></span> }
+            @if (group.name === 'Power Automate') { <span class="catalog-anchor" id="power-automate-workflows"></span> }
+            @if (grouped()) {
+              <h2>{{ group.name }} <span>{{ group.rows.length }}</span></h2>
+            }
+            @for (entry of group.rows; track entry.item.id; let i = $index) {
+              <article [id]="entry.item.id" [attr.data-category]="entry.category" [attr.data-technologies]="technologiesOf(entry).join('|')"
+                [hidden]="!results().matches.has(entry) || (grouped() && i >= 3 && !expanded().includes(group.name))">
+                @if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
+                <a [href]="entry.item.link!.href" (click)="saveIndex(entry.item.id)">
+                  <span class="case-name">{{ entry.item.title }}</span>
+                  <span class="case-context">
+                    {{ context(entry) }}
+                  </span>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                </a>
+              </article>
+              @if (grouped() && i === 2 && group.extraIds) {
+                <button type="button" class="expand-group" (click)="toggleGroup(group.name)"
+                  [attr.aria-controls]="group.extraIds" [attr.aria-expanded]="expanded().includes(group.name)">
+                  @if (expanded().includes(group.name)) {
+                    {{ de ? 'Weniger anzeigen' : 'Show fewer cases' }}
+                  } @else {
+                    {{ de ? 'Alle ' + group.rows.length + ' Fälle ansehen' : 'View all ' + group.rows.length + ' cases' }}
+                  }
+                  <span class="visually-hidden">{{ group.name }}</span>
+                  <span aria-hidden="true">{{ expanded().includes(group.name) ? '−' : '+' }}</span>
+                </button>
+              }
+            }
           </div>
-          <a class="text-link" [href]="entry.item.link!.href">{{ entry.item.link!.label }} →</a>
-        </article>
-      }
-    </div>
-    @if (catalogueFilter() === 'all') {
-      <button class="catalog-more text-link" type="button" [attr.aria-expanded]="catalogueExpanded()" (click)="catalogueExpanded.set(!catalogueExpanded())">{{ catalogueExpanded() ? (de ? 'Weniger Beispiele anzeigen' : 'Show fewer examples') : (de ? 'Weitere Beispiele anzeigen' : 'Show more examples') }}</button>
-    }
-    <div class="catalog-anchors" id="mistral-workflows" [hidden]="catalogueFilter() !== 'all' && catalogueFilter() !== 'communication'"><a class="text-link" [href]="pairs.mistralCases[langIndex]">{{ de ? 'Weitere Mistral-Studio-Tests' : 'More Mistral Studio tests' }} →</a><a class="text-link" [href]="pairs.mcpProjects[langIndex]">{{ de ? 'Lokale MCP-Tests' : 'Local MCP tests' }} →</a></div>
-
-    <div id="power-automate-workflows" class="catalog-archive">
-      <details class="section-code" data-designer-archive [hidden]="catalogueFilter() !== 'all'">
-        <summary>{{ de ? 'Archiv: Power-Automate-Designer (8 Übungen)' : 'Archive: Power Automate designer (8 exercises)' }}</summary>
-        <p>{{ de ? 'Acht Designerübungen mit fiktiven Daten und simulierten Verbindungen. Keine getestete Live-Anbindung.' : 'Eight designer exercises with sample data and simulated connections. No live connection was tested.' }}</p>
-        <ul class="archive-links">@for (item of catalogueArchive; track item.id) { @if (item.link) { <li [id]="item.id" tabindex="-1"><a [href]="item.link.href">{{ item.title }}</a></li> } }</ul>
-      </details>
-    </div>
-  </div>
-</section>
-
+        }
+      </div>
+    </section>
   } @else if (!directContact) {
   @for (section of page.sections; track section.id; let sectionIndex = $index) {
     <section

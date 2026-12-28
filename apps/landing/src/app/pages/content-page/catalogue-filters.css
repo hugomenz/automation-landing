@@ -1,0 +1,128 @@
+.directory-actions, .case-facets [role=group], .result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.case-facets h2, .workflow-group h2 {
+  margin: 0;
+  font: 600 1.2rem/1.35 var(--sans);
+  letter-spacing: normal;
+}
+.case-facets h2 {
+  font-size: 1rem;
+  margin: 16px 0 4px;
+}
+.case-facets button, .empty-results button, .expand-group {
+  min-height: 44px;
+  max-width: 100%;
+  font: 500 .9375rem/1.35 var(--sans);
+  cursor: pointer;
+}
+.case-facets button:not(.view-all), .empty-results button, .expand-group {
+  padding: 6px;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+}
+.case-facets .task-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.case-facets button.task-toggle { border: 1px solid #788590; border-radius: 5px; padding-inline: 12px; }
+.case-facets [role=group] {
+  gap: 4px 6px;
+  padding: 0;
+}
+.case-facets .catalogue-filter { margin-top: 10px; }
+.case-facets [role=group] button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font-size: .9rem;
+  border: 1px solid #b2bdc5;
+  background: white;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.case-facets [role=group] button:hover { background: #e1e6e9; }
+.case-facets [role=group] button[aria-pressed=true] {
+  border-color: var(--text);
+  background: var(--text);
+  color: white;
+}
+.case-facets [role=group] button span, .workflow-group h2 span {
+  color: #465b6b;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.case-facets [role=group] button[aria-pressed=true] span { color: #ffdc78; }
+.reset-filters, .empty-results button, .expand-group { text-decoration: underline; text-underline-offset: .2em; }
+.case-facets button:focus-visible, .stitch-catalogue :is(a,button):focus-visible, .stitch-catalogue:focus-visible {
+  outline: 3px solid #006491;
+  outline-offset: 2px;
+}
+.case-facets .result-line:not(:empty) {
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding: 12px 0;
+  font-size: .9375rem;
+}
+.empty-results { padding: 12px 0; }
+.empty-results h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.empty-results p { margin: 0 0 10px; }
+.case-facets [hidden], .stitch-catalogue [hidden] { display: none !important; }
+.stitch-catalogue { padding-block: 12px 48px; }
+.platform-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 28px 36px;
+}
+.workflow-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  border-bottom: 2px solid var(--text);
+  padding-block: 6px 10px;
+}
+.workflow-group article, .workflow-group { position: relative; }
+.workflow-group .catalog-anchor { position: absolute; top: 0; }
+.workflow-group article, .workflow-group .catalog-anchor, .stitch-catalogue { scroll-margin-top: 6rem; }
+.workflow-group article a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 9px 12px;
+  background: white;
+  min-height: 64px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.workflow-group article a:hover { background: #e9edef; }
+.workflow-group article a:hover .case-name { text-decoration: underline; }
+.case-name { font: 600 1rem/1.35 var(--sans); }
+.case-context { grid-column: 1; font: 400 .875rem/1.35 var(--sans); color: #425160; }
+.case-arrow { grid-area: 1/2/3; font-size: 1.2rem; }
+.technology-filter button span::before { content: '('; }
+.technology-filter button span::after { content: ')'; }
+.expand-group .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 920px) {
+  .complete-list article a { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; }
+  .complete-list .case-context, .complete-list .case-arrow { grid-area: auto; }
+}
+@media (max-width: 800px) {
+  .platform-groups { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 600px) {
+  .case-facets [role=group] { gap: 4px; }
+  .case-facets [role=group] button { gap: .3em; font-size: .875rem; padding-inline: 6px; }
+  .case-name { font-size: .9375rem; }
+  .case-context { font-size: .8125rem; }
+}
