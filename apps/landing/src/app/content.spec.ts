@@ -645,12 +645,13 @@ describe('service positioning and contact intent', () => {
 
   it('links straight to workflow examples and keeps Angular evidence reachable from About', () => {
     for (const [lang, labels] of [
-      ['de', ['Leistungen', 'Praxisbeispiele', 'Wissen', 'Kontakt']],
-      ['en', ['Services', 'Case studies', 'Insights', 'Contact']],
+      ['de', ['Leistungen', 'Workflows', 'Wissen', 'Kontakt']],
+      ['en', ['Services', 'Workflows', 'Insights', 'Contact']],
     ] as const) {
       const home = getPageByKey(`home-${lang}`);
       const automation = getPageByKey(`process-automation-${lang}`);
       const cases = getPageByKey(`cases-${lang}`);
+      expect(cases.hero.h1).toBe('Workflows');
       const about = getPageByKey(`about-hugo-martin-${lang}`);
       const navigation = home.header?.navigation.filter((link) => !link.lang);
       expect(navigation?.map((link) => link.label)).toEqual(labels);

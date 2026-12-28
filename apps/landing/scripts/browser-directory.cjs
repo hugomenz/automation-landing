@@ -1,6 +1,15 @@
 const assert = require('node:assert/strict');
 
 module.exports = async function checkDirectory(page, categories, de) {
+  assert.equal(await page.locator('h1').innerText(), 'Workflows');
+  const path = de ? '/faelle/' : '/en/cases/';
+  assert.equal((await page.locator('app-header #primary-nav a[href="' + path + '"]').textContent()).trim(), 'Workflows');
+  assert.equal(await page.locator('.catalog-archive, .catalog-anchors a, [data-designer-archive]').count(), 0);
+  for (const platform of ['Mistral', 'MCP', 'Power Automate']) {
+    const group = page.locator('.workflow-group[data-platform="' + platform + '"]');
+    assert(await group.locator('h2').isVisible(), platform);
+    assert.equal(await group.locator('article:visible').count(), 3);
+  }
   const rows = page.locator('.stitch-catalogue article[data-category]');
   const shown = rows.filter({ visible: true });
   const waitForState = async (locator, attr, value) => {

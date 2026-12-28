@@ -381,7 +381,7 @@ function casesPage(lang: PageLanguage): PageDefinition {
       { label: 'Workflows', path },
     ],
     hero: {
-      h1: de ? 'Workflow-Verzeichnis' : 'Workflow directory',
+      h1: 'Workflows',
       lead: de ? 'Workflows nach Plattform und Aufgabe' : 'Workflows by platform and task',
 
       secondaryCta: { label: de ? 'Buchhaltung automatisieren' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
