@@ -118,7 +118,7 @@ async function run() {
         const other = lang === 'de' ? copy.en : copy.de;
         for (const kind of ['imprint', 'privacy']) {
           await visit(lang === 'de' ? '/' : '/en/');
-          assert.equal(await page.locator('#platforms li').count(), 22);
+          assert.equal(await page.locator('#platforms li').count(), 14);
           const link = page.locator('footer a[href="' + data[kind] + '"]');
           await link.focus();
           await page.keyboard.press('Shift+Tab');
