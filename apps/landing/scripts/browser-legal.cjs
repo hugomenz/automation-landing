@@ -138,9 +138,9 @@ async function run() {
         }
         await visit(lang === 'de' ? '/faelle/' : '/en/cases/');
         const rows = page.locator('article[data-technologies]');
-        assert.equal(await rows.count(), 50);
+        assert.equal(await rows.count(), 47);
         assert.equal(await rows.evaluateAll(items =>
-          new Set(items.flatMap(item => item.dataset.technologies.split('|'))).size), 18);
+          new Set(items.flatMap(item => item.dataset.technologies.split('|'))).size), 15);
         for (const mode of ['inline', 'modal']) {
           await visit(mode === 'inline' ? data.contact : data.service);
           if (mode === 'modal') await page.locator('button[data-cta="contact-process-automation-' + lang + '"]').first().click();

@@ -63,7 +63,7 @@ After `npm ci` in `apps/landing`, run `npm run build:legal-local`. Serve only `d
 
 ### Evidence and release checklist
 
-- [x] The current sitemap has 131 public pages without these notices. The deployment workflow targets GitHub Pages. Fonts are served locally.
+- [x] The current sitemap has 133 public pages without these notices. The deployment workflow targets GitHub Pages. Fonts are served locally.
 - [x] The form requires a name, email and a 20 to 1,000 character message. Phone is optional. The payload includes source, context, optional variant and page URL with selected fragments and no query. Its configured destination is a Make EU endpoint. No submission or downstream record was inspected.
 - [x] Drafts use memory. The rate limiter reads session storage and records a count and timestamps after success. No new storage or consent control is introduced.
 - [ ] Verify the provider, publishable establishment address, business email and direct contact. Check any applicable representation, legal form, register, regulatory and business identifier requirements under [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html). Keep private documents and personal identifiers outside this repository.
