@@ -8,11 +8,22 @@ MCP is explained through its use: connecting AI applications with tools and cont
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
-## First-screen focus
+## First-screen focus and service examples
 
-Give a visitor one direct way to discuss a project and four service links in the first viewport. Use the established IBM Plex heading at 44 px on wide screens and about 28 px on phones. Keep Hugo’s existing portrait on desktop. On a phone, give the heading the whole line. Lead with business processes. Name accounting, orders and approvals together. Link to the accounting pilot and n8n repair.
+A business owner should be able to recognise a manual step, see evidence of a test and ask what a project would involve. Keep one primary enquiry action on the home page and the existing five service rows. The mobile services link and the desktop navigation lead to the same overview. A second action on that overview jumps to `/leistungen/#branchen` or `/en/services/#industries`. The next Tab reaches the first example. Keep the existing catalogue, knowledge section and contact routes.
 
-Two layouts were considered. A second invoice canvas beside the headline would repeat the first workflow example and make the editor too small to interpret. The portrait leaves the real screens in one stable gallery. A single navy strip links six tested examples, including the Telegram test bot. Keep WhatsApp and Slack as optional channels and WISO MeinBüro in preparation, outside those links. Use names when logo usage is unclear. Only the case links use icons, without a partnership claim. The [Telegram icon](https://telegram.org/img/t_logo.svg) is from the [official press resources](https://telegram.org/press). See the [n8n](https://guidelines.n8n.design/logo), [Mistral](https://mistral.ai/brand), [Microsoft documentation](https://learn.microsoft.com/en-us/power-platform/guidance/icons) and [Slack](https://slack.com/terms-of-service/slack-brand) guidelines. Scope belongs alongside individual results.
+Use IBM Plex Sans, the site's light surfaces, `--border` rules and `--accent-bright` focus ring. Keep the technology names static. Label Lexware Office as a read-only contact search in the sample group. Link to its access test from Services. Separate tests with sample data, manual checks and connections that still need assessment. Names identify tools, without implying partnerships. Retain the assets and credits in `apps/landing/public/workflow-logos/ATTRIBUTION.txt`. On phones, prioritise examples before the status strip. When enlarged text leaves too little room for a decorative cover, let the question use its full width. Keep the original screenshot available in the keyboard-operated disclosure and viewer.
+
+The [Telegram icon](https://telegram.org/img/t_logo.svg) is from the [official press resources](https://telegram.org/press). See the [n8n](https://guidelines.n8n.design/logo), [Mistral](https://mistral.ai/brand), [Microsoft documentation](https://learn.microsoft.com/en-us/power-platform/guidance/icons) and [Slack](https://slack.com/terms-of-service/slack-brand) guidelines.
+
+On Services, use the existing Angular list, content links and enquiry dialog. Each row gives the sector, a concrete task, the scope of the test and one link. Wide screens align the columns. Phones stack them in reading order. There is no new interaction library or motion. Preserve focus on return from the viewer and keep a recoverable enquiry draft on an error.
+
+### Adding the next example
+
+1. Confirm the published German and English destinations, their reciprocal language links, canonical URLs and indexability. Reuse an existing case or article if it already covers the same question.
+2. Check original captures against the sample input and recorded result. Specify whether the run was local, manual, simulated or connected. Keep the human decision and missing integrations explicit. Never turn separate checks into an end-to-end claim.
+3. Update the matching entry in `apps/landing/src/app/content/sector-examples.ts` in both languages. Reserve the homepage for three distinct tasks. Keep additional workflows in the catalogue. Do not pre-link draft routes.
+4. Verify the locale pair, the link and the original evidence with `sector-examples.spec.ts`, the full test suite and the prerender check. Exercise both entry points, the gallery, Back and the contact retry with outbound requests intercepted.
 
 ## Search and repair test
 
@@ -35,6 +46,12 @@ Test direct locale URLs, gallery navigation, browser Back, keyboard operation an
 Case links, section navigation and direct fragment URLs scroll to their destinations immediately. Angular's trailing-slash strategy keeps native section links on the current document. The browser handles the anchor and history with a consistent header clearance. Keep the URL fragment so a reader can share the section. Test normal and reduced motion on direct entry and when moving between sections.
 
 The order entry service and the Dolibarr case link to each other in the same language. Keep the service H1 and the existing IBM Plex layout. Show the draft outcome and the limit of sequential submissions next to the example. Reuse one contextual text link under the case result with the existing focus outline and no new motion.
+
+### Property handover records
+
+A manager looking for the latest service report needs to distinguish an unchecked unit folder from a missing record. Open the case from the property management filter. Show the building, unit and subfolder in the existing ordered workflow diagram, with the two review queues and the local test boundary in readable HTML. There was no etg24 connection. A screenshot or a thumbnail of another workflow would misrepresent this test.
+
+Reuse the Angular workflow page, text-only catalogue row, IBM Plex type, spacing, focus outline and process automation contact dialog. Keep the four steps in reading order when the diagram stacks on narrow screens. Use existing motion settings and text for all outcomes. Both locales link to the results, the catalogue and a first conversation using an empty folder structure.
 
 ### Gallery covers from the A5 flyers
 
@@ -230,8 +247,22 @@ A visitor coming from QA Automation or the QA case can request a test without sp
 
 Keep the compact action group, IBM Plex Sans, warm primary action on navy, light secondary action and visible focus ring. Stack actions at phone widths. Preserve reduced motion, error recovery and focus return on Escape. Store only the selected category on the current history entry. Back restores the filter, independent visits start unfiltered and direct anchors still reveal their target.
 
+## Werk 17 · From stock check to purchase request
+
+The buyer at a small manufacturer opens Case studies, filters for Orders and follows one M-17 order. They need the quantity short, who reviews the proposal and what happens when the same order arrives again. Keep the case in the first four rows below the two featured examples. Keep Lexware visible in this first set too. The Fava and WISO cases remain available via Accounting and Show more examples. Link directly to both translations and to the result and captures.
+
+Show the shortage in the existing result panel, with requested and available quantities in a definition list. Put the complete local n8n canvas immediately below it. Use the existing four-step ledger for the order, then compare the other outcomes in text. Keep the trace of the repeat distinct from the original run. Label the fictional business, simulated stock data and pending decision where the reader encounters them. The screenshots are evidence. The page has no operational controls.
+
+Use the current IBM Plex Sans and Mono, surface and border tokens, blue links, focus indicator and image viewer. A narrow screen stacks quantities, workflow and captions. Keep the evidence readable in HTML if images fail. No new motion, external components or fonts. Verify the catalogue filter, Back, repeat inspection at actual size, language switch, contact validation, text zoom and the static result link.
+
+## Work reports before filing
+
+Dispatch staff use Orders to compare A-02 and B-02. The case follows the existing Werk 17 and Lexware entries, preserving the four initially visible catalogue rows. Its local-check diagram shows a manual correction to the building number. The walkthrough and result explain why the two versions of one report need a single review. Keep run dates in the private evidence.
+
+Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and the existing narrow-screen stacking. Keep both language links, result anchors and return navigation. The example is a local run with fictional data and has no new controls, dependencies or animation.
+
 ## Unloading slot at Messe Stuttgart
 
-Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Use the existing Orders row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
+Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Keep the featured rows intact. Place this case after the work reports in Orders. Use the existing catalogue row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
 
 Keep IBM Plex Sans and Mono, existing surface and text tokens, and the standard focus outline. Stack the four stages on narrow screens. The evidence is static HTML. Reuse the dialog's validation, retry and confirmation states without adding motion or dependencies.

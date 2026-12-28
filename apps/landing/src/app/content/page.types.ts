@@ -248,6 +248,11 @@ export interface PageFooterCopy {
 export type WorkflowOverview = {
   readonly caption: string;
   readonly resultLinkLabel?: string;
+  readonly resultPanel?: {
+    readonly label: string;
+    readonly outcome: string;
+    readonly rows: readonly (readonly [string, string])[];
+  };
   readonly evidenceKind?: 'n8n-editor' | 'make-editor' | 'local-check';
 } & (
   | { readonly image: PageImage; readonly parts?: readonly PageImage[]; readonly featuredPart?: number }

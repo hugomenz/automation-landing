@@ -355,6 +355,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
   </url>
   <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/werk-17/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/werk-17/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/werk-17/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/werk-17/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/werk-17/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/werk-17/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/werk-17/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/werk-17/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/verwalterwechsel/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/verwalterwechsel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/property-handover/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/verwalterwechsel/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/property-handover/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/verwalterwechsel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/property-handover/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/verwalterwechsel/" />
+  </url>
+  <url>
     <loc>https://www.hugomenz.de/faelle/n8n/messe-stuttgart-zeitfenster/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/messe-stuttgart-zeitfenster/" />
@@ -381,6 +409,34 @@
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/retry-repair/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/retry-reparatur/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/work-reports/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/work-reports/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/work-reports/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/arbeitsnachweise/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/n8n/sets-je-lager/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/sets-je-lager/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/bundle-stock-by-location/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/sets-je-lager/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/n8n/bundle-stock-by-location/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/sets-je-lager/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/bundle-stock-by-location/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/sets-je-lager/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/n8n/bestellung-wiederholen/</loc>

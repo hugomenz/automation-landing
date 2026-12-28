@@ -60,7 +60,7 @@
  .proof-picture.picture-cut{padding:10px;}
  .proof-picture.picture-cut img{max-height:190px;}
  .platform-layout{grid-template-columns:1fr;gap:16px;}
- .pending-platforms{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .stitch-home .platform-layout>div+div{border-top:1px solid var(--border);padding-top:12px;}
  .stitch-home-close .home-profile{grid-template-columns:64px minmax(0,1fr);gap:12px;}
  .stitch-home-close .home-profile>img{width:64px;height:64px;align-self:start;}
  .home-profile app-content-link{grid-column:1/-1;}
@@ -74,3 +74,13 @@
  .page .hero-portrait{max-width:100px;}
 }
 @media(max-width:360px){.stitch-home .service-links li{grid-template-columns:minmax(0,1fr);} .stitch-home .service-links .mobile-service-copy{text-align:left;}}
+
+/* Keep the same reading columns across rows, including long translated links. */
+.page-services .item-card app-content-link { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@media (min-width:761px) {
+  .page-services .item-grid.list-layout .item-card {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr) minmax(0, 11rem);
+    padding-block: 18px;
+  }
+  .page-services .item-grid.list-layout .item-card app-content-link { justify-self: end; }
+}

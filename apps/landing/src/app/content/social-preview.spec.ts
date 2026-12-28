@@ -5,6 +5,8 @@ import { PAGE_REGISTRY } from './page.registry';
 describe('Localized social preview artwork', () => {
   it('uses the locale-specific default while preserving native case images', () => {
     const nativeImages = new Map([
+      ['/faelle/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
+      ['/en/cases/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
       ['/faelle/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
       ['/en/cases/accounting/reverse-entry/', '/workflow-evidence/fava-journal.png'],
       ['/faelle/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],

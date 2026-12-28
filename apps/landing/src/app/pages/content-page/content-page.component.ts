@@ -66,17 +66,17 @@ export class ContentPageComponent {
   readonly isCommercial = this.page.key.startsWith('process-automation-');
   readonly isServices = this.page.key.startsWith('services-overview-');
   readonly serviceText = this.de ? [
-    ['E-Mail, Formulare und Fachsysteme stabil verbinden.', 'E-Mail & Systeme'],
-    ['Eingangsrechnungen und Belege vorab prüfen.', 'Belege'],
-    ['Anfragen vorsortieren, Entwürfe zur Freigabe vorlegen.', 'Sortierung & Entwurf'],
-    ['Wartbare Oberflächen und interne Werkzeuge.', 'Webanwendungen'],
-    ['Tests für Webanwendungen und kritische Abläufe.', 'Tests für Webanwendungen'],
+    ['Bestellungen ins ERP übertragen.', 'Auftrag ins ERP'],
+    ['Doppelte Rechnungen erkennen.', 'Belege'],
+    ['Anfragen sortieren und Antworten entwerfen.', 'Antwortentwurf'],
+    ['Interne Formulare weiterentwickeln.', 'Webanwendungen'],
+    ['Bestellabläufe im Browser testen.', 'Bestelltests'],
   ] : [
-    ['Connect email, forms and business systems reliably.', 'Email & systems'],
-    ['Check incoming invoices and receipts in advance.', 'Documents'],
-    ['Sort requests and prepare drafts for approval.', 'Sorting & drafts'],
-    ['Maintainable interfaces and internal tools.', 'Web applications'],
-    ['Test web applications and critical processes.', 'Application tests'],
+    ['Transfer orders to your ERP.', 'Order entry'],
+    ['Flag potential duplicate invoices.', 'Documents'],
+    ['Sort requests and draft replies.', 'Draft replies'],
+    ['Improve internal forms and tools.', 'Web applications'],
+    ['Test order entry in the browser.', 'Order entry tests'],
   ];
   readonly categories = [
     { id: 'all', de: 'Alle', en: 'All' },
@@ -85,6 +85,7 @@ export class ContentPageComponent {
     { id: 'communication', de: 'Kommunikation / KI', en: 'Communication / AI' },
     { id: 'repair', de: 'Reparatur', en: 'Repair' },
     { id: 'software', de: 'QA', en: 'QA' },
+    { id: 'property', de: 'Hausverwaltung', en: 'Property management' },
   ] as const;
   readonly catalogueFilter = signal('all');
   readonly catalogueExpanded = signal(false);
@@ -102,11 +103,18 @@ export class ContentPageComponent {
       previewResult: this.de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft' } },
   ];
   readonly catalogueRest = !this.isCatalogue ? [] : [
-    ...(this.page.sections.find(s => s.id === 'trade-fair')?.items ?? []).map(item => ({ category: 'orders', platform: 'n8n', item })),
+    ...(this.page.sections.find(s => s.id === 'workshop')?.items ?? [])
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
     ...this.catalogueMake.map(item => ({ category: item.id === 'make-order-review' ? 'orders' : 'accounting', platform: 'Make', item })),
-    { category: 'accounting', platform: 'Fava / Beancount', item: favaCard(this.page.lang) },
     ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'Lexware Office · n8n', item })),
+    { category: 'accounting', platform: 'Fava / Beancount', item: favaCard(this.page.lang) },
     ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', item })),
+    ...(this.page.sections.find(s => s.id === 'service-reports')?.items ?? [])
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
+    ...(this.page.sections.find(s => s.id === 'trade-fair')?.items ?? [])
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
+    ...(this.page.sections.find(s => s.id === 'property-management')?.items ?? [])
+      .map(item => ({ category: 'property', platform: 'n8n', item })),
     { category: 'repair', platform: 'n8n', item: { ...this.catalogueSource.find(x=>x.id==='retry-repair')!, preview: n8nCaptures('retry-repair', this.page.lang)[3] } },
     { category: 'communication', platform: 'Telegram · ' + (this.de ? 'Testeingang isoliert' : 'isolated test intake'), item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram-Testbot empfangen' : 'Receive a receipt photo through a Telegram test bot', body: this.de ? 'Isolierter Telegram-Eingangstest; Journalprüfung separat dokumentiert.' : 'Isolated Telegram intake test; journal checks documented separately.', preview: n8nCaptures('receipt-journal', this.page.lang)[2] } },
     { category: 'communication', platform: 'Mistral Studio · ' + (this.de ? 'manueller UI-Test' : 'manual UI test'), item: studioInvoiceCard(this.page.lang) },

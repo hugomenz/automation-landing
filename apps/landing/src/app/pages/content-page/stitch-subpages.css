@@ -103,7 +103,7 @@
  .page-commercial :is(#praxis,#examples) .section-content:has(.section-evidence){grid-template-columns:1fr;}
  .page-commercial :is(#praxis,#examples) .section-evidence{grid-column:1;grid-row:auto;}
 }
-.stitch-home .hero-copy h1{max-width:none;overflow-wrap:normal;word-break:normal;hyphens:none;}
+.stitch-home .hero-copy h1{max-width:none;overflow-wrap:anywhere;word-break:normal;hyphens:auto;}
 @media(max-width:360px){.stitch-home .hero-copy h1{font-size:clamp(1.55rem,7.7vw,1.875rem);overflow-wrap:anywhere;}}
 .page-accounting .hero-actions app-content-link:first-child{order:2;}.page-accounting .hero-actions app-content-link:last-child{order:1;}
 .page-angular #deliverables .item-grid.list-layout{grid-template-columns:repeat(2,minmax(0,1fr));}.page-angular #deliverables .item-grid.list-layout .item-card{display:flex;flex-direction:column;border:0;}.page-angular #deliverables .item-grid.list-layout .item-card:first-child h3{font-size:2.4rem;}

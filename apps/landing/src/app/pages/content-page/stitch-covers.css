@@ -53,3 +53,10 @@ button.catalog-thumbnail.capture-trigger { width: 100%; overflow: hidden; backgr
 button.case-window.capture-trigger { width:100%; overflow:hidden; background:var(--surface); min-height:86px; }
 .case-cover-action { width: fit-content; }
 button.capture-trigger.flow-map { width:100%; }
+
+/* Keep the wide n8n canvas legible beside the compact catalogue entries. */
+@media (max-width: 760px) {
+  #werk-17.catalog-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #werk-17 .catalog-thumbnail { height: auto; max-height: none; }
+  #werk-17 > a { grid-column: 1; }
+}

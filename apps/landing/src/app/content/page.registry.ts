@@ -1,7 +1,7 @@
 import { ACCOUNTING_DE, ACCOUNTING_EN } from './accounting';
-import { UNLOADING_PAGES } from './stuttgart-unloading';
 import { CASES_DE, CASES_EN, N8N_WORKFLOW_PAGES } from './case-gallery';
 import { ABOUT_HUGO_MARTIN_DE, CONTACT_DE } from './de/company-pages';
+import { PROPERTY_HANDOVER_PAGES } from './property-handover';
 import { STUTTGART_PAGES } from './stuttgart';
 import { HOME_DE, HOME_EN } from './home';
 import { SERVICES_OVERVIEW_DE } from './de/services-overview';
@@ -15,7 +15,11 @@ import { ABOUT_HUGO_MARTIN_EN, CONTACT_EN } from './en/company-pages';
 import { DOLIBARR_PAGES } from './dolibarr';
 import { LEXWARE_PAGES } from './lexware';
 import { FAVA_PAGES } from './fava';
+import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
+import { WERK17_PAGES } from './werk-17';
+import { UNLOADING_PAGES } from './stuttgart-unloading';
+import { WORK_REPORT_PAGES } from './work-reports';
 import { WISO_PAGES } from './wiso';
 import { EDITORIAL_PAGES } from './wissen';
 import { E_INVOICE_DE, E_INVOICE_EN } from './e-invoice-case';
@@ -66,13 +70,17 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   'mcp-projects-en',
   'mistral-cases-de',
   'mistral-cases-en',
+  ...PROPERTY_HANDOVER_PAGES.map(({ key }) => key),
   ...DOLIBARR_PAGES.map(({ key }) => key),
   ...LEXWARE_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
+  ...BUNDLE_STOCK_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
+  ...UNLOADING_PAGES.map(({ key }) => key),
+  ...WORK_REPORT_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
   ...EDITORIAL_PAGES.map(({ key }) => key),
-  ...UNLOADING_PAGES.map(({ key }) => key),
+  ...WERK17_PAGES.map(({ key }) => key),
   ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
   ...MAKE_WORKFLOW_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
@@ -106,13 +114,17 @@ export const PAGE_REGISTRY: readonly PageDefinition[] = [
   E_INVOICE_EN,
   MCP_PROJECTS_EN,
   MISTRAL_CASES_EN,
+  ...PROPERTY_HANDOVER_PAGES,
   ...DOLIBARR_PAGES,
   ...LEXWARE_PAGES,
   ...FAVA_PAGES,
+  ...BUNDLE_STOCK_PAGES,
   ...KIT_PAGES,
+  ...UNLOADING_PAGES,
+  ...WORK_REPORT_PAGES,
   ...WISO_PAGES,
   ...EDITORIAL_PAGES,
-  ...UNLOADING_PAGES,
+  ...WERK17_PAGES,
   ...N8N_WORKFLOW_PAGES,
   ...MAKE_WORKFLOW_PAGES,
   ...MISTRAL_WORKFLOW_PAGES,

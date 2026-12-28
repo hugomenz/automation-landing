@@ -58,7 +58,9 @@ const originalCovers={
  'power-automate-reconciliation.webp':'7cbfb5d0312ffb634f78910545b12b1956fa850f2522cdef1dc45588f016b693',
  'power-automate-review-queue.webp':'b63ff457fd819c706eff14ebf3f0506ce82c158c09288553d140e4aef3624cbf',
 };
+const bundlePaths=['/faelle/n8n/sets-je-lager/','/en/cases/n8n/bundle-stock-by-location/'];
 const routePairs=[
+ ...(!before ? [['bundle-stock',...bundlePaths]] : []),
  ['services','/leistungen/','/en/services/'],
  ['catalogue','/faelle/','/en/cases/'],
  ['accounting','/faelle/buchhaltung/','/en/cases/accounting/'],
@@ -76,6 +78,7 @@ const routePairs=[
  ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
  ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
  ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
+ ...(!before ? [['werk-17','/faelle/n8n/werk-17/','/en/cases/n8n/werk-17/']] : []),
  ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
  ['power-automate','/faelle/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
  ['about','/ueber-hugo-martin/','/en/about/'],
@@ -343,7 +346,7 @@ const visibleControls=()=>{
       assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
       await open(catalogue);
       const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
-      const categories=['all','accounting','orders','communication','repair','software'];
+      const categories=['all','accounting','orders','communication','repair','software','property'];
       const filters=page.locator('.catalogue-filter button');
       const catalogueRows=page.locator('.stitch-catalogue article[data-category]');
       const initialRows=await catalogueRows.count();assert(initialRows>6,'full case inventory');
@@ -352,11 +355,21 @@ const visibleControls=()=>{
       const visibleRows=()=>catalogueRows.filter({visible:true});
       const waitRows=async count=>page.waitForFunction(n=>[...document.querySelectorAll('.stitch-catalogue article[data-category]')].filter(e=>e.checkVisibility({checkVisibilityCSS:true})).length===n,count);
       assert.equal(await visibleRows().count(),6,'two featured and four more, not an endless catalogue');
+      const workshop = page.locator('#werk-17[data-category="orders"]');
+      assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
+      assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
+      assert.equal(await workshop.locator('img').getAttribute('src'),'/workflow-evidence/werk-17/Werk17Main.png');
       assert.equal(await more.getAttribute('aria-expanded'),'false');
       await more.focus();await more.press('Enter');await waitRows(initialRows);
       assert.equal(await more.getAttribute('aria-expanded'),'true');assert(await more.evaluate(e=>document.activeElement===e));
       await checkImages(page.locator('.stitch-catalogue'));
       // The Lexware access test uses a real report excerpt. Existing editorial covers stay unchanged.
+      const bundleRow=page.locator('.stitch-catalogue article#bundle-stock');
+      assert.equal(await bundleRow.getAttribute('data-category'),'orders');
+      assert.equal(await bundleRow.locator('a').getAttribute('href'),bundlePaths[de?0:1]);
+      assert.equal(await bundleRow.locator('img').getAttribute('src'),'/workflow-evidence/captures/bundle-stock-readback.png');
+      const reportRow=page.locator('.stitch-catalogue article#work-reports[data-category=orders]');
+      assert.equal(await reportRow.locator('a').getAttribute('href'),de?'/faelle/n8n/arbeitsnachweise/':'/en/cases/n8n/work-reports/');
       const lexwareRow=page.locator('.stitch-catalogue article#lexware-access');
       assert.equal(await lexwareRow.getAttribute('data-category'),'accounting');
       assert.equal(await lexwareRow.locator('a').getAttribute('href'),de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/');
@@ -430,6 +443,59 @@ const visibleControls=()=>{
           await open(accounting+'#'+id);assert.equal(await page.locator('#'+id).count(),1,'legacy accounting fragment '+id);
         }
       }
+      // Follow the property management case on mobile and desktop with reduced motion.
+      const handover = de ? '/faelle/n8n/verwalterwechsel/' : '/en/cases/n8n/property-handover/';
+      await open(catalogue);
+      await page.getByRole('button', {name: de ? 'Hausverwaltung' : 'Property management', exact: true}).click();
+      const viewHandover = page.locator('#property-handover a');
+      await viewHandover.waitFor();
+      assert.equal(await viewHandover.getAttribute('href'), handover);
+      const handoverShot = async label => {
+        const proofWidth = width === 390 ? 375 : 1440;
+        await page.setViewportSize({width: proofWidth, height});
+        await checkLayout(label);
+        await page.screenshot({path: path.join(out, lang + '-' + proofWidth + '-' + label + '.png'), fullPage: true, animations: 'disabled'});
+        await page.setViewportSize({width, height});
+      };
+      await handoverShot('property-catalogue');
+      await viewHandover.press('Enter');
+      await page.waitForURL(origin + handover);
+      await checkLayout('property handover');
+      assert.equal(await page.locator('#workflow .workflow-diagram.local-check li').count(), 4);
+      assert.equal(await page.locator('#workflow img').count(), 0);
+      assert.match(await page.locator('#workflow figcaption').innerText(), /Keine Verbindung zu etg24|No connection to etg24/);
+      await checkImages(page.locator('main'));
+      assert.equal(await page.locator('app-header .language-link').getAttribute('href'), de ? '/en/cases/n8n/property-handover/' : '/faelle/n8n/verwalterwechsel/');
+      await shot('property-handover');
+      await handoverShot('property-handover');
+      await page.locator('#workflow a[href$="#result"]').click();
+      await page.waitForURL(origin + handover + '#result');
+      assert.equal(await page.locator('#result a[href="' + catalogue + '"]').count(), 1);
+      const start = contactTrigger(page), enquiry = page.locator('[role=dialog] form');
+      await start.press('Enter');
+      await enquiry.waitFor();
+      assert.equal(await enquiry.locator('select').inputValue(), 'process-automation');
+      const addressField = enquiry.locator('[formcontrolname=email]');
+      await addressField.fill('invalid');
+      await addressField.press('Tab');
+      await enquiry.locator('[formcontrolname=email].ng-invalid').waitFor();
+      await addressField.fill('qa@example.invalid');
+      await enquiry.locator('[formcontrolname=email].ng-valid').waitFor();
+      await addressField.fill('');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(el => document.activeElement === el, await start.elementHandle());
+      await start.press('Enter');
+      await page.waitForFunction(() => document.activeElement?.id === 'contact-dialog-title');
+      await page.keyboard.press('Escape');
+      await enquiry.waitFor({state: 'hidden'});
+      assert.equal(intercepted.length, requestsBefore, 'no contact submission from handover');
+      if (width === 1366) {
+        await page.setViewportSize({width: width / 2, height: height / 2});
+        await checkLayout('property handover at 200% zoom equivalent');
+        await page.setViewportSize({width, height});
+      }
+      result.propertyHandover = {path: handover, checked: ['catalogue', 'diagram', 'result', 'email correction', 'reopen']};
+
       // Verify contextual CTA entry points, not just the topic picker.
       await open(home);
       const proofPaths={
@@ -464,11 +530,14 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation']]) {
+      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'n8n-repair'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation']]) {
         await open(url);
         if (url === unloadingPath) {
           assert.equal(await page.locator('ol.workflow-diagram.local-check > li').count(), 4);
+          assert.equal(await page.locator('#workflow img').count(), 0);
           assert.match(await page.locator('#workflow figcaption').innerText(), de ? /Keine Aufnahme/ : /not an n8n editor screenshot/);
+          await checkLayout('Stuttgart unloading slot');
+          await shot('stuttgart-unloading');
         }
         const entry=contactTrigger(page);await entry.click();
         const choice=page.locator('[role=dialog] select');await choice.waitFor();assert.equal(await choice.inputValue(),expectedTopic,'case CTA '+expectedTopic);
@@ -780,7 +849,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,107,'candidate inventory including Lexware, assembly kits and unloading slots in both languages');
+      assert.equal(entries.length,115,'candidate inventory including unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 and work reports in both languages');
       const stuttgartDe='/standorte/stuttgart/',stuttgartEn='/en/locations/stuttgart/',repairRoute='/n8n-beratung-stuttgart/';
       const stuttgartEntries=[stuttgartDe,stuttgartEn,repairRoute].map(route=>entries.filter(e=>new URL(e.canonical).pathname===route));
       for(const [index,route] of [stuttgartDe,stuttgartEn,repairRoute].entries()) assert.equal(stuttgartEntries[index].length,1,'unique Stuttgart canonical '+route);
@@ -788,6 +857,10 @@ const visibleControls=()=>{
       for(const [entry] of stuttgartEntries.slice(0,2)) assert.deepEqual(entry.alternate,stuttgartAlternates,'reciprocal Stuttgart locale pair '+entry.canonical);
       assert.deepEqual(stuttgartEntries[2][0].alternate,[],'German n8n repair is distinct, not a Stuttgart translation');
       for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
+      for(const route of ['/faelle/n8n/arbeitsnachweise/','/en/cases/n8n/work-reports/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'work report canonical inventory '+route);
+      for (const route of ['/faelle/n8n/messe-stuttgart-zeitfenster/', '/en/cases/n8n/stuttgart-unloading-slot/']) {
+        assert(entries.some(entry => new URL(entry.canonical).pathname === route), 'unloading slot canonical ' + route);
+      }
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
       result.sitemapRoutes=[];
       for(const entry of entries){
@@ -800,7 +873,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert.equal(result.sitemapRoutes.length,de?54:53,'candidate locale inventory (German-only n8n repair)');
+      assert.equal(result.sitemapRoutes.length,de?58:57,'candidate locale inventory (German-only n8n repair)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

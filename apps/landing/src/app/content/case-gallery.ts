@@ -1,6 +1,10 @@
+import { bundleStockCard } from './bundle-stock';
 import { kitCard } from './kit-check';
 import { lexwareCard } from './lexware';
 import { unloadingSection } from './stuttgart-unloading';
+import { workReportCard } from './work-reports';
+import { handoverCard } from './property-handover';
+import { werk17Card } from './werk-17';
 import { wisoCard } from './wiso';
 import { dolibarrCard } from './dolibarr';
 import { makeWorkflowCards } from './make-cases';
@@ -399,7 +403,25 @@ function casesPage(lang: PageLanguage): PageDefinition {
         ],
         layout: 'cards',
       },
+      {
+        id: 'workshop',
+        heading: de ? 'Aufträge und Lagerbestand' : 'Orders and stock',
+        items: [werk17Card(lang), bundleStockCard(lang)],
+        layout: 'cards',
+      },
+      {
+        id: 'service-reports',
+        heading: de ? 'Arbeitsnachweise im Gebäudeservice' : 'Work reports in facility services',
+        items: [workReportCard(lang)],
+        layout: 'cards',
+      },
       unloadingSection(lang),
+      {
+        id: 'property-management',
+        heading: de ? 'Hausverwaltung' : 'Property management',
+        items: [handoverCard(lang)],
+        layout: 'cards',
+      },
       {
         id: 'make-workflows',
         heading: de ? 'Bestellungen und Rechnungsdaten in Make prüfen' : 'Check orders and invoice data in Make',
