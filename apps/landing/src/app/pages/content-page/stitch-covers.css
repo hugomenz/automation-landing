@@ -12,10 +12,6 @@
 .proof-disclosure>summary{cursor:pointer;min-height:40px;line-height:1.4;display:list-item;padding:9px 0;font-size:.875rem;font-weight:500;}
 .proof-disclosure[open]{padding-bottom:10px;}
 .proof-disclosure .proof-picture{grid-column:auto!important;grid-row:auto!important;}
-.catalog-art-thumbnail{background:#07111f;}
-.catalog-art-thumbnail .brand-cover-art{height:100%;width:100%;max-height:100%;object-fit:cover;object-position:center;}
-.stitch-catalogue .catalog-featured .stitch-evidence-card{padding:12px;gap:12px;}
-.stitch-catalogue .catalog-featured .proof-disclosure .proof-picture{min-height:0;}
 .page:not(.stitch-home) .with-preview .case-cover.has-editorial-cover,.page .case-cover.has-editorial-cover{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:12px!important;background:#fff!important;}
 .page .case-cover.has-editorial-cover>.brand-cover,.page .case-cover.has-editorial-cover>.case-frame,.page .case-cover.has-editorial-cover>.case-cover-action{grid-column:1!important;grid-row:auto!important;}
 .page-accounting .case-cover.has-editorial-cover>.case-frame{display:flex!important;grid-template-columns:none!important;align-self:auto!important;}
@@ -49,14 +45,6 @@
 .page .case-cover.has-editorial-cover .brand-cover h3,.page .case-cover.has-editorial-cover .brand-cover h3 span{color:#f7fbff!important;}
 
 button.proof-picture.capture-trigger { width: 100%; background: #f0f1ee; border: 1px solid var(--border); }
-button.catalog-thumbnail.capture-trigger { width: 100%; overflow: hidden; background: #f0f1ee; border: 1px solid var(--border); display: grid; place-items: center; }
 button.case-window.capture-trigger { width:100%; overflow:hidden; background:var(--surface); min-height:86px; }
 .case-cover-action { width: fit-content; }
 button.capture-trigger.flow-map { width:100%; }
-
-/* Keep the wide n8n canvas legible beside the compact catalogue entries. */
-@media (max-width: 760px) {
-  #werk-17.catalog-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  #werk-17 .catalog-thumbnail { height: auto; max-height: none; }
-  #werk-17 > a { grid-column: 1; }
-}

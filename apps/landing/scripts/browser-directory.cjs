@@ -16,9 +16,21 @@ module.exports = async function checkDirectory(page, categories, de) {
     const el = await locator.elementHandle();
     await page.waitForFunction(([element,key,wanted]) => element.getAttribute(key) === wanted, [el,attr,value]);
   };
-  const choose = async locator => {
-    await locator.click();
-    await waitForState(locator,'aria-pressed','true');
+  const choose = async (locator,value) => {
+    await locator.focus();
+    await locator.selectOption(value);
+    await page.waitForFunction(() => {
+      const tech = document.querySelector('select.technology-filter').value;
+      const task = document.querySelector('select.catalogue-filter').value;
+      const active = Number(tech !== 'all') + Number(task !== 'all');
+      const rows = [...document.querySelectorAll('.stitch-catalogue article[data-category]')];
+      return document.querySelectorAll('.remove-filter').length === active && (!active
+        ? document.querySelector('.platform-groups')
+        : rows.every(row => row.checkVisibility() === ((task === 'all' || row.dataset.category === task) &&
+            (tech === 'all' || row.dataset.technologies.split('|').includes(tech)))));
+    });
+    assert.equal(await locator.inputValue(), value);
+    assert(await locator.evaluate(el => el === document.activeElement));
   };
   const inventory = await rows.evaluateAll(nodes => nodes.map(row => ({
     id: row.id, task: row.dataset.category, tools: row.dataset.technologies.split('|'),
@@ -43,30 +55,29 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(await toggle.getAttribute('aria-controls'), 'filter-options');
   assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
   assert.equal(await panel.isVisible(), false);
-  assert.equal(await badge.innerText(), '0');
-  assert(await page.locator('.case-facets').evaluate(el => el.offsetHeight <= 60));
+  assert.equal(await badge.count(), 0);
+  assert(await page.locator('.case-facets').evaluate(el => el.offsetHeight <= 48));
   assert(await shown.first().evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
   await toggle.press('Enter');
   await panel.waitFor();
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
-  assert.equal(await panel.getByRole('group').count(), 2);
+  assert.equal(await panel.getByRole('combobox').count(), 2);
   assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
-  const byName = name => tech.getByRole('button', { name, exact: true });
-  const buttons = tech.locator('button');
-  const expectedTools = new Set(inventory.flatMap(r => r.tools));
-  assert.equal(await buttons.count(), expectedTools.size + 1);
-  for (const name of expectedTools) {
-    const option = byName(name);
-    assert(await option.isVisible(), name);
-    assert.equal(Number(await option.locator('span').innerText()), inventory.filter(r => r.tools.includes(name)).length);
+  const filters = panel.locator('select.catalogue-filter');
+  const summary = page.locator('.result-line');
+  const resultText = n => de ? n + ' von ' + total + ' Workflows' : n + ' of ' + total + ' workflows';
+  assert.equal((await summary.innerText()).trim(), resultText(total));
+  for (const dropdown of [tech,filters]) {
+    assert(await dropdown.evaluate(el => el.labels[0].htmlFor === el.id && el.offsetHeight >= 44));
+    assert.equal(await dropdown.inputValue(), 'all');
   }
-  const selected = panel.locator('button[aria-pressed=true]');
-  assert.equal(await selected.count(), 2);
-  assert(await selected.evaluateAll(buttons => buttons.every(button => {
-    const style = getComputedStyle(button);
-    return style.color !== style.backgroundColor && style.backgroundColor !== getComputedStyle(button.nextElementSibling).backgroundColor;
-  })), 'active filter labels must remain legible');
-  await byName('Power Automate').press('Escape');
+  const options = await tech.evaluate(el => Object.fromEntries(Array.from(el.options,o => [o.value,o.text])));
+  const expectedTools = new Set(inventory.flatMap(r => r.tools));
+  assert.equal(Object.keys(options).length, expectedTools.size + 1);
+  for (const name of expectedTools) {
+    assert.equal(options[name], name + ' (' + inventory.filter(r => r.tools.includes(name)).length + ')');
+  }
+  await tech.press('Escape');
   await panel.waitFor({state:'hidden'});
   assert(await toggle.evaluate(el => el === document.activeElement));
   const groups = page.locator('.workflow-group');
@@ -100,14 +111,9 @@ module.exports = async function checkDirectory(page, categories, de) {
   await page.locator('.view-groups').click();
   await page.locator('.platform-groups').waitFor();
   await page.locator('.task-toggle').click();
-  const filters = page.locator('.catalogue-filter button');
-  assert.equal(await filters.count(), categories.length);
-  for (const [i,task] of categories.entries()) {
-    const filter = filters.nth(i);
-    await choose(filter);
-    assert.equal(await filter.getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('.catalogue-filter button[aria-pressed=true]').count(), 1);
-    assert(await filter.evaluate(button => document.activeElement === button));
+  assert.deepEqual(await filters.evaluate(el => Array.from(el.options,o => o.value)), categories);
+  for (const task of categories) {
+    await choose(filters,task);
     if (task === 'all') assert.equal(await shown.count(), overview);
     else {
       const expected = inventory.filter(r => r.task === task);
@@ -116,46 +122,53 @@ module.exports = async function checkDirectory(page, categories, de) {
       if (task === 'repair') assert(await page.locator('#retry-repair a').isVisible());
     }
   }
-  await choose(filters.first());
+  await choose(filters,'all');
   for (const name of ['Make','Power Automate','Mistral']) {
-    await choose(byName(name));
+    await choose(tech,name);
     const matches = inventory.filter(r => r.tools.includes(name));
     assert.deepEqual(await visibleIds(), matches.map(row => row.id));
     assert.equal(matches.length, { Make: 6, Mistral: 9, 'Power Automate': 8 }[name]);
-    for (const [i,task] of categories.entries()) {
-      await choose(filters.nth(i));
+    for (const task of categories) {
+      await choose(filters,task);
       const expected = matches.filter(row => task === 'all' || row.task === task);
       assert.deepEqual(await visibleIds(), expected.map(row => row.id));
       assert.equal(await page.locator('.empty-results').isVisible(), !expected.length);
-      assert.equal(await buttons.count(), expectedTools.size + 1);
+      assert.equal(await tech.locator('option').count(), expectedTools.size + 1);
+      assert.equal((await summary.innerText()).trim(), resultText(expected.length));
+      assert.equal(await badge.innerText(), task === 'all' ? '(1)' : '(2)');
     }
-    await choose(filters.first());
+    await choose(filters,'all');
   }
-  await choose(filters.nth(categories.indexOf('software')));
-  assert.equal(await badge.innerText(), '2');
-  await filters.nth(categories.indexOf('software')).press('Escape');
+  await choose(filters,'software');
+  assert.equal(await badge.innerText(), '(2)');
+  await filters.press('Escape');
   await panel.waitFor({state:'hidden'});
   assert(await toggle.evaluate(el => el === document.activeElement));
   assert.equal(await page.locator('.remove-filter').count(), 2);
   assert.equal(await page.locator('.empty-results').isVisible(), true);
   await page.locator('.empty-results button').click();
-  await waitForState(filters.first(),'aria-pressed','true');
+  await page.locator('.filter-count').filter({hasText: '(1)'}).waitFor();
+  assert.equal(await filters.inputValue(), 'all');
   assert.equal(await shown.count(), 9);
-  assert.equal(await badge.innerText(), '1');
+  assert.equal(await badge.innerText(), '(1)');
   await toggle.click();
-  await choose(filters.nth(categories.indexOf('software')));
-  await panel.locator('.show-results').click();
+  await choose(filters,'software');
+  await toggle.click();
   await panel.waitFor({state:'hidden'});
   await page.locator('.remove-filter').last().press('Enter');
-  await waitForState(filters.first(),'aria-pressed','true');
+  await page.locator('.filter-count').filter({hasText: '(1)'}).waitFor();
+  assert.equal(await filters.inputValue(), 'all');
   assert.equal(await shown.count(), 9);
-  assert.equal(await badge.innerText(), '1');
+  assert.equal(await badge.innerText(), '(1)');
   assert(await toggle.evaluate(el => el === document.activeElement));
   await page.locator('.reset-filters').click();
-  assert.equal(await badge.innerText(), '0');
+  await badge.waitFor({state:'detached'});
+  assert.equal(await badge.count(), 0);
   await page.locator('.platform-groups').waitFor();
   assert.equal(await shown.count(), overview);
-  assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true');
+  assert.equal(await tech.inputValue(), 'all');
+  assert.equal(await filters.inputValue(), 'all');
+  assert(await toggle.evaluate(el => el === document.activeElement));
 
   // Exercise a fresh fragment, then follow a different row far enough down to expose
   // a mistaken jump back to the original anchor. Use the browser history, not a mocked state.
