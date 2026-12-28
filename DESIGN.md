@@ -261,9 +261,9 @@ Use IBM Plex Sans, existing spacing, border and focus tokens. Place two related 
 
 ## Work reports before filing
 
-Dispatch staff use Orders to compare A-02 and B-02. The case follows the existing Werk 17 and Lexware entries, preserving the four initially visible catalogue rows. Its local-check diagram shows a manual correction to the building number. The walkthrough and result explain why the two versions of one report need a single review. Keep run dates in the private evidence.
+Dispatch staff open the n8n group or filter by Orders to compare A-02 and B-02. Lead with the wrong building and the validation output. Keep the ten-node editor view, review owner and corrected count available in the existing expandable viewer. In the results, distinguish flagged rows from cases, the separate stop on an ambiguous order and the readback after replay. Keep run dates in the private evidence.
 
-Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and the existing narrow-screen stacking. Keep both language links, result anchors and return navigation. The example is a local run with fictional data and has no new controls, dependencies or animation.
+Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and the existing narrow-screen stacking. Preserve the language links, anchors and return navigation. Use the existing image dialog for keyboard zoom, Escape and focus restoration. Retain the shared viewer’s start alignment so the first node stays reachable at 100% zoom. Keep fictional inputs identifiable, with no new controls, dependencies or motion.
 
 ## Unloading slot at Messe Stuttgart
 
