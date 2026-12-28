@@ -219,8 +219,10 @@ const visibleControls=()=>{
     assert.equal(await page.locator('.home-technologies').count(),0,'no duplicate technology strip in the hero');
     assert.equal(await page.locator('#examples .proof-intro').count(),0,'no design/test-data housekeeping subtitle');
     assert(await page.locator('.stitch-platform .platform-names').first().getByText('Make',{exact:true}).isVisible(),'Make belongs in the tested tier');
-    assert.equal(await page.locator('.service-links li').count(),5);
-    assert.deepEqual((await page.locator('.service-links li strong').allTextContents()).slice(-2),['Angular','QA / Playwright'],'development and QA remain capabilities, not integration evidence');
+    const areas = de ? ['Prozessautomatisierung','Anwendungen','QA & Testautomatisierung']
+      : ['Process automation','Applications','QA & test automation'];
+    assert.equal(await page.locator('.service-links li').count(),areas.length);
+    assert.deepEqual(await page.locator('.service-links li strong').allTextContents(),areas);
     assert.equal(await page.locator('.service-links a,.service-links button').count(),0,'static capability list');
     assert.equal(await page.locator('.services-overview-link').getAttribute('href'),services);
     assert.equal(await page.locator('#examples .stitch-evidence-card').count(),3);
@@ -333,6 +335,22 @@ const visibleControls=()=>{
     assert.equal(intercepted.length,requestsBefore,'no contact submission');
     result.processHeroCta={path:heroOrderService,viewport:width,button:orderBox,topic:'process-automation',noDuplicate:true};
     if (width === 390 || width === 1440) {
+      const sector = de ? '#branchen' : '#industries';
+      await open(services + sector);
+      assert.equal(await page.locator('.page-hero .hero-actions button').count(),1);
+      assert.equal(await page.locator('.page-hero .hero-actions a, main .supporting-details').count(),0);
+      assert.deepEqual(await page.locator('main :is(#angebot,#offer) .item-card h3').allTextContents(),areas);
+      const sectorLinks = page.locator(sector + ' .item-card a');
+      assert.equal(await sectorLinks.count(),5);
+      await page.keyboard.press('Tab');
+      assert(await sectorLinks.first().evaluate(el=>el.matches(':focus-visible')),'first example reachable by keyboard');
+      const examplePath = await sectorLinks.first().getAttribute('href');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(origin + examplePath);
+      await page.goBack();
+      await page.waitForURL(origin + services + sector);
+      await page.waitForFunction(id => document.querySelector(id)?.getBoundingClientRect().top < innerHeight && document.querySelector(id)?.getBoundingClientRect().bottom > 0, sector);
+      assert.equal(await page.locator('.final-cta #' + (de ? 'zusammenarbeit' : 'working-together')).count(),1);
       result.qaContact = await require('./browser-qa-contact.cjs')({ ctx, origin, services, catalogue, lang, width, out });
     }
     if(deepView){

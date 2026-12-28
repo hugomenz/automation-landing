@@ -1,4 +1,5 @@
 import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
+import { serviceAreas } from '../../content/service-areas';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -65,19 +66,7 @@ export class ContentPageComponent {
   readonly isAngular = this.page.key.startsWith('angular-development-');
   readonly isCommercial = this.page.key.startsWith('process-automation-');
   readonly isServices = this.page.key.startsWith('services-overview-');
-  readonly serviceText = this.de ? [
-    ['Bestellungen ins ERP übertragen.', 'Auftrag ins ERP'],
-    ['Doppelte Rechnungen erkennen.', 'Belege'],
-    ['Anfragen sortieren und Antworten entwerfen.', 'Antwortentwurf'],
-    ['Interne Formulare weiterentwickeln.', 'Webanwendungen'],
-    ['Bestellabläufe im Browser testen.', 'Bestelltests'],
-  ] : [
-    ['Transfer orders to your ERP.', 'Order entry'],
-    ['Flag potential duplicate invoices.', 'Documents'],
-    ['Sort requests and draft replies.', 'Draft replies'],
-    ['Improve internal forms and tools.', 'Web applications'],
-    ['Test order entry in the browser.', 'Order entry tests'],
-  ];
+  readonly serviceText = serviceAreas(this.page.lang).map(area => [area.summary, area.mobile]);
   readonly categories = [
     { id: 'all', de: 'Alle', en: 'All' },
     { id: 'accounting', de: 'Buchhaltung', en: 'Accounting' },
@@ -167,7 +156,7 @@ export class ContentPageComponent {
     if (this.isCommercial) return ['werkzeuge','tools','lieferumfang','deliverables','n8n-repair-test'].includes(id);
     if (this.isAngular) return ['designsysteme','design-systems','weiterbildung','training','start','getting-started'].includes(id);
     if (this.isMistralCases) return id === 'platform';
-    if (this.isServices || this.page.key.startsWith('about-')) return ['zusammenarbeit','working-together'].includes(id);
+    if (this.page.key.startsWith('about-')) return ['zusammenarbeit','working-together'].includes(id);
     return false;
   }
 

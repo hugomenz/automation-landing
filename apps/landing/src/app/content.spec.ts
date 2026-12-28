@@ -633,7 +633,7 @@ describe('workflow catalogue and evidence', () => {
 });
 
 describe('MCP projects', () => {
-  it('links from the agent service to all three documented proofs in each language', () => {
+  it('links from the automation test notes to all three documented proofs in each language', () => {
     for (const language of ['de', 'en'] as const) {
       const page = getPageByKey(`mcp-projects-${language}`);
       expect(page.sections.map(({ id }) => id)).toEqual([
@@ -696,7 +696,7 @@ describe('service positioning and contact intent', () => {
 
       const accounting = getPageByKey(`buchhaltung-${lang}`);
       expect(home.hero.services?.map(link => link.href)).toEqual([
-        automation.path, accounting.path, getPageByKey(`mistral-cases-${lang}`).path,
+        automation.path,
         getPageByKey(`angular-development-${lang}`).path,
         getPageByKey(`angular-development-${lang}`).path + '#navigation-qa',
       ]);
@@ -713,14 +713,30 @@ describe('service positioning and contact intent', () => {
       for (const parent of [home, automation]) {
         const destinations = new Set(getPageLinks(parent).map((link) => link.href));
         expect(destinations.has(cases.path), parent.key).toBe(true);
-        expect(destinations.has(getPageByKey(parent === home ? `mistral-cases-${lang}` : `github-copilot-${lang}`).path), parent.key).toBe(true);
+      }
+      const notes = getPageByKey(`github-copilot-${lang}`);
+      expect(getPageLinks(automation).map(link => link.href)).toContain(notes.path);
+      expect(getPageLinks(notes).map(link => link.href)).toContain(getPageByKey(`mistral-cases-${lang}`).path);
+      expect(notes.breadcrumbs.at(-2)?.path).toBe(automation.path);
+      expect(notes.schemaKinds).toContain('CollectionPage');
+      expect(notes.schemaKinds).not.toContain('Service');
+      const titles = lang === 'de' ? ['Prozessautomatisierung', 'Anwendungen', 'QA & Testautomatisierung']
+        : ['Process automation', 'Applications', 'QA & test automation'];
+      expect(home.hero.services?.map(link => link.label)).toEqual(titles);
+      for (const page of [getPageByKey(`services-overview-${lang}`), about]) {
+        const items = page.sections.find(section => ['angebot','offer','leistungen','services'].includes(section.id))!.items!;
+        expect(items.map(item => item.title)).toEqual(titles);
+        expect(items.map(item => item.link?.href)).toEqual(home.hero.services?.map(link => link.href));
+      }
+      for (const page of [home, about, automation, notes, getPageByKey(`services-overview-${lang}`)]) {
+        expect(indexableText(page)).not.toMatch(/GitHub Copilot|Wann MCP sinnvoll ist|When MCP is useful|KI-Agenten & MCP|AI agents & MCP/i);
       }
     }
   });
 
   it('opens the shared contact form with the right service context', () => {
     const serviceContexts = [
-      ['github-copilot-de', 'copilot'], ['github-copilot-en', 'copilot'],
+      ['github-copilot-de', 'process-automation'], ['github-copilot-en', 'process-automation'],
       ['process-automation-de', 'process-automation'], ['process-automation-en', 'process-automation'],
     ] as const;
     for (const lang of ['de', 'en'] as const) {

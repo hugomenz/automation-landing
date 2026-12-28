@@ -8,14 +8,17 @@ describe('industry examples on the services overview', () => {
     const i = de ? 0 : 1;
     const home = getPageByKey(`home-${lang}`);
     const services = getPageByKey(`services-overview-${lang}`);
-    const section = services.sections.find(s => '#' + s.id === services.hero.secondaryCta?.href)!;
+    const section = services.sections.find(s => s.id === (de ? 'branchen' : 'industries'))!;
 
     it(`${lang} keeps navigation, contact and published evidence in the same language`, () => {
       expect(home.header?.navigation[0].href).toBe(services.path);
       expect(home.schemaKinds).toContain('WebPage');
       expect(services.schemaKinds).toContain('CollectionPage');
       expect(services.hero.primaryCta?.href).toBe('#contact-form');
-      expect(section.id).toBe(de ? 'branchen' : 'industries');
+      expect(services.hero.secondaryCta).toBeUndefined();
+      expect(services.sections.map(s => s.id)).toEqual(de ? ['angebot', 'branchen'] : ['offer', 'industries']);
+      expect(services.finalCta.action).toEqual(services.hero.primaryCta);
+      expect(services.finalCta.body).toMatch(/Prüfkriterien|acceptance criteria/);
       expect(section.links?.map(link => link.href)).toEqual([PAGE_PAIRS.lexware[i], PAGE_PAIRS.cases[i], PAGE_PAIRS.wissen[i]]);
       expect(getPageByPath(section.links![0].href).key).toBe(`workflow-lexware-access-${lang}`);
       const targets = section.items!.map(item => getPageByPath(item.link!.href));

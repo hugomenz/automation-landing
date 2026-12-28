@@ -1,3 +1,4 @@
+import { serviceLinks } from './service-areas';
 import { siteConfig } from '../site.config';
 import { dolibarrCard } from './dolibarr';
 import { n8nCaptures } from './workflow-captures';
@@ -15,9 +16,9 @@ function home(lang: PageLanguage): PageDefinition {
     key: de ? 'home-de' : 'home-en',
     path, lang, locale: de ? 'de_DE' : 'en_GB',
     seo: pageSeo(lang, path,
-      de ? 'Workflow-Automatisierung & Buchhaltung | Hugo Martin' : 'Workflow automation & accounting | Hugo Martin',
-      de ? 'Bestellungen im ERP erfassen und Rechnungen prüfen. Hugo Martin zeigt Tests mit Dolibarr und n8n, Originalaufnahmen und offene Prüfschritte.'
-        : 'Record orders in an ERP and check invoices. See Hugo Martin’s Dolibarr and n8n tests, original screenshots and the steps that still need human review.',
+      de ? 'Prozessautomatisierung, Anwendungen & QA | Hugo Martin' : 'Process automation, applications & QA | Hugo Martin',
+      de ? 'Ich automatisiere die Auftragserfassung und Rechnungsprüfung, entwickle Webanwendungen und teste Bestellabläufe. Beispiele mit Dolibarr und n8n.'
+        : 'I automate order entry and invoice checks, build web applications and test ordering workflows. See sample runs with Dolibarr and n8n.',
       PAGE_PAIRS.home),
     header: pageHeader(lang, PAGE_PAIRS.home[1 - index]),
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
@@ -27,13 +28,7 @@ function home(lang: PageLanguage): PageDefinition {
         : 'Still retyping invoices, orders and requests? I connect your systems and use a sample run to show what your team still needs to review.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: action,
-      services: [
-        { label: de ? 'Workflow-Automatisierung' : 'Workflow automation', href: PAGE_PAIRS.automation[index] },
-        { label: de ? 'Buchhaltungsautomatisierung' : 'Accounting automation', href: PAGE_PAIRS.accounting[index] },
-        { label: de ? 'KI-Agenten' : 'AI agents', href: PAGE_PAIRS.mistralCases[index] },
-        { label: 'Angular', href: PAGE_PAIRS.angular[index] },
-        { label: 'QA / Playwright', href: PAGE_PAIRS.angular[index] + '#navigation-qa' },
-      ],
+      services: serviceLinks(lang),
     },
     sections: [
       {

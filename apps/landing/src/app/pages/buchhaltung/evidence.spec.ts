@@ -88,12 +88,14 @@ describe('accounting evidence', () => {
       for(const item of section.items!) { expect(item.contactLink).toBeUndefined(); expect(item.preview?.src).toBeTruthy(); expect(item.link?.href).not.toBe(item.preview?.src); }
     }
   });
-  it('keeps five compact service rows and a clear scope',()=>{
+  it('keeps invoice checks within process automation',()=>{
     for(const lang of ['de','en'] as const){
       const home=getPageByKey(`home-${lang}`);
-      expect(home.hero.services?.length).toBe(5);
-      expect(home.hero.services?.[0].label).toBe(lang==='de'?'Workflow-Automatisierung':'Workflow automation');
-      expect(home.hero.services?.[1].label).toBe(lang==='de'?'Buchhaltungsautomatisierung':'Accounting automation');
+      expect(home.hero.services?.length).toBe(3);
+      expect(home.hero.services?.[0].label).toBe(lang==='de'?'Prozessautomatisierung':'Process automation');
+      const automation=getPageByKey(`process-automation-${lang}`);
+      expect(home.hero.services?.[0].href).toBe(automation.path);
+      expect(automation.sections.flatMap(s=>s.items ?? []).map(item=>item.link?.href)).toContain(getPageByKey(`buchhaltung-${lang}`).path);
       expect(home.hero.lead).toMatch(/Rechnungen.*Aufträgen?.*Anfragen|invoices.*orders.*requests/);
       expect(home.sections[1].paragraphs?.[0]).toMatch(/Umfang und Preis|scope and price/);
     }

@@ -1,3 +1,4 @@
+import { serviceAreas } from '../service-areas';
 import { contactAction, pageFooter, pageHeader, pageSeo, PAGE_PAIRS } from '../page.helpers';
 import type { PageDefinition } from '../page.types';
 
@@ -47,14 +48,9 @@ export const ABOUT_HUGO_MARTIN_DE = {
     {
       id: 'leistungen',
       heading: 'Was Sie konkret beauftragen können',
-      items: [
-        { title: 'Prozess- & Belegautomatisierung', body: 'Eingänge prüfen, Aufträge als Entwurf übergeben und Dubletten abfangen.', link: { label: 'Prozessautomatisierung', href: '/leistungen/prozessautomatisierung/' } },
-        { title: 'Angular-Oberflächen verbessern', body: 'Formulare, Navigation und Komponenten klar und wartbar strukturieren.', link: { label: 'Angular-Entwicklung', href: '/leistungen/angular-entwicklung/' } },
-        { title: 'QA & Playwright-Prüfungen', body: 'Reproduzierbare Tests für kritische Nutzerwege und Layout-Kontrollen.', link: { label: 'QA Automation', href: '/leistungen/angular-entwicklung/#navigation-qa' } },
-      ],
+      items: serviceAreas('de'),
       links: [
         { label: 'Dokumentierte Testläufe ansehen', href: '/faelle/' },
-        { label: 'KI-Agenten & MCP', href: '/leistungen/github-copilot/' },
       ],
       layout: 'list',
     },

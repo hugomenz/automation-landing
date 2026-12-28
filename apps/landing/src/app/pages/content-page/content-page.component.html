@@ -144,7 +144,7 @@
               <app-content-link [link]="page.hero.primaryCta" [variant]="isAccounting ? 'text' : 'primary'" />
             }
             @if (page.hero.secondaryCta) {
-              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'primary' : isServices ? 'text' : 'secondary'" />
+              <app-content-link [link]="page.hero.secondaryCta" [variant]="isAccounting ? 'primary' : 'secondary'" />
             }
           </div>
         }
@@ -460,7 +460,7 @@
       [class.section-profile]="section.layout === 'profile'"
       [class.section-contact]="section.layout === 'contact'"
       [id]="section.id"
-      [attr.tabindex]="isServices && page.hero.secondaryCta?.href === '#' + section.id ? -1 : null"
+      [attr.tabindex]="isServices && section.id === (de ? 'branchen' : 'industries') ? -1 : null"
       [class.supporting-section]="isSupportingSection(section.id)"
     >
       <div class="container section-layout">
@@ -781,6 +781,7 @@
 
   @if (!directContact && !page.heroOnlyContact) {
   <section class="section final-cta" id="contact">
+    @if (isServices) { <span class="anchor-alias" [id]="de ? 'zusammenarbeit' : 'working-together'"></span> }
     <span id="contact-form" class="anchor-alias" tabindex="-1"></span>
     <div class="container final-cta-inner">
       <div>

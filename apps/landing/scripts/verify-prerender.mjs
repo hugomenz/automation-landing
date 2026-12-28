@@ -338,6 +338,8 @@ function validatePage(page) {
         '/faelle/buchhaltung/': 'CollectionPage',
         '/en/cases/accounting/': 'CollectionPage',
         '/en/cases/': 'CollectionPage',
+        '/leistungen/github-copilot/': 'CollectionPage',
+        '/en/github-copilot/': 'CollectionPage',
         '/faelle/mcp/': 'CollectionPage',
         '/en/cases/mcp/': 'CollectionPage',
         '/faelle/mistral/': 'CollectionPage',

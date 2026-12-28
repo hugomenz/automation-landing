@@ -155,8 +155,8 @@ export class SeoService {
       name: siteConfig.brandName,
       url: siteConfig.baseUrl,
       description: page.lang === 'de'
-        ? 'IT-Dienstleistungen für KI-Agenten, MCP- und API-Integration, Prozessautomatisierung und individuelle Web-Anwendungen.'
-        : 'IT services for AI agents, MCP and API integration, process automation and custom web applications.',
+        ? 'Prozessautomatisierung, Entwicklung von Webanwendungen und Testautomatisierung.'
+        : 'Process automation, web application development and test automation.',
       image: resolveAbsoluteUrl(siteConfig.socialImage.src),
       founder: { '@id': PERSON_ID },
     };
