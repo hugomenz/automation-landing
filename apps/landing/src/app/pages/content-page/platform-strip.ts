@@ -1,42 +1,32 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  afterNextRender, ChangeDetectionStrategy, Component, DestroyRef,
+  ElementRef, inject, input, viewChild,
+} from '@angular/core';
 
 interface Platform {
   name: string;
-  de: string;
-  en: string;
   icon?: string;
   wordmark?: boolean;
+  width?: number;
+  height?: number;
 }
 
-// Each scope stays with its name, even when the viewport starts mid-list.
-// Mistral Studio covers three manual checks. Six other exercises ran offline.
-const manual = { de: 'Manuell geprüft', en: 'Manual check' };
-const local = { de: 'Lokaler Test', en: 'Local test' };
-const possible = { de: 'Ungeprüft', en: 'Untested' };
-const file = { de: 'Dateitest lokal', en: 'Local file test' };
+// Only tools in the documented workflows. Evidence and permissions: PLATFORM-MARKS.md.
 const platforms: readonly Platform[] = [
-  { name: 'n8n', de: 'Testdaten', en: 'Sample data', icon: 'n8n-lockup.svg', wordmark: true },
-  { name: 'Make', de: 'Cloud-Test', en: 'Cloud test', icon: 'make.svg' },
-  { name: 'Telegram', de: 'Testeingang', en: 'Test intake', icon: 'telegram-press.svg' },
-  { name: 'Dolibarr', de: 'API-Test lokal', en: 'Local API test', icon: 'dolibarr.png' },
-  { name: 'Mistral Studio', ...manual },
-  { name: 'Gmail', de: 'Testpostfach', en: 'Test inbox' },
-  { name: 'Lexware Office', de: 'Kontaktsuche, nur lesend', en: 'Read-only contact search' },
-  { name: 'Angular', de: 'Eigene Website', en: 'Own website', icon: 'angular.svg' },
-  { name: 'Power Automate', de: 'Simulation', en: 'Simulation' },
-  { name: 'WISO MeinBüro', ...manual },
-  { name: 'sevdesk', ...manual },
-  { name: 'Tryton', ...file },
-  { name: 'Proteus', ...file },
-  { name: 'Fava', ...local },
-  { name: 'Beancount', ...local },
-  { name: 'HubSpot', de: 'Testvorschau', en: 'Trial preview' },
-  { name: 'DATEV', de: 'Nur XML-Schema', en: 'XML schema only' },
-  { name: 'MCP', de: 'Lokale Tools', en: 'Local tools' },
-  { name: 'Playwright', de: 'Website-Test', en: 'Website test' },
-  { name: 'WhatsApp', ...possible },
-  { name: 'Google Drive', ...possible },
-  { name: 'Slack', ...possible },
+  { name: 'n8n', icon: 'n8n-lockup.svg', wordmark: true, width: 80, height: 16 },
+  { name: 'Make', icon: 'make.svg' },
+  { name: 'Telegram', icon: 'telegram-press.svg' },
+  { name: 'Dolibarr', icon: 'dolibarr.png' },
+  { name: 'Power Automate' },
+  { name: 'Gmail' },
+  { name: 'Lexware Office', icon: 'lexware-office.png', wordmark: true, width: 112, height: 49 },
+  { name: 'WISO MeinBüro' },
+  { name: 'sevdesk' },
+  { name: 'Tryton', icon: 'tryton.svg' },
+  { name: 'Proteus' },
+  { name: 'HubSpot' },
+  { name: 'Fava', icon: 'fava.png' },
+  { name: 'Beancount' },
 ];
 
 @Component({
@@ -47,11 +37,54 @@ const platforms: readonly Platform[] = [
 })
 export class PlatformStrip {
   readonly de = input.required<boolean>();
-  protected readonly platforms = platforms;
+  protected readonly items = platforms;
+  private readonly rail = viewChild.required<ElementRef<HTMLUListElement>>('rail');
+  private readonly destroy = inject(DestroyRef);
+  private observer?: IntersectionObserver;
+  private stopped = false;
 
-  // Keep one tab stop. Move to a real item boundary even after a partial touch scroll.
-  protected navigate(event: KeyboardEvent, list: HTMLUListElement): void {
+  constructor() {
+    afterNextRender(() => {
+      const list = this.rail().nativeElement;
+      const preference = matchMedia('(prefers-reduced-motion: reduce)');
+      if (this.stopped || preference.matches || list.scrollLeft || !window.IntersectionObserver) {
+        this.stop();
+        return;
+      }
+
+      const stop = () => this.stop();
+      preference.addEventListener('change', stop);
+      this.observer = new IntersectionObserver(([entry]) => {
+        if (this.stopped || entry.intersectionRatio < 0.5) return;
+        this.observer?.disconnect();
+        list.title = this.de() ? 'Zum Anhalten klicken oder tippen' : 'Click or tap to stop';
+        list.classList.add('moving');
+      }, { threshold: 0.5 });
+      this.observer.observe(list);
+      this.destroy.onDestroy(() => {
+        preference.removeEventListener('change', stop);
+        this.observer?.disconnect();
+      });
+    });
+  }
+
+  // Transfer the current position to native scrolling. Nothing restarts on blur or resize.
+  protected stop(): void {
+    if (this.stopped) return;
+    this.stopped = true;
+    this.observer?.disconnect();
+    const list = this.rail().nativeElement;
+    const offset = list.getBoundingClientRect().left - list.children[0].getBoundingClientRect().left;
+    list.classList.remove('moving');
+    list.classList.add('settled');
+    list.removeAttribute('title');
+    list.scrollLeft = offset;
+  }
+
+  protected navigate(event: KeyboardEvent): void {
+    this.stop();
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const list = this.rail().nativeElement;
     const end = list.scrollWidth - list.clientWidth;
     const offsets = Array.from(list.children, item => (item as HTMLElement).offsetLeft);
     let left: number;
