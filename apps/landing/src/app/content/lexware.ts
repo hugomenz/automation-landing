@@ -5,8 +5,8 @@ function contactReport(lang: PageLanguage): PageImage {
   return {
     src: '/workflow-evidence/lexware-contacts.png', width: 395, height: 205,
     alt: lang === 'de'
-      ? 'Testprotokoll des lokalen HTTPS-Clients. Ohne Schlüssel 401, mit Leserecht 200 und null Treffer, nach dem Löschen erneut 200 und null Treffer.'
-      : 'Test report from the local HTTPS client showing 401 without a key, 200 with zero matches using read access and another 200 with zero matches after deletion.',
+      ? 'Testprotokoll. Ohne Schlüssel 401, mit Schlüssel und nach dem Löschen je 200 und null Treffer.'
+      : 'Test report. Without a key, 401. With the key and after deletion, 200 and zero matches each time.',
   };
 }
 
@@ -62,8 +62,8 @@ export const LEXWARE_PAGES = (['de', 'en'] as const).map((lang, index): PageDefi
           ? 'Bei einem Zugriffsfehler sollte n8n stoppen. Bei null Treffern prüfen Sie vor der ersten Rechnung, ob der Kunde unter einer anderen E-Mail-Adresse geführt wird.'
           : 'Stop the workflow on an access error. If the search returns zero matches, check for another email address before invoicing the customer.',
         scope: de
-          ? 'Ich habe n8n manuell gestartet. Ein lokaler HTTPS-Client suchte über GET /v1/contacts nach einer fiktiven E-Mail-Adresse. Der Schlüssel erlaubte nur „Kontakte abrufen“. Nach dem Löschen war die Liste im Schlüsselmanager leer. Für die letzte Kontrolle erwartete ich eine Ablehnung mit HTTP 401 oder 403.'
-          : 'I ran n8n manually. A local HTTPS client called GET /v1/contacts with a fictional email address. The key only allowed contact lookups. The key manager showed an empty list after deletion. I expected HTTP 401 or 403 on the final check.',
+          ? 'Ich habe n8n manuell gestartet. Der lokale HTTPS-Client suchte mit GET /v1/contacts nach einer fiktiven Adresse. Das einzige Recht war „Kontakte abrufen“. Nach dem Löschen war die Schlüsselliste leer.'
+          : 'I ran n8n manually. A local HTTPS client used GET /v1/contacts with a fictional address. The key only allowed contact lookups. The key list was empty after deletion.',
         limits: de
           ? 'Der Workflow blieb inaktiv. Ich habe keine Kontakte angelegt oder geändert, keine Rechnungen erstellt und nichts gebucht.'
           : 'The workflow stayed inactive. I did not create or change contacts, issue invoices or post any entries.',
