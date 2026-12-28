@@ -1,0 +1,58 @@
+{
+  "make-installation": {
+    "canvas": {
+      "src": "/workflow-evidence/make/installation-date-canvas.jpg",
+      "width": 1190,
+      "height": 430,
+      "sha256": "a4b8161f9899e2f873c486d84f7cd4b3d84cc962b5d54703800398ef9080ee29"
+    },
+    "output": {
+      "src": "/workflow-evidence/make/installation-date-output.jpg",
+      "width": 486,
+      "height": 314,
+      "sha256": "852e670348448a0db3f12789d7bbe25c3677ebc3f8a84119b1a6160fd2b698ca"
+    }
+  },
+  "make-extra-cleaning": {
+    "canvas": {
+      "src": "/workflow-evidence/make/extra-cleaning-canvas.jpg",
+      "width": 1190,
+      "height": 430,
+      "sha256": "ea3915998435b3832671dda226a57302aad74f92168c248d919947411dfed657"
+    },
+    "output": {
+      "src": "/workflow-evidence/make/extra-cleaning-output.jpg",
+      "width": 450,
+      "height": 290,
+      "sha256": "07d80b32947e478f48753e57871a86f5a85677f72f30a879012c6856083ce349"
+    }
+  },
+  "make-drying": {
+    "canvas": {
+      "src": "/workflow-evidence/make/drying-records-canvas.jpg",
+      "width": 1190,
+      "height": 430,
+      "sha256": "fa04c197e696701115bc3a5a1fa062ba84006b7b05c1ff471bb00ae869a0a7fb"
+    },
+    "output": {
+      "src": "/workflow-evidence/make/drying-records-output.jpg",
+      "width": 450,
+      "height": 220,
+      "sha256": "b6b47017c17e9c604af20a84f972dfb7e13b24e606f457f7992d5af53537a895"
+    }
+  },
+  "make-rental": {
+    "canvas": {
+      "src": "/workflow-evidence/make/shared-lift-canvas.jpg",
+      "width": 1190,
+      "height": 430,
+      "sha256": "e672b2179567c613f6a3e49e90e76aeadbd9df7dc5b705f01b5f7c7be187b0c2"
+    },
+    "output": {
+      "src": "/workflow-evidence/make/shared-lift-output.jpg",
+      "width": 450,
+      "height": 258,
+      "sha256": "e023e77e31c8f2546e0bc511b7aec37fadc792581bb3aa1f6ef99aabf7b36119"
+    }
+  }
+}

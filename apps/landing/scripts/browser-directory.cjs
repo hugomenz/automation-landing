@@ -25,7 +25,12 @@ module.exports = async function checkDirectory(page, categories, de) {
     href: row.querySelector('a').getAttribute('href'),
   })));
   const total = inventory.length;
-  assert(total > 6);
+  const make = inventory.filter(row => row.tools.includes('Make'));
+  assert.equal(make.length, 6);
+  assert.equal(make.filter(row => row.task === 'orders').length, 4);
+  assert.equal(make.find(row => row.id === 'make-document-review')?.task, 'accounting');
+  assert.equal(make.find(row => row.id === 'make-drying')?.task, 'property');
+  assert.equal(total, 47);
   assert.equal(new Set(inventory.map(r => r.id)).size, total);
   assert.equal(new Set(inventory.map(r => r.href)).size, total);
   assert.equal(await page.locator('.stitch-catalogue img').count(), 0);
@@ -89,11 +94,11 @@ module.exports = async function checkDirectory(page, categories, de) {
     }
   }
   await choose(filters.first());
-  for (const name of ['Power Automate','Mistral']) {
+  for (const name of ['Make','Power Automate','Mistral']) {
     await choose(byName(name));
     const matches = inventory.filter(r => r.tools.includes(name));
     assert.deepEqual(await visibleIds(), matches.map(row => row.id));
-    assert.equal(matches.length, name === 'Mistral' ? 9 : 8);
+    assert.equal(matches.length, { Make: 6, Mistral: 9, 'Power Automate': 8 }[name]);
     for (const [i,task] of categories.entries()) {
       await choose(filters.nth(i));
       const expected = matches.filter(row => task === 'all' || row.task === task);

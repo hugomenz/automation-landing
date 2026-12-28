@@ -2,13 +2,16 @@ import { workflowDetailPage } from './workflow-detail';
 import { workflowChecks, type WorkflowUse, type WorkflowWalkthrough } from './workflow-walkthrough';
 import type { PageEvidence, PageImage, PageLanguage, PagePath, SectionItem } from './page.types';
 import proof from './make-proof.json';
+import { MAKE_BATCH_PAGES, MAKE_BATCH_PATHS, makeBatchCards } from './make-batches';
 
-export const MAKE_WORKFLOW_PATHS = {
+const originalPaths = {
   'make-order-review': ['/faelle/make/bestellungen-pruefen/', '/en/cases/make/order-review/'],
   'make-document-review': ['/faelle/make/rechnungsdaten-pruefen/', '/en/cases/make/invoice-data-review/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
 
-type CaseId = keyof typeof MAKE_WORKFLOW_PATHS;
+export const MAKE_WORKFLOW_PATHS = { ...originalPaths, ...MAKE_BATCH_PATHS };
+
+type CaseId = keyof typeof originalPaths;
 type Copy = {
   title: string;
   cover: readonly [string, string];
@@ -140,7 +143,7 @@ type ImageData = Omit<PageImage, 'alt'>;
 const evidence = proof as unknown as Record<CaseId, { canvas: ImageData; parts: readonly ImageData[]; captures: readonly ImageData[] }>;
 
 export function makeWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
-  return cases.map(({ id, coverImage, [lang]: copy }) => ({
+  const original = cases.map(({ id, coverImage, [lang]: copy }) => ({
     id,
     label: lang === 'de' ? 'Make · Testdaten' : 'Make · Test data',
     title: copy.title,
@@ -150,9 +153,10 @@ export function makeWorkflowCards(lang: PageLanguage): readonly SectionItem[] {
     cover: { title: copy.cover, image: coverImage, platformName: 'Make' },
     link: { label: lang === 'de' ? 'Workflow und Test ansehen' : 'See workflow and test', href: MAKE_WORKFLOW_PATHS[id][lang === 'de' ? 0 : 1] },
   }));
+  return [...original, ...makeBatchCards(lang)];
 }
 
-export const MAKE_WORKFLOW_PAGES = cases.flatMap(({ id, de, en }) =>
+const originalPages = cases.flatMap(({ id, de, en }) =>
   (['de', 'en'] as const).map(lang => {
     const copy = lang === 'de' ? de : en;
     const captures: readonly PageEvidence[] = evidence[id].captures.map((image, index) => {
@@ -199,3 +203,5 @@ export const MAKE_WORKFLOW_PAGES = cases.flatMap(({ id, de, en }) =>
     };
   }),
 );
+
+export const MAKE_WORKFLOW_PAGES = [...originalPages, ...MAKE_BATCH_PAGES];
