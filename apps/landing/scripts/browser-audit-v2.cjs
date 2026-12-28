@@ -6,7 +6,7 @@ const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolv
 const defaultWidths=[320,360,390,430,768,1024,1366,1440,1920];
 const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
 assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
-const shots=new Set([320,390,768,1366,1440]),results=[];
+const shots=new Set([320,375,390,768,1366,1440]),results=[];
 assert(widths.length,'empty viewport matrix')
 // Exact SHA-256 from the PR42 originals: changing proof bytes requires updating this manifest
 // with verified source evidence, never replacing them with a generated UI look-alike.
@@ -216,12 +216,11 @@ const visibleControls=()=>{
     });
     assert.equal(result.h1FirstWordRects,1,'first word must not be split by responsive heading width');
     assert.doesNotMatch(await page.locator('.page-hero').innerText(),/Stuttgart.{0,12}remote/i);
-    assert.deepEqual(await page.locator('.home-technologies li').allTextContents(),['n8n','Make','Mistral Studio','Angular','Playwright'],'visible technology names without fabricated logos');
-    assert.equal(await page.locator('.home-technologies a,.home-technologies button').count(),0,'technology strip is static');
+    assert.equal(await page.locator('.home-technologies').count(),0,'no duplicate technology strip in the hero');
     assert.equal(await page.locator('#examples .proof-intro').count(),0,'no design/test-data housekeeping subtitle');
     assert(await page.locator('.stitch-platform .platform-names').first().getByText('Make',{exact:true}).isVisible(),'Make belongs in the tested tier');
-    await checkImages(page.locator('.home-technologies'));
     assert.equal(await page.locator('.service-links li').count(),5);
+    assert.deepEqual((await page.locator('.service-links li strong').allTextContents()).slice(-2),['Angular','QA / Playwright'],'development and QA remain capabilities, not integration evidence');
     assert.equal(await page.locator('.service-links a,.service-links button').count(),0,'static capability list');
     assert.equal(await page.locator('.services-overview-link').getAttribute('href'),services);
     assert.equal(await page.locator('#examples .stitch-evidence-card').count(),3);
@@ -271,9 +270,20 @@ const visibleControls=()=>{
     const galleryBox=await page.locator('#examples').boundingBox(), bandBox=await band.boundingBox();
     assert(width<=760 ? galleryBox.y<bandBox.y : bandBox.y<galleryBox.y,'platform placement according to mobile/desktop V4');
 
-    assert.deepEqual((await pending.locator(':scope > span').allTextContents()).map(s=>s.trim()),
-      ['WhatsApp','Google Drive','Slack','DATEV'],'named non-integrated platforms');
-    assert(await band.locator('.manual-platforms').getByText('WISO MeinBüro',{exact:true}).isVisible(),'WISO belongs to UI tests, not connected platforms');
+    assert.equal(await band.count(),1,'one platform evidence band');
+    assert.deepEqual((await band.locator('.platform-layout > div > strong').allTextContents()).map(s=>s.trim()),de?
+      ['Mit Beispieldaten getestet','Manuell in der Oberfläche geprüft','Mögliche Anbindungen, ungeprüft']:
+      ['Tested with sample data','Checked manually in the app','Possible connections, untested']);
+    const testedNames=await band.locator('.platform-names:not(.pending-platforms) > span').evaluateAll(elements=>elements.map(e=>
+      Array.from(e.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim()));
+    const manualNames=(await band.locator('.manual-platforms > span').allTextContents()).map(s=>s.trim());
+    const pendingNames=(await pending.locator(':scope > span').allTextContents()).map(s=>s.trim());
+    assert.deepEqual(testedNames,['n8n','Make','Dolibarr','Fava','Gmail','Telegram','Lexware Office'],'tested platforms only');
+    assert.deepEqual(manualNames,['Mistral Studio','sevdesk','WISO MeinBüro'],'manual UI evidence only');
+    assert.deepEqual(pendingNames,['WhatsApp','Google Drive','Slack','DATEV'],'named non-integrated platforms');
+    const names=[...testedNames,...manualNames,...pendingNames];
+    assert.equal(new Set(names.map(s=>s.toLowerCase())).size,names.length,'no repeated platform across evidence tiers');
+    await checkImages(band);
     const tested=await band.locator('.platform-layout > div:first-child').innerText();
     assert.match(tested,/Gmail\s*\(?(?:Testpostfach|test inbox)\)?/i,'Gmail must be labelled as a tested inbox, not an end-to-end integration');
     for(const name of ['n8n','Dolibarr','Fava','Telegram','Mistral Studio','sevdesk'])assert((await band.innerText()).includes(name),'missing platform '+name);
