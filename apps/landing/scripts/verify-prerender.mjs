@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -552,12 +552,27 @@ function validateRedirect({ from, to }) {
   return errors;
 }
 
+// WEB83 stays on hold even if a local build accidentally targets the Pages directory.
+function checkLegalHold() {
+  const paths = ['/impressum/', '/datenschutz/', '/en/legal/', '/en/privacy/'];
+  const failures = paths.filter(path => existsSync(pageFile(path)) || sitemap.includes(path))
+    .map(path => 'Unexpected legal preview route in public output ' + path);
+  for (const file of readdirSync(DIST_ROOT).filter(name => name.endsWith('.js'))) {
+    const bundle = readFileSync(join(DIST_ROOT, file), 'utf8');
+    if (bundle.includes('Local preview with sample data') || bundle.includes('kontakt@example.invalid')) {
+      failures.push('Local legal fixture in public bundle ' + file);
+    }
+  }
+  return failures;
+}
+
 if (!existsSync(DIST_ROOT)) {
   console.error(`Prerender verification failed: build output does not exist at ${DIST_ROOT}`);
   console.error('Run "npm run build" before "npm run verify:prerender".');
   process.exitCode = 1;
 } else {
   const failures = [
+    ...checkLegalHold(),
     ...pages.flatMap((page) => validatePage(page).map((message) => `${page.path}: ${message}`)),
     ...legacyRedirects.flatMap((redirect) =>
       validateRedirect(redirect).map((message) => `${redirect.from}: ${message}`)),

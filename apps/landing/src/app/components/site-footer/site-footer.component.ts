@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import type { PageLanguage } from '../../content/page.types';
+import { legalNotices } from '../../legal/legal.config';
 import { PageLocaleService } from '../../core/page-locale.service';
 import { siteConfig } from '../../site.config';
 
@@ -69,6 +70,8 @@ export class SiteFooterComponent {
 
   readonly language = this.pageLocale.language;
   readonly languagePath = this.pageLocale.languagePath;
+  readonly legal = computed(() => legalNotices?.[this.language()]);
+  readonly onContact = computed(() => this.pageLocale.pageKey()?.startsWith('contact-'));
   readonly linkedin = siteConfig.social.linkedin;
   readonly copy = computed(() =>
     this.language() === 'de'

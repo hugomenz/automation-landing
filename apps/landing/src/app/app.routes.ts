@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { PAGE_PAIRS } from './content/page.helpers';
 import { EAGER_PAGE_REGISTRY } from './content/runtime-pages';
+import { legalNotices } from './legal/legal.config';
 import legacyRedirects from './legacy-redirects.json';
 import { ContentPageComponent } from './pages/content-page/content-page.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
@@ -29,6 +30,13 @@ export const routes: Routes = [
       }));
     },
   })),
+  ...(legalNotices ? [legalNotices.de, legalNotices.en].flatMap(({ imprint, privacy }) =>
+    [imprint, privacy].map(page => ({
+      path: routePath(page.path),
+      loadComponent: () => import('./legal/legal-page.component'),
+      data: { pageKey: page.key, page },
+    })),
+  ) : []),
   ...legacyRedirects.map(({ from, to }) => ({
     path: routePath(from),
     redirectTo: to,

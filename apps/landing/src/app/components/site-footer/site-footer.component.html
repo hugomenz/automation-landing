@@ -15,6 +15,13 @@
           <a [href]="link.href">{{ link.label }}</a>
         }
         @if (last) {
+          @if (legal(); as notices) {
+            @for (notice of [notices.imprint, notices.privacy]; track notice.path) {
+              <a [href]="notice.path" [attr.target]="onContact() ? '_blank' : null" rel="noopener noreferrer">
+                {{ notice.title }}{{ onContact() ? (language() === 'de' ? ' (neuer Tab)' : ' (new tab)') : '' }}
+              </a>
+            }
+          }
           <a
             [href]="languagePath()"
             [attr.hreflang]="language() === 'de' ? 'en' : 'de-DE'"

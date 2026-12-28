@@ -52,6 +52,26 @@ npm start -- --host 127.0.0.1 --port 4301
 
 GitHub Actions runs tests, the production build and prerender checks before deploying the main branch to GitHub Pages.
 
+## WEB83 legal notices (HOLD for merge and deployment)
+
+After `npm ci` in `apps/landing`, run `npm run build:legal-local`. Serve only `dist/legal-local/browser` on loopback, for example with `python -m http.server 4310 --bind 127.0.0.1 --directory dist/legal-local/browser`. Open [the local contact page](http://127.0.0.1:4310/kontakt/) and follow Datenschutz. The sample opens in a new tab, leaving the draft intact.
+
+- German routes are `/impressum/` and `/datenschutz/`. English routes are `/en/legal/` and `/en/privacy/`.
+- Only the local build substitutes synthetic fixtures and an empty contact destination. It prerenders the notices with `noindex,nofollow` and leaves the public sitemap alone. Never upload this directory or request a hosted preview.
+- Both ordinary builds use `src/app/legal/legal.config.ts`. Its null value excludes all four routes, footer links and form links. No environment variable or URL enables them. The production verifier also rejects sample routes and fixture content.
+- To reproduce the browser check, set `NODE_PATH` to a directory containing `playwright-core@1.62.1` and `CHROME_BIN` to a Chromium executable as in Landing CI. Run `node scripts/browser-legal.cjs`. It serves the local build temporarily, allows only local GET requests and writes screenshots in a private temporary directory. Keep those files out of the repository.
+
+### Evidence and release checklist
+
+- [x] The current sitemap has 131 public pages without these notices. The deployment workflow targets GitHub Pages. Fonts are served locally.
+- [x] The form requires a name, email and a 20 to 1,000 character message. Phone is optional. The payload includes source, context, optional variant and page URL with selected fragments and no query. Its configured destination is a Make EU endpoint. No submission or downstream record was inspected.
+- [x] Drafts use memory. The rate limiter reads session storage and records a count and timestamps after success. No new storage or consent control is introduced.
+- [ ] Verify the provider, publishable establishment address, business email and direct contact. Check any applicable representation, legal form, register, regulatory and business identifier requirements under [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html). Keep private documents and personal identifiers outside this repository.
+- [ ] Confirm controller and DPO where applicable, each purpose, lawful basis and interests, required fields and consequences, recipients, transfers and safeguards, rights, withdrawal, complaints and any automated decisions under [GDPR Article 13](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu/pdf#page=40).
+- [ ] Verify actual hosting and logs, current processing destinations, roles, processor contracts, subprocessors, access, retention and deletion for each stage including backups. The endpoint region alone cannot establish residency.
+- [ ] Review storage and device access under [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html). Determine which activities need consent before enabling them.
+- [ ] Obtain explicit owner authorization and legal review of both translations. A separate reviewed change must supply approved public copy, revise the hold checks, set indexing and sitemap policy and verify all four published targets before release. This sample offers no legal assessment.
+
 ## Pull request previews
 
 Add the `deploy-preview` label to an open PR targeting `main`. Landing CI builds its head commit and the preview workflow posts a link in the PR. New commits cancel superseded builds and update that same URL and comment after a successful deployment. Remove the label or close the PR to delete the preview. Ordinary PRs still run unit tests. The build step runs for labeled PRs, pushes to `main`, and manual CI runs.

@@ -1,3 +1,4 @@
+import type { LegalPage } from '../legal/legal.types';
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
@@ -17,7 +18,7 @@ export class SeoService {
   private readonly title = inject(Title);
   private readonly pageLocale = inject(PageLocaleService);
 
-  applyPage(page: PageDefinition): void {
+  applyPage(page: PageDefinition | LegalPage): void {
     const canonical = resolveAbsoluteUrl(page.seo.canonicalPath);
     const image = resolveAbsoluteUrl(page.seo.openGraph.imagePath);
     const oppositeHreflang = page.lang === 'de' ? 'en' : 'de-DE';
@@ -70,7 +71,7 @@ export class SeoService {
     this.document.head.appendChild(link);
   }
 
-  private replaceAlternates(page: PageDefinition): void {
+  private replaceAlternates(page: PageDefinition | LegalPage): void {
     this.document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((node) => node.remove());
@@ -84,9 +85,10 @@ export class SeoService {
     }
   }
 
-  private replaceJsonLd(page: PageDefinition, canonical: string): void {
+  private replaceJsonLd(page: PageDefinition | LegalPage, canonical: string): void {
     this.document.head.querySelectorAll('script[data-page-schema]').forEach((node) => node.remove());
 
+    if (!('schemaKinds' in page)) return;
     const script = this.document.createElement('script');
     script.type = 'application/ld+json';
     script.setAttribute('data-page-schema', page.key);

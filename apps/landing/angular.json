@@ -44,6 +44,13 @@
               ],
               "outputHashing": "all"
             },
+            "legal-local": {
+              "outputPath": "dist/legal-local",
+              "fileReplacements": [
+                { "replace": "src/app/legal/legal.config.ts", "with": "preview/legal.fixture.ts" },
+                { "replace": "src/app/contact-form.config.ts", "with": "preview/contact-disabled.ts" }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

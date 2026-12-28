@@ -272,3 +272,9 @@ Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and t
 Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Keep the featured rows intact. Place this case after the work reports in Orders. Use the existing catalogue row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
 
 Keep IBM Plex Sans and Mono, existing surface and text tokens, and the standard focus outline. Stack the four stages on narrow screens. The evidence is static HTML. Reuse the dialog's validation, retry and confirmation states without adding motion or dependencies.
+
+## Reading the legal notices
+
+Someone preparing an enquiry can check how the form uses their details and return to the same draft. Use an underlined native link before Send in both versions of the form. Announce the new tab. Keep two links in the existing footer beside the other collaboration links. On the contact page both footer notices also open in a new tab to preserve the inline draft. The language switch leads to the same notice.
+
+Use a single reading column in IBM Plex Sans, one H1, descriptive H2s and short paragraphs. Wrap long contact details on phones and at 200% text size. Keep the existing surface, text and focus colours. No extra CTA, motion or consent control. The local sample identifies itself immediately. While publication is on hold, the usual build omits the pages and every entry point together.
