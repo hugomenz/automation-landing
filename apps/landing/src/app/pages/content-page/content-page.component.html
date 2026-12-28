@@ -254,7 +254,8 @@
       } @else {
       <figure class="workflow-overview" id="workflow" [class.secondary-overview]="isInvoiceDetail">
         @if ('image' in overview && overview.parts) {
-          <div class="flow-designer" [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
+          <div class="flow-designer" [class.designer-capture]="page.key.startsWith('workflow-power-automate-')"
+            [class.node-evidence]="overview.evidenceKind === 'n8n-editor' || overview.evidenceKind === 'make-editor'">
             <div class="flow-intro">
               <button class="btn flow-map" [appCapture]="overview.image" [captureLang]="page.lang">
                 <span class="map-label">
