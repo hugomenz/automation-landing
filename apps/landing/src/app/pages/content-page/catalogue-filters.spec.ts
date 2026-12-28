@@ -43,7 +43,17 @@ describe('workflow directory', () => {
       expect(mistral).toHaveLength(9);
       expect(mistral.filter(e => e.evidence?.includes('Studio'))).toHaveLength(3);
       expect(mistral.filter(e => e.evidence?.includes(lang === 'de' ? 'ohne' : 'without'))).toHaveLength(6);
-      expect(extra.map(e => e.platform)).toEqual(['HubSpot', 'sevdesk']);
+      const crm = extra.filter(e => e.platform === 'HubSpot');
+      expect(crm.map(e => e.item.id)).toEqual([
+        'hubspot-meeting-deadline', 'hubspot-list-replay', 'hubspot',
+        'hubspot-overdue-tasks', 'hubspot-lead-owner', 'hubspot-note-check',
+      ]);
+      expect(crm.filter(e => e.also?.includes('n8n'))).toHaveLength(5);
+      const sevdesk = extra.filter(e => e.platform === 'sevdesk');
+      expect(sevdesk).toHaveLength(6);
+      expect(sevdesk.slice(0, 3).map(e => e.item.id)).toEqual(['sevdesk-receipt', 'sevdesk-follow-up', 'sevdesk']);
+      expect(sevdesk.at(-1)?.item.id).toBe('sevdesk-months');
+      expect(sevdesk.filter(e => e.also?.includes('n8n'))).toHaveLength(5);
       for (const choice of technologyIndex(entries)) {
         const selected = filterCases(entries, { task: 'all', technology: choice });
         expect(selected.matches.size).toBe(filterCases(entries, allCases).technologies.get(choice));

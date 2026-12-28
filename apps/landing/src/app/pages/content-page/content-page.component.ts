@@ -108,6 +108,11 @@ export class ContentPageComponent {
       category: 'orders', platform: 'Tryton', also: ['Proteus', 'n8n'],
       evidence: this.de ? 'Lokaler Test per Datei' : 'Local test using a file', item,
     })),
+    ...(this.page.sections.find(s => s.id === 'tryton-checks')?.items ?? [])
+      .map(item => ({
+        category: item.id === 'tryton-approval' ? 'accounting' : 'orders',
+        platform: 'Tryton', also: ['Proteus'], evidence: this.localTest, item,
+      })),
     ...(this.page.sections.find(s => s.id === 'tryton-invoice-reversal')?.items ?? [])
       .map(item => ({ category: 'accounting', platform: 'Tryton', also: ['Proteus'], evidence: this.localTest, item })),
     ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', evidence: this.de ? 'Manueller Test' : 'Manual test', item })),

@@ -18,6 +18,16 @@ import { mistralWorkflowCards } from './content/mistral-cases';
 import replay from './content/power-automate-proof.fixture.json';
 
 const REQUIRED_PATHS = [
+  '/faelle/sevdesk/belegabgleich/',
+  '/en/cases/sevdesk/receipt-check/',
+  '/faelle/sevdesk/fehlende-angaben/',
+  '/en/cases/sevdesk/missing-details/',
+  '/faelle/sevdesk/einkaufslimit/',
+  '/en/cases/sevdesk/purchase-limit/',
+  '/faelle/sevdesk/projektpauschale/',
+  '/en/cases/sevdesk/project-fee/',
+  '/faelle/sevdesk/faelligkeitsmonat/',
+  '/en/cases/sevdesk/due-month/',
   '/',
   '/leistungen/',
   '/leistungen/angular-entwicklung/',
@@ -38,6 +48,8 @@ const REQUIRED_PATHS = [
   '/faelle/tryton/auftragsentwurf/',
   '/faelle/tryton/reklamation/',
   '/faelle/tryton/wareneingang/',
+  '/faelle/tryton/auftragsfreigabe/',
+  '/faelle/tryton/einkaufsbedarf/',
   '/faelle/tryton/eingangsrechnung-stornieren/',
   '/faelle/dolibarr/kundenauftrag/',
   '/faelle/e-rechnung/',
@@ -70,6 +82,8 @@ const REQUIRED_PATHS = [
   '/en/cases/tryton/order-draft/',
   '/en/cases/tryton/duplicate-complaint/',
   '/en/cases/tryton/goods-receipt/',
+  '/en/cases/tryton/order-approval/',
+  '/en/cases/tryton/purchase-coverage/',
   '/en/cases/tryton/reverse-supplier-invoice/',
   '/en/cases/dolibarr/customer-order/',
   '/faelle/dolibarr/teillieferung/',
@@ -87,6 +101,16 @@ const REQUIRED_PATHS = [
   '/en/cases/make/extra-cleaning/',
   '/en/cases/make/drying-records/',
   '/en/cases/make/shared-lift/',
+  '/faelle/hubspot/termin-und-frist/',
+  '/en/cases/hubspot/meeting-deadline/',
+  '/faelle/hubspot/kontaktliste-wiederholen/',
+  '/en/cases/hubspot/repeat-contact-list/',
+  '/faelle/hubspot/offene-aufgaben/',
+  '/en/cases/hubspot/overdue-tasks/',
+  '/faelle/hubspot/lead-zustaendigkeit/',
+  '/en/cases/hubspot/lead-ownership/',
+  '/faelle/hubspot/notiz-und-aufgabe/',
+  '/en/cases/hubspot/note-and-task/',
   '/wissen/',
   '/wissen/bestellungen-sicher-pruefen/',
   '/wissen/wiso-buchungssaetze-lesen/',
@@ -228,10 +252,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(132);
-    expect(PAGE_REGISTRY).toHaveLength(133);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(67);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(66);
+    expect(translated).toHaveLength(156);
+    expect(PAGE_REGISTRY).toHaveLength(157);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(79);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(78);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -363,23 +387,23 @@ describe('workflow catalogue and evidence', () => {
     }
   });
 
-  it('links all 36 cases to a walkthrough and their recorded results', () => {
+  it('links all 38 cases to a walkthrough and their recorded results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(36);
+      expect(new Set(destinations).size).toBe(38);
       const reversal = getPageByKey(`workflow-tryton-invoice-reversal-${language}`).path;
       expect(destinations.filter(path => path === reversal)).toHaveLength(1);
       const unloading = getPageByKey(`workflow-stuttgart-unloading-${language}`).path;
       expect(destinations.filter(path => path === unloading)).toHaveLength(1);
-      expect(destinations.filter(path => path !== unloading)).toHaveLength(35);
+      expect(destinations.filter(path => path !== unloading)).toHaveLength(37);
       const bundle = getPageByKey(`workflow-bundle-stock-${language}`).path;
       expect(destinations.filter(path => path === bundle)).toHaveLength(1);
       const handover = getPageByKey(`workflow-property-handover-${language}`).path;
       expect(destinations.filter(path => path === handover)).toHaveLength(1);
-      expect(destinations.filter(path => path !== handover)).toHaveLength(35);
-      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(35);
+      expect(destinations.filter(path => path !== handover)).toHaveLength(37);
+      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(37);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -872,14 +896,18 @@ describe('content trust guardrails', () => {
     ],
   };
   // Only these statements document the synthetic invoice. The lead also occurs in three SEO fields.
-  const invoiceStatements: Record<string, string[]> = JSON.parse(
-    readFileSync(new URL('../../scripts/tryton-invoice-amounts.json', import.meta.url), 'utf8'),
-  );
+  const invoiceStatements: Record<string, string[]> = {
+    ...JSON.parse(readFileSync(new URL('../../scripts/tryton-invoice-amounts.json', import.meta.url), 'utf8')),
+    ...JSON.parse(readFileSync(new URL('../../scripts/sevdesk-draft-amounts.json', import.meta.url), 'utf8')),
+  };
   const content = PAGE_REGISTRY.map(page => {
     let raw = indexableText(page);
     for (const sentence of invoiceStatements[page.path] ?? []) {
       const exact = JSON.stringify(sentence);
-      const count = sentence === page.hero.lead ? 4 : 1;
+      // Each verified sevdesk caption doubles as the accessible text of its own screenshot.
+      const caption = page.key.startsWith('workflow-sevdesk-') && page.sections.some(section =>
+        section.captures?.some(capture => capture.caption === sentence && capture.alt === sentence));
+      const count = sentence === page.hero.lead ? 4 : caption ? 2 : 1;
       expect(raw.split(exact), sentence).toHaveLength(count + 1);
       raw = raw.replaceAll(exact, '""');
     }

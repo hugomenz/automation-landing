@@ -7,6 +7,7 @@ import { LEXWARE_PAGES } from './lexware';
 import { TRYTON_PAGES } from './tryton';
 import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
 import { TRYTON_INVOICE_PAGES } from './tryton-invoice';
+import { TRYTON_CHECK_PAGES } from './tryton-checks';
 import { FAVA_PAGES } from './fava';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
@@ -14,8 +15,10 @@ import { WERK17_PAGES } from './werk-17';
 import { UNLOADING_PAGES } from './stuttgart-unloading';
 import { WORK_REPORT_PAGES } from './work-reports';
 import { WISO_PAGES } from './wiso';
+import { SEVDESK_PAGES } from './sevdesk';
 import { EDITORIAL_PAGES } from './wissen';
 import { MAKE_WORKFLOW_PAGES } from './make-cases';
+import { HUBSPOT_PAGES } from './hubspot-checks';
 import { MISTRAL_WORKFLOW_PAGES } from './mistral-cases';
 import { POWER_AUTOMATE_WORKFLOW_PAGES } from './power-automate-cases';
 import type {
@@ -62,16 +65,19 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...TRYTON_PAGES.map(({ key }) => key),
   ...TRYTON_OPERATIONS_PAGES.map(({ key }) => key),
   ...TRYTON_INVOICE_PAGES.map(({ key }) => key),
+  ...TRYTON_CHECK_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
   ...BUNDLE_STOCK_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
   ...UNLOADING_PAGES.map(({ key }) => key),
   ...WORK_REPORT_PAGES.map(({ key }) => key),
   ...WISO_PAGES.map(({ key }) => key),
+  ...SEVDESK_PAGES.map(({ key }) => key),
   ...EDITORIAL_PAGES.map(({ key }) => key),
   ...WERK17_PAGES.map(({ key }) => key),
   ...N8N_WORKFLOW_PAGES.map(({ key }) => key),
   ...MAKE_WORKFLOW_PAGES.map(({ key }) => key),
+  ...HUBSPOT_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
   ...POWER_AUTOMATE_WORKFLOW_PAGES.map(({ key }) => key),
 ];

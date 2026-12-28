@@ -1,0 +1,48 @@
+{
+  "/faelle/sevdesk/belegabgleich/": [
+    "X62 liegt 18 € unter dem Beleg. Der Entwurf nennt den 28. Dezember, das PDF den 30. Die Buchhaltung prüft beide Werte vor der Buchung.",
+    "18 € und zwei Tage Unterschied",
+    "157,20 € im Entwurf und 175,20 € im PDF"
+  ],
+  "/en/cases/sevdesk/receipt-check/": [
+    "Draft X62 is €18 below the receipt. It shows 28 December as the due date and the PDF shows 30 December. The bookkeeper checks both before posting.",
+    "A difference of €18 and two days",
+    "€157.20 in the draft and €175.20 in the PDF"
+  ],
+  "/faelle/sevdesk/fehlende-angaben/": [],
+  "/en/cases/sevdesk/missing-details/": [],
+  "/faelle/sevdesk/einkaufslimit/": [
+    "Der Entwurf für TEST-P2 liegt 7,20 € über dem fiktiven Limit. Der Einkauf klärt den Betrag vor der Freigabe.",
+    "n8n zieht den Entwurfsbetrag vom Limit für den Auftrag ab. X61 bleibt 1 € darunter.",
+    "7,20 € über der Freigabe",
+    "157,20 € bei einem Limit von 150 €",
+    "Bei TEST-P1 bleibt 1 € übrig"
+  ],
+  "/en/cases/sevdesk/purchase-limit/": [
+    "The TEST-P2 draft exceeds its fictional limit by €7.20. Purchasing checks the amount before approval.",
+    "n8n subtracts the draft amount from the order limit. X61 is €1 below its limit.",
+    "€7.20 over the limit",
+    "€157.20 against a €150 limit",
+    "TEST-P1 has €1 left"
+  ],
+  "/faelle/sevdesk/projektpauschale/": [
+    "Nur im separaten Kommandozeilentest mit Belegpflicht für TEST-P2 führte die Differenz von 18 € zur Originalprüfung. Die Bilder zeigen den Grundfall.",
+    "Der Knoten gibt 124 € zur Prüfung aus. Eine Rechnung entsteht erst nach einer eigenen Entscheidung."
+  ],
+  "/en/cases/sevdesk/project-fee/": [
+    "Only a separate command-line test requiring receipts for TEST-P2 flagged the €18 difference for review. The screenshots show the original agreement.",
+    "The node flags €124 for review. Invoicing requires a separate decision."
+  ],
+  "/faelle/sevdesk/faelligkeitsmonat/": [
+    "Von drei Dezemberbelegen ist X61 über 124 € erst im Januar fällig. Der vorläufige Dezemberwert enthält einen absichtlichen Fehler.",
+    "Die 246,90 € für Dezember enthalten den Testfehler in X62. Zahlungen sind ungeprüft. Die Werte eignen sich nicht zur Liquiditätsplanung.",
+    "124 € sind am 8. Januar fällig",
+    "Dezember 246,90 € und Januar 124 € vor Prüfung"
+  ],
+  "/en/cases/sevdesk/due-month/": [
+    "Of three December receipts, X61 for €124 falls due in January. The provisional December total includes a deliberate error.",
+    "The €246.90 December total includes the test error in X62. Payments remain unverified. The totals cannot support a cash forecast.",
+    "€124 falls due on 8 January",
+    "December €246.90 and January €124 before review"
+  ]
+}

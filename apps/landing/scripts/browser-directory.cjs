@@ -59,7 +59,16 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.deepEqual(partial.tools, ['Dolibarr', 'n8n']);
   assert.equal(partial.href, path + 'dolibarr/' + (de ? 'teillieferung/' : 'partial-delivery/'));
   const tryton = inventory.filter(row => row.tools.includes('Tryton'));
-  assert.equal(tryton.length, 4);
+  assert.equal(tryton.length, 6);
+  for (const [id, task, slug] of [
+    ['tryton-approval', 'accounting', de ? 'auftragsfreigabe' : 'order-approval'],
+    ['tryton-stock', 'orders', de ? 'einkaufsbedarf' : 'purchase-coverage'],
+  ]) {
+    const entry = tryton.find(row => row.id === id);
+    assert.equal(entry?.task, task, id);
+    assert.deepEqual(entry.tools, ['Tryton', 'Proteus']);
+    assert.equal(entry.href, path + 'tryton/' + slug + '/');
+  }
   for (const [id, slug] of [
     ['tryton-complaint', de ? 'reklamation' : 'duplicate-complaint'],
     ['tryton-receipt', de ? 'wareneingang' : 'goods-receipt'],

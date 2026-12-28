@@ -1,0 +1,52 @@
+{
+  "documents-input": {
+    "width": 870,
+    "height": 224,
+    "sha256": "c9b1f2682d892f2f1441bea33450eab23defa227ac456028ce2a716907995c0a"
+  },
+  "documents-note": {
+    "width": 330,
+    "height": 174,
+    "sha256": "230294edf7e0b60801872afe6cc86c8f42c37e01477ef3588fdd3cac35e79371"
+  },
+  "documents-trace": {
+    "width": 1200,
+    "height": 157,
+    "sha256": "a4e1b4f182a5e37a29cd68fb8a0132b971c6e36a941de72746c0007d7f7d8ea9"
+  },
+  "match-note": {
+    "width": 325,
+    "height": 132,
+    "sha256": "1ae3eb6294c05af21769555dce5470b07dbb27f50b13b38cb30c5d07e9eeacbd"
+  },
+  "order-3-input": {
+    "width": 611,
+    "height": 344,
+    "sha256": "2ce7e6f6310dc083fb64e4638b5dad9b83011c909dd4bab93802d7f24556e37b"
+  },
+  "purchase-input": {
+    "width": 555,
+    "height": 99,
+    "sha256": "03b74c098f1247341fb40ed4db01dbe2e43a14ed42d38545ed1db0c501d96726"
+  },
+  "purchase-note": {
+    "width": 360,
+    "height": 165,
+    "sha256": "5b4f9d90959c8f36c0aa21271635849889f6415d31f0089ce090688ebc7ef165"
+  },
+  "purchase-trace": {
+    "width": 1332,
+    "height": 157,
+    "sha256": "8337107a2157b0e95e8b600f508ca1fec81aece8dabf95fbc95bccbe468b4c2f"
+  },
+  "sale-1-input": {
+    "width": 470,
+    "height": 45,
+    "sha256": "9003bed8ca5bc661ad6ea01ecc4514b906a0a633e32f7095256dd7e8a111b46d"
+  },
+  "sale-3-input": {
+    "width": 470,
+    "height": 45,
+    "sha256": "9dda94cff90c4b52c918d79bef3f96c57c0c93da53263d112b1b9e4c1223340c"
+  }
+}
