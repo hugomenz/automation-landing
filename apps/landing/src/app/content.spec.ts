@@ -383,9 +383,10 @@ describe('workflow catalogue and evidence', () => {
           continue;
         }
         if (detail.key === `workflow-work-reports-${language}`) {
-          expect(overview.evidenceKind).toBe('local-check');
-          expect(overview).not.toHaveProperty('image');
-          expect(overview).toHaveProperty('stages.length', 3);
+          expect(overview.evidenceKind).toBe('n8n-editor');
+          expect(overview).toHaveProperty('image.src', '/workflow-evidence/work-reports/canvas.png');
+          expect(overview).toHaveProperty('parts.length', 3);
+          expect(results.captures).toHaveLength(12);
           expect(results.items).toHaveLength(3);
           expect(results.intro).toContain('n8n 2.50.7');
           expect(results.items?.[0].body).toContain('B-11');

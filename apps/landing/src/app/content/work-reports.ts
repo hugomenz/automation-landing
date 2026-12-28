@@ -1,7 +1,39 @@
-import type { PageLanguage, SectionItem } from './page.types';
+import type { PageEvidence, PageLanguage, SectionItem } from './page.types';
 import { workflowDetailPage } from './workflow-detail';
 
 const paths = ['/faelle/n8n/arbeitsnachweise/', '/en/cases/n8n/work-reports/'] as const;
+
+function captures(de: boolean): readonly PageEvidence[] {
+  function shot(file: string, width: number, height: number, alt: string, caption: string): PageEvidence {
+    return { src: `/workflow-evidence/work-reports/${file}.png`, width, height, alt, caption };
+  }
+  return [
+    shot('input', 316, 302, de ? 'Eingabedatei' : 'Input file',
+      de ? 'input.json enthält Aufträge und Nachweise.' : 'input.json contains orders and reports.'),
+    shot('check', 390, 488, de ? 'B-02 nennt Haus 8' : 'B-02 says Building 8',
+      de ? 'A-02 gilt für Haus 7. Daher meldet n8n SITE_MISMATCH.' : 'A-02 specifies Building 7, so n8n flags SITE_MISMATCH.'),
+    shot('queue', 366, 365, de ? 'Zuständig für B-02' : 'Who checks B-02?',
+      de ? 'Die Prüfliste nennt die Einsatzleitung.' : 'The queue names the scheduling team (Einsatzleitung).'),
+    shot('copy', 366, 275, de ? 'Kopie erkannt' : 'Duplicate detected',
+      de ? 'R06 wiederholt R01 und zählt nicht erneut.' : 'R06 repeats R01 and does not count twice.'),
+    shot('versions', 315, 292, de ? 'Zwei Fassungen' : 'Two versions',
+      de ? 'Der Innendienst klärt R11 und R12 gemeinsam.' : 'The office reviews R11 and R12 together.'),
+    shot('base', 369, 275, de ? 'Erster Lauf' : 'First run',
+      de ? 'Neun Zeilen ergeben acht Rückfragen.' : 'Nine rows make eight review cases.'),
+    shot('write', 316, 193, de ? 'Datei schreiben' : 'Write file',
+      de ? 'Alle Ergebnisse stehen in result.json.' : 'All outcomes go into result.json.'),
+    shot('read', 316, 302, de ? 'Datei lesen' : 'Read file',
+      de ? 'n8n öffnet result.json erneut.' : 'n8n reopens result.json.'),
+    shot('failure', 383, 275, de ? 'Prüfung gestoppt' : 'Check stopped',
+      de ? 'Eine separate Testdatei enthält denselben Auftrag zweimal.' : 'A separate file lists one order twice.'),
+    shot('corrected', 390, 468, de ? 'Ort korrigiert' : 'Site corrected',
+      de ? 'Mit Haus 7 besteht B-02 die Prüfung.' : 'B-02 passes with Building 7.'),
+    shot('seven', 366, 318, de ? 'Sieben offene Fälle' : 'Seven open cases',
+      de ? 'Drei Nachweise kommen zur Endkontrolle.' : 'Three reports now await a final check.'),
+    shot('replay', 366, 318, de ? 'Ausgangsdaten wiederholt' : 'Original input restored',
+      de ? 'Wieder acht Fälle. exactReadback bestätigt den Dateivergleich.' : 'Eight cases again. The exactReadback flag confirms the file matches.'),
+  ];
+}
 
 export function workReportCard(lang: PageLanguage): SectionItem {
   const de = lang === 'de';
@@ -17,6 +49,7 @@ export function workReportCard(lang: PageLanguage): SectionItem {
 
 export const WORK_REPORT_PAGES = (['de', 'en'] as const).map(lang => {
   const de = lang === 'de';
+  const shots = captures(de);
   return workflowDetailPage(lang, {
     id: 'work-reports', platform: 'n8n', paths,
     title: de ? 'Arbeitsnachweise vor der Ablage prüfen' : 'Check work reports before filing',
@@ -25,26 +58,20 @@ export const WORK_REPORT_PAGES = (['de', 'en'] as const).map(lang => {
       : 'The order number matches, but the building is wrong. In a local test with twelve fictional work reports, n8n flags the mismatch for the scheduling team.',
     status: de ? 'Lokaler Test mit Beispieldaten' : 'Local test with fictional data',
     overview: {
-      evidenceKind: 'local-check',
-      stages: de ? [
-        ['Auftrag A-02 · Haus 7', 'Nachweis B-02 · Haus 8'],
-        ['Einsatzleitung klärt den Ort'],
-        ['Korrektur auf Haus 7', 'Zur Endkontrolle im Büro'],
-      ] : [
-        ['Order A-02 · Building 7', 'Report B-02 · Building 8'],
-        ['Scheduling checks the site'],
-        ['Corrected to Building 7', 'Ready for a final human check'],
-      ],
-      caption: de
-        ? 'Erst als ich Haus 7 eintrug, bestand B-02 die Vorprüfung.'
-        : 'B-02 passed after I changed Building 8 to Building 7.',
+      evidenceKind: 'n8n-editor',
+      image: { src: '/workflow-evidence/work-reports/canvas.png', width: 2173, height: 244,
+        alt: de ? 'n8n vom manuellen Start bis zum Dateivergleich'
+          : 'n8n from manual start to file comparison' },
+      parts: [shots[1], shots[2], shots[10]], featuredPart: 1,
+      caption: de ? 'Die zehn Schritte im lokalen Test. Die Einsatzleitung klärt die Hausnummer.'
+        : 'Ten steps in the local test. Scheduling checks the building number.',
     },
     steps: de ? [
-      ['Einsatz zuordnen', 'Für jeden Nachweis sucht n8n den Auftrag und prüft Gebäude, Projekt, Datum und Tätigkeit. Zwei Aufträge mit derselben Nummer stoppen den Lauf.'],
+      ['Einsatz zuordnen', 'n8n prüft Auftrag, Gebäude, Projekt, Datum und Tätigkeit.'],
       ['Arbeitszeit nachrechnen', 'Von 8 bis 10 Uhr mit 15 Minuten Pause bleiben 105 Minuten. In einem anderen Nachweis stehen 135 Minuten für zwei Stunden ohne Pause. Diesen Fall erhält die Teamleitung.'],
       ['Kopien von Änderungen unterscheiden', 'Eine identische Kopie zählt nur einmal. Für B-11 liegen zwei Endzeiten vor, 10 Uhr und 10.30 Uhr. Beide Fassungen bleiben gemeinsam zur Klärung sichtbar.'],
     ] : [
-      ['Match the visit', 'For each report, n8n checks the site, project, date and task against the order or required fields. Two orders with the same number stop the run.'],
+      ['Match the visit', 'n8n checks the order, building, project, date and task.'],
       ['Recalculate time', 'A shift from 8 to 10 with a 15-minute break leaves 105 minutes. Another report claims 135 minutes for two hours without a break. That one goes to the team lead.'],
       ['Separate copies from revisions', 'An identical copy counts once. B-11 has two end times, 10 am and 10.30 am. The office sees both versions together in one review case.'],
     ],
@@ -59,16 +86,17 @@ export const WORK_REPORT_PAGES = (['de', 'en'] as const).map(lang => {
     sections: [{
       id: 'result', layout: 'list',
       heading: de ? 'Zwölf Nachweise, acht Rückfragen' : 'Twelve reports, eight review cases',
-      intro: de ? 'Lokaler Test mit n8n 2.50.7 und strukturierten Testdaten. Keine PDF-Erkennung, keine Anbindung an Kundensysteme und kein Versand.'
-        : 'Local test with n8n 2.50.7 and structured test data. No PDF extraction, customer systems or outbound messages.',
+      intro: de ? 'Lokaler Test mit n8n 2.50.7 und fiktiven JSON-Daten. Alle Ergebnisse stehen in einer Datei. Der Ablauf liest keine PDFs, greift auf kein Kundensystem zu und versendet nichts.'
+        : 'Local test with n8n 2.50.7 and fictional JSON data. All outcomes go into one file. The workflow reads no PDFs, connects to no customer systems and sends no messages.',
+      captures: shots,
       items: de ? [
-        { title: '2 zur Endkontrolle, 1 Kopie, 9 auffällige Einträge', body: 'Die neun Einträge ergeben acht Rückfragen, weil die zwei Fassungen von B-11 zusammengehören. Auch fehlende Freigaben und offene Einwände führen zur Prüfung.' },
-        { title: 'Nach der Korrektur blieben sieben Fälle offen', body: 'Mit Haus 7 für B-02 kamen drei Nachweise zur Endkontrolle. Bei unveränderten Eingaben war die Ergebnisdatei Byte für Byte identisch.' },
-        { title: 'Ein absichtlich doppelt angelegter Auftrag stoppte den Lauf', body: 'Bei dieser separaten Fehlerprobe entstand keine neue Ergebnisdatei. Nach der Bereinigung lief die Prüfung wieder durch.' },
+        { title: '2 zur Endkontrolle, 1 Kopie, 9 auffällige Einträge', body: 'Beide Fassungen von B-11 bilden einen Fall. Auch fehlende Freigaben und Einwände bleiben offen.' },
+        { title: 'Stopp bei doppelter Auftragsnummer', body: 'Für diese Probe legte ich die vorige Datei beiseite. Es entstand keine neue.' },
+        { title: 'Sieben Fälle nach der Korrektur', body: 'Mit eindeutigen Aufträgen und Haus 7 für B-02 lief die Prüfung durch. Die ursprünglichen Eingaben ergaben erneut eine bytegleiche Datei.' },
       ] : [
-        { title: '2 ready for final review, 1 copy, 9 flagged entries', body: 'Nine entries made eight review cases because both versions of B-11 belong together. Missing approvals and open objections also require review.' },
-        { title: 'Seven cases remained after correction', body: 'With B-02 corrected to Building 7, three reports reached the final check. Repeating the same input produced a byte-for-byte identical result file.' },
-        { title: 'A deliberately duplicated work order stopped the run', body: 'This separate error test produced no new result file. The workflow ran successfully again after the duplicate order was removed.' },
+        { title: '2 ready for a final check, 1 copy, 9 flagged entries', body: 'Both versions of B-11 form one case. Missing approvals and objections also require review.' },
+        { title: 'A duplicate order number stopped the run', body: 'I set the previous file aside for this test. No new file appeared.' },
+        { title: 'Seven cases after correction', body: 'With unique orders and Building 7 for B-02 the run succeeded. Repeating the original input gave a byte-for-byte match.' },
       ],
     }],
   });
