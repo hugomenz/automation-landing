@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { getPageByKey, getPageLinks } from './page.registry';
+import manifest from './tryton-log-crops.json';
 
 const originals = {
   'complaint': '0983b06d552c9df908013fc565447155926ac0ddb9f76a71ca25ef0f7cf7841e',
@@ -16,6 +18,33 @@ const originals = {
 } as const;
 
 describe('Tryton complaints and goods receipts', () => {
+  for (const [key, crop] of Object.entries(manifest.crops)) {
+    it(`reproduces all pixels of the archived ${key} by restoring only white margins`, () => {
+      const png = readFileSync(new URL(`../../../public/workflow-evidence/tryton/${key}.png`, import.meta.url));
+      expect(crop.sourceSha256).toBe(originals[key as keyof typeof originals]);
+      expect([crop.x, crop.y, crop.sourceWidth, crop.sourceHeight]).toEqual([0, 0, 1280, 900]);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([crop.width, crop.height]);
+
+      // These two fixed PNGs each contain one IDAT immediately after IHDR, with unfiltered RGBA8 rows.
+      expect([...png.subarray(24, 29)]).toEqual([8, 6, 0, 0, 0]);
+      expect(png.toString('ascii', 37, 41)).toBe('IDAT');
+      const rows = inflateSync(png.subarray(41, 41 + png.readUInt32BE(33)));
+      const stride = crop.width * 4;
+      expect(rows.length).toBe((stride + 1) * crop.height);
+      const pixels = createHash('sha256');
+      const restored = Buffer.alloc(crop.sourceWidth * crop.sourceHeight * 4, 255);
+      for (let y = 0; y < crop.height; y++) {
+        const offset = y * (stride + 1);
+        if (rows[offset] !== 0) throw Error('Expected an unfiltered scanline');
+        const row = rows.subarray(offset + 1, offset + 1 + stride);
+        pixels.update(row);
+        row.copy(restored, y * crop.sourceWidth * 4);
+      }
+      expect(pixels.digest('hex')).toBe(crop.pixelSha256);
+      expect(createHash('sha256').update(restored).digest('hex')).toBe(crop.sourcePixelSha256);
+    });
+  }
+
   for (const lang of ['de', 'en'] as const) {
     const de = lang === 'de';
     const catalogue = getPageByKey(`cases-${lang}`);
@@ -55,7 +84,20 @@ describe('Tryton complaints and goods receipts', () => {
       expect(result.captures![4].caption).toContain('MENZ-DN-032');
     });
 
-    it(`matches every reviewed image byte for byte in ${lang}`, () => {
+    it(`identifies both historical log extracts in the page and viewer in ${lang}`, () => {
+      const label = de ? 'Archivierter Protokollauszug' : 'Historical log extract';
+      const conflict = complaint.sections[1].captures![1];
+      const balance = receipt.sections[1].captures![2];
+      expect(conflict).toMatchObject({ width: 585, height: 210 });
+      expect(conflict.doubleZoom).toBeFalsy();
+      expect(balance).toMatchObject({ width: 334, height: 645, doubleZoom: true });
+      for (const log of [conflict, balance]) {
+        expect(log.caption).toContain(label);
+        expect(log.alt).toContain(label);
+      }
+    });
+
+    it(`pins seven original screenshots and two reviewed log crops in ${lang}`, () => {
       const images = [complaint, receipt].flatMap(page => {
         const o = page.workflowOverview!;
         if (!('image' in o)) throw Error(page.path);
@@ -65,7 +107,8 @@ describe('Tryton complaints and goods receipts', () => {
       for (const image of images) {
         const file = readFileSync(new URL(`../../../public${image.src}`, import.meta.url));
         const key = image.src.split('/').pop()!.slice(0, -4) as keyof typeof originals;
-        expect(createHash('sha256').update(file).digest('hex')).toBe(originals[key]);
+        const expected = key === 'conflict-log' || key === 'balance-log' ? manifest.crops[key].pngSha256 : originals[key];
+        expect(createHash('sha256').update(file).digest('hex')).toBe(expected);
         expect([file.readUInt32BE(16), file.readUInt32BE(20)]).toEqual([image.width, image.height]);
       }
     });

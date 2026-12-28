@@ -3,15 +3,22 @@ import type { PageEvidence, PageImage, PageLanguage, SectionItem } from './page.
 import { workflowDetailPage } from './workflow-detail';
 
 function picture(name: string, alt: string): PageImage {
-  const log = name.endsWith('-log');
+  const size = name === 'conflict-log' ? { width: 585, height: 210 }
+    : name === 'balance-log' ? { width: 334, height: 645, doubleZoom: true }
+    : { width: 1440, height: 900 };
   return {
     src: `/workflow-evidence/tryton/${name}.png`, alt,
-    width: log ? 1280 : 1440, height: 900,
+    ...size,
   };
 }
 
 function capture(name: string, alt: string, caption: string): PageEvidence {
   return { ...picture(name, alt), caption };
+}
+
+function logCapture(name: 'conflict-log' | 'balance-log', de: boolean, alt: string, caption: string): PageEvidence {
+  const label = de ? 'Archivierter Protokollauszug · ' : 'Historical log extract · ';
+  return capture(name, label + alt, label + caption);
 }
 
 function complaint(lang: PageLanguage) {
@@ -103,8 +110,8 @@ function complaintPage(lang: PageLanguage) {
         capture('complaint-list',
           de ? 'Die Tryton-Liste zeigt nur Fall 1 im Entwurf.' : 'The Tryton list shows one row for case 1 in draft.',
           de ? 'Auch nach dem zweiten Import gibt es nur eine Reklamation.' : 'One complaint remains after the second import.'),
-        capture('conflict-log',
-          de ? 'Auszug aus dem Importprotokoll mit Konflikt, Fallnummer 1 und identischen Prüfsummen.' : 'Import log extract with a conflict, case ID 1 and matching before and after checksums.',
+        logCapture('conflict-log', de,
+          de ? 'Konflikt bei Fall 1. Beide Prüfsummen stimmen überein.' : 'Conflict on case 1. Both checksums match.',
           de ? 'Der lokale Import meldet „conflict“. Fall 1 bleibt unverändert.' : 'The local importer reports “conflict”. Case 1 is unchanged.'),
       ],
     }],
@@ -158,9 +165,9 @@ function receiptPage(lang: PageLanguage) {
         capture('first-receipt',
           de ? 'Abgeschlossener Wareneingang MENZ-DN-026 mit fünf A und einem B.' : 'Completed receipt MENZ-DN-026 with five A and one B.',
           de ? 'Nach der Nachlieferung ausgelesen. Der erste Beleg enthält sechs Teile.' : 'Read after the final delivery. The first receipt lists six items.'),
-        capture('balance-log',
-          de ? 'Im ursprünglichen Protokoll steht unter draft_moves noch ein MENZ-B.' : 'The original event log shows one remaining MENZ-B under draft_moves.',
-          de ? 'In einer zweiten Kopie der Bestellung kamen mit MENZ-DN-026 fünf A und ein B an. Nur das ursprüngliche Protokoll zeigt, dass zu diesem Zeitpunkt noch ein B fehlte.' : 'In a separate copy of the order, MENZ-DN-026 covered five of A and one of B. Only the original event log shows that one B was still outstanding at that point.'),
+        logCapture('balance-log', de,
+          de ? 'Unter draft_moves ist ein MENZ-B offen.' : 'One MENZ-B remains under draft_moves.',
+          de ? 'In der zweiten Kopie kamen mit MENZ-DN-026 fünf A und ein B an. Nur das Protokoll zeigt, dass damals noch ein B fehlte.' : 'In a separate copy of the order, MENZ-DN-026 covered five of A and one of B. Only the event log shows that one B was still due then.'),
         capture('final-receipt',
           de ? 'MENZ-DN-032 zeigt eine abgeschlossene Position für ein B.' : 'MENZ-DN-032 shows one completed line for one B.',
           de ? 'Die letzte Lieferung enthält nur das fehlende B.' : 'The last delivery contains just the missing B.'),
