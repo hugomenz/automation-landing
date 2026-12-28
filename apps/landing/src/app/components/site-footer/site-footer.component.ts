@@ -19,11 +19,11 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
     {
       label: 'Leistungen',
       links: [
-        { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
-        { label: 'Workflows', href: PAGE_PAIRS.cases[0] },
-        { label: 'Buchhaltung', href: PAGE_PAIRS.accounting[0] },
-        { label: 'Wissen', href: PAGE_PAIRS.wissen[0] },
         { label: 'Alle Leistungen', href: PAGE_PAIRS.services[0] },
+        { label: 'Automatisierung', href: PAGE_PAIRS.automation[0] },
+        { label: 'Web-Apps & QA', href: PAGE_PAIRS.angular[0] },
+        { label: 'Workflows', href: PAGE_PAIRS.cases[0] },
+        { label: 'Wissen', href: PAGE_PAIRS.wissen[0] },
       ],
     },
     {
@@ -39,11 +39,11 @@ export const FOOTER_GROUPS: Record<PageLanguage, readonly FooterGroup[]> = {
     {
       label: 'Services',
       links: [
-        { label: 'Automation', href: PAGE_PAIRS.automation[1] },
-        { label: 'Workflows', href: PAGE_PAIRS.cases[1] },
-        { label: 'Accounting', href: PAGE_PAIRS.accounting[1] },
-        { label: 'Insights', href: PAGE_PAIRS.wissen[1] },
         { label: 'All services', href: PAGE_PAIRS.services[1] },
+        { label: 'Automation', href: PAGE_PAIRS.automation[1] },
+        { label: 'Web apps & QA', href: PAGE_PAIRS.angular[1] },
+        { label: 'Workflows', href: PAGE_PAIRS.cases[1] },
+        { label: 'Insights', href: PAGE_PAIRS.wissen[1] },
       ],
     },
     {
@@ -73,14 +73,12 @@ export class SiteFooterComponent {
   readonly copy = computed(() =>
     this.language() === 'de'
       ? {
-          description: 'Prozessautomatisierung mit n8n, APIs und KI-Agenten.',
           groups: FOOTER_GROUPS.de,
           languageLabel: this.languagePath() === '/en/' && this.pageLocale.pageKey() !== 'home-de'
             ? 'English home'
             : 'English',
         }
       : {
-          description: 'Workflow automation with n8n, APIs and AI agents.',
           groups: FOOTER_GROUPS.en,
           languageLabel: 'Deutsch',
         },

@@ -124,6 +124,8 @@ Default radius is 10px and control radius is 8px. Prefer borders and spacing ove
 - Use the original M mark at `/hugo-martin-m.svg`: a white rounded M on navy with a cyan dot. Preserve this original mark. The former asset URLs remain aliases for compatibility.
 - Header navigation covers Automation, Workflow examples, About and Contact. The automation page links to tested workflows and AI agents/MCP.
 - The service overview at `/leistungen/` and `/en/services/` provides a concise introduction and a current destination for profile media.
+- In the footer, lead with the service overview and automation. Web apps and QA share one detail page and one link. Keep Workflows and Wissen or Insights beside them. Accounting examples remain accessible from automation and Stuttgart.
+- Show both footer navigation groups at every width. Wrap the existing IBM Plex Sans links on narrow screens, preserving their reading order, visible focus, shared text and accent colours, and reduced-motion behaviour.
 - The primary header action starts a general project conversation.
 - Language links use the current page's registered alternate. If a German-only page links to the English home, its accessible label must say so.
 - No RFQ demo CTA or old product slogan in shared navigation.
