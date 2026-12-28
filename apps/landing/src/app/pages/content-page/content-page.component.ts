@@ -1,3 +1,4 @@
+import { input, type TemplateRef } from '@angular/core';
 import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { serviceAreas } from '../../content/service-areas';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
@@ -5,7 +6,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-home-cases';
 import { getPageByKey } from '../../content/page.registry';
-import { PageImage, PageKey, SectionItem } from '../../content/page.types';
+import { PageImage, PageKey, PageSection, SectionItem } from '../../content/page.types';
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import { dolibarrCard } from '../../content/dolibarr';
 import { favaCard } from '../../content/fava';
@@ -40,6 +41,8 @@ export class ContentPageComponent {
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly page = getPageByKey(this.route.snapshot.data['pageKey'] as PageKey);
+  readonly workflowPreview = input<TemplateRef<unknown>>();
+  readonly workflowEvidence = input<TemplateRef<{ $implicit: PageSection }>>();
   readonly de = this.page.lang === 'de';
   readonly langIndex = this.de ? 0 : 1;
   readonly pairs = PAGE_PAIRS;

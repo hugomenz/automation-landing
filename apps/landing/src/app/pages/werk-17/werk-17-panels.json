@@ -1,0 +1,110 @@
+{
+  "mainStart": {
+    "file": "MainStart.png",
+    "width": 1646,
+    "height": 566,
+    "sha256": "173a90757a822efea5aa7f5eea4564493934d60275d316c8d2b1fcae2e1f034c"
+  },
+  "mainStock": {
+    "file": "MainStock.png",
+    "width": 1802,
+    "height": 1240,
+    "sha256": "97ef4cbbfb132d03d60667bf5785228bd908971f8b0fd760e8e43379d233c725"
+  },
+  "mainReview": {
+    "file": "MainReview.png",
+    "width": 1340,
+    "height": 1208,
+    "sha256": "887fc19d26ffa235b5c4121124adb2c9617d79733007cc055e66c657fc09af7d"
+  },
+  "orderInput": {
+    "file": "OrderInput.png",
+    "width": 649,
+    "height": 580,
+    "sha256": "785135593802202387f0004e7bebe0dcb9aacbecf3a30cc5ed61ffd876bd031e"
+  },
+  "stockInput": {
+    "file": "StockInput.png",
+    "width": 649,
+    "height": 454,
+    "sha256": "bc9ef1557755ef84012bbed88619e7d8ab80e6afc4cfd2430b1f5008bb16035a"
+  },
+  "stockOutput": {
+    "file": "StockOutput.png",
+    "width": 648,
+    "height": 463,
+    "sha256": "719d675ba54ba34cd3d24f1a60180d345cb3630855cd3f6e4cc35b7e37a6f6a4"
+  },
+  "supplyOutput": {
+    "file": "SupplyOutput.png",
+    "width": 648,
+    "height": 1021,
+    "sha256": "331160af5e347a555974f869f948ad52c30d1bee1806d379372784e5e9fad52f"
+  },
+  "review": {
+    "file": "Review.png",
+    "width": 648,
+    "height": 1225,
+    "sha256": "bb0bcb0685cb898d07e4f247158799ed030103e87ae1362954dbdaa009824bf1"
+  },
+  "readback": {
+    "file": "Readback.png",
+    "width": 648,
+    "height": 1326,
+    "sha256": "e42182c80f3216a8b3f0ddc9ee96c1a43ffbdbc922d96f3035a294dbb733baa1"
+  },
+  "replay": {
+    "file": "Replay.png",
+    "width": 648,
+    "height": 589,
+    "sha256": "9b1e4ca70aec162589a487b9dd8022828cf1d801ced5bceb85aa444b90017ca1"
+  },
+  "conflict": {
+    "file": "Conflict.png",
+    "width": 648,
+    "height": 589,
+    "sha256": "3594f344947fb0f0504005fc204bbbcdcd60655652a8e22f7e72904e953772e5"
+  },
+  "restart": {
+    "file": "Restart.png",
+    "width": 648,
+    "height": 589,
+    "sha256": "ce9ca0c869e8a927d7fdd441a28a5859f0c8d1ab0a53f2e5ec406792c4ec701d"
+  },
+  "timeout": {
+    "file": "Timeout.png",
+    "width": 648,
+    "height": 614,
+    "sha256": "227a6409060e5431a71fd30227ae565199910bf50ff290f51d2256b67382e3be"
+  },
+  "retry": {
+    "file": "Retry.png",
+    "width": 648,
+    "height": 1046,
+    "sha256": "d654d7aea16878e46ff89f9a6ec971541b3dbd797f6dc86603cea49739610816"
+  },
+  "zeroUnitsInput": {
+    "file": "ZeroUnitsInput.png",
+    "width": 511,
+    "height": 558,
+    "sha256": "15e820c21a9328d45f00e59a3288f1d279be995307e62c45666a890d6914d272"
+  },
+  "zeroUnits": {
+    "file": "ZeroUnits.png",
+    "width": 510,
+    "height": 411,
+    "sha256": "b6688b55e6527f133129e88e4edc2013136ce554500f089977c1be3ca5b052f7"
+  },
+  "document": {
+    "file": "Document.png",
+    "width": 648,
+    "height": 1123,
+    "sha256": "6d5fbccfb8c38635d06ba198dfeda5b53f1c7d629f0b9968914668fc691cb82d"
+  },
+  "service": {
+    "file": "Service.png",
+    "width": 648,
+    "height": 766,
+    "sha256": "d100ed2d9dd6e489931b344db6b187cce52926feac1a209d698d20e2a2a68235"
+  }
+}

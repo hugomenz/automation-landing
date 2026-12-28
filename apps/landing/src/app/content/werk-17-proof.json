@@ -37,57 +37,57 @@
   "images": {
     "audit": {
       "file": "Werk17Audit.png",
-      "width": 2560,
-      "height": 656,
-      "sha256": "a547f21b0d819d85d74c4fb32a02611f0ee9786eaade1e2c45ff68d3748b1ff1"
+      "width": 3584,
+      "height": 1320,
+      "sha256": "5fffbfb34756e584e1232f05dbadb191552f1719d87211a5eadfcaeeffc7baa1"
     },
     "document": {
       "file": "Werk17Document.png",
-      "width": 2112,
-      "height": 614,
-      "sha256": "dec7fffed1adc2c57b66004b30aac596a60b481ac2c22473130ea6a4ae271a26"
+      "width": 3104,
+      "height": 1286,
+      "sha256": "1c753d1448c29f60c8507ef505f0040f0354c2130ef4dfd8ea5a163bae7a2ab3"
     },
     "intake": {
       "file": "Werk17Intake.png",
-      "width": 2048,
+      "width": 1696,
       "height": 656,
-      "sha256": "cd5c32666d79e89d7013eff393a40a67e0f44687537d6c7ac1945abe9d1e2cc1"
+      "sha256": "fdc6fd0ac54cca9041f51328c5b6eddf5e0c8b52c38a0608f51c61fad64dd567"
     },
     "main": {
       "file": "Werk17Main.png",
       "width": 5528,
       "height": 2318,
-      "sha256": "ba01fa413f510fa49333f17bd9941a3dbc3f76ec579f16488b96697db915eeb8"
+      "sha256": "491b8b3b66335ea3688df4564d1a4fd16799b1f79a862ffeed4dc8e3ef468c33"
     },
     "review": {
       "file": "Werk17Review.png",
-      "width": 2080,
-      "height": 614,
-      "sha256": "3c70136ac02c96525b64c94278227ba56b303370296efdec5b214c6f51f3b060"
+      "width": 1696,
+      "height": 656,
+      "sha256": "5eb6957f6080f833f05ed26f48d446351573c663d941f58137b00437ae4938bf"
     },
     "service": {
       "file": "Werk17Service.png",
-      "width": 2528,
-      "height": 656,
-      "sha256": "39d67a23a7108260ff8a449354cb90f5c9009feb330fe84f2060405018f969be"
+      "width": 4520,
+      "height": 1640,
+      "sha256": "df4e58eb843f5edb1dcd469eb2819fbd786269a342428ca7deaf3b2ee29a4cab"
     },
     "stock": {
       "file": "Werk17Stock.png",
-      "width": 2560,
-      "height": 656,
-      "sha256": "b158b3600a8b64ae1aa8d1dd4d1254b35b0163f6b4d2108db1c7049042dc2373"
+      "width": 4436,
+      "height": 1574,
+      "sha256": "5e33f8b92d8656928a56bbd7a334d2803b3911cbbfaa2cdba7b1f7a58c05f7dd"
     },
     "supply": {
       "file": "Werk17Supply.png",
-      "width": 2112,
-      "height": 614,
-      "sha256": "ebeffda1366fe47c28e8efd8a2cf1ea78f1eb80379b7699f70c3933c6593f39c"
+      "width": 3584,
+      "height": 1286,
+      "sha256": "4c7bc8d27d009a09e925daaaf733a3717b62c41368235dc243d90860872ae2b8"
     },
     "report": {
       "file": "execution-report.png",
       "width": 2940,
       "height": 2438,
-      "sha256": "8a85bac3c78528356f31478b3eea1646700eb8ef64a81c933c5cc080ece7eebb"
+      "sha256": "0c43b7d73f51074f22f1db4c3e8b84d4200e3b9ed391923a1c0e24203a85dc44"
     }
   }
 }
