@@ -16,9 +16,9 @@ const n8n = {
   'invoice-mail': [
     ['gmail-execution', ['Ausführung 5', 'Execution 5'], ['Der grüne Zweig zeigt ein Element auf dem Weg zu „Testmail gefunden“.', 'The green path shows one item reaching the email-found branch.']],
     ['gmail-json', ['Ausgabe des letzten Knotens', 'Final node output'], ['Das Ergebnis enthält BK-20261206-01, TESTMAIL_GEFUNDEN und die Lauf-ID 5.', 'The result contains BK-20261206-01, TESTMAIL_GEFUNDEN and run ID 5.']],
-    ['gmail-search', ['Gmail-Suchbereich', 'Gmail search scope'], ['Ansicht der Konfiguration. Die Abfrage ist auf den Posteingang und den Testbetreff beschränkt.', 'Configuration view. The inbox and sample subject bound the search.']],
-    ['gmail-rule', ['Exakter Betreff im IF-Knoten', 'Exact subject in the IF node'], ['Die konfigurierte Gleichheit berücksichtigt Groß- und Kleinschreibung.', 'The configured equality check is case-sensitive.']],
-    ['gmail-fallback', ['Konfigurierter Zweig ohne Treffer', 'Configured path for no match'], ['Der zweite Zweig liefert TESTMAIL_FEHLT. Er gehört zur Konfiguration von Lauf 5.', 'The second branch is configured to return TESTMAIL_FEHLT. Run 5 took the matching path.']],
+    ['gmail-search', ['Konfiguration im Überblick · Gmail-Suche', 'Configuration summary · Gmail search'], ['Die Tabelle zeigt die Suche im Posteingang nach dem vereinbarten Testbetreff.', 'The table summarises the inbox search for the agreed test subject.']],
+    ['gmail-rule', ['Konfiguration im Überblick · Betreff im IF-Knoten', 'Configuration summary · IF node subject check'], ['Der IF-Knoten prüft den Betreff Zeichen für Zeichen und beachtet die Groß- und Kleinschreibung.', 'The IF node checks the subject for an exact, case-sensitive match.']],
+    ['gmail-fallback', ['Konfiguration im Überblick · Kein Treffer', 'Configuration summary · No match'], ['Für einen fehlenden Treffer ist TESTMAIL_FEHLT vorgesehen. Lauf 5 nahm diesen Zweig nicht.', 'The no-match branch is configured to return TESTMAIL_FEHLT. Run 5 did not take this branch.']],
   ],
   'invoice-intake': [
     ['intake-input', ['R-01 am Eingang', 'R-01 at intake'], ['Der strukturierte Beleg enthält Rechnungsnummer, Fälligkeit, Währung und Beträge in Cent.', 'The structured input contains the invoice number, due date, currency and amounts in cents.']],
