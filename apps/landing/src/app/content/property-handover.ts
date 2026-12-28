@@ -32,13 +32,30 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
       ? 'Im Hausordner liegt der Vertrag. Fehlt der Wartungsbericht oder liegt er bei der Einheit? Vor der Rückfrage prüft das Team, welche Ordner noch offen sind.'
       : 'The contract is in the building folder. Is the maintenance report missing or filed under a unit? Before requesting it, the team checks which folders remain open.',
     overview: {
-      evidenceKind: 'local-check',
-      stages: de
-        ? [['20 Übergaben'], ['Haus, Einheit und Unterordner'], ['Prüfliste in n8n'], ['4 Fälle zur Sichtprüfung', '16 Fälle zur Klärung']]
-        : [['20 handovers'], ['Building, unit and subfolder'], ['n8n checklist'], ['4 ready for review', '16 need clarification']],
+      evidenceKind: 'n8n-editor',
+      image: { src: '/workflow-evidence/n8n-lab/handover.png', width: 2206, height: 769,
+        alt: de ? 'n8n trennt Übergaben mit vollständigem Verzeichnis von offenen Fällen' : 'n8n separates complete inventories from unresolved handovers' },
+      parts: [
+        { src: '/workflow-evidence/n8n-lab/handover-branch.png', width: 550, height: 478,
+          alt: de ? '4 zur Sichtprüfung, 16 zur Klärung' : '4 ready for review, 16 still open' },
+        { src: '/workflow-evidence/n8n-lab/handover-rule.png', width: 1546, height: 235,
+          alt: de ? 'Wann liegen alle Belege vor?' : 'When are all records accounted for?' },
+        { src: '/workflow-evidence/n8n-lab/handover-input.png', width: 472, height: 944,
+          alt: de ? 'Eingabe C02 · Vertrag im Hausordner H1' : 'Input C02 · contract in building folder H1' },
+        { src: '/workflow-evidence/n8n-lab/handover-error.png', width: 725, height: 141,
+          alt: de ? 'Eigener Fehlertest mit zweimal C01 im selben Lauf' : 'Separate failure test with C01 twice in one batch' },
+      ],
+      featuredPart: 1,
       caption: de
-        ? 'Ablaufschema des lokalen Tests mit n8n 2.50.7. Keine Verbindung zu etg24. Alle 20 Entscheidungen bleiben beim Übernahmeteam.'
-        : 'Diagram of the local n8n 2.50.7 test. No connection to etg24. The handover team makes all 20 decisions.',
+        ? 'Lokaler Lauf mit 20 fiktiven Übergaben in n8n 2.50.7. Keine Verbindung zu etg24. Das Team entscheidet über alle Freigaben.'
+        : 'Local n8n 2.50.7 run with 20 fictional handovers. No connection to etg24. The team decides whether to sign off each handover.',
+      resultPanel: {
+        label: de ? 'C02 · Wartungsbericht' : 'C02 · Maintenance report',
+        outcome: de ? 'Zwei Ordner noch offen' : 'Two folders left to check',
+        rows: de
+          ? [['Geprüft', '1 von 3'], ['Noch offen', 'A1, K1'], ['Rückfrage', 'zurückgestellt']]
+          : [['Checked', '1 of 3'], ['Unchecked', 'A1, K1'], ['Request', 'on hold']],
+      },
     },
     use: {
       situation: de
@@ -63,10 +80,20 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
     sections: [{
       id: 'result',
       layout: 'list',
-      heading: de ? '20 Übergaben in drei Testläufen' : '20 handovers across three runs',
+      captures: [
+        { src: '/workflow-evidence/n8n-lab/handover-open.png', width: 883, height: 725,
+          alt: de ? 'C02 mit zwei ungeprüften Ordnern und offener Freigabe' : 'C02 has two unchecked folders and is awaiting review',
+          caption: de ? 'C02 bleibt offen, weil nur ein Ordner geprüft ist. A1 und K1 sind noch offen. Das Team prüft dort weiter, bevor es den Bericht anfordert.'
+            : 'C02 stays open because only one folder has been checked. A1 and K1 are still unchecked. The team looks there before requesting a copy of the report.' },
+        { src: '/workflow-evidence/n8n-lab/handover-ready.png', width: 883, height: 725,
+          alt: de ? 'C01 und C05 sind für die Sichtprüfung bereit' : 'C01 and C05 are ready for a person to review',
+          caption: de ? 'Bei C01 liegt der Bericht in der Einheit A1, bei C05 im Unterordner K1. Das Team prüft die Originale vor jeder Freigabe.'
+            : 'In C01 the report is in unit A1. In C05 it is in subfolder K1. The team checks the originals before signing off.' },
+      ],
+      heading: de ? 'Von 20 Übergaben bleiben 16 offen' : '16 of 20 handovers still need work',
       intro: de
-        ? 'Die gespeicherten Ergebnisse waren in allen drei Läufen gleich. n8n verglich die vereinbarte Ordnerstruktur mit einem fiktiven Verzeichnis. Die Dateien selbst wurden nicht geöffnet.'
-        : 'All three saved result sets matched. n8n compared an agreed folder structure with a fictional inventory. It did not open any files.',
+        ? 'Der erste Test lieferte dreimal dieselben Ergebnisse. Auch mit der neuen Prüfung auf doppelte Fallnummern blieben alle 20 Ergebnisse gleich. n8n verglich die vereinbarte Ordnerstruktur mit einem fiktiven Verzeichnis. Die Dateien selbst wurden nicht geöffnet.'
+        : 'All three saved result sets from the original test matched. The new check for duplicate case IDs preserved all 20 results. n8n compared an agreed folder structure with a fictional inventory. It did not open any files.',
       items: de ? [
         { title: '8 Prüfungen offen', body: 'Bei einer ungelesenen Seite oder einer abweichenden Anzahl von Einträgen bleibt der Fall offen. Einen ausgelassenen Ordner erkennt n8n nur, wenn er auf der vereinbarten Liste steht.' },
         { title: '2 Übergaben mit fehlenden Belegen', body: 'In einem Verzeichnis fehlte der Bericht. Im zweiten fehlten Vertrag und Bericht. In beiden Fällen waren alle drei Ordner geprüft.' },

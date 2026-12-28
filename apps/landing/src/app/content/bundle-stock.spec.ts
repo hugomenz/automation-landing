@@ -13,8 +13,9 @@ describe('bundle stock by location', () => {
     it(`connects the ${page.lang} catalogue, results and back links`, () => {
       expect(getPageByKey(page.key)).toBe(page);
       expect(card.link?.href).toBe(page.path);
-      expect(card.preview?.src).toBe(result.evidence?.src);
-      expect(page.workflowOverview?.evidenceKind).toBe('local-check');
+      expect(card.preview?.src).toBe(limits.evidence?.src);
+      expect(result.captures).toHaveLength(2);
+      expect(page.workflowOverview?.evidenceKind).toBe('n8n-editor');
       expect(limits.links?.map(link => link.href)).toEqual(de
         ? ['/faelle/n8n/bestellung-wiederholen/', '/faelle/']
         : ['/en/cases/n8n/order-replay/', '/en/cases/']);

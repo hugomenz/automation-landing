@@ -8,10 +8,10 @@ describe('property handover inventory', () => {
     const page = getPageByPath(card.link!.href);
     expect(page).toBe(getPageByKey(`workflow-property-handover-${lang}`));
     expect(page.hero.h1).toBe(card.title);
-    expect(page.workflowOverview?.evidenceKind).toBe('local-check');
+    expect(page.workflowOverview?.evidenceKind).toBe('n8n-editor');
     expect(page.workflowOverview?.caption).toMatch(/Keine Verbindung zu etg24|No connection to etg24/);
-    expect(page.workflowOverview).toHaveProperty('stages');
-    expect(page.sections.flatMap(s => s.captures ?? [])).toEqual([]);
+    expect(page.workflowOverview).toHaveProperty('image.src', '/workflow-evidence/n8n-lab/handover.png');
+    expect(page.sections.flatMap(s => s.captures ?? [])).toHaveLength(2);
     const [steps, results] = page.sections;
     expect(steps.items).toHaveLength(4);
     expect(results.items?.slice(0, 4).map(item => Number.parseInt(item.title!, 10))).toEqual([8, 2, 6, 4]);

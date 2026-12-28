@@ -16,15 +16,18 @@ describe('Stuttgart unloading slot', () => {
       expect(page.finalCta.body).toMatch(de ? /Disposition/ : /delays/);
     });
 
-    it(`distinguishes the ${lang} diagram from an editor capture and labels the replay`, () => {
+    it(`shows the ${lang} editor and keeps the replay distinct from the first run`, () => {
       const overview = page.workflowOverview!;
-      expect(overview.evidenceKind).toBe('local-check');
-      expect(overview.caption).toMatch(de ? /Keine Aufnahme/ : /not an n8n editor screenshot/);
-      expect('image' in overview).toBe(false);
-      expect(page.sections.flatMap(section => section.captures ?? [])).toEqual([]);
-      expect('stages' in overview && overview.stages.map(stage => stage.map(label => parseInt(label)).filter(Number.isFinite)))
-        .toEqual([[35], [32], [27, 5], [0]]);
-      expect('stages' in overview && overview.stages[3][0]).toBe(de ? 'Wiederholung' : 'Replay');
+      expect(overview.evidenceKind).toBe('n8n-editor');
+      expect(overview).toHaveProperty('image.src', '/workflow-evidence/n8n-lab/unloading.png');
+      expect(overview.caption).toContain(de ? '35 Meldungen' : '35 updates');
+      const result = page.sections[1];
+      expect(result.captures).toHaveLength(2);
+      expect(result.items?.map(item => item.title)).toEqual([
+        de ? '35 Eingaben, 32 Entscheidungen' : '35 inputs, 32 decisions',
+        de ? '27 zur Prüfung, 5 ohne Hinweis' : '27 for review, 5 without a flag',
+        de ? '0 neue Hinweise bei der Wiederholung' : '0 new flags on replay',
+      ]);
     });
 
     it(`preserves the ${lang} synthetic scenario, scope and recorded run counts`, () => {
