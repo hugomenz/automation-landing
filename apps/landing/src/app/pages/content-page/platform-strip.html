@@ -8,7 +8,7 @@
           <strong>
             @if (tool.icon) {
               <img [src]="'/workflow-logos/' + tool.icon" alt=""
-                [width]="tool.wordmark ? 70 : 22" [height]="tool.wordmark ? 14 : 22" />
+                [class.wordmark]="tool.wordmark" [width]="tool.wordmark ? 80 : 22" [height]="tool.wordmark ? 16 : 22" />
             }
             <span [class.visually-hidden]="tool.wordmark">{{ tool.name }}</span>
           </strong>

@@ -10,14 +10,14 @@ ul {
   scrollbar-color: #90999f transparent;
   list-style: none;
   margin: 0;
-  padding: 9px 0;
+  padding: .625rem 0 .5rem;
 }
 li {
   flex: none;
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 6px;
+  gap: .625rem;
   line-height: 1.25;
   scroll-margin-inline: 8px;
 }
@@ -25,10 +25,12 @@ strong {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 24px;
+  min-height: 1.75rem;
   font-size: .9375rem;
   font-weight: 600;
 }
+/* Keep a full symbol height clear above and below the n8n lockup. */
+.wordmark { width: 5rem; height: auto; }
 small {
   max-width: 10rem;
   text-align: center;

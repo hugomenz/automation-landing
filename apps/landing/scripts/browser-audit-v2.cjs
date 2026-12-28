@@ -322,7 +322,7 @@ const visibleControls=()=>{
     assert.equal(status.get('Power Automate'),'Simulation');
     assert.equal(status.get('HubSpot'),de?'Testvorschau':'Trial preview');
     assert.equal(status.get('DATEV'),de?'Nur XML-Schema':'XML schema only');
-    assert.deepEqual([...status.keys()].slice(0,3),['n8n','Make','Mistral Studio']);
+    assert.deepEqual([...status.keys()].slice(0,3),['n8n','Make','Telegram']);
     assert.equal(await band.locator('button, [role="button"], .motion').count(),0,'no player or decorative controls');
     assert.equal(await band.locator('[tabindex="0"]').count(),1,'one keyboard stop');
     await checkImages(band);
@@ -332,17 +332,28 @@ const visibleControls=()=>{
     await rail.press('Home');
     const view=await rail.evaluate(el=>{
       const rect=el.getBoundingClientRect();
-      const boxes=[...el.children].map(item=>item.getBoundingClientRect());
+      const visible=[...el.children].filter(item=>{
+        const b=item.getBoundingClientRect();
+        return b.left>=rect.left-1 && b.right<=rect.right+1;
+      });
+      const lockup=el.querySelector('.wordmark').getBoundingClientRect();
+      const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
       return {
-        full:boxes.filter(b=>b.left>=rect.left-1 && b.right<=rect.right+1).length,
-        peek:boxes.some(b=>b.left<rect.right-2 && b.right>rect.right+2),
+        full:visible.length,
+        marks:visible.filter(item=>item.querySelector('img')).length,
+        proportional:Math.abs(lockup.width-5*rem)<1 && Math.abs(lockup.height-rem)<1,
+        peek:[...el.children].some(item=>{
+          const b=item.getBoundingClientRect();
+          return b.left<rect.right-12 && b.right>rect.right+2;
+        }),
         focused:document.activeElement===el,
         motion:el.getAnimations({subtree:true}).length,
       };
     });
     assert(view.focused && !view.motion,'static list focused');
-    if(width===375 || width===390)assert(view.full>=3 && view.peek,'at least three brands plus a hint of the next');
-    if(width===1440)assert(view.full>=8 && view.peek,'desktop inventory must be discoverable');
+    assert(view.proportional,'n8n lockup follows root text size at 5:1');
+    if(width===375 || width===390)assert(view.full>=3 && view.marks>=3 && view.peek,'three complete marks plus a hint of the next');
+    if(width===1440)assert(view.full>=8 && view.marks===5 && view.peek,'all five marks and at least eight names on desktop');
     await rail.press('ArrowRight');
     await page.waitForFunction(()=>document.querySelector('#platforms').scrollLeft>0);
     await rail.press('ArrowLeft');

@@ -11,13 +11,17 @@ a project's trade mark. Check the cited source before adding or replacing an ima
 | --- | --- | --- |
 | n8n | [n8n-lockup.svg](https://guidelines.n8n.design/downloads/logo/lockup/n8n-logo-black-accent.svg) | Official black and pink lockup from the [new identity](https://blog.n8n.io/n8n-brand-refresh-2026/). [Press use](https://n8n.io/press/) and [spacing](https://guidelines.n8n.design/logo). The existing n8n.svg also matches the official symbol. The full lockup keeps the supplied wordmark and spacing. |
 | Make | [make.svg](https://www.make.com/make-app-icon.zip) | Unmodified Make-Icon-Circle-Purple.svg from the separate [app icon kit](https://www.make.com/press). Identifies the app in the cloud test. The [full logo](https://cdn.make.com/cms/documents/brand-guidelines.pdf) has a 96 px minimum and is not shrunk to an icon. |
-| Telegram | [telegram.svg](https://telegram.org/press) | The press page allows illustrative use. Identifies a test intake. |
+| Telegram | [telegram-press.svg](https://telegram.org/file/464001088/1/bI7AJLo7oX4.287931.zip/374fe3b0a59dc60005) | Unmodified Logo.svg from the [press kit](https://telegram.org/press), used to illustrate test intake. Git blob c67526fde350629117cc1faab2cc6b869595ea67. The shared case asset stays unchanged. |
 | Dolibarr | [dolibarr.png](https://github.com/Dolibarr/dolibarr-foundation/blob/94a59f472e56a2561e83985eb6cf9bb76cdc58e8/logo-cliparts/dolibarr_96x96_color.png) | Original Foundation PNG. [Usage rules](https://wiki.dolibarr.org/index.php/Rules_to_use_the_brand_name_%22Dolibarr%22). See [attribution](public/workflow-logos/ATTRIBUTION.txt). |
 | Angular | [angular.svg](https://angular.dev/press-kit) | Official black icon, CC BY 4.0. See [attribution](public/workflow-logos/ATTRIBUTION.txt). This identifies the site framework. |
 
 The images use empty alternative text. Each entry exposes its name once in the
 HTML. The n8n wordmark already includes its name visually. No image loads a
 remote resource or contains active code.
+
+The first three entries identify n8n, Make and Telegram. All five marks are visible
+on desktop at 1440 px. The previous strip also showed Mistral and Power Automate.
+Their published use cases do not establish permission for displaying those marks here.
 
 ## Products identified in type
 
