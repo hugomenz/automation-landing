@@ -272,3 +272,7 @@ Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and t
 Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Keep the featured rows intact. Place this case after the work reports in Orders. Use the existing catalogue row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
 
 Keep IBM Plex Sans and Mono, existing surface and text tokens, and the standard focus outline. Stack the four stages on narrow screens. The evidence is static HTML. Reuse the dialog's validation, retry and confirmation states without adding motion or dependencies.
+
+## Fava checks in the case directory
+
+A small business can filter the directory by Fava, compare six decisions and open the test result in either language. Keep the existing catalogue rows, disclosure, keyboard focus, history and responsive typography. Use the standard Angular workflow page, its local-check diagram and the result list for the five checks. Show the exception first, follow it with the comparison and the next human decision. The controls read fictional ledgers. Keep captures private and distinguish a diagram from a live product view. No new UI components, tokens, animation or dependencies.

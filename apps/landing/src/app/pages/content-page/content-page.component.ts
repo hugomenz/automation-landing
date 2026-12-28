@@ -8,6 +8,7 @@ import { legacyHomeDestination, LEGACY_HOME_CASES } from '../../content/legacy-h
 import type { PageDefinition, PageImage, PageSection } from '../../content/page.types';
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import { favaCard } from '../../content/fava';
+import { favaChecks } from '../../content/fava-checks';
 import { allCases, CatalogueEntry, filterCases, groupCases, Selection, technologiesOf, technologyIndex } from './catalogue-filters';
 import { designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
 import { SeoService } from '../../core/seo.service';
@@ -103,6 +104,9 @@ export class ContentPageComponent {
       platform: 'Make', evidence: this.de ? 'Cloud-Test mit Testdaten' : 'Cloud test with sample data', item,
     })),
     { category: 'accounting', platform: 'Fava', also: ['Beancount'], evidence: this.localTest, item: favaCard(this.page.lang) },
+    ...favaChecks(this.page.lang).map(item => ({
+      category: 'accounting', platform: 'Fava', also: ['Beancount', 'n8n'], evidence: this.localTest, item,
+    })),
     ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'n8n', also: ['Lexware Office'], evidence: this.de ? 'Lesezugriff im Testkonto' : 'Read-only trial account test', item })),
     ...this.catalogueTryton.map(item => ({
       category: 'orders', platform: 'Tryton', also: ['Proteus', 'n8n'],
