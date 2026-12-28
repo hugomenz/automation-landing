@@ -307,17 +307,20 @@ const visibleControls=()=>{
 
     const rail=band.locator('#platforms');
     const names=await rail.locator('li').evaluateAll(items=>items.map(li=>li.textContent.trim()));
-    assert.equal(names.length,14);
+    assert.equal(names.length,19);
+    assert.deepEqual(names.slice(-5),['DATEV','WhatsApp','Google Drive','Slack','Playwright']);
+    assert.equal(await rail.evaluate(el=>getComputedStyle(el).scrollbarWidth),'none','scrollbar must stay hidden');
     assert.equal(new Set(names).size,names.length,'one item per name, including during the entrance');
     assert.deepEqual(names.slice(0,4),['n8n','Make','Telegram','Dolibarr']);
     assert.equal(await rail.locator('small, br, li > :not(img, span)').count(),0,'no status row');
     assert.equal(await rail.evaluate(el=>el.getAnimations({subtree:true}).length),0,'reduced motion is static on load');
+    assert.equal(await rail.evaluate(el=>el.classList.contains('moving')),false,'reduced motion disables auto-scroll');
     assert.equal(await band.locator('button, [role="button"], .motion').count(),0,'no player or decorative controls');
     assert.equal(await band.locator('[tabindex="0"]').count(),1,'one keyboard stop');
     await checkImages(band);
     assert.deepEqual(await rail.locator('img').evaluateAll(images=>images.map(img=>[
       img.closest('li').textContent.trim(),img.getAttribute('alt')
-    ])),['n8n','Make','Telegram','Dolibarr','Lexware Office','Tryton','Fava'].map(name=>[name,'']));
+    ])),names.map(name=>[name,'']));
     await rail.press('Home');
     const view=await rail.evaluate(el=>{
       const rect=el.getBoundingClientRect();
@@ -356,8 +359,8 @@ const visibleControls=()=>{
       await open(home);
       const position=()=>rail.locator('li').first().evaluate(el=>el.getBoundingClientRect().left);
       await rail.scrollIntoViewIfNeeded();
-      const start=await position();
-      await page.waitForFunction(x=>document.querySelector('#platforms li').getBoundingClientRect().left>x+5,start);
+      const start=await rail.evaluate(el=>el.scrollLeft);
+      await page.waitForFunction(x=>document.querySelector('#platforms').scrollLeft>x+5,start);
       assert.equal(await rail.locator('li').count(),names.length);
       await rail.focus();
       const stopped=await position();
@@ -366,9 +369,12 @@ const visibleControls=()=>{
       if(width===390){
         await open(home);
         await rail.scrollIntoViewIfNeeded();
-        await page.waitForFunction(()=>document.querySelector('#platforms').classList.contains('settled'),null,{timeout:5500});
-        assert.equal(await rail.evaluate(el=>el.getAnimations({subtree:true}).length),0,'automatic stop after one pass');
-        assert.equal(await rail.evaluate(el=>el.scrollLeft),0);
+        await page.waitForFunction(()=>document.querySelector('#platforms').scrollLeft>5);
+        await rail.click();
+        assert(await rail.evaluate(el=>el.classList.contains('settled')),'tap/click stops movement');
+        const offset=await rail.evaluate(el=>el.scrollLeft);
+        await page.waitForTimeout(500);
+        assert(Math.abs(await rail.evaluate(el=>el.scrollLeft)-offset)<1,'no restart after tap');
       }
       await page.emulateMedia({reducedMotion:'reduce'});
       await open(home);
@@ -487,7 +493,9 @@ const visibleControls=()=>{
       const caseRows=page.locator('article[data-technologies]');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       // The public marketing strip omits Mistral, which requires written clearance.
-      assert.deepEqual([...names].sort(),toolsOnCases.filter(n=>n!=='Mistral'),'only documented workflow tools');
+      const additionalTools=['DATEV','Google Drive','Playwright','Slack','WhatsApp'];
+      assert.deepEqual([...names].sort(),[...toolsOnCases.filter(n=>n!=='Mistral'),...additionalTools].sort(),'documented tools plus exactly the approved additional platform names');
+      assert(!names.includes('Angular') && !names.includes('MCP'),'exclude framework and protocol from strip');
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');

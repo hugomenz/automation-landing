@@ -4,13 +4,13 @@ ul {
   position: relative;
   display: flex;
   align-items: center;
-  --space: 1.75rem;
+  --space: 1.25rem;
   gap: var(--space);
   overflow-x: auto;
   overflow-anchor: none;
   overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #90999f transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -38,13 +38,6 @@ ul:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px;
   li { font-size: .875rem; }
 }
 
-/* Start one name along the list. Reveal n8n once when the row comes into view. */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  ul:not(.settled) li { transform: translateX(calc(-5rem - var(--space))); }
-}
+/* Native touch and keyboard movement without a visible scrollbar. */
+ul::-webkit-scrollbar { display: none; width: 0; height: 0; }
 ul.moving { cursor: pointer; }
-ul.moving li { animation: reveal 4s ease-in-out forwards; }
-@keyframes reveal {
-  from { transform: translateX(calc(-5rem - var(--space))); }
-  to { transform: translateX(0); }
-}

@@ -1,9 +1,9 @@
-<aside class="platform-band" id="studio" [attr.aria-label]="de() ? 'Plattformen aus den Beispielen' : 'Platforms in the examples'">
+<aside class="platform-band" id="studio" [attr.aria-label]="de() ? 'Plattformen und Werkzeuge' : 'Platforms and tools'">
   <div class="container">
     <ul #rail id="platforms" role="list" tabindex="0"
         [attr.aria-label]="de() ? 'Plattformen durchsuchen' : 'Browse platforms'"
         [attr.aria-description]="de() ? 'Berühren oder fokussieren stoppt die Bewegung. Mit den Pfeiltasten blättern.' : 'Touch or focus to stop movement. Browse with the arrow keys.'"
-        (animationend)="stop()" (focusin)="stop()" (pointerdown)="stop()" (wheel)="($event.deltaX !== 0 || $event.shiftKey) && stop()" (keydown)="navigate($event)">
+        (focusin)="stop()" (pointerdown)="stop()" (wheel)="($event.deltaX !== 0 || $event.shiftKey) && stop()" (keydown)="navigate($event)">
       @for (tool of items; track tool.name) {
         <li>
           @if (tool.icon) {
