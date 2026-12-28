@@ -1,12 +1,12 @@
 # Hugo Martin services website
 
-Angular 21 application for [hugomenz.de](https://www.hugomenz.de/). The public offer covers AI agents, MCP and API integration, process automation, custom Angular web applications and development workflows with GitHub Copilot.
+Angular 21 application for [hugomenz.de](https://www.hugomenz.de/). The site offers process automation, applications and QA. Invoice checks and tests with AI tools are examples under process automation.
 
 ## Content and routes
 
 Content is stored in `src/app/content/` and registered in `page.registry.ts`. Each page owns its title, description, canonical path, social metadata, breadcrumbs, body and optional language alternates. German and English versions have reciprocal language links. Only real translations are advertised.
 
-The service overviews are `/leistungen/` and `/en/services/`. Both use the new `/og-ai-services.png` social preview. Existing detailed service URLs remain stable; the GitHub Copilot routes also cover AI agents and MCP integration.
+The service overviews are `/leistungen/` and `/en/services/`. Their default social cards use the existing paths `/og-ai-services.png` and `/og-ai-services-en.png`. Cases with their own artwork keep it. The GitHub Copilot URLs now point to test notes under process automation.
 
 `app.routes.ts` derives the live routes from the registry. Previous product and campaign URLs are mapped in `src/app/legacy-redirects.json`. The build writes static redirects with a canonical destination, noindex directive and an accessible link so old bookmarks still lead to the current offer.
 

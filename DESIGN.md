@@ -8,6 +8,8 @@ Invoice checks are an example of automation. Link from automation to the existin
 
 The visual language is a light technical workspace. Keep precise typography, thin rules, structured rows and compact process labels. White, restrained blue and a small warm yellow accent echo the Canary Islands without using a large flag or emblem.
 
+Use the existing 1200 × 630 social templates for both languages. Show Hugo Martin above one line of three service names in IBM Plex Sans. Keep the mark, the domain in IBM Plex Mono and the same high-contrast colours as the site. Retain the original images and captions on cases with their own preview.
+
 ## First-screen focus and service examples
 
 A business owner should be able to recognise a manual step, see evidence of a test and ask what a project would involve. Keep one primary enquiry action on the home page and the three service rows. The mobile services link and the desktop navigation lead to the same overview. The overview has one enquiry action in the hero. The five industry examples follow the three service rows. Preserve direct links to `/leistungen/#branchen` and `/en/services/#industries` and keyboard access to the first example. The closing enquiry band summarises scope, cost, acceptance criteria and timing and retains the former collaboration anchor. Keep the existing catalogue, knowledge section and contact routes.

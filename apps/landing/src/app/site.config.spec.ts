@@ -27,13 +27,15 @@ describe('siteConfig', () => {
   });
 
   it('uses the services social preview with its declared dimensions', () => {
-    expect(siteConfig.socialImage).toEqual({
-      src: '/og-ai-services.png',
+    expect(siteConfig.socialImage).toMatchObject({
+      de: { src: '/og-ai-services.png' },
+      en: { src: '/og-ai-services-en.png' },
       width: 1200,
       height: 630,
     });
-    expect(
-      existsSync(new URL(`../../public${siteConfig.socialImage.src}`, import.meta.url)),
-    ).toBe(true);
+    for (const lang of ['de', 'en'] as const) {
+      const { src } = siteConfig.socialImage[lang];
+      expect(existsSync(new URL(`../../public${src}`, import.meta.url))).toBe(true);
+    }
   });
 });

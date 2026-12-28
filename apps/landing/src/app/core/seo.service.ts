@@ -157,7 +157,7 @@ export class SeoService {
       description: page.lang === 'de'
         ? 'Prozessautomatisierung, Entwicklung von Webanwendungen und Testautomatisierung.'
         : 'Process automation, web application development and test automation.',
-      image: resolveAbsoluteUrl(siteConfig.socialImage.src),
+      image: resolveAbsoluteUrl(siteConfig.socialImage[page.lang].src),
       founder: { '@id': PERSON_ID },
     };
   }

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PAGE_REGISTRY } from './page.registry';
+import { serviceAreas } from './service-areas';
 
 describe('Localized social preview artwork', () => {
   it('uses the locale-specific default while preserving native case images', () => {
@@ -18,6 +19,21 @@ describe('Localized social preview artwork', () => {
           : page.lang === 'en' ? '/og-ai-services-en.png' : '/og-ai-services.png');
       expect(page.seo.openGraph.imagePath, page.path).toBe(expected);
       expect(page.seo.twitter.imagePath, page.path).toBe(expected);
+      if (expected.startsWith('/og-ai-services')) {
+        const services = serviceAreas(page.lang).map(area => area.title).join(' · ');
+        const alt = `Hugo Martin · ${services}`;
+        expect(page.seo.openGraph.imageAlt, page.path).toBe(alt);
+        expect(page.seo.twitter.imageAlt, page.path).toBe(alt);
+      }
+    }
+  });
+
+  it('uses the same service names in the artwork and the offer', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const file = lang === 'de' ? 'og-services.svg' : 'og-services-en.svg';
+      const svg = readFileSync(new URL(`../../../public/${file}`, import.meta.url), 'utf8');
+      const services = serviceAreas(lang).map(area => area.title).join(' · ');
+      expect(svg.replaceAll('&amp;', '&')).toContain(`>${services}</text>`);
     }
   });
 
