@@ -6,7 +6,10 @@
           <div class="hero-copy">
             <h1>{{ page.hero.h1 }}</h1>
             <p class="hero-lead">{{ page.hero.lead }}</p>
-            <div class="hero-actions"><app-content-link [link]="page.hero.primaryCta!" variant="primary" /></div>
+            <div class="hero-actions">
+              <app-content-link [link]="page.hero.primaryCta!" variant="primary" />
+              <app-content-link [link]="page.hero.secondaryCta!" variant="secondary" />
+            </div>
           </div>
           <div class="home-service-list" [id]="de ? 'leistungen' : 'services'">
             <ul class="service-links">
@@ -46,7 +49,6 @@
               </article>
             }
           </div>
-          <a class="text-link all-cases-link" [href]="pairs.cases[langIndex]">{{ page.sections[0].links![0].label }} →</a>
           @for (id of legacyHomeCases; track id) { <span [id]="id" class="anchor-alias" aria-hidden="true"></span> }
         </div>
       </section>
