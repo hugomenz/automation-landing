@@ -273,3 +273,15 @@ fieldset.contact-form { min-inline-size:0; border:0; padding:0; }
 @media (max-width:760px){.embedded .contact-actions .btn{width:100%;}}
 
 .embedded .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;}
+
+.privacy-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}

@@ -6,6 +6,8 @@ export type PagePath = '/' | `/${string}/`;
 export type PageLinkTarget = PagePath | `${PagePath}#${string}`;
 
 export type PageKey =
+  | `imprint-${PageLanguage}`
+  | `privacy-${PageLanguage}`
   | 'home-de'
   | 'services-overview-de'
   | 'angular-development-de'

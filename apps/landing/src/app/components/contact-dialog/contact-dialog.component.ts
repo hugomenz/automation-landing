@@ -28,6 +28,7 @@ import {
   ContactFormRateLimiterService,
   RateLimitReason,
 } from '../../contact-form-rate-limiter.service';
+import { legalNotices } from '../../legal/legal.config';
 import { PageLocaleService } from '../../core/page-locale.service';
 import { SnackbarService } from '../../snackbar.service';
 
@@ -222,6 +223,7 @@ export class ContactDialogComponent implements OnDestroy {
   private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
   readonly inline = input(false);
   readonly active = computed(() => this.inline() || (this.contactDialog.isOpen() && !this.pageLocale.pageKey()?.startsWith('contact-')));
+  readonly privacy = computed(() => legalNotices?.[this.pageLocale.language()].privacy);
   readonly topics = TOPICS;
   readonly de = computed(() => this.pageLocale.language() === 'de');
   readonly topicLabel = (t:ContactTopic) => ({

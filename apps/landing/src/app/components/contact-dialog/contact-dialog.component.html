@@ -47,6 +47,11 @@
           @if(errors().length) { <div class="contact-errors contact-field-full" role="alert"><p>{{ copy().errorSummary }}</p><ul>@for(error of errors(); track error){ <li>{{ error }}</li> }</ul></div> }
           @if(status()==='error') { <p class="contact-errors contact-field-full" role="alert">{{ failure() }}</p> }
           @if(status()==='success') { <p class="contact-field-full" role="status">{{ copy().success }}</p> }
+          @if (privacy(); as notice) {
+            <a class="contact-field-full privacy-link" [href]="notice.path" target="_blank" rel="noopener noreferrer">
+              {{ notice.title }} {{ de() ? '(neuer Tab)' : '(new tab)' }}
+            </a>
+          }
           <div class="contact-actions contact-field-full">
             <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ isSending() ? copy().sending : copy().submit }}</button>
             @if (form.dirty || messageLength() || form.controls.name.value || form.controls.email.value || form.controls.phone.value) {

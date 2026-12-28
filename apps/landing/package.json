@@ -6,6 +6,7 @@
     "start": "ng serve",
     "build": "ng build && node scripts/generate-redirect-pages.mjs",
     "verify:prerender": "node scripts/verify-prerender.mjs",
+    "build:legal-local": "ng build --configuration production,legal-local",
     "watch": "ng build --watch --configuration development",
     "test": "vitest run",
     "test:watch": "vitest"
