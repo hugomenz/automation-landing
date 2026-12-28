@@ -1,4 +1,5 @@
 import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, input, signal, type TemplateRef } from '@angular/core';
+import { PlatformStrip } from './platform-strip';
 import { serviceAreas } from '../../content/service-areas';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { NgTemplateOutlet } from '@angular/common';
@@ -28,6 +29,7 @@ import { EditorialPageComponent } from '../editorial-page/editorial-page.compone
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
+    PlatformStrip,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
