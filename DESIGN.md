@@ -253,11 +253,11 @@ Keep the compact action group, IBM Plex Sans, warm primary action on navy, light
 
 ## Werk 17 · From stock check to purchase request
 
-The buyer at a small manufacturer opens Case studies, filters for Orders and follows one M-17 order. They need the quantity short, who reviews the proposal and what happens when the same order arrives again. Keep the case in the first four rows below the two featured examples. Keep Lexware visible in this first set too. The Fava and WISO cases remain available via Accounting and Show more examples. Link directly to both translations and to the result and captures.
+A buyer opens Orders and follows W17-1001 across incoming requests. Show the shortage of seven brackets, who reviews the proposal and how the second request links back to the first. Keep the German and English catalogue rows, filters, history and direct links to the steps, results and screenshots. Use the shared Angular case shell and image viewer. Load the extra evidence only on the Werk 17 routes.
 
-Show the shortage in the existing result panel, with requested and available quantities in a definition list. Put the complete local n8n canvas immediately below it. Use the existing four-step ledger for the order, then compare the other outcomes in text. Keep the trace of the repeat distinct from the original run. Label the fictional business, simulated stock data and pending decision where the reader encounters them. The screenshots are evidence. The page has no operational controls.
+Preserve the complete editor canvas at its captured CSS scale in a scrollable region. Start at the webhook. Offer a fitted view, the original file and native disclosures for three cropped sections. Use the same scale for the sub-workflows and the separate local report. Pair each saved output with its run number and the relevant value in selectable text. Distinguish the parent and child runs, a changed order and an exact replay. State the synthetic scope, simulated ERP, pending review and block on dispatch.
 
-Use the current IBM Plex Sans and Mono, surface and border tokens, blue links, focus indicator and image viewer. A narrow screen stacks quantities, workflow and captions. Keep the evidence readable in HTML if images fail. No new motion, external components or fonts. Verify the catalogue filter, Back, repeat inspection at actual size, language switch, contact validation, text zoom and the static result link.
+Use IBM Plex Sans, existing spacing, border and focus tokens. Place two related outputs side by side when there is room. Stack them on phones. Confine horizontal scrolling to the image. Native links keep original pictures reachable without JavaScript. Preserve meaningful text when images fail. Add no motion or new libraries. Check keyboard navigation, actual size, focus return, Escape, zoom, translated captions, Back and contact validation without sending.
 
 ## Work reports before filing
 
