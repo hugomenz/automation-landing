@@ -1,5 +1,4 @@
-import { input, type TemplateRef } from '@angular/core';
-import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, input, signal, type TemplateRef } from '@angular/core';
 import { serviceAreas } from '../../content/service-areas';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
 import { NgTemplateOutlet } from '@angular/common';
