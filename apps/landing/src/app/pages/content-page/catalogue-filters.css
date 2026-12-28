@@ -68,8 +68,8 @@
   border-radius: 5px;
 }
 .case-facets .catalogue-filter { padding: 0; }
-.case-facets button:hover { background: #e9edef; }
-.case-facets button[aria-pressed=true] {
+.case-facets [role=group] button:hover, .case-facets button:hover { background: #e9edef; }
+.case-facets [role=group] button[aria-pressed=true], .directory-actions button[aria-pressed=true] {
   border-color: var(--text);
   background: var(--text);
   color: white;
