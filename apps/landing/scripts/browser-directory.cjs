@@ -43,9 +43,9 @@ module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(make.filter(row => row.task === 'orders').length, 4);
   assert.equal(make.find(row => row.id === 'make-document-review')?.task, 'accounting');
   assert.equal(make.find(row => row.id === 'make-drying')?.task, 'property');
-  assert.equal(total, 49);
+  assert.equal(total, 50);
   const tryton = inventory.filter(row => row.tools.includes('Tryton'));
-  assert.equal(tryton.length, 3);
+  assert.equal(tryton.length, 4);
   for (const [id, slug] of [
     ['tryton-complaint', de ? 'reklamation' : 'duplicate-complaint'],
     ['tryton-receipt', de ? 'wareneingang' : 'goods-receipt'],
@@ -54,6 +54,10 @@ module.exports = async function checkDirectory(page, categories, de) {
     assert.equal(entry?.task, 'orders', id);
     assert.equal(entry.href, path + 'tryton/' + slug + '/');
   }
+  const reversal = inventory.find(row => row.id === 'tryton-invoice-reversal');
+  assert.equal(reversal?.task, 'accounting');
+  assert.deepEqual(reversal.tools, ['Tryton', 'Proteus']);
+  assert.equal(reversal.href, de ? '/faelle/tryton/eingangsrechnung-stornieren/' : '/en/cases/tryton/reverse-supplier-invoice/');
   assert.equal(new Set(inventory.map(r => r.id)).size, total);
   assert.equal(new Set(inventory.map(r => r.href)).size, total);
   assert.equal(await page.locator('.stitch-catalogue img').count(), 0);

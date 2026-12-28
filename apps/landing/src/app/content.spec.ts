@@ -38,6 +38,7 @@ const REQUIRED_PATHS = [
   '/faelle/tryton/auftragsentwurf/',
   '/faelle/tryton/reklamation/',
   '/faelle/tryton/wareneingang/',
+  '/faelle/tryton/eingangsrechnung-stornieren/',
   '/faelle/dolibarr/kundenauftrag/',
   '/faelle/e-rechnung/',
   '/faelle/mcp/',
@@ -69,6 +70,7 @@ const REQUIRED_PATHS = [
   '/en/cases/tryton/order-draft/',
   '/en/cases/tryton/duplicate-complaint/',
   '/en/cases/tryton/goods-receipt/',
+  '/en/cases/tryton/reverse-supplier-invoice/',
   '/en/cases/dolibarr/customer-order/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
@@ -224,10 +226,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(128);
-    expect(PAGE_REGISTRY).toHaveLength(129);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(65);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(64);
+    expect(translated).toHaveLength(130);
+    expect(PAGE_REGISTRY).toHaveLength(131);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(66);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(65);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -332,21 +334,50 @@ describe('cases and the e-invoice sample', () => {
 });
 
 describe('workflow catalogue and evidence', () => {
-  it('links all 34 cases to a walkthrough and their recorded results', () => {
+  it('keeps the same seven original images in both languages of the Tryton reversal', () => {
+    const files = [
+      ['ledger-1440', 'd731a4a69f578f0a69629ca1a26ff03ddf9eaf7b16bc129a6fb3fe32d71cf137'],
+      ['draft-1440', 'daed84a3c27b1c3fbd00f5e3abafe2bc5a1beff26ed47981992ba265afe4fe45'],
+      ['posted-1440', 'b1f02c2232f44de3cb09243dbc9a2a4e3cd44e89608c3239e0b80b77860a776b'],
+      ['cancelled-1440', '116f86666371fba72bd2d72a6f6189ac10530a4c0606acbc9937c9d837ad6e5e'],
+      ['move-1-1440', '0a859401b4498191da7f3ad3b58ea029deeef0643cdfcbe025e4b1759260dbfb'],
+      ['move-2-1440', '79e8128d6048ec465f49f033ed161e0ef2c86f9f7b9289e3ba0e02f865edc12b'],
+      ['mcp-1280', 'b1989c5a8109b355ee88d3692cd369c1cf803a5a205ab2ca7adec3b2ef8c06ca'],
+    ];
+    for (const language of ['de', 'en'] as const) {
+      const page = getPageByKey(`workflow-tryton-invoice-reversal-${language}`);
+      const overview = page.workflowOverview!;
+      const [, , sequence, read] = page.sections;
+      expect(overview.evidenceKind).toBe('local-check');
+      expect(sequence.captures).toHaveLength(5);
+      expect(read.id).toBe('read-check');
+      const images = ['image' in overview ? overview.image : undefined, ...sequence.captures!, read.evidence];
+      expect(images.map(image => image?.src)).toEqual(files.map(([name]) => `/workflow-evidence/tryton-invoice/${name}.png`));
+      for (const [index, image] of images.entries()) {
+        const png = readFileSync(new URL(`../../public${image!.src}`, import.meta.url));
+        expect(createHash('sha256').update(png).digest('hex')).toBe(files[index][1]);
+        expect([image!.width, image!.height]).toEqual([png.readUInt32BE(16), png.readUInt32BE(20)]);
+      }
+    }
+  });
+
+  it('links all 35 cases to a walkthrough and their recorded results', () => {
     for (const language of ['de', 'en'] as const) {
       const catalogue = getPageByKey(`cases-${language}`);
       const cards = catalogue.sections.filter(({ id }) => id !== 'wiso-manual').flatMap(({ items }) => items ?? []);
       const destinations = cards.map(({ link }) => link?.href as PagePath);
-      expect(new Set(destinations).size).toBe(34);
+      expect(new Set(destinations).size).toBe(35);
+      const reversal = getPageByKey(`workflow-tryton-invoice-reversal-${language}`).path;
+      expect(destinations.filter(path => path === reversal)).toHaveLength(1);
       const unloading = getPageByKey(`workflow-stuttgart-unloading-${language}`).path;
       expect(destinations.filter(path => path === unloading)).toHaveLength(1);
-      expect(destinations.filter(path => path !== unloading)).toHaveLength(33);
+      expect(destinations.filter(path => path !== unloading)).toHaveLength(34);
       const bundle = getPageByKey(`workflow-bundle-stock-${language}`).path;
       expect(destinations.filter(path => path === bundle)).toHaveLength(1);
       const handover = getPageByKey(`workflow-property-handover-${language}`).path;
       expect(destinations.filter(path => path === handover)).toHaveLength(1);
-      expect(destinations.filter(path => path !== handover)).toHaveLength(33);
-      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(33);
+      expect(destinations.filter(path => path !== handover)).toHaveLength(34);
+      expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(34);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
       expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
@@ -825,8 +856,19 @@ describe('content trust guardrails', () => {
       { label: 'Total for comparison', value: '17.85 € gross' },
     ],
   };
+  // Only these statements document the synthetic invoice. The lead also occurs in three SEO fields.
+  const invoiceStatements: Record<string, string[]> = JSON.parse(
+    readFileSync(new URL('../../scripts/tryton-invoice-amounts.json', import.meta.url), 'utf8'),
+  );
   const content = PAGE_REGISTRY.map(page => {
     let raw = indexableText(page);
+    for (const sentence of invoiceStatements[page.path] ?? []) {
+      const exact = JSON.stringify(sentence);
+      const count = sentence === page.hero.lead ? 4 : 1;
+      expect(raw.split(exact), sentence).toHaveLength(count + 1);
+      raw = raw.replaceAll(exact, '""');
+    }
+    if (invoiceStatements[page.path]) expect(raw, page.path).not.toMatch(/\d[\d.,]*\s*€/);
     const verified = confirmedRows[page.key] ?? [];
     for (const { value } of verified) {
       expect(raw.split(value)).toHaveLength(1 + verified.filter(row => row.value === value).length);
