@@ -73,10 +73,13 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
       {
         id: 'result', layout: 'list',
         heading: de ? 'MENZ-PO-001 · Ein Entwurf trotz Wiederholung' : 'MENZ-PO-001 · One draft after a repeat',
-        links: [{
-          label: de ? 'Auftragserfassung automatisieren' : 'Automate order entry',
-          href: PAGE_PAIRS.automation[index],
-        }],
+        links: [
+          { label: de ? 'Auftragserfassung automatisieren' : 'Automate order entry', href: PAGE_PAIRS.automation[index] },
+          {
+            label: de ? 'Gleiche Summe bei vier oder sechs Teilen?' : 'Same total for four or six parts?',
+            href: de ? '/faelle/dolibarr/menge-stueckpreis/#result' : '/en/cases/dolibarr/order-quantity-price/#result',
+          },
+        ],
         intro: de
           ? 'Lokale Dolibarr-Installation, Version 24.0.4, mit synthetischen Testdaten. Die API schreibt und liest den Auftrag. Freigabe, Versand, Zahlung und Buchung wurden nicht ausgeführt.'
           : 'Local Dolibarr installation, version 24.0.4, using synthetic test data. The API writes and reads back the order. Approval, sending, payment and posting were not performed.',
