@@ -1023,10 +1023,12 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,133,'candidate inventory including four more Make cases, four Tryton cases, unloading slots, bundle stock, property handover, Lexware, assembly kits, Werk 17 work reports and the Dolibarr partial delivery in both languages');
+      assert.equal(entries.length,157,'candidate inventory: 133 existing routes plus 12 approved bilingual HubSpot, sevdesk and Tryton cases');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
+        '/faelle/tryton/auftragsfreigabe/', '/en/cases/tryton/order-approval/',
+        '/faelle/tryton/einkaufsbedarf/', '/en/cases/tryton/purchase-coverage/',
       ]) {
         assert(entries.some(entry => new URL(entry.canonical).pathname === route), 'Tryton canonical ' + route);
       }
@@ -1054,7 +1056,7 @@ const visibleControls=()=>{
         result.sitemapRoutes.push(route);
       }
       assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
-      assert.equal(result.sitemapRoutes.length,de?67:66,'candidate locale inventory (German-only n8n automation)');
+      assert.equal(result.sitemapRoutes.length,de?79:78,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

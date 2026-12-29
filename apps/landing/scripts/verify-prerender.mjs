@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const SITE_ORIGIN = 'https://www.hugomenz.de';
 const DIST_ROOT = fileURLToPath(new URL('../dist/landing/browser/', import.meta.url));
-const invoiceStatements = JSON.parse(readFileSync(new URL('./tryton-invoice-amounts.json', import.meta.url), 'utf8'));
+const invoiceStatements = {
+  ...JSON.parse(readFileSync(new URL('./tryton-invoice-amounts.json', import.meta.url), 'utf8')),
+  ...JSON.parse(readFileSync(new URL('./sevdesk-draft-amounts.json', import.meta.url), 'utf8')),
+};
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = { de: '/og-ai-services.png', en: '/og-ai-services-en.png' };
@@ -19,7 +22,7 @@ const ORIGINAL_SOCIAL_IMAGES = new Map([
   ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
 ]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
-const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|power-automate|buchhaltung|accounting|dolibarr|tryton|make)\/[^/]+\/$/;
+const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(

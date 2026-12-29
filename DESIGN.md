@@ -274,3 +274,9 @@ Reuse the Angular catalogue, IBM Plex type scale, surface and focus tokens and t
 Dispatch needs to know how much time remains to change a booking. Start with the revised arrival and the booked interval. Keep the featured rows intact. Place this case after the work reports in Orders. Use the existing catalogue row without a thumbnail, the local-check diagram, four walkthrough steps and the process automation contact dialog. The caption identifies a diagram of saved results. Separate first-run counts from replay and describe the unconnected systems before the contact action.
 
 Keep IBM Plex Sans and Mono, existing surface and text tokens, and the standard focus outline. Stack the four stages on narrow screens. The evidence is static HTML. Reuse the dialog's validation, retry and confirmation states without adding motion or dependencies.
+
+## Tryton draft checks
+
+The accounts clerk needs the month of the order approval. The buyer needs the quantity still uncovered and the other draft to check. Keep the conclusion and the draft ID in HTML above a literal crop of the Sao comment field. At 390 px the comment must fit the viewport and remain legible. Use the native unit u and keep draft 10 separate. Exclude names and addresses from every image. Show the input, saved comment and replay in the existing image viewer. The workflow trace comes from Python and Proteus. Filter both cases by Tryton and Proteus only.
+
+Use the current catalogue rows, detail template, IBM Plex type, focus indicator, colours, spacing and motion preferences. Keep the two decisions in text at narrow widths. Preserve the viewer’s keyboard close and focus return, the empty-filter recovery and the existing links between languages.

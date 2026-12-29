@@ -29,6 +29,8 @@ export const PAGE_PAIRS = {
   trytonComplaint: ['/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/'],
   trytonReceipt: ['/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/'],
   tryton: ['/faelle/tryton/auftragsentwurf/', '/en/cases/tryton/order-draft/'],
+  trytonApproval: ['/faelle/tryton/auftragsfreigabe/', '/en/cases/tryton/order-approval/'],
+  trytonStock: ['/faelle/tryton/einkaufsbedarf/', '/en/cases/tryton/purchase-coverage/'],
   trytonInvoice: ['/faelle/tryton/eingangsrechnung-stornieren/', '/en/cases/tryton/reverse-supplier-invoice/'],
   fava: ['/faelle/buchhaltung/buchung-stornieren/', '/en/cases/accounting/reverse-entry/'],
   wiso: ['/faelle/buchhaltung/wiso-buchungssaetze/', '/en/cases/accounting/wiso-posting-check/'],
