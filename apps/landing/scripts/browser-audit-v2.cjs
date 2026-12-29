@@ -908,7 +908,8 @@ const visibleControls=()=>{
         ['belegjournal', '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/', 2, 3],
         ['service-voice-note', '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/', 5, 1],
          ['xrechnung-read-error', '/wissen/xrechnung-datei-nicht-lesbar/', '/en/insights/xrechnung-unreadable-file/', 4, 1],
-        ...(!before ? [
+        // Run the new guides' detailed visual checks at the two review widths.
+        ...(!before && [390, 1440].includes(width) ? [
         ["goods-receipt-balance", "/wissen/restmenge-im-wareneingang-pruefen/", "/en/insights/check-outstanding-goods-receipts/", 4, 2],
         ["dolibarr-draft-read", "/wissen/dolibarr-auftragsabfrage-pruefen/", "/en/insights/check-a-dolibarr-order-read/", 5, 2],
         ["supplier-invoice-reversal", "/wissen/storno-einer-eingangsrechnung-nachvollziehen/", "/en/insights/trace-a-supplier-invoice-reversal/", 4, 1],
