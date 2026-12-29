@@ -1,9 +1,12 @@
 <dialog #dialog class="capture-viewer original-view" (close)="onClose()" (click)="outside($event)" (keydown)="trapTab($event)"
   [attr.aria-label]="viewer.selection()?.lang === 'en' ? 'Screenshot' : 'Bildansicht'">
   @if (viewer.selection(); as selected) {
+    @let zoomPercent = selected.image.doubleZoom ? '200 %' : '100 %';
     <div class="capture-toolbar">
-      <button type="button" class="capture-zoom-button" [attr.aria-pressed]="actualSize()" [attr.aria-label]="selected.image.doubleZoom ? null : (selected.lang === 'de' ? 'Originalgröße' : 'Actual size')" (click)="toggleZoom()">
-        {{ actualSize() ? (selected.lang === 'de' ? 'Einpassen' : 'Fit') : (selected.image.doubleZoom ? '200 %' : '100 %') }}
+      <button type="button" class="capture-zoom-button"
+        [attr.aria-label]="actualSize() ? null : zoomPercent + (selected.lang === 'de' ? ' · Bild vergrößern' : ' · Enlarge image')"
+        (click)="toggleZoom()">
+        {{ actualSize() ? (selected.lang === 'de' ? 'Einpassen' : 'Fit') : zoomPercent }}
       </button>
       <button #closeButton type="button" class="capture-close" (click)="close()" [attr.aria-label]="selected.lang === 'de' ? 'Bild schließen' : 'Close image'" autofocus>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
