@@ -9,7 +9,7 @@ import type { PageDefinition, PageImage, PageSection } from '../../content/page.
 import { PAGE_PAIRS } from '../../content/page.helpers';
 import { favaCard } from '../../content/fava';
 import { allCases, CatalogueEntry, filterCases, groupCases, Selection, technologiesOf, technologyIndex } from './catalogue-filters';
-import { designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
+import { datevEntries, designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
 import { SeoService } from '../../core/seo.service';
 import { BreadcrumbsComponent } from '../../shared/breadcrumbs/breadcrumbs.component';
 import { ContentLinkComponent } from '../../shared/content-link/content-link.component';
@@ -134,6 +134,7 @@ export class ContentPageComponent {
     ...mistralEntries(this.catalogueMistral, this.page.lang),
     ...designerEntries(this.catalogueArchive, this.page.lang),
     ...specialistEntries(this.page.lang),
+    ...datevEntries(this.page.lang),
   ];
   categoryLabel(id: string): string {
     const category = this.categories.find(x=>x.id===id);

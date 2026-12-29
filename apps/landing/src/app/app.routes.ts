@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { DATEV_CASE_ROOTS } from './content/datev-paths';
 import { PAGE_PAIRS } from './content/page.helpers';
 import { EAGER_PAGE_REGISTRY } from './content/runtime-pages';
 import legacyRedirects from './legacy-redirects.json';
@@ -41,6 +42,18 @@ export const routes: Routes = [
     loadChildren: async (): Promise<Routes> => {
       const { LEDGER_CHECK_PAGES } = await import('./content/ledger-check-pages');
       return LEDGER_CHECK_PAGES.filter(page => page.path.startsWith(prefix)).map(page => ({
+        path: routePath(page.path.slice(prefix.length)),
+        pathMatch: 'full',
+        component: ContentPageComponent,
+        data: { pageKey: page.key, page },
+      }));
+    },
+  })),
+  ...DATEV_CASE_ROOTS.map(prefix => ({
+    path: routePath(prefix),
+    loadChildren: async (): Promise<Routes> => {
+      const { DATEV_WORKFLOW_PAGES } = await import('./content/datev-cases');
+      return DATEV_WORKFLOW_PAGES.filter(page => page.path.startsWith(prefix)).map(page => ({
         path: routePath(page.path.slice(prefix.length)),
         pathMatch: 'full',
         component: ContentPageComponent,

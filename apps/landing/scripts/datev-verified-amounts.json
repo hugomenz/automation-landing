@@ -1,0 +1,198 @@
+{
+  "/faelle/datev/bestellung-lieferschein-rechnung/": {
+    "amounts": [
+      {
+        "text": "RE-630 · 1,00 € netto Differenz",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "2,45 € statt 2,40 € je Stück. Bei 20 Stück ergab das eine Abweichung von 1,00 € netto.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/datev/match-order-receipt-invoice/": {
+    "amounts": [
+      {
+        "text": "RE-630 · €1.00 before tax to check",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "The invoice showed €2.45 per unit against €2.40 on the order. For 20 units the difference was €1.00 before tax.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/datev/offene-kundenrechnungen-pruefen/": {
+    "amounts": [
+      {
+        "text": "Von 575,00 € bleiben nach 45,00 € Gutschrift und 200,00 € Zahlung noch 330,00 € offen. Der n8n-Test ordnet den Restbetrag der Rechnung zu und zeigt die Belegbezüge.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "RE-1002 · 585,00 € offen",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "AU-2601/01 · 360,00 € geschätzt",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/datev/check-outstanding-customer-invoices/": {
+    "amounts": [
+      {
+        "text": "A €575.00 invoice has €330.00 left after a €45.00 credit and a €200.00 payment. The n8n test links the balance to the invoice and its supporting records.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "RE-1002 · €585.00 open",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "AU-2601/01 · €360.00 estimated",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/datev/monatsabschluss-vorbereiten/": {
+    "amounts": [
+      {
+        "text": "Ein Zahlungseingang über 357,00 € passt zu zwei offenen Posten. Im n8n-Test blieb er auf der Prüfliste, während die Schlussbestände getrennt nach Währung geprüft wurden.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "Der lokale Lauf bestätigte 12.223,31 € und 5.376,59 USD als Schlussbestände der fiktiven Auszüge. Die Währungen blieben getrennt.",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "TX-E06 · 357,00 € offen in der Prüfung",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "TX-E02 · 452,00 € vorgeschlagener Rest",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "Von 952,00 € waren 500,00 € eingegangen. Der Rest blieb zur Prüfung.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/datev/prepare-month-end-package/": {
+    "amounts": [
+      {
+        "text": "A €357.00 payment matches two open items. The n8n test kept it on the review list and checked closing balances by currency.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "The local run confirmed closing balances of €12,223.31 and USD 5,376.59 against the fictional statements. The currencies stayed separate.",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "TX-E06 · €357.00 to clarify",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "TX-E02 · €452.00 proposed balance",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "€500.00 had been paid against €952.00. The remaining amount stayed open for review.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/wissen/offene-betraege-nach-teilzahlung-pruefen/": {
+    "rows": [
+      {
+        "label": "RE-1001 · brutto",
+        "value": "575,00 €"
+      },
+      {
+        "label": "Gutschrift",
+        "value": "45,00 €"
+      },
+      {
+        "label": "Teilzahlung",
+        "value": "200,00 €"
+      },
+      {
+        "label": "Offener Rest",
+        "value": "330,00 €"
+      }
+    ]
+  },
+  "/en/insights/check-balances-after-part-payment/": {
+    "rows": [
+      {
+        "label": "RE-1001 · gross",
+        "value": "€575.00"
+      },
+      {
+        "label": "Credit",
+        "value": "€45.00"
+      },
+      {
+        "label": "Part payment",
+        "value": "€200.00"
+      },
+      {
+        "label": "Open balance",
+        "value": "€330.00"
+      }
+    ]
+  },
+  "/wissen/unterlagen-fuer-den-monatsabschluss/": {
+    "rows": [
+      {
+        "label": "EUR-Schlussbestand",
+        "value": "12.223,31 €"
+      },
+      {
+        "label": "USD-Schlussbestand",
+        "value": "5.376,59 USD"
+      },
+      {
+        "label": "TX-E06 · Zuordnung offen",
+        "value": "357,00 €"
+      }
+    ]
+  },
+  "/en/insights/prepare-the-month-end-handover/": {
+    "rows": [
+      {
+        "label": "EUR closing balance",
+        "value": "€12,223.31"
+      },
+      {
+        "label": "USD closing balance",
+        "value": "USD 5,376.59"
+      },
+      {
+        "label": "TX-E06 · unallocated",
+        "value": "€357.00"
+      }
+    ]
+  }
+}

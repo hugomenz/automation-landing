@@ -1,4 +1,5 @@
 import { EAGER_PAGE_REGISTRY } from './runtime-pages';
+import { DATEV_WORKFLOW_PAGES } from './datev-cases';
 import { N8N_WORKFLOW_PAGES } from './case-gallery';
 import { PROPERTY_HANDOVER_PAGES } from './property-handover';
 import { DOLIBARR_PAGES } from './dolibarr';
@@ -82,10 +83,13 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...HUBSPOT_PAGES.map(({ key }) => key),
   ...MISTRAL_WORKFLOW_PAGES.map(({ key }) => key),
   ...POWER_AUTOMATE_WORKFLOW_PAGES.map(({ key }) => key),
+  ...DATEV_WORKFLOW_PAGES.map(({ key }) => key),
 ];
 
-// The complete inventory is for validation. Browser routes load editorial and ledger checks on demand.
-export const PAGE_REGISTRY: readonly PageDefinition[] = [...EAGER_PAGE_REGISTRY, ...EDITORIAL_PAGES, ...LEDGER_CHECK_PAGES];
+// The complete inventory is for validation. Browser routes load these detail sets on demand.
+export const PAGE_REGISTRY: readonly PageDefinition[] = [
+  ...EAGER_PAGE_REGISTRY, ...EDITORIAL_PAGES, ...LEDGER_CHECK_PAGES, ...DATEV_WORKFLOW_PAGES,
+];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(
   PAGE_REGISTRY.map((page) => [page.key, page] as const),

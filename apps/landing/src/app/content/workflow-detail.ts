@@ -14,10 +14,11 @@ export const N8N_WORKFLOW_PATHS = {
 
 export interface WorkflowDetail {
   readonly id: string;
-  readonly platform: 'Dolibarr' | 'Tryton' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate' | 'Make' | 'WISO MeinBüro' | 'sevdesk';
+  readonly platform: 'DATEV' | 'Dolibarr' | 'Tryton' | 'Beancount / Fava' | 'n8n' | 'Mistral AI' | 'HubSpot' | 'Microsoft Power Automate' | 'Make' | 'WISO MeinBüro' | 'sevdesk';
   readonly manualTest?: boolean;
   readonly paths: readonly [PagePath, PagePath];
   readonly title: string;
+  readonly seoTitle?: string;
   readonly summary: string;
   readonly status: string;
   readonly overview: WorkflowOverview;
@@ -51,7 +52,7 @@ export function workflowDetailPage(lang: PageLanguage, detail: WorkflowDetail): 
   const seo = pageSeo(
     lang,
     path,
-    detail.manualTest ? `${detail.platform}: ${detail.title} | Hugo Martin` : `${detail.title} | ${detail.platform} Workflow`,
+    detail.seoTitle ?? (detail.manualTest ? `${detail.platform}: ${detail.title} | Hugo Martin` : `${detail.title} | ${detail.platform} Workflow`),
     detail.summary,
     detail.paths,
   );

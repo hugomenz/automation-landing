@@ -25,6 +25,11 @@ const PAIRS = [
   ["cleaning-acceptance", "/wissen/bestaetigung-fuer-sonderreinigung-pruefen/", "/en/insights/check-extra-cleaning-sign-off/"],
   ["drying-tariff-period", "/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/", "/en/insights/check-the-tariff-period-for-drying-costs/"],
   ["shared-lift-hire", "/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/", "/en/insights/check-a-shared-lift-before-off-hire/"],
+  ['datev-prepare-invoices-for-your-accountant', '/wissen/rechnung-an-die-kanzlei-vorbereiten/', '/en/insights/prepare-invoices-for-your-accountant/'],
+  ['datev-check-invoices-against-receipts', '/wissen/einkaufsrechnung-mit-lieferung-abgleichen/', '/en/insights/check-invoices-against-receipts/'],
+  ['datev-check-balances-after-part-payment', '/wissen/offene-betraege-nach-teilzahlung-pruefen/', '/en/insights/check-balances-after-part-payment/'],
+  ['datev-prepare-the-month-end-handover', '/wissen/unterlagen-fuer-den-monatsabschluss/', '/en/insights/prepare-the-month-end-handover/'],
+  ['datev-understand-a-datev-sandbox-read-test', '/wissen/datev-sandbox-lesetest-einordnen/', '/en/insights/understand-a-datev-sandbox-read-test/'],
 ] as const;
 
 describe('editorial pages', () => {
@@ -210,6 +215,11 @@ describe('editorial pages', () => {
       'cleaning-acceptance': 1,
       'drying-tariff-period': 1,
       'shared-lift-hire': 1,
+      'datev-prepare-invoices-for-your-accountant': 1,
+      'datev-check-invoices-against-receipts': 1,
+      'datev-check-balances-after-part-payment': 1,
+      'datev-prepare-the-month-end-handover': 1,
+      'datev-understand-a-datev-sandbox-read-test': 1,
     };
     for (const [id, german, english] of PAIRS) for (const path of [german, english]) {
       const page = getPageByPath(path);

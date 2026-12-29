@@ -1,4 +1,5 @@
 import { selectedWorkflow, studioInvoiceCard } from '../../content/case-gallery';
+import { DATEV_CASE_IDS, datevCard, datevCategory } from '../../content/datev-paths';
 import { hubSpotCards } from '../../content/hubspot-checks';
 import { mistralWorkflowCards } from '../../content/mistral-cases';
 import { sevdeskCards } from '../../content/sevdesk';
@@ -6,6 +7,16 @@ import { PAGE_PAIRS } from '../../content/page.helpers';
 import { ACCOUNTING_DE, ACCOUNTING_EN } from '../../content/accounting';
 import type { PageLanguage, SectionItem } from '../../content/page.types';
 import type { CatalogueEntry } from './catalogue-filters';
+
+export function datevEntries(lang: PageLanguage): CatalogueEntry[] {
+  return DATEV_CASE_IDS.map(id => ({
+    category: datevCategory(id),
+    platform: 'DATEV',
+    also: ['n8n'],
+    evidence: lang === 'de' ? 'Lokaler Test' : 'Local test',
+    item: datevCard(id, lang),
+  }));
+}
 
 const designerTasks: Readonly<Record<string, string>> = {
   'power-automate-form-intake': 'communication',

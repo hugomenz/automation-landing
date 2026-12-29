@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getPageByKey } from '../../content/page.registry';
-import { designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
+import { datevEntries, designerEntries, mistralEntries, specialistEntries } from './catalogue-entries';
 import { allCases, CatalogueEntry, filterCases, groupCases, technologyIndex } from './catalogue-filters';
 
 describe('workflow directory', () => {
@@ -28,13 +28,29 @@ describe('workflow directory', () => {
     expect([...filterCases(sample, { ...selection, task: 'all' }).matches]).toEqual([sample[0]]);
     expect(filterCases(sample, allCases).matches.size).toBe(3);
   });
+  it('follows the platform priorities and keeps the input order for the rest', () => {
+    const entries: CatalogueEntry[] = ['Zulu ERP', 'Tryton', 'Mistral', 'Alpha ERP', 'DATEV', 'Make', 'n8n']
+      .map(platform => ({ platform, category: 'accounting', item: { id: platform } }));
+    expect(technologyIndex(entries)).toEqual(['all', 'n8n', 'Make', 'Mistral', 'DATEV', 'Tryton', 'Zulu ERP', 'Alpha ERP']);
+    expect(groupCases(entries).map(group => group.name)).toEqual(technologyIndex(entries).slice(1));
+  });
+
   for (const lang of ['de', 'en'] as const) {
     const page = getPageByKey(`cases-${lang}`);
     const items = (id: string) => page.sections.find(section => section.id === id)!.items!;
     const designer = designerEntries(items('power-automate-workflows'), lang);
     const mistral = mistralEntries(items('mistral-workflows'), lang);
     const extra = specialistEntries(lang);
-    const entries = [...designer, ...mistral, ...extra];
+    const datev = datevEntries(lang);
+    const entries = [...designer, ...mistral, ...extra, ...datev];
+    it(`groups seven DATEV cases without making a second copy in n8n in ${lang}`, () => {
+      const group = groupCases(entries).find(group => group.name === 'DATEV')!;
+      expect(group.rows).toEqual(datev);
+      expect(group.rows).toHaveLength(7);
+      expect(group.extraIds.split(' ')).toHaveLength(4);
+      expect(datev.every(entry => entry.also?.includes('n8n'))).toBe(true);
+      expect(technologyIndex(entries).slice(1, 5)).toEqual(['n8n', 'Mistral', 'Power Automate', 'DATEV']);
+    });
     it(`keeps separate links and evidence for every specialist example in ${lang}`, () => {
       expect(new Set(entries.map(e => e.item.id)).size).toBe(entries.length);
       expect(new Set(entries.map(e => e.item.link!.href)).size).toBe(entries.length);

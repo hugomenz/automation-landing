@@ -9,6 +9,7 @@ const invoiceStatements = {
   ...JSON.parse(readFileSync(new URL('./sevdesk-draft-amounts.json', import.meta.url), 'utf8')),
 };
 const ledgerChecks = JSON.parse(readFileSync(new URL('./ledger-checks.json', import.meta.url), 'utf8'));
+const datevEvidence = JSON.parse(readFileSync(new URL('./datev-verified-amounts.json', import.meta.url), 'utf8'));
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = { de: '/og-ai-services.png', en: '/og-ai-services-en.png' };
@@ -24,7 +25,7 @@ const ORIGINAL_SOCIAL_IMAGES = new Map([
   ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
 ]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
-const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make|fava)\/[^/]+\/$/;
+const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make|fava|datev)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(
@@ -405,7 +406,7 @@ function validatePage(page) {
         '/en/insights/read-wiso-entries/': 'WebPage',
         '/faelle/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
-      }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) ? 'WebPage' : 'Service');
+      }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) || /^\/(?:wissen|en\/insights)\/[^/]+\/$/.test(page.path) ? 'WebPage' : 'Service');
       if (!types.has(expectedPrimaryType)) {
         errors.push('JSON-LD is missing ' + expectedPrimaryType);
       }
@@ -459,7 +460,7 @@ function validatePage(page) {
       errors.push('main content still contains the previous product marketing');
     }
     // Only strip a documented proof row if both the row and its text occur once.
-    const expectedTestRows = {
+    const verifiedRows = {
       '/faelle/make/trocknungsbelege/': ['S7 D1/T1 · 120 kWh 0,32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0,32 EUR/kWh'],
       '/en/cases/make/drying-records/': ['S7 D1/T1 · 120 kWh 0.32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0.32 EUR/kWh'],
       '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 €'],
@@ -485,10 +486,11 @@ function validatePage(page) {
       "/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/": ["Prüfrolle · Entwurf Zwei Positionen und 124,35 € netto"],
       "/en/insights/test-read-access-to-invoice-drafts/": ["Review role · Draft Two lines and €124.35 net"],
     }[page.path] ?? [];
+    const expectedTestRows = [...verifiedRows, ...(datevEvidence[page.path]?.rows ?? []).map(({ label, value }) => label + ' ' + value)];
     let priceCheckText = mainText;
-    for (const { text, rendered } of ledgerChecks[page.path]?.amounts ?? []) {
+    for (const { text, rendered } of [...(ledgerChecks[page.path]?.amounts ?? []), ...(datevEvidence[page.path]?.amounts ?? [])]) {
       if (mainText.split(text).length !== rendered + 1) {
-        errors.push('missing or duplicated fictional ledger amount statement: ' + text);
+        errors.push('missing or duplicated verified lab amount statement: ' + text);
       } else {
         priceCheckText = priceCheckText.replaceAll(text, '');
       }
