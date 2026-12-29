@@ -18,6 +18,24 @@ import { mistralWorkflowCards } from './content/mistral-cases';
 import replay from './content/power-automate-proof.fixture.json';
 
 const REQUIRED_PATHS = [
+  '/faelle/fava/beleg-zuordnen/',
+  '/en/cases/fava/missing-receipt-link/',
+  '/faelle/fava/fehlende-lizenzrate/',
+  '/en/cases/fava/missing-licence-charge/',
+  '/faelle/fava/umbuchung-pruefen/',
+  '/en/cases/fava/transfer-pairs/',
+  '/faelle/fava/materialbudget/',
+  '/en/cases/fava/material-budget/',
+  '/faelle/fava/restbetrag/',
+  '/en/cases/fava/overdue-balance/',
+  '/faelle/dolibarr/menge-stueckpreis/',
+  '/en/cases/dolibarr/order-quantity-price/',
+  '/faelle/dolibarr/bestellnummer-abgleichen/',
+  '/en/cases/dolibarr/purchase-order-reference/',
+  '/faelle/dolibarr/angebotsfrist-pruefen/',
+  '/en/cases/dolibarr/quote-validity/',
+  '/faelle/dolibarr/wartungszeitraum-pruefen/',
+  '/en/cases/dolibarr/service-period/',
   '/faelle/sevdesk/belegabgleich/',
   '/en/cases/sevdesk/receipt-check/',
   '/faelle/sevdesk/fehlende-angaben/',
@@ -252,10 +270,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(156);
-    expect(PAGE_REGISTRY).toHaveLength(157);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(79);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(78);
+    expect(translated).toHaveLength(174);
+    expect(PAGE_REGISTRY).toHaveLength(175);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(88);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(87);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -900,6 +918,9 @@ describe('content trust guardrails', () => {
     ...JSON.parse(readFileSync(new URL('../../scripts/tryton-invoice-amounts.json', import.meta.url), 'utf8')),
     ...JSON.parse(readFileSync(new URL('../../scripts/sevdesk-draft-amounts.json', import.meta.url), 'utf8')),
   };
+  const ledgerChecks: Record<string, { amounts: { text: string; source: number }[] }> = JSON.parse(
+    readFileSync(new URL('../../scripts/ledger-checks.json', import.meta.url), 'utf8'),
+  );
   const content = PAGE_REGISTRY.map(page => {
     let raw = indexableText(page);
     for (const sentence of invoiceStatements[page.path] ?? []) {
@@ -912,6 +933,11 @@ describe('content trust guardrails', () => {
       raw = raw.replaceAll(exact, '""');
     }
     if (invoiceStatements[page.path]) expect(raw, page.path).not.toMatch(/\d[\d.,]*\s*€/);
+    for (const { text, source } of ledgerChecks[page.path]?.amounts ?? []) {
+      const exact = JSON.stringify(text);
+      expect(raw.split(exact), text).toHaveLength(source + 1);
+      raw = raw.replaceAll(exact, '""');
+    }
     const verified = confirmedRows[page.key] ?? [];
     for (const { value } of verified) {
       expect(raw.split(value)).toHaveLength(1 + verified.filter(row => row.value === value).length);

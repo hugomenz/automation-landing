@@ -1,0 +1,218 @@
+{
+  "/faelle/fava/beleg-zuordnen/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Zwei Bahnfahrten kosten je 35 €. Beide Dateien liegen vor. Im Journal fehlt die Zuordnung für B18.",
+        "source": 4,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/fava/missing-receipt-link/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Two train fares cost €35 each. Both files exist. The journal has no link for B18.",
+        "source": 4,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/fava/fehlende-lizenzrate/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Die Ausgaben bleiben bei 24 €. Im Testbuch stehen L1 und L3. Die fällige Rate für L2 fehlt.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "Für L1 und L2 sind jeweils 12 € gebucht.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/fava/missing-licence-charge/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Spending stays at €24. The ledger lists L1 and L3. The charge due for L2 is missing.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "L1 and L2 each have a €12 charge.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/fava/umbuchung-pruefen/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Das Verrechnungskonto steht auf null. Der Abgang über 80 € trägt T1, der Eingang T2.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "Beide Seiten tragen T1. Die Beträge von +80 € und −80 € gleichen sich aus.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/fava/transfer-pairs/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "The clearing account balances to zero. The €80 going out carries T1 and the €80 coming in carries T2.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "Both sides carry T1. The +€80 and −€80 cancel out.",
+        "source": 1,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/fava/materialbudget/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Die Werkstatt gibt insgesamt 170 € aus. Bei J31 kosten Holz und Farbe 120 €. Freigegeben sind 105 €.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "J31 bleibt mit 90 € und J32 mit 80 € im Budget.",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "J31 liegt 15 € darüber",
+        "source": 2,
+        "rendered": 3
+      }
+    ]
+  },
+  "/en/cases/fava/material-budget/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "The workshop spends €170 in total. Wood and paint for J31 cost €120 against a €105 allowance.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "J31 stays within budget at €90, as does J32 at €80.",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "J31 is €15 over budget",
+        "source": 2,
+        "rendered": 3
+      }
+    ]
+  },
+  "/faelle/fava/restbetrag/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Von 120 € für R81 bleiben nach 40 € Teilzahlung und 20 € Gutschrift noch 60 € offen.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "Eine weitere Zahlung über 60 € gleicht R81 vollständig aus.",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "R81 noch 60 € offen",
+        "source": 2,
+        "rendered": 3
+      }
+    ]
+  },
+  "/en/cases/fava/overdue-balance/": {
+    "image": "/workflow-evidence/fava/R2-editor-graph.png",
+    "amounts": [
+      {
+        "text": "Invoice R81 started at €120. A €40 payment and a €20 credit leave €60 outstanding.",
+        "source": 4,
+        "rendered": 1
+      },
+      {
+        "text": "A further €60 payment clears R81 in full.",
+        "source": 1,
+        "rendered": 1
+      },
+      {
+        "text": "R81 has €60 overdue",
+        "source": 2,
+        "rendered": 3
+      }
+    ]
+  },
+  "/faelle/dolibarr/menge-stueckpreis/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d3-flow.png",
+    "amounts": [
+      {
+        "text": "Der Entwurf ergibt 240 € netto. Vereinbart sind vier Teile zu je 60 €. Im Entwurf stehen sechs zu je 40 €.",
+        "source": 4,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/dolibarr/order-quantity-price/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d3-flow.png",
+    "amounts": [
+      {
+        "text": "The draft totals €240 before tax. The agreed terms are four parts at €60 each. The draft lists six at €40 each.",
+        "source": 4,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/dolibarr/bestellnummer-abgleichen/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d4-flow.png",
+    "amounts": [
+      {
+        "text": "Die Rechnungsentwürfe lauten jeweils auf 120 € netto. Für S-32 fehlt PO-502. Bei S-33 steht PO-530 statt PO-503.",
+        "source": 4,
+        "rendered": 1
+      }
+    ]
+  },
+  "/en/cases/dolibarr/purchase-order-reference/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d4-flow.png",
+    "amounts": [
+      {
+        "text": "The draft invoices each total €120 before tax. S-32 is missing PO-502. S-33 shows PO-530 instead of PO-503.",
+        "source": 4,
+        "rendered": 1
+      }
+    ]
+  },
+  "/faelle/dolibarr/angebotsfrist-pruefen/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d5-flow.png",
+    "amounts": []
+  },
+  "/en/cases/dolibarr/quote-validity/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d5-flow.png",
+    "amounts": []
+  },
+  "/faelle/dolibarr/wartungszeitraum-pruefen/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d6-flow.png",
+    "amounts": []
+  },
+  "/en/cases/dolibarr/service-period/": {
+    "image": "/workflow-evidence/dolibarr-drafts/d6-flow.png",
+    "amounts": []
+  }
+}

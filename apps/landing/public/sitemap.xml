@@ -342,14 +342,14 @@
   </url>
   <url>
     <loc>https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/telegram-receipt-journal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
   </url>
   <url>
     <loc>https://www.hugomenz.de/en/cases/n8n/telegram-receipt-journal/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/n8n/telegram-receipt-journal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/n8n/telegram-belegjournal/" />
@@ -1095,5 +1095,131 @@
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/sevdesk/faelligkeitsmonat/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/sevdesk/due-month/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/sevdesk/faelligkeitsmonat/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/fava/beleg-zuordnen/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/beleg-zuordnen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/missing-receipt-link/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/beleg-zuordnen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/fava/missing-receipt-link/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/beleg-zuordnen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/missing-receipt-link/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/beleg-zuordnen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/fava/fehlende-lizenzrate/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/fehlende-lizenzrate/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/missing-licence-charge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/fehlende-lizenzrate/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/fava/missing-licence-charge/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/fehlende-lizenzrate/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/missing-licence-charge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/fehlende-lizenzrate/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/fava/umbuchung-pruefen/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/umbuchung-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/transfer-pairs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/umbuchung-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/fava/transfer-pairs/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/umbuchung-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/transfer-pairs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/umbuchung-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/fava/materialbudget/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/materialbudget/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/material-budget/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/materialbudget/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/fava/material-budget/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/materialbudget/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/material-budget/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/materialbudget/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/fava/restbetrag/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/restbetrag/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/overdue-balance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/restbetrag/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/fava/overdue-balance/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/fava/restbetrag/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/fava/overdue-balance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/fava/restbetrag/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/dolibarr/menge-stueckpreis/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/menge-stueckpreis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/order-quantity-price/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/menge-stueckpreis/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/dolibarr/order-quantity-price/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/menge-stueckpreis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/order-quantity-price/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/menge-stueckpreis/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/dolibarr/bestellnummer-abgleichen/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/bestellnummer-abgleichen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/purchase-order-reference/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/bestellnummer-abgleichen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/dolibarr/purchase-order-reference/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/bestellnummer-abgleichen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/purchase-order-reference/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/bestellnummer-abgleichen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/dolibarr/angebotsfrist-pruefen/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/angebotsfrist-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/quote-validity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/angebotsfrist-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/dolibarr/quote-validity/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/angebotsfrist-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/quote-validity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/angebotsfrist-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/dolibarr/wartungszeitraum-pruefen/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/wartungszeitraum-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/service-period/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/wartungszeitraum-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/dolibarr/service-period/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/dolibarr/wartungszeitraum-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/service-period/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/wartungszeitraum-pruefen/" />
   </url>
 </urlset>

@@ -5,7 +5,11 @@ import { serviceAreas } from './service-areas';
 
 describe('Localized social preview artwork', () => {
   it('uses the locale-specific default while preserving native case images', () => {
-    const nativeImages = new Map([
+    const ledgerChecks: Record<string, { image: string }> = JSON.parse(
+      readFileSync(new URL('../../../scripts/ledger-checks.json', import.meta.url), 'utf8'),
+    );
+    const nativeImages = new Map<string, string>([
+      ...Object.entries(ledgerChecks).map(([path, { image }]): [string, string] => [path, image]),
       ['/faelle/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
       ['/en/cases/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
       ['/faelle/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],

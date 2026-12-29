@@ -9,6 +9,7 @@ import { TRYTON_OPERATIONS_PAGES } from './tryton-operations';
 import { TRYTON_INVOICE_PAGES } from './tryton-invoice';
 import { TRYTON_CHECK_PAGES } from './tryton-checks';
 import { FAVA_PAGES } from './fava';
+import { LEDGER_CHECK_PAGES } from './ledger-check-pages';
 import { BUNDLE_STOCK_PAGES } from './bundle-stock';
 import { KIT_PAGES } from './kit-check';
 import { WERK17_PAGES } from './werk-17';
@@ -67,6 +68,7 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...TRYTON_INVOICE_PAGES.map(({ key }) => key),
   ...TRYTON_CHECK_PAGES.map(({ key }) => key),
   ...FAVA_PAGES.map(({ key }) => key),
+  ...LEDGER_CHECK_PAGES.map(({ key }) => key),
   ...BUNDLE_STOCK_PAGES.map(({ key }) => key),
   ...KIT_PAGES.map(({ key }) => key),
   ...UNLOADING_PAGES.map(({ key }) => key),
@@ -82,8 +84,8 @@ const TRANSLATED_PAGE_KEYS: readonly PageKey[] = [
   ...POWER_AUTOMATE_WORKFLOW_PAGES.map(({ key }) => key),
 ];
 
-// The complete inventory is for validation. Browser routes load editorial content on demand.
-export const PAGE_REGISTRY: readonly PageDefinition[] = [...EAGER_PAGE_REGISTRY, ...EDITORIAL_PAGES];
+// The complete inventory is for validation. Browser routes load editorial and ledger checks on demand.
+export const PAGE_REGISTRY: readonly PageDefinition[] = [...EAGER_PAGE_REGISTRY, ...EDITORIAL_PAGES, ...LEDGER_CHECK_PAGES];
 
 export const PAGE_BY_KEY: ReadonlyMap<PageKey, PageDefinition> = new Map(
   PAGE_REGISTRY.map((page) => [page.key, page] as const),
