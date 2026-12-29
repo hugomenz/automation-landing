@@ -69,7 +69,13 @@ export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
         { title: 'Zero balance', body: 'Two entries and one XML document. After the reversal, both test accounts have a zero balance.' },
         { title: 'Seven blocked cases', body: 'All seven left the test ledger unchanged.' },
       ],
-      links: [{ label: de ? 'Zur Buchhaltung' : 'Back to accounting', href: PAGE_PAIRS.accounting[de ? 0 : 1] }],
+      links: [
+        { label: de ? 'Zur Buchhaltung' : 'Back to accounting', href: PAGE_PAIRS.accounting[de ? 0 : 1] },
+        {
+          label: de ? 'Welche Lizenzrate fehlt trotz gleicher Summe?' : 'Which licence charge is missing despite the matching total?',
+          href: de ? '/faelle/fava/fehlende-lizenzrate/#result' : '/en/cases/fava/missing-licence-charge/#result',
+        },
+      ],
     }],
   });
 });

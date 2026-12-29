@@ -13,7 +13,6 @@ const platform = {
   width: 96,
   height: 96,
 } as const;
-const status = 'Mocked adapter';
 
 interface ScenarioCopy {
   readonly title: string;
@@ -481,8 +480,10 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
     platform: platform.name,
     paths: pathsFor(scenario),
     title: copy.title,
-    summary: copy.summary + (german ? ' Die Power-Automate-Übung lief am 11.12.2026 mit fiktiven Daten. Der lokale Test simuliert die Konnektoren separat.' : ' The Power Automate exercise ran on 11 December 2026 with fictional data. The local test simulates the connectors separately.'),
-    status,
+    summary: copy.summary + (german
+      ? ' Die Übung vom 11. Dezember 2026 lief separat mit fiktiven Daten.'
+      : ' The exercise on 11 December 2026 used fictional data and ran separately.'),
+    status: german ? 'Microsoft-Verbindungen lokal simuliert' : 'Microsoft connections simulated locally',
     feature: scenario.connectors,
     overview: {
       ...expandedFlow(scenario.id, lang, copy.title),

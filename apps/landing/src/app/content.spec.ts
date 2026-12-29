@@ -628,9 +628,12 @@ describe('workflow catalogue and evidence', () => {
         const detail = pageByPath.get(card.link?.href as PagePath)!;
         const overview = detail.workflowOverview!;
         expect(detail.lang).toBe(language);
-        expect(detail.hero.kicker).toContain('Mocked adapter');
-        expect(detail.hero.lead).toMatch(/Power-Automate-Übung lief am 11\.12\.2026|Power Automate exercise ran on 11 December 2026/);
-        expect(detail.hero.lead).toMatch(/lokale Test simuliert die Konnektoren separat|local test simulates the connectors separately/);
+        expect(detail.hero.kicker).toContain(language === 'de'
+          ? 'Microsoft-Verbindungen lokal simuliert' : 'Microsoft connections simulated locally');
+        expect(detail.hero.kicker).not.toContain('Mocked adapter');
+        expect(detail.hero.lead).toContain(language === 'de'
+          ? 'Die Übung vom 11. Dezember 2026 lief separat mit fiktiven Daten.'
+          : 'The exercise on 11 December 2026 used fictional data and ran separately.');
         expect(overview.resultLinkLabel).toBe(language === 'de' ? 'Zum lokalen Test' : 'See the local test');
         expect(overview.caption).toMatch(/14\.? De[cz]ember 2026/);
         const [steps, local, screenshots] = detail.sections;
