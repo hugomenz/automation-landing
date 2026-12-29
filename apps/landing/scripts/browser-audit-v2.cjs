@@ -1023,7 +1023,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,157,'candidate inventory: 133 existing routes plus 12 approved bilingual HubSpot, sevdesk and Tryton cases');
+      assert.equal(entries.length,175,'candidate inventory: 157 existing routes plus 18 Fava and Dolibarr routes');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
@@ -1056,7 +1056,7 @@ const visibleControls=()=>{
         result.sitemapRoutes.push(route);
       }
       assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
-      assert.equal(result.sitemapRoutes.length,de?79:78,'candidate locale inventory (German-only n8n automation)');
+      assert.equal(result.sitemapRoutes.length,de?88:87,'candidate locale inventory (German-only n8n automation)');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

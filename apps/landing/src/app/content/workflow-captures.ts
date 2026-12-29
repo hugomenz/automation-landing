@@ -37,7 +37,7 @@ const n8n = {
   'receipt-journal': [
     ['journal-invoice', ['Musterrechnung aus Lauf 50', 'Sample invoice from run 50'], ['Das private Testjournal zeigt für DEMO-AV-105 den Bruttobetrag 595,00 in der Rechnungswährung EUR.', 'The private test journal shows a gross amount of 595.00 in invoice currency EUR for DEMO-AV-105.']],
     ['journal-delivery', ['Lieferschein im Journal', 'Delivery note in the journal'], ['Beim Test LS-DEMO-27 trägt der Eintrag „Ohne Preisangabe“.', 'Test entry LS-DEMO-27 appears without an amount.']],
-    ['telegram-run51', ['Lieferschein in Lauf 51', 'Delivery note in run 51'], ['Ein anderer Lauf zeigt die Übergabe des Lieferscheins an das Journal.', 'A separate run shows the delivery note reaching the journal.']],
+    ['telegram-run51', ['Lauf 51 im n8n-Editor', 'Run 51 in the n8n editor'], ['Der Lauf endete nach 3,616 Sekunden mit „Succeeded“.', 'The run shows “Succeeded” after 3.616 seconds.']],
     ['journal-recovery', ['Lokaler Fehler und erneuter Lauf', 'Local failure and replay'], ['Im Lauf mit Testadaptern war zuerst der Leser gestört. Der zweite Lauf füllte dieselbe Journalzeile.', 'With local test adapters, the first reader call failed. The second run recovered the same journal row.']],
     ['journal-ack', ['Eine Zeile nach der Wiederholung', 'One row after replay'], ['Der lokale Kontrolllauf für DEMO-AV-104 hinterließ eine Zeile mit 59.500 Cent.', 'The local DEMO-AV-104 check left one row containing 59,500 cents.']],
   ],

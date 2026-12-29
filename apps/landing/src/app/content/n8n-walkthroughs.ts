@@ -83,26 +83,26 @@ export const N8N_WALKTHROUGHS = {
   'receipt-journal': {
     de: {
       steps: [
-        ['Telegram-Eingang separat prüfen', 'Ein Testbot empfing ein Belegfoto. Der durchgängige Weg vom Eingang bis zur Journalablage wurde nicht geprüft.'],
-        ['Felder im separaten Journaltest prüfen', 'Die Musterrechnung und der Lieferschein wurden im Journal separat geprüft. Ein Lieferschein ohne Preis bleibt ohne Betrag.'],
-        ['Belegjournal bestätigen lassen', 'n8n sendet den Eintrag mit einem stabilen Schlüssel an das Testjournal. Erst die Antwort des Journals bestätigt die Ablage. Das Team prüft die Werte am Original.'],
+        ['Fotos im Chat öffnen', 'Im Testbot steht die Rechnung direkt vor dem Lieferschein.'],
+        ['Belegnummern vergleichen', 'Suchen Sie DEMO-AV-105 und LS-DEMO-27 im Testjournal.'],
+        ['Betrag prüfen', 'Auf dem Lieferschein stehen Stückzahlen. Das Betragsfeld bleibt leer.'],
       ],
-      run: 'n8n Cloud und privates Belegjournal · Läufe 50 und 51 vom 7. Dezember 2026.',
+      run: 'Separater Journaltest · n8n Cloud · 7. Dezember 2026',
       checks: [
-        ['Musterrechnung als Foto', 'Lauf 50 endete erfolgreich. Der Journaleintrag für DEMO-AV-105 zeigte 595,00 als EUR-Betrag.'],
-        ['Lieferschein ohne Preis', 'Lauf 51 endete erfolgreich. LS-DEMO-27 erschien im Journal mit „Ohne Preisangabe“.'],
+        ['Lauf 50 · 23:46:17 Uhr', 'Rechnung DEMO-AV-105 · Bruttobetrag 595,00.'],
+        ['Lauf 51 · 23:48:16 Uhr', 'Lieferschein LS-DEMO-27 · „Ohne Preisangabe“.'],
       ],
     },
     en: {
       steps: [
-        ['Check Telegram intake separately', 'A test bot received a document photo. The complete path from intake to journal storage was not tested.'],
-        ['Check fields in the separate journal test', 'The sample invoice and delivery note were checked in the journal separately. A delivery note without a price keeps its amount blank.'],
-        ['Confirm delivery to the journal', 'n8n sends the entry to the test journal with a stable key. The journal response confirms storage. The reviewer compares the fields with the original.'],
+        ['Open the chat photos', 'The invoice appears just before the delivery note in the test bot chat.'],
+        ['Match document numbers', 'Find DEMO-AV-105 and LS-DEMO-27 in the test journal.'],
+        ['Check the amount', 'The delivery note lists quantities. The amount stays blank.'],
       ],
-      run: 'n8n Cloud and a private receipt journal · Runs 50 and 51 on 7 December 2026.',
+      run: 'Separate journal test · n8n Cloud · 7 December 2026',
       checks: [
-        ['Sample invoice photo', 'Run 50 succeeded. The journal entry for DEMO-AV-105 showed an amount of 595.00 in EUR.'],
-        ['Delivery note without a price', 'Run 51 succeeded. LS-DEMO-27 appeared in the journal with the amount blank.'],
+        ['Run 50 · 23:46:17', 'Invoice DEMO-AV-105 · total including VAT 595.00.'],
+        ['Run 51 · 23:48:16', 'Delivery note LS-DEMO-27 · no price given.'],
       ],
     },
   },

@@ -9,6 +9,8 @@ const routePath = (path: string): string => path.replace(/^\/+|\/+$/g, '');
 
 export const loadEditorial = () => import('./content/wissen');
 
+const ledgerCheckPrefixes = ['/faelle/fava/', '/en/cases/fava/', '/faelle/dolibarr/', '/en/cases/dolibarr/'];
+
 export const routes: Routes = [
   ...EAGER_PAGE_REGISTRY.map((page) => ({
     path: routePath(page.path),
@@ -33,6 +35,18 @@ export const routes: Routes = [
     path: routePath(from),
     redirectTo: to,
     pathMatch: 'full' as const,
+  })),
+  ...ledgerCheckPrefixes.map(prefix => ({
+    path: routePath(prefix),
+    loadChildren: async (): Promise<Routes> => {
+      const { LEDGER_CHECK_PAGES } = await import('./content/ledger-check-pages');
+      return LEDGER_CHECK_PAGES.filter(page => page.path.startsWith(prefix)).map(page => ({
+        path: routePath(page.path.slice(prefix.length)),
+        pathMatch: 'full',
+        component: ContentPageComponent,
+        data: { pageKey: page.key, page },
+      }));
+    },
   })),
   { path: '**', component: NotFoundComponent },
 ];

@@ -1,0 +1,242 @@
+{
+  "/workflow-evidence/fava/R1-C1-fava.png": {
+    "sha256": "887997f755bb1b8fdd7b7d0f2d57392652459624c5703448c1ae2b61ba63497d",
+    "width": 788,
+    "height": 225
+  },
+  "/workflow-evidence/fava/R1-C1-http.png": {
+    "sha256": "3fca7072d4d85296534711b0d226e233d42f35d8bede70884b8f1ccf8314da9c",
+    "width": 330,
+    "height": 365
+  },
+  "/workflow-evidence/fava/R1-C2-fava.png": {
+    "sha256": "02c99167bd1fa33b812183da3c262ff9790600e64aa9c9609c4ec4ee44cb7e9a",
+    "width": 788,
+    "height": 225
+  },
+  "/workflow-evidence/fava/R1-C2-http.png": {
+    "sha256": "a1eaa6c9e9a9981a56803823d1e39f32b07d6a9f8dbf9ab6e384dac3a7eb33eb",
+    "width": 350,
+    "height": 410
+  },
+  "/workflow-evidence/fava/R1-C3-fava.png": {
+    "sha256": "3a580641144241ee077c97930289e1e14ef32bf810d2307b4be3a3283b67cfca",
+    "width": 788,
+    "height": 225
+  },
+  "/workflow-evidence/fava/R1-C3-http.png": {
+    "sha256": "f6e779c32dd73b114b3925a89320f7fdfc6bb43a84a3edd9e305ae4d289d6941",
+    "width": 420,
+    "height": 470
+  },
+  "/workflow-evidence/fava/R1-C4-fava.png": {
+    "sha256": "79ceb7593fab0733480619ceb9f435db5812512163930d2707681d26daf032ef",
+    "width": 788,
+    "height": 251
+  },
+  "/workflow-evidence/fava/R1-C4-http.png": {
+    "sha256": "22bcae55d34a0379b048843eae507bd54676ff8af32264e548fa3a642d539ded",
+    "width": 452,
+    "height": 455
+  },
+  "/workflow-evidence/fava/R1-C5-fava.png": {
+    "sha256": "1f12fb4f4b30b046b44a06c0390c72895a81d51e9c6d3214550f515f45ec7ff3",
+    "width": 788,
+    "height": 277
+  },
+  "/workflow-evidence/fava/R1-C5-http.png": {
+    "sha256": "e6edd9cdad319151210a20a4d34badf03cab707c757701dc7159b621e84ac124",
+    "width": 420,
+    "height": 455
+  },
+  "/workflow-evidence/fava/R2-C1-input.png": {
+    "sha256": "861cfa419d6ef9cd0d9d60cb4541d94502acdc29b538048a3a468e34f2d7a1ab",
+    "width": 375,
+    "height": 531
+  },
+  "/workflow-evidence/fava/R2-C1-output.png": {
+    "sha256": "27c39aec72209113762bff784dafc95da5aa9305622df2ff4409101eee169757",
+    "width": 374,
+    "height": 600
+  },
+  "/workflow-evidence/fava/R2-C1-replay.png": {
+    "sha256": "c4f967dd537ec4eb98c3cfcd52dddbd19c185badffbea4c32e938a3d310208f2",
+    "width": 374,
+    "height": 600
+  },
+  "/workflow-evidence/fava/R2-C2-input.png": {
+    "sha256": "ee2c0520698c83f80df91a4fa4933c598591e2606e6296f99baacef32921bf3d",
+    "width": 375,
+    "height": 593
+  },
+  "/workflow-evidence/fava/R2-C2-output.png": {
+    "sha256": "944d18f112fb1a0b217438a5d48abf33d47456ceba913859fe84f4dd9f348d2f",
+    "width": 374,
+    "height": 660
+  },
+  "/workflow-evidence/fava/R2-C2-replay.png": {
+    "sha256": "f0bd143947a43d3b84db3f64292c5aa6d86a27f3ce229dd8fec2606bb227694f",
+    "width": 374,
+    "height": 660
+  },
+  "/workflow-evidence/fava/R2-C3-input.png": {
+    "sha256": "8215b8300577ad2d84703339361663636e287e0823c26606fead10cd7680ad6d",
+    "width": 375,
+    "height": 770
+  },
+  "/workflow-evidence/fava/R2-C3-output.png": {
+    "sha256": "72505290c803d799303800b691b57ebeb4e15ec2530b2a9345a760daf30b8f08",
+    "width": 374,
+    "height": 838
+  },
+  "/workflow-evidence/fava/R2-C3-replay.png": {
+    "sha256": "fe901146d3baffe5e90fae6d0b57287fddb82ca97962056d2c995d0b5cf9d4e7",
+    "width": 374,
+    "height": 838
+  },
+  "/workflow-evidence/fava/R2-C4-input.png": {
+    "sha256": "b907cbeb9d9e8523223efc8c4fe82765c039319ce303e3aac762e4171048ee75",
+    "width": 375,
+    "height": 676
+  },
+  "/workflow-evidence/fava/R2-C4-output.png": {
+    "sha256": "d87e2ff5929f1bdb9c7834610d6f12db36c14abe766d9a1310e4c97957daa9d2",
+    "width": 374,
+    "height": 742
+  },
+  "/workflow-evidence/fava/R2-C4-replay.png": {
+    "sha256": "ca0a33dba0a5b3b172c21126012ade2185cd2fbe57d81379323cd9798040566f",
+    "width": 374,
+    "height": 742
+  },
+  "/workflow-evidence/fava/R2-C5-input.png": {
+    "sha256": "da2c9b517b830e9af3a4eee332005bccd68825430dbb2ce653696b16beec001f",
+    "width": 375,
+    "height": 676
+  },
+  "/workflow-evidence/fava/R2-C5-output.png": {
+    "sha256": "3cdefc47442c8e0b03e3cd67ed5a20b57a2bbd4aff4e889205f6f30f5eddf414",
+    "width": 374,
+    "height": 742
+  },
+  "/workflow-evidence/fava/R2-C5-replay.png": {
+    "sha256": "1dc21c9f8ab7821b86c1172e31a6361380e6eba2b3409db4e2081a5138c4551d",
+    "width": 374,
+    "height": 742
+  },
+  "/workflow-evidence/fava/R2-editor-graph.png": {
+    "sha256": "c4b578ac9e4980e85543f2325d2cf32adc0c1b2d362e57d6fdb3f77369a145ed",
+    "width": 1090,
+    "height": 720
+  },
+  "/workflow-evidence/fava/R2-editor-01-http.png": {
+    "sha256": "276adb41732ba9f810356babf08e68a18748acf815577915fed080e29e9e4cb5",
+    "width": 309,
+    "height": 720
+  },
+  "/workflow-evidence/fava/R2-editor-02-checks.png": {
+    "sha256": "4d8e08a4db1f3fa780aafc6d257938616ff10809c9ff9504f721553963dc307d",
+    "width": 341,
+    "height": 720
+  },
+  "/workflow-evidence/fava/R2-editor-03-register.png": {
+    "sha256": "197d9163dd9c1e183bf4269e8f1cce6e4fc7b937a366f9fe7ba488bdaf6be2cb",
+    "width": 325,
+    "height": 300
+  },
+  "/workflow-evidence/fava/R2-editor-04-responses.png": {
+    "sha256": "3806b8d26ba004fc8232a4503129d3eb9ad2d469994f1a164c13064017b6ae5e",
+    "width": 329,
+    "height": 300
+  },
+  "/workflow-evidence/fava/R2-C1-table.png": {
+    "sha256": "9a4c82d2b2e9eb71f45311fafd708e9f9c97ae1758ad6f660b89489ab38e5afd",
+    "width": 298,
+    "height": 88
+  },
+  "/workflow-evidence/fava/R2-C2-table.png": {
+    "sha256": "b19471c19bac778c8788c8c17d339db32add8b28e72e632eb09e44be560484bc",
+    "width": 299,
+    "height": 88
+  },
+  "/workflow-evidence/fava/R2-C3-table.png": {
+    "sha256": "8d39099571b1741b5dd9e96b477a81dac6ba75f35af38db1301798dc07980c3b",
+    "width": 340,
+    "height": 88
+  },
+  "/workflow-evidence/fava/R2-C4-table.png": {
+    "sha256": "4d9b4e5f9181e525e51e5bddeca74b3ca99a0b2d9c2780caf1ec6a1a5f0bc575",
+    "width": 341,
+    "height": 117
+  },
+  "/workflow-evidence/fava/R2-C5-table.png": {
+    "sha256": "f1161e6ffe270319f3def53086ef8b46ff2f3cca23d966a0eee509f08f3c0614",
+    "width": 362,
+    "height": 146
+  },
+  "/workflow-evidence/dolibarr-drafts/d3-erp.png": {
+    "sha256": "208bc6914060f4200fc5bebaa0e765e559093b6c0445b38927fb1cec77637096",
+    "width": 635,
+    "height": 104
+  },
+  "/workflow-evidence/dolibarr-drafts/d3-output.png": {
+    "sha256": "e9a75ebb5b715838afab3279c7897388fa55365b4ef9ac7df542d3af06d3bcbe",
+    "width": 476,
+    "height": 140
+  },
+  "/workflow-evidence/dolibarr-drafts/d3-flow.png": {
+    "sha256": "839a24f878173850d1f6416fc1603656c04b34fd2317b342188bf093dd1ee061",
+    "width": 995,
+    "height": 342
+  },
+  "/workflow-evidence/dolibarr-drafts/d4-erp.png": {
+    "sha256": "85e734b77de76223785135e17c7015e95057269ba683aeebdd648e58878e3dd3",
+    "width": 330,
+    "height": 58
+  },
+  "/workflow-evidence/dolibarr-drafts/d4-output.png": {
+    "sha256": "0e42a8f4041c2b400cc5854a214ef0eb6f1c932445dfc981c37687cc89170dc6",
+    "width": 416,
+    "height": 165
+  },
+  "/workflow-evidence/dolibarr-drafts/d4-flow.png": {
+    "sha256": "7e24d45614f3e81e99b5da8e28dba07db152145a3574ffce4035d98819a03d90",
+    "width": 995,
+    "height": 342
+  },
+  "/workflow-evidence/dolibarr-drafts/d5-erp.png": {
+    "sha256": "b917412eec882aad137990a8d3de3da10a07cc2bd4b4bd07bc31f3ab1bbd25b7",
+    "width": 372,
+    "height": 89
+  },
+  "/workflow-evidence/dolibarr-drafts/d5-output.png": {
+    "sha256": "d34e8ac6d4c986fbc89af629a16988f2755d4b065b25d855e6877182fd690ccb",
+    "width": 476,
+    "height": 138
+  },
+  "/workflow-evidence/dolibarr-drafts/d5-flow.png": {
+    "sha256": "52de0745073cc861fed0149a5a8ce02744126b7ac3f72a1dc4d515319e581149",
+    "width": 995,
+    "height": 342
+  },
+  "/workflow-evidence/dolibarr-drafts/d6-erp.png": {
+    "sha256": "dbacb4ea51b4995183fc87a4c04e14cdf002053019c2c9e0f8e0b2b3acf34434",
+    "width": 477,
+    "height": 102
+  },
+  "/workflow-evidence/dolibarr-drafts/d6-output.png": {
+    "sha256": "a47ef56b65f0d3a724618e207a570210cdbb46eb394a871afb99585f01278ee6",
+    "width": 476,
+    "height": 156
+  },
+  "/workflow-evidence/dolibarr-drafts/d6-flow.png": {
+    "sha256": "bef43a41ae4c5d174880e94007035dfae0c231ac002584b0edd5e48b2cabc2f9",
+    "width": 995,
+    "height": 342
+  },
+  "/workflow-evidence/captures/telegram-photos.jpg": {
+    "sha256": "d48f5aa1fca24b8e528eb1f53c931af99b814b750fc191e69946bc3827893e06",
+    "width": 656,
+    "height": 979
+  }
+}

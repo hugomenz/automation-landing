@@ -8,10 +8,12 @@ const invoiceStatements = {
   ...JSON.parse(readFileSync(new URL('./tryton-invoice-amounts.json', import.meta.url), 'utf8')),
   ...JSON.parse(readFileSync(new URL('./sevdesk-draft-amounts.json', import.meta.url), 'utf8')),
 };
+const ledgerChecks = JSON.parse(readFileSync(new URL('./ledger-checks.json', import.meta.url), 'utf8'));
 const MINIMUM_MAIN_CHARACTERS = 500;
 const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = { de: '/og-ai-services.png', en: '/og-ai-services-en.png' };
 const ORIGINAL_SOCIAL_IMAGES = new Map([
+  ...Object.entries(ledgerChecks).map(([path, { image }]) => [path, image]),
   ['/faelle/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
   ['/en/cases/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
   ['/faelle/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
@@ -22,7 +24,7 @@ const ORIGINAL_SOCIAL_IMAGES = new Map([
   ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
 ]);
 const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
-const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make)\/[^/]+\/$/;
+const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make|fava)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(
@@ -454,6 +456,13 @@ function validatePage(page) {
       ],
     }[page.path] ?? [];
     let priceCheckText = mainText;
+    for (const { text, rendered } of ledgerChecks[page.path]?.amounts ?? []) {
+      if (mainText.split(text).length !== rendered + 1) {
+        errors.push('missing or duplicated fictional ledger amount statement: ' + text);
+      } else {
+        priceCheckText = priceCheckText.replaceAll(text, '');
+      }
+    }
     // Match each complete statement once on its own case page. Other amounts still fail.
     for (const statement of invoiceStatements[page.path] ?? []) {
       if (mainText.split(statement).length !== 2) {

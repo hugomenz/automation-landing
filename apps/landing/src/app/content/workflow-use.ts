@@ -52,13 +52,13 @@ export const WORKFLOW_USE = {
   },
   'receipt-journal': {
     de: {
-      situation: 'Ein Team schickt Belegfotos über einen festgelegten Telegram-Eingang. Die erkannten Angaben sollen im Journal neben dem Original stehen, damit Rechnung und Lieferschein mit demselben Verfahren geprüft werden können.',
-      finalStep: ['Eintrag in der Sichtprüfung öffnen', 'Der Test zeigt Belegnummer und Original im privaten Journal. Bei einer Rechnung kommt der gelesene Betrag hinzu. Der Lieferschein bleibt ohne Preisfeld und kann trotzdem geprüft werden. Der Journalstatus gibt dem Team die nächste Aufgabe.'],
+      situation: 'Welche Angaben aus den Fotos finden sich im Journal wieder?',
+      finalStep: ['Original abgleichen', 'Prüfen Sie vor der Ablage Nummer und Betrag am Foto.'],
       integration: 'Welche Angaben prüfen Sie auf einem Beleg, bevor Sie ihn ablegen?',
     },
     en: {
-      situation: 'A team shares document photos through a designated Telegram intake. The goal is to show extracted fields next to the original in the journal so staff can review invoices and delivery notes in the same place.',
-      finalStep: ['Open the journal item for review', 'The test shows the document number and original in the private journal. An invoice also shows the extracted amount. The delivery note can be reviewed with the price field empty. Its journal status tells the team what to check next.'],
+      situation: 'Which details from the photos appear in the journal?',
+      finalStep: ['Review the original', 'Check the number and amount against the photo before filing.'],
       integration: 'What do you check on a receipt before filing it?',
     },
   },

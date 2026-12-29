@@ -318,7 +318,22 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
       : (de ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor');
   const image = { ...canvasImages[id], alt: canvasLabels[id][lang] };
   if (id === 'hubspot') return { image, caption };
-  return { image, caption, evidenceKind: 'n8n-editor', parts: n8nNodeParts(id, lang), featuredPart: 1 };
+  const parts = n8nNodeParts(id, lang);
+  if (id === 'receipt-journal') {
+    const chat = {
+      src: '/workflow-evidence/captures/telegram-photos.jpg' as const,
+      width: 656,
+      height: 979,
+      alt: de ? 'Telegram · Rechnung um 23:46 Uhr und Lieferschein um 23:48 Uhr'
+        : 'Telegram · Invoice at 23:46 and delivery note at 23:48',
+    };
+    return {
+      image, evidenceKind: 'n8n-editor', parts: [parts[0], chat], featuredPart: 2,
+      caption: de ? 'Telegram Web · Fotos vom 7. Dezember 2026. Der n8n-Editor zeigt den separaten Journaltest.'
+        : 'Telegram Web · Photos from 7 December 2026. The n8n editor shows the separate journal test.',
+    };
+  }
+  return { image, caption, evidenceKind: 'n8n-editor', parts, featuredPart: 1 };
 }
 
 export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
@@ -338,7 +353,10 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
       summary: id === 'invoice-review'
         ? (de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n meldet +15 € Differenz. Die KI entwirft eine Rückfrage. Es wurde nichts gebucht.'
           : 'Test invoice F-04 totals 610 € instead of 595 €. n8n flags a +15 € difference. AI drafts a question. No entry was posted.')
-        : copy.result,
+        : id === 'receipt-journal'
+          ? (de ? 'Rechnung und Lieferschein im Telegram-Testchat. Im separaten Journaltest bleibt der Lieferschein ohne Betrag. Kein durchgängiger Telegram-Workflow geprüft.'
+            : 'Two photos in the Telegram test chat. In the separate journal test, only the invoice shows an amount. No end-to-end Telegram workflow was tested.')
+          : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
         ? (de ? 'Archivierter Testlauf' : 'Archived test run')
         : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test' : 'Local n8n test') : (de ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed'),
