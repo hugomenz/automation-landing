@@ -167,8 +167,8 @@ const visibleControls=()=>{
     return r.continue();
   });
   const result={lang,width,mode:before?'before':'after'};
-  const open=async p=>{
-    const response=await page.goto(origin+p,{waitUntil:'networkidle'});
+  const open=async (p,waitUntil='networkidle')=>{
+    const response=await page.goto(origin+p,{waitUntil});
     if(response)assert.equal(response.status(),200,'expected local route: '+p);
   };
   const contactPath=de?'/kontakt/':'/en/contact/', catalogue=de?'/faelle/':'/en/cases/';
@@ -1073,7 +1073,13 @@ const visibleControls=()=>{
       for(const entry of entries){
         const route=new URL(entry.canonical).pathname;
         if(route.startsWith('/en/')!==!de)continue;
-        await open(route);
+        // Check the rendered sitemap page once its assets, fonts and layout have settled.
+        // Waiting for an extra idle half-second on every route exhausts the browser job.
+        await open(route,'load');
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
         await checkLayout('sitemap '+route);
         const seo=await page.evaluate(()=>({canonical:[...document.querySelectorAll('head link[rel=canonical]')].map(e=>e.href),alternate:[...document.querySelectorAll('head link[rel=alternate][hreflang]')].map(e=>e.hreflang+':'+e.href).sort()}));
         assert.deepEqual(seo.canonical,[entry.canonical],'canonical '+route);
