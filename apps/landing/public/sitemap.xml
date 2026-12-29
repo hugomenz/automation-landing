@@ -873,6 +873,160 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/xrechnung-datei-nicht-lesbar/" />
   </url>
   <url>
+    <loc>https://www.hugomenz.de/wissen/restmenge-im-wareneingang-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/restmenge-im-wareneingang-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-outstanding-goods-receipts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/restmenge-im-wareneingang-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-outstanding-goods-receipts/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/restmenge-im-wareneingang-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-outstanding-goods-receipts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/restmenge-im-wareneingang-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/dolibarr-auftragsabfrage-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/dolibarr-auftragsabfrage-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-a-dolibarr-order-read/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/dolibarr-auftragsabfrage-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-a-dolibarr-order-read/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/dolibarr-auftragsabfrage-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-a-dolibarr-order-read/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/dolibarr-auftragsabfrage-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/storno-einer-eingangsrechnung-nachvollziehen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/storno-einer-eingangsrechnung-nachvollziehen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/trace-a-supplier-invoice-reversal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/storno-einer-eingangsrechnung-nachvollziehen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/trace-a-supplier-invoice-reversal/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/storno-einer-eingangsrechnung-nachvollziehen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/trace-a-supplier-invoice-reversal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/storno-einer-eingangsrechnung-nachvollziehen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/korrigierte-reklamation-zuordnen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/korrigierte-reklamation-zuordnen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/match-a-corrected-complaint/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/korrigierte-reklamation-zuordnen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/match-a-corrected-complaint/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/korrigierte-reklamation-zuordnen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/match-a-corrected-complaint/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/korrigierte-reklamation-zuordnen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/rechnungsdaten-zur-pruefung-vormerken/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/rechnungsdaten-zur-pruefung-vormerken/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/queue-invoice-data-for-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/rechnungsdaten-zur-pruefung-vormerken/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/queue-invoice-data-for-review/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/rechnungsdaten-zur-pruefung-vormerken/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/queue-invoice-data-for-review/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/rechnungsdaten-zur-pruefung-vormerken/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/fehlende-menge-im-lieferschein-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/fehlende-menge-im-lieferschein-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-a-missing-delivery-note-quantity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/fehlende-menge-im-lieferschein-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-a-missing-delivery-note-quantity/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/fehlende-menge-im-lieferschein-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-a-missing-delivery-note-quantity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/fehlende-menge-im-lieferschein-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/test-read-access-to-invoice-drafts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/test-read-access-to-invoice-drafts/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/test-read-access-to-invoice-drafts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/montagetermin-verschieben-zugang-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/montagetermin-verschieben-zugang-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/recheck-access-after-rescheduling/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/montagetermin-verschieben-zugang-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/recheck-access-after-rescheduling/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/montagetermin-verschieben-zugang-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/recheck-access-after-rescheduling/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/montagetermin-verschieben-zugang-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/bestaetigung-fuer-sonderreinigung-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/bestaetigung-fuer-sonderreinigung-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-extra-cleaning-sign-off/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/bestaetigung-fuer-sonderreinigung-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-extra-cleaning-sign-off/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/bestaetigung-fuer-sonderreinigung-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-extra-cleaning-sign-off/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/bestaetigung-fuer-sonderreinigung-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-the-tariff-period-for-drying-costs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-the-tariff-period-for-drying-costs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-the-tariff-period-for-drying-costs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-a-shared-lift-before-off-hire/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-a-shared-lift-before-off-hire/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-a-shared-lift-before-off-hire/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/" />
+  </url>
+  <url>
     <loc>https://www.hugomenz.de/faelle/n8n/lexware-zugriff/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/n8n/lexware-zugriff/" />

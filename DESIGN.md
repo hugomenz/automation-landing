@@ -178,6 +178,8 @@ Keep the existing Angular editorial component, local IBM Plex fonts, surface and
 
 Preserve the difference between local HTTP requests, a manual WISO expense, XML checks, a local REST draft and a separate in-memory comparison. The CTA selects the relevant question in the existing dialog. Test the reading path from both indexes, section links, language switching, invalid input, recovery, repeat opening and keyboard focus without sending the form. Do not add a live validation or a service connection.
 
+For additional guides, keep the existing featured entry and use the current text rows in both indexes. Lead with the decision the reader is trying to make. Place short numbered checks before the recorded outcome. Put important values in a selectable table and use original captures with a caption that explains what the image verifies. Reuse the current viewer, focus, colours and typography. End each guide with one link to the matching case and one enquiry action. Test the index, direct entry, language switch, case link and repeated use of the viewer at mobile and desktop widths.
+
 ## Cambio de idioma y consulta sobre automatización con n8n
 
 Quien llega a la ficha alemana desde un enlace de trabajo puede leer la misma prueba de reintentos en inglés. Los enlaces EN de cabecera y pie llevan a la sección inglesa. Junto al resultado en inglés, un enlace en alemán devuelve al mismo ensayo. El selector de la página general de automatización conserva su pareja de páginas. Las dos secciones siguen siendo accesibles por enlace directo en el HTML prerenderizado. El ensayo traducido forma parte de una página general y conserva las canónicas y los alternates existentes.

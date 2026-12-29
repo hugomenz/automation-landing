@@ -173,7 +173,7 @@ function sortedAlternates(page: PageDefinition): readonly string[] {
 
 describe('public service page registry', () => {
   it('publishes the agreed routes and passes registry validation', () => {
-    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 46);
+    expect(PAGE_REGISTRY).toHaveLength(REQUIRED_PATHS.length + 68);
     expect(PUBLIC_PAGE_PATHS).toEqual(expect.arrayContaining([...REQUIRED_PATHS]));
     expect(validatePageRegistry()).toEqual([]);
   });
@@ -270,10 +270,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(174);
-    expect(PAGE_REGISTRY).toHaveLength(175);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(88);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(87);
+    expect(translated).toHaveLength(196);
+    expect(PAGE_REGISTRY).toHaveLength(197);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(99);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(98);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -911,6 +911,38 @@ describe('content trust guardrails', () => {
       { label: 'Office supplies, net', value: '15.00 € · Debit 4930 / Credit 70010' },
       { label: 'Input VAT', value: '2.85 € · Debit 1576 / Credit 70010' },
       { label: 'Total for comparison', value: '17.85 € gross' },
+    ],
+    'article-dolibarr-draft-read-de': [
+      { label: "Brutto im Entwurf", value: "202,30 €" },
+      { label: "Höherer Sollbetrag", value: "226,10 € erwartet. „Auftrag und Betrag prüfen“. Differenz 23,80 €." },
+    ],
+    'article-dolibarr-draft-read-en': [
+      { label: "Gross on the draft", value: "€202.30" },
+      { label: "Higher expected amount", value: "€226.10 expected. Check the order and amount. Difference €23.80." },
+    ],
+    'article-supplier-invoice-reversal-de': [
+      { label: "Material, erste Position", value: "100,00 € und −100,00 €" },
+      { label: "Material, zweite Position", value: "24,35 € und −24,35 €" },
+      { label: "Verbindlichkeit", value: "124,35 € und −124,35 €" },
+      { label: "Saldo für diesen Vorgang", value: "0,00 € je Konto" },
+    ],
+    'article-supplier-invoice-reversal-en': [
+      { label: "Materials, first line", value: "€100.00 and −€100.00" },
+      { label: "Materials, second line", value: "€24.35 and −€24.35" },
+      { label: "Payable", value: "€124.35 and −€124.35" },
+      { label: "Balance for this transaction", value: "€0.00 per account" },
+    ],
+    'article-invoice-review-queue-de': [
+      { label: "Beträge aus der Eingabe", value: "100,00 € netto + 19,00 € USt = 119,00 € brutto" },
+    ],
+    'article-invoice-review-queue-en': [
+      { label: "Amounts supplied in the input", value: "€100.00 net + €19.00 VAT = €119.00 gross" },
+    ],
+    'article-invoice-draft-access-de': [
+      { label: "Prüfrolle · Entwurf", value: "Zwei Positionen und 124,35 € netto" },
+    ],
+    'article-invoice-draft-access-en': [
+      { label: "Review role · Draft", value: "Two lines and €124.35 net" },
     ],
   };
   // Only these statements document the synthetic invoice. The lead also occurs in three SEO fields.

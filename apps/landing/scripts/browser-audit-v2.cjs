@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {chromium}=require('playwright-core');
 const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolve(process.argv[3]||'qa-audit'),before=process.argv[4]==='before';
+const addedArticlePairs=before?0:11;
 const defaultWidths=[320,360,390,430,768,1024,1366,1440,1920];
 const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
 assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
@@ -871,13 +872,14 @@ const visibleControls=()=>{
       const editorialCounterpart=de?'/en/insights/check-orders-safely/':'/wissen/bestellungen-sicher-pruefen/';
       await open(editorialIndex);
       await checkLayout('editorial index');
-      assert.equal(await page.locator('.featured-article').count(),8,'eight editorial articles');
+      const articleCount = 8 + addedArticlePairs;
+      assert.equal(await page.locator('.featured-article').count(),articleCount,'all editorial articles');
       assert.equal(await page.locator('.related-case').count(),4,'four real case links');
       assert.equal(await page.locator('main .original-link').count(),0,'no original capture link on the index');
       assert.equal(await page.locator('#order-review .featured-preview img').getAttribute('src'),'/workflow-evidence/make/order-canvas.png');
-      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),[1,1,1,1,1,1,1,1],'one link per article');
+      assert.deepEqual(await page.locator('.featured-article').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('a').length)),Array(articleCount).fill(1),'one link per article');
       assert.equal(await page.locator('#order-review .featured-read a').getAttribute('href'),editorialArticle);
-      assert.equal(await page.locator('.featured-meta span').count(),8,'one topic per article');
+      assert.equal(await page.locator('.featured-meta span').count(),articleCount,'one topic per article');
       assert.equal(await page.locator('main .editorial time, main .editorial .byline').count(),0,'no date or byline in index');
       assert.doesNotMatch(await page.locator('main .editorial').innerText(),/Hugo Martin|Test vom|Test dated|\d{2}\.\d{2}\.20\d\d|\d+ December 20\d\d|20\d\d-\d\d-\d\d|Originalaufnahme öffnen|Open original capture/,'no redundant presentation metadata in index');
       await checkImages(page.locator('main'));
@@ -906,6 +908,19 @@ const visibleControls=()=>{
         ['belegjournal', '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/', 2, 3],
         ['service-voice-note', '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/', 5, 1],
          ['xrechnung-read-error', '/wissen/xrechnung-datei-nicht-lesbar/', '/en/insights/xrechnung-unreadable-file/', 4, 1],
+        ...(!before ? [
+        ["goods-receipt-balance", "/wissen/restmenge-im-wareneingang-pruefen/", "/en/insights/check-outstanding-goods-receipts/", 4, 2],
+        ["dolibarr-draft-read", "/wissen/dolibarr-auftragsabfrage-pruefen/", "/en/insights/check-a-dolibarr-order-read/", 5, 2],
+        ["supplier-invoice-reversal", "/wissen/storno-einer-eingangsrechnung-nachvollziehen/", "/en/insights/trace-a-supplier-invoice-reversal/", 4, 1],
+        ["corrected-complaint", "/wissen/korrigierte-reklamation-zuordnen/", "/en/insights/match-a-corrected-complaint/", 3, 2],
+        ["invoice-review-queue", "/wissen/rechnungsdaten-zur-pruefung-vormerken/", "/en/insights/queue-invoice-data-for-review/", 3, 2],
+        ["ocr-carton-count", "/wissen/fehlende-menge-im-lieferschein-pruefen/", "/en/insights/check-a-missing-delivery-note-quantity/", 3, 2],
+        ["invoice-draft-access", "/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/", "/en/insights/test-read-access-to-invoice-drafts/", 4, 1],
+        ["installation-access", "/wissen/montagetermin-verschieben-zugang-pruefen/", "/en/insights/recheck-access-after-rescheduling/", 4, 1],
+        ["cleaning-acceptance", "/wissen/bestaetigung-fuer-sonderreinigung-pruefen/", "/en/insights/check-extra-cleaning-sign-off/", 3, 1],
+        ["drying-tariff-period", "/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/", "/en/insights/check-the-tariff-period-for-drying-costs/", 3, 1],
+        ["shared-lift-hire", "/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/", "/en/insights/check-a-shared-lift-before-off-hire/", 4, 1],
+        ] : []),
       ];
       result.readings=[];
       for(const [id,german,english,rows,images] of readings){
@@ -1023,7 +1038,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,175,'candidate inventory: 157 existing routes plus 18 Fava and Dolibarr routes');
+      assert.equal(entries.length,175+2*addedArticlePairs,'canonical inventory including bilingual articles');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
@@ -1056,7 +1071,7 @@ const visibleControls=()=>{
         result.sitemapRoutes.push(route);
       }
       assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
-      assert.equal(result.sitemapRoutes.length,de?88:87,'candidate locale inventory (German-only n8n automation)');
+      assert.equal(result.sitemapRoutes.length,(de?88:87)+addedArticlePairs,'locale inventory including new articles and the German-only n8n page');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

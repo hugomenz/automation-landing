@@ -1,5 +1,6 @@
 import { additionalReadings } from './wissen-additional';
 import { readErrorReading } from './wissen-read-error';
+import { practiceReadings } from './wissen-practice-guides';
 import { orderReading } from './wissen-dolibarr';
 import { retryReading } from './wissen-n8n-retry';
 import { invoiceArticle, invoiceTeaser } from './xrechnung-amount';
@@ -100,7 +101,7 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
   const wiso = wisoReading(lang);
   const retry = retryReading(lang);
   const order = orderReading(lang);
-  const extra = [...additionalReadings(lang), readErrorReading(lang)];
+  const extra = [...additionalReadings(lang), readErrorReading(lang), ...practiceReadings(lang)];
   const indexPath = PAGE_PAIRS.wissen[i];
   const articlePath = ORDER_ARTICLE[i];
   const indexLabel = de ? 'Wissen' : 'Insights';

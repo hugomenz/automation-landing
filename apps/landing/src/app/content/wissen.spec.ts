@@ -14,6 +14,17 @@ const PAIRS = [
   ['belegjournal', '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/'],
   ['service-voice-note', '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/'],
   ['xrechnung-read-error', '/wissen/xrechnung-datei-nicht-lesbar/', '/en/insights/xrechnung-unreadable-file/'],
+  ["goods-receipt-balance", "/wissen/restmenge-im-wareneingang-pruefen/", "/en/insights/check-outstanding-goods-receipts/"],
+  ["dolibarr-draft-read", "/wissen/dolibarr-auftragsabfrage-pruefen/", "/en/insights/check-a-dolibarr-order-read/"],
+  ["supplier-invoice-reversal", "/wissen/storno-einer-eingangsrechnung-nachvollziehen/", "/en/insights/trace-a-supplier-invoice-reversal/"],
+  ["corrected-complaint", "/wissen/korrigierte-reklamation-zuordnen/", "/en/insights/match-a-corrected-complaint/"],
+  ["invoice-review-queue", "/wissen/rechnungsdaten-zur-pruefung-vormerken/", "/en/insights/queue-invoice-data-for-review/"],
+  ["ocr-carton-count", "/wissen/fehlende-menge-im-lieferschein-pruefen/", "/en/insights/check-a-missing-delivery-note-quantity/"],
+  ["invoice-draft-access", "/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/", "/en/insights/test-read-access-to-invoice-drafts/"],
+  ["installation-access", "/wissen/montagetermin-verschieben-zugang-pruefen/", "/en/insights/recheck-access-after-rescheduling/"],
+  ["cleaning-acceptance", "/wissen/bestaetigung-fuer-sonderreinigung-pruefen/", "/en/insights/check-extra-cleaning-sign-off/"],
+  ["drying-tariff-period", "/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/", "/en/insights/check-the-tariff-period-for-drying-costs/"],
+  ["shared-lift-hire", "/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/", "/en/insights/check-a-shared-lift-before-off-hire/"],
 ] as const;
 
 describe('editorial pages', () => {
@@ -28,7 +39,7 @@ describe('editorial pages', () => {
     }
   });
 
-  it('lists all eight article pairs and preserves the original Make evidence', () => {
+  it('lists all bilingual article pairs and preserves the original Make evidence', () => {
     expect(EDITORIAL_PAGES).toHaveLength(2 + 2 * PAIRS.length);
     for (const language of ['de', 'en']) {
       const index = EDITORIAL_PAGES.find(page => page.lang === language && page.editorial?.kind === 'index')!;
@@ -187,7 +198,19 @@ describe('editorial pages', () => {
   });
 
   it('shows contextual screenshots within each editorial body with verified public assets', () => {
-    const expected: Record<string, number> = { 'order-review': 3, 'n8n-retry': 4, 'wiso-entries': 1, 'xrechnung': 2, 'dolibarr-order': 2, 'belegjournal': 3, 'service-voice-note': 1, 'xrechnung-read-error': 1 };
+    const expected: Record<string, number> = { 'order-review': 3, 'n8n-retry': 4, 'wiso-entries': 1, 'xrechnung': 2, 'dolibarr-order': 2, 'belegjournal': 3, 'service-voice-note': 1, 'xrechnung-read-error': 1,
+      'goods-receipt-balance': 2,
+      'dolibarr-draft-read': 2,
+      'supplier-invoice-reversal': 1,
+      'corrected-complaint': 2,
+      'invoice-review-queue': 2,
+      'ocr-carton-count': 2,
+      'invoice-draft-access': 1,
+      'installation-access': 1,
+      'cleaning-acceptance': 1,
+      'drying-tariff-period': 1,
+      'shared-lift-hire': 1,
+    };
     for (const [id, german, english] of PAIRS) for (const path of [german, english]) {
       const page = getPageByPath(path);
       const images = page.sections.flatMap(section => [section.evidence, section.editorialProofSource, ...(section.captures ?? [])].filter(image => !!image));
