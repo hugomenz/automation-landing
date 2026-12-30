@@ -45,7 +45,7 @@ Reuse the current header, breadcrumbs, buttons, section picker, IBM Plex type, s
 
 Test direct locale URLs, gallery navigation, browser Back, keyboard operation and the recoverable contact error. Verify the XML, its recorded result and the rendering of each published capture.
 
-Case links, section navigation and direct fragment URLs scroll to their destinations immediately. Angular's trailing-slash strategy keeps native section links on the current document. The browser handles the anchor and history with a consistent header clearance. Keep the URL fragment so a reader can share the section. Test normal and reduced motion on direct entry and when moving between sections.
+Case links, section navigation and direct fragment URLs scroll to their destinations immediately. Angular's trailing-slash strategy keeps native section links on the current document. The browser handles the anchor and history with a consistent header clearance. Keep the URL fragment so a reader can share the section. Test normal and reduced motion on direct entry and when moving between sections. Returning from a catalogue case restores the row’s viewport anchor and focuses its link, including when fonts finish loading after hydration.
 
 The order entry service and the Dolibarr case link to each other in the same language. Keep the service H1 and the existing IBM Plex layout. Show the draft outcome and the limit of sequential submissions next to the example. Reuse one contextual text link under the case result with the existing focus outline and no new motion.
 
@@ -157,6 +157,10 @@ The current website social preview uses the native vector source `og-services.sv
 Normal text must meet WCAG AA contrast against its intended background. A decorative yellow accent never substitutes for a text label. Focus indicators use a strong blue outline. All navigation is available by keyboard, and closing the mobile menu with Escape returns focus to its trigger.
 
 Controls may use 140 to 220ms colour or state transitions. Content remains visible without scroll animation. Respect prefers-reduced-motion. No pulsing dots, marquees, parallax, bounce effects or image zoom on hover.
+
+The home catalogue action gives 90 ms of press feedback through opacity for fine pointers. Catalogue rows use a 3 px arrow translation over 150 ms on hover. Both controls use the platform's native tap highlight on touch. The filter chevron turns over 160 ms while results and expanded groups update immediately.
+
+The opaque mobile navigation panel enters from 4 px above its resting position over 190 ms. The header and the evidence viewer use their existing focus and dismissal behaviour. The motion easing is shared and reduced motion makes feedback immediate.
 
 ### Recover from a broken link
 

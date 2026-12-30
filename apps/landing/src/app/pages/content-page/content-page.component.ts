@@ -208,11 +208,10 @@ export class ContentPageComponent {
         }
         if (saved?.menzReturn) {
           this.changeDetector.detectChanges();
-          const { id, top } = saved.menzReturn;
-          const link = document.getElementById(id)?.querySelector('a');
-          if (link) {
-            link.focus({ preventScroll: true });
-            window.scrollTo({ top, behavior: 'instant' });
+          const position = saved.menzReturn;
+          const link = document.getElementById(position.id)?.querySelector('a');
+          if (link?.getClientRects().length) {
+            this.restoreCase(link, position);
             return;
           }
           // A history entry may refer to an example no longer listed.
@@ -240,13 +239,44 @@ export class ContentPageComponent {
     this.saveIndex();
   }
 
-  protected saveIndex(id?: string): void {
+  protected saveIndex(id?: string, link?: HTMLAnchorElement): void {
     const { task, technology } = this.selection();
     history.replaceState({
       ...history.state, menzCatalogueFilter: task, menzTechnology: technology,
       menzList: this.listView(), menzGroups: this.expanded(), menzTasksOpen: this.filtersOpen(),
-      menzReturn: id ? { id, top: window.scrollY } : null,
+      menzReturn: id ? { id, top: window.scrollY, offset: link?.getBoundingClientRect().top } : null,
     }, '', location.pathname + location.search + (id ? location.hash : ''));
+  }
+
+  private restoreCase(link: HTMLAnchorElement, position: { top: number; offset?: number }): void {
+    const restorePosition = () => {
+      // Row heights can change when the catalogue's web font replaces its fallback.
+      const row = link.getBoundingClientRect();
+      const top = position.offset === undefined ? position.top : window.scrollY + row.top - position.offset;
+      window.scrollTo({ top, behavior: 'instant' });
+      const { top: visibleTop, bottom } = link.getBoundingClientRect();
+      const headerBottom = document.querySelector('app-header')?.getBoundingClientRect().bottom ?? 0;
+      if (visibleTop >= window.innerHeight || bottom <= headerBottom) {
+        link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+    };
+
+    restorePosition();
+    link.focus({ preventScroll: true });
+    if (document.fonts.status === 'loaded') return;
+
+    const cancellation = new AbortController();
+    const cancel = () => cancellation.abort();
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchmove', 'pagehide']) {
+      window.addEventListener(event, cancel, { capture: true, passive: true, signal: cancellation.signal });
+    }
+    const entry = location.href;
+    void document.fonts.ready.then(() => {
+      const stillReturning = !cancellation.signal.aborted && location.href === entry
+        && link.isConnected && document.activeElement === link;
+      cancel();
+      if (stillReturning) restorePosition();
+    });
   }
 
   protected revealPill(event: FocusEvent): void {
