@@ -19,11 +19,15 @@ export function technologiesOf(entry: CatalogueEntry): readonly string[] {
   return [entry.platform, ...(entry.also ?? [])];
 }
 
-// These four names lead the index. Membership and counts always come from the cases.
+const TECHNOLOGY_PRIORITY = [
+  'n8n', 'Make', 'Mistral', 'Power Automate', 'DATEV', 'Lexware Office',
+  'sevdesk', 'HubSpot', 'Dolibarr', 'Tryton',
+] as const;
+
 export function technologyIndex(entries: readonly CatalogueEntry[]): string[] {
   const names = new Set(entries.flatMap(technologiesOf));
-  const first = ['n8n', 'Make', 'Mistral', 'Power Automate'].filter(name => names.delete(name));
-  return ['all', ...first, ...Array.from(names).sort((a, b) => a.localeCompare(b, 'en'))];
+  const prioritized = TECHNOLOGY_PRIORITY.filter(name => names.delete(name));
+  return ['all', ...prioritized, ...names];
 }
 
 export function filterCases(entries: readonly CatalogueEntry[], selection: Selection) {

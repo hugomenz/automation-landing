@@ -3,7 +3,8 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {chromium}=require('playwright-core');
 const root=path.resolve(process.argv[2]||'dist/landing/browser'),out=path.resolve(process.argv[3]||'qa-audit'),before=process.argv[4]==='before';
-const addedArticlePairs=before?0:11;
+const addedArticlePairs=before?0:16;
+const addedDatevPairs=before?0:7;
 const defaultWidths=[320,360,390,430,768,1024,1366,1440,1920];
 const widths=process.env.QA_WIDTHS?[...new Set(process.env.QA_WIDTHS.split(',').map(Number))]:defaultWidths;
 assert(widths.every(w=>Number.isSafeInteger(w)&&w>=320&&w<=1920),'invalid viewport width');
@@ -166,8 +167,8 @@ const visibleControls=()=>{
     return r.continue();
   });
   const result={lang,width,mode:before?'before':'after'};
-  const open=async p=>{
-    const response=await page.goto(origin+p,{waitUntil:'networkidle'});
+  const open=async (p,waitUntil='networkidle')=>{
+    const response=await page.goto(origin+p,{waitUntil});
     if(response)assert.equal(response.status(),200,'expected local route: '+p);
   };
   const contactPath=de?'/kontakt/':'/en/contact/', catalogue=de?'/faelle/':'/en/cases/';
@@ -494,9 +495,17 @@ const visibleControls=()=>{
       const caseRows=page.locator('article[data-technologies]');
       const toolsOnCases=await caseRows.evaluateAll(rows=>[...new Set(rows.flatMap(r=>r.dataset.technologies.split('|')))].sort());
       // The public marketing strip omits Mistral, which requires written clearance.
-      const additionalTools=['DATEV','Google Drive','Playwright','Slack','WhatsApp'];
+      const additionalTools=['Google Drive','Playwright','Slack','WhatsApp'];
       assert.deepEqual([...names].sort(),[...toolsOnCases.filter(n=>n!=='Mistral'),...additionalTools].sort(),'documented tools plus exactly the approved additional platform names');
       assert(!names.includes('Angular') && !names.includes('MCP'),'exclude framework and protocol from strip');
+      assert.deepEqual(await page.locator('.workflow-group').evaluateAll(groups => groups.map(group => group.dataset.platform)),
+        ['n8n','Make','Mistral','Power Automate','DATEV','sevdesk','HubSpot','Dolibarr','Tryton','Fava','WISO MeinBüro']);
+      const datevGroup = page.locator('.workflow-group[data-platform="DATEV"]');
+      assert.equal(await datevGroup.locator('article').count(),7);
+      assert.equal(await datevGroup.locator('article:visible').count(),3);
+      assert.match(await datevGroup.locator('.expand-group').innerText(),de ? /Alle 7 Fälle ansehen/ : /View all 7 cases/);
+      assert.deepEqual(await page.locator('#technology option').evaluateAll(options => options.slice(1,11).map(o => o.value)),
+        ['n8n','Make','Mistral','Power Automate','DATEV','Lexware Office','sevdesk','HubSpot','Dolibarr','Tryton']);
       const workshop = page.locator('#werk-17[data-category="orders"]');
       assert(await workshop.isVisible(), 'Werk 17 is visible before expanding the catalogue');
       assert.equal(await workshop.locator('a').getAttribute('href'),catalogue+'n8n/werk-17/');
@@ -1039,7 +1048,7 @@ const visibleControls=()=>{
         canonical:block.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1],
         alternate:[...block.matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/g)].map(([,lang,href])=>lang+':'+href).sort()
       }));
-      assert.equal(entries.length,175+2*addedArticlePairs,'canonical inventory including bilingual articles');
+      assert.equal(entries.length,175+2*(addedArticlePairs+addedDatevPairs),'canonical inventory including bilingual articles');
       for (const route of [
         '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
         '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
@@ -1064,7 +1073,13 @@ const visibleControls=()=>{
       for(const entry of entries){
         const route=new URL(entry.canonical).pathname;
         if(route.startsWith('/en/')!==!de)continue;
-        await open(route);
+        // Check the rendered sitemap page once its assets, fonts and layout have settled.
+        // Waiting for an extra idle half-second on every route exhausts the browser job.
+        await open(route,'load');
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
         await checkLayout('sitemap '+route);
         const seo=await page.evaluate(()=>({canonical:[...document.querySelectorAll('head link[rel=canonical]')].map(e=>e.href),alternate:[...document.querySelectorAll('head link[rel=alternate][hreflang]')].map(e=>e.hreflang+':'+e.href).sort()}));
         assert.deepEqual(seo.canonical,[entry.canonical],'canonical '+route);
@@ -1072,7 +1087,7 @@ const visibleControls=()=>{
         result.sitemapRoutes.push(route);
       }
       assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
-      assert.equal(result.sitemapRoutes.length,(de?88:87)+addedArticlePairs,'locale inventory including new articles and the German-only n8n page');
+      assert.equal(result.sitemapRoutes.length,(de?88:87)+addedArticlePairs+addedDatevPairs,'locale inventory including new articles and the German-only n8n page');
     }
     if(width===1366||width===1440){
       // 200% zoom equivalent in layout pixels; independent enlarged text check.

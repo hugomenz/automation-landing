@@ -1376,4 +1376,172 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/dolibarr/service-period/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/dolibarr/wartungszeitraum-pruefen/" />
   </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/bestellung-lieferschein-rechnung/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/bestellung-lieferschein-rechnung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/match-order-receipt-invoice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/bestellung-lieferschein-rechnung/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/match-order-receipt-invoice/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/bestellung-lieferschein-rechnung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/match-order-receipt-invoice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/bestellung-lieferschein-rechnung/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/offene-kundenrechnungen-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/offene-kundenrechnungen-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/check-outstanding-customer-invoices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/offene-kundenrechnungen-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/check-outstanding-customer-invoices/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/offene-kundenrechnungen-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/check-outstanding-customer-invoices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/offene-kundenrechnungen-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/monatsabschluss-vorbereiten/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/monatsabschluss-vorbereiten/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/prepare-month-end-package/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/monatsabschluss-vorbereiten/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/prepare-month-end-package/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/monatsabschluss-vorbereiten/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/prepare-month-end-package/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/monatsabschluss-vorbereiten/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/einkaufsrechnung-freigeben/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/einkaufsrechnung-freigeben/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/approve-supplier-invoice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/einkaufsrechnung-freigeben/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/approve-supplier-invoice/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/einkaufsrechnung-freigeben/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/approve-supplier-invoice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/einkaufsrechnung-freigeben/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/rechnungseingang-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/rechnungseingang-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/check-invoice-intake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/rechnungseingang-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/check-invoice-intake/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/rechnungseingang-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/check-invoice-intake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/rechnungseingang-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/rechnungsstapel-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/rechnungsstapel-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/check-invoice-batch/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/rechnungsstapel-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/check-invoice-batch/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/rechnungsstapel-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/check-invoice-batch/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/rechnungsstapel-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/faelle/datev/geprueften-stapel-exportieren/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/geprueften-stapel-exportieren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/export-reviewed-invoice-batch/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/geprueften-stapel-exportieren/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/cases/datev/export-reviewed-invoice-batch/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/faelle/datev/geprueften-stapel-exportieren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/cases/datev/export-reviewed-invoice-batch/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/faelle/datev/geprueften-stapel-exportieren/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/rechnung-an-die-kanzlei-vorbereiten/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/rechnung-an-die-kanzlei-vorbereiten/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/prepare-invoices-for-your-accountant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/rechnung-an-die-kanzlei-vorbereiten/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/prepare-invoices-for-your-accountant/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/rechnung-an-die-kanzlei-vorbereiten/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/prepare-invoices-for-your-accountant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/rechnung-an-die-kanzlei-vorbereiten/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/einkaufsrechnung-mit-lieferung-abgleichen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/einkaufsrechnung-mit-lieferung-abgleichen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-invoices-against-receipts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/einkaufsrechnung-mit-lieferung-abgleichen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-invoices-against-receipts/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/einkaufsrechnung-mit-lieferung-abgleichen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-invoices-against-receipts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/einkaufsrechnung-mit-lieferung-abgleichen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/offene-betraege-nach-teilzahlung-pruefen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/offene-betraege-nach-teilzahlung-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-balances-after-part-payment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/offene-betraege-nach-teilzahlung-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/check-balances-after-part-payment/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/offene-betraege-nach-teilzahlung-pruefen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/check-balances-after-part-payment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/offene-betraege-nach-teilzahlung-pruefen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/unterlagen-fuer-den-monatsabschluss/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/unterlagen-fuer-den-monatsabschluss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/prepare-the-month-end-handover/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/unterlagen-fuer-den-monatsabschluss/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/prepare-the-month-end-handover/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/unterlagen-fuer-den-monatsabschluss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/prepare-the-month-end-handover/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/unterlagen-fuer-den-monatsabschluss/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/wissen/datev-sandbox-lesetest-einordnen/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/datev-sandbox-lesetest-einordnen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/understand-a-datev-sandbox-read-test/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/datev-sandbox-lesetest-einordnen/" />
+  </url>
+  <url>
+    <loc>https://www.hugomenz.de/en/insights/understand-a-datev-sandbox-read-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.hugomenz.de/wissen/datev-sandbox-lesetest-einordnen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hugomenz.de/en/insights/understand-a-datev-sandbox-read-test/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hugomenz.de/wissen/datev-sandbox-lesetest-einordnen/" />
+  </url>
 </urlset>

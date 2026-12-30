@@ -147,6 +147,30 @@ const REQUIRED_PATHS = [
   '/en/insights/prepare-service-voice-notes/',
   '/wissen/xrechnung-datei-nicht-lesbar/',
   '/en/insights/xrechnung-unreadable-file/',
+  '/faelle/datev/bestellung-lieferschein-rechnung/',
+  '/en/cases/datev/match-order-receipt-invoice/',
+  '/faelle/datev/offene-kundenrechnungen-pruefen/',
+  '/en/cases/datev/check-outstanding-customer-invoices/',
+  '/faelle/datev/monatsabschluss-vorbereiten/',
+  '/en/cases/datev/prepare-month-end-package/',
+  '/faelle/datev/einkaufsrechnung-freigeben/',
+  '/en/cases/datev/approve-supplier-invoice/',
+  '/faelle/datev/rechnungseingang-pruefen/',
+  '/en/cases/datev/check-invoice-intake/',
+  '/faelle/datev/rechnungsstapel-pruefen/',
+  '/en/cases/datev/check-invoice-batch/',
+  '/faelle/datev/geprueften-stapel-exportieren/',
+  '/en/cases/datev/export-reviewed-invoice-batch/',
+  '/wissen/rechnung-an-die-kanzlei-vorbereiten/',
+  '/en/insights/prepare-invoices-for-your-accountant/',
+  '/wissen/einkaufsrechnung-mit-lieferung-abgleichen/',
+  '/en/insights/check-invoices-against-receipts/',
+  '/wissen/offene-betraege-nach-teilzahlung-pruefen/',
+  '/en/insights/check-balances-after-part-payment/',
+  '/wissen/unterlagen-fuer-den-monatsabschluss/',
+  '/en/insights/prepare-the-month-end-handover/',
+  '/wissen/datev-sandbox-lesetest-einordnen/',
+  '/en/insights/understand-a-datev-sandbox-read-test/',
 ] as const satisfies readonly PagePath[];
 const pageByPath = new Map(PAGE_REGISTRY.map((page) => [page.path, page]));
 const legacyRedirects = JSON.parse(
@@ -270,10 +294,10 @@ describe('public service page registry', () => {
 describe('bilingual pages', () => {
   it('publishes reciprocal language pairs, with German as x-default', () => {
     const translated = PAGE_REGISTRY.filter((page) => page.seo.alternates?.length);
-    expect(translated).toHaveLength(196);
-    expect(PAGE_REGISTRY).toHaveLength(197);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(99);
-    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(98);
+    expect(translated).toHaveLength(220);
+    expect(PAGE_REGISTRY).toHaveLength(221);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'de')).toHaveLength(111);
+    expect(PAGE_REGISTRY.filter(page => page.lang === 'en')).toHaveLength(110);
     for (const page of translated) {
       const alternates = getAbsoluteHreflangAlternates(page);
       expect(new Set(alternates.map(({ hreflang }) => hreflang))).toEqual(
@@ -956,6 +980,10 @@ describe('content trust guardrails', () => {
   const ledgerChecks: Record<string, { amounts: { text: string; source: number }[] }> = JSON.parse(
     readFileSync(new URL('../../scripts/ledger-checks.json', import.meta.url), 'utf8'),
   );
+  const datevEvidence: Record<string, {
+    amounts?: { text: string; source: number }[];
+    rows?: { label: string; value: string }[];
+  }> = JSON.parse(readFileSync(new URL('../../scripts/datev-verified-amounts.json', import.meta.url), 'utf8'));
   const content = PAGE_REGISTRY.map(page => {
     let raw = indexableText(page);
     for (const sentence of invoiceStatements[page.path] ?? []) {
@@ -968,12 +996,12 @@ describe('content trust guardrails', () => {
       raw = raw.replaceAll(exact, '""');
     }
     if (invoiceStatements[page.path]) expect(raw, page.path).not.toMatch(/\d[\d.,]*\s*€/);
-    for (const { text, source } of ledgerChecks[page.path]?.amounts ?? []) {
+    for (const { text, source } of [...(ledgerChecks[page.path]?.amounts ?? []), ...(datevEvidence[page.path]?.amounts ?? [])]) {
       const exact = JSON.stringify(text);
       expect(raw.split(exact), text).toHaveLength(source + 1);
       raw = raw.replaceAll(exact, '""');
     }
-    const verified = confirmedRows[page.key] ?? [];
+    const verified = [...(confirmedRows[page.key] ?? []), ...(datevEvidence[page.path]?.rows ?? [])];
     for (const { value } of verified) {
       expect(raw.split(value)).toHaveLength(1 + verified.filter(row => row.value === value).length);
     }

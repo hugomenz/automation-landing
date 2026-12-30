@@ -161,11 +161,11 @@ module.exports = async function checkDirectory(page, categories, de) {
     }
   }
   await choose(filters,'all');
-  for (const name of ['Make','Power Automate','Mistral']) {
+  for (const name of ['Make','Power Automate','DATEV','Mistral']) {
     await choose(tech,name);
     const matches = inventory.filter(r => r.tools.includes(name));
     assert.deepEqual(await visibleIds(), matches.map(row => row.id));
-    assert.equal(matches.length, { Make: 6, Mistral: 9, 'Power Automate': 8 }[name]);
+    assert.equal(matches.length, { Make: 6, Mistral: 9, 'Power Automate': 8, DATEV: 7 }[name]);
     for (const task of categories) {
       await choose(filters,task);
       const expected = matches.filter(row => task === 'all' || row.task === task);
@@ -240,6 +240,8 @@ module.exports = async function checkDirectory(page, categories, de) {
     const link = section.locator('#' + id + ' a');
     await link.waitFor();
     assert.equal(await expand.getAttribute('aria-expanded'), 'true', fragment);
+    // Measure both sides with the same font metrics, including slow local font loads.
+    await page.evaluate(() => document.fonts.ready);
     await link.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await link.focus();
     const position = await page.evaluate(() => scrollY);
@@ -257,6 +259,7 @@ module.exports = async function checkDirectory(page, categories, de) {
     assert.equal(page.url(), entry);
     assert.equal(await expand.getAttribute('aria-expanded'), 'true', fragment);
     assert(await link.evaluate(el => el === document.activeElement), 'restore focus for ' + id);
+    await page.evaluate(() => document.fonts.ready);
     const restored = await page.evaluate(() => scrollY);
     assert(Math.abs(position - restored) < 8, fragment + ' scroll ' + position + ' -> ' + restored);
   }
