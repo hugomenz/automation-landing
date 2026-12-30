@@ -390,3 +390,119 @@ body:has(dialog.capture-viewer[open]) { overflow: hidden; }
 
 button.capture-trigger.capture-text-trigger::after { display:none; }
 button.capture-trigger.capture-text-trigger { cursor: pointer; }
+
+/* Motion across the experience: the content stays in normal document flow.
+   No JS, scrolling handlers, delayed links, hidden content or new dependency.
+   The platform strip and exact catalogue row/link geometry are deliberately untouched. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes menz-arrive {
+    from { translate: 0 16px; }
+    to { translate: 0 0; }
+  }
+  @keyframes menz-art-arrive {
+    from { opacity: .65; translate: 0 16px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes menz-arrow-arrive {
+    from { translate: -10px 0; }
+    to { translate: 0 0; }
+  }
+  @keyframes menz-surface-in {
+    from { opacity: .85; }
+    to { opacity: 1; }
+  }
+
+  /* Above the fold: a short entry, never from invisible. Keep the H1 and
+     links semantically present in SSR and leave anchor destinations alone. */
+  #content :is(.page-hero, .editorial-header) h1:not([id]) {
+    animation: menz-arrive 360ms var(--motion-ease);
+  }
+  #content :is(.hero-lead, .editorial-header .lead):not([id]) {
+    animation: menz-arrive 400ms var(--motion-ease);
+  }
+  #content :is(.home-service-list, .hero-result-panel, .hero-portrait) {
+    animation: menz-surface-in 420ms ease-out;
+  }
+
+  /* Interactive surfaces. Open and focus immediately; animate only paint. */
+  #content .filter-options:not([hidden]),
+  #content details[open] > :is(.proof-picture, .section-evidence, .case-window, .pair, .archive-links),
+  .contact-dialog-backdrop .contact-dialog,
+  dialog.capture-viewer[open] {
+    animation: menz-surface-in 220ms ease-out;
+  }
+  .btn:active { opacity: .84; }
+  #content .workflow-group article a:active { background: var(--surface-2); }
+  #content .workflow-group article a:active .case-arrow { translate: 5px 0; }
+  #content .capture-trigger:active img { opacity: .85; }
+
+  /* View timelines are progressive enhancement. They run only in browsers
+     that support them. Animate inner content, not links/rows or section
+     anchors, and keep text at full contrast for the entire entrance. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 24%) {
+    #content :is(.section-head > h2, .stitch-home-proofs h2,
+      .workflow-group > h2, .article-section > h2, .article-close > h2,
+      .editorial-band-inner > h2, .featured-article > h2,
+      .contact-help > h2, .final-cta h2, .home-profile h2,
+      .column-card > h3, .related-case > h3, .item-card > h3,
+      .stitch-evidence-card .proof-copy > p, .content-section .prose > p:first-child,
+      .article-section > p:first-of-type, .access-decision > h2,
+      section#workflow > header > h2, section#outputs > h2):not([id]) {
+      animation: menz-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    .site-footer .footer-group > strong,
+    #content .workflow-group .expand-group > span:last-child {
+      animation: menz-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    #content .workflow-group .case-arrow {
+      animation: menz-arrow-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    #content :is(.brand-cover-art, .editorial-capture > img, .featured-preview img,
+      .capture-trigger:not(.capture-text-trigger) > img,
+      .workflow-overview .flow-designer img, .window.graph > img,
+      .profile-avatar img, .home-profile > img) {
+      animation: menz-art-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    /* The image often sits inside an overflowed screenshot or cover. Tie it
+       to its outer card/figure instead of the inner non-scrolling viewport. */
+    #content :is(.stitch-evidence-card, .item-card, .evidence-figure,
+      .featured-preview, .section-evidence, .invoice-original,
+      .workflow-overview, .home-profile) {
+      view-timeline-name: --menz-image-entry;
+      view-timeline-axis: block;
+    }
+    #content :is(.stitch-evidence-card, .item-card, .evidence-figure,
+      .featured-preview, .section-evidence, .invoice-original,
+      .workflow-overview, .home-profile) :is(.brand-cover-art,
+      .editorial-capture > img, .featured-preview img,
+      .capture-trigger:not(.capture-text-trigger) > img,
+      .flow-designer img, .home-profile > img) {
+      animation-timeline: --menz-image-entry;
+      animation-range: entry 0% cover 30%;
+    }
+    #content .home-profile > img { animation-range: entry 0% cover 18%; }
+    /* Some editorial headings contain links. Their hit areas remain fixed. */
+    #content :is(h2,h3):has(a,button) {
+      animation-name: menz-surface-in;
+    }
+    /* Do not move an interactive target or its content while it is focused,
+       pressed, or the destination of a deep link/back-forward restore. */
+    #content :is(h1,h2,h3):focus-within,
+    #content :is(:focus-within, :target) > .case-arrow,
+    #content :is(:focus-within, :target) > :is(.brand-cover-art, img),
+    #content :is(a, button, summary):focus-visible *,
+    #content :is(a, button, summary):active *,
+    #content :target :is(h2,h3,.case-arrow),
+    #content .workflow-group article a:active .case-arrow {
+      animation: none;
+    }
+  }
+}
