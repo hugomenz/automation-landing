@@ -137,6 +137,7 @@ const visibleControls=()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--disable-background-networking']});
  let passed=0;
  try{
+ if (!before) await require('./browser-site-motion.cjs')(browser,origin,out);
  for (const de of [true,false].filter(de=>!process.env.QA_LANGS||process.env.QA_LANGS.split(',').includes(de?'de':'en'))) for(const width of widths) {
   const lang=de?'de':'en',home=de?'/':'/en/',height=width<440?(width===320?720:844):width<1000?1024:900;
   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});const page=await ctx.newPage();page.setDefaultTimeout(7500);
