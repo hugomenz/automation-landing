@@ -136,8 +136,22 @@
   border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
-.workflow-group article a:hover { background: #e9edef; }
-.workflow-group article a:hover .case-name { text-decoration: underline; }
+@media (pointer: coarse) {
+  .workflow-group article a {
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .workflow-group article a:hover { background: #e9edef; }
+  .workflow-group article a:hover .case-name { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filter-chevron { transition: transform var(--motion-toggle) var(--motion-ease); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-arrow { transition: transform var(--motion-response) var(--motion-ease); }
+  .workflow-group article a:hover .case-arrow { transform: translateX(3px); }
+}
 .case-name { font: 600 1rem/1.35 var(--sans); }
 .case-context { grid-column: 1; font: 400 .875rem/1.35 var(--sans); color: #425160; }
 .case-arrow { grid-area: 1/2/3; font-size: 1.2rem; }

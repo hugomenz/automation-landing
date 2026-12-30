@@ -44,6 +44,11 @@
 
 :root {
   --header-offset: 88px;
+  --motion-press: 90ms;
+  --motion-response: 150ms;
+  --motion-toggle: 160ms;
+  --motion-panel: 190ms;
+  --motion-ease: cubic-bezier(.2, 0, .2, 1);
 
   /* A light technical workspace with restrained Canary Islands colours. */
   --bg: #f7f8f5;
@@ -279,6 +284,23 @@ svg {
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background: var(--accent-action-hover);
+}
+
+@media (pointer: fine) {
+  .stitch-home .hero-actions .btn-primary:active { opacity: .9; }
+}
+
+@media (pointer: coarse) {
+  .stitch-home .hero-actions .btn-primary {
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--on-accent) 18%, transparent);
+  }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stitch-home .hero-actions .btn-primary {
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease,
+      opacity var(--motion-press) var(--motion-ease);
+  }
 }
 
 .btn-secondary {

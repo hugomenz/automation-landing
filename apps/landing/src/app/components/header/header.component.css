@@ -25,3 +25,12 @@
  .header-actions a{min-height:48px;border-bottom:1px solid var(--border-muted)}
  .header-actions a:last-child{border-bottom:0}
 }
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .site-header.is-open .header-actions {
+    animation: mobile-menu-entry var(--motion-panel) var(--motion-ease);
+  }
+}
+@keyframes mobile-menu-entry {
+  from { transform: translateY(-4px); }
+}

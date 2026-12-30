@@ -415,7 +415,7 @@
               <article [id]="entry.item.id" [attr.data-category]="entry.category" [attr.data-technologies]="technologiesOf(entry).join('|')"
                 [hidden]="!results().matches.has(entry) || (grouped() && i >= 3 && !expanded().includes(group.name))">
                 @if (entry.item.id === 'dolibarr-order') { <span id="dolibarr" class="catalog-anchor"></span> }
-                <a [href]="entry.item.link!.href" (click)="saveIndex(entry.item.id)">
+                <a #caseLink [href]="entry.item.link!.href" (click)="saveIndex(entry.item.id, caseLink)">
                   <span class="case-name">{{ entry.item.title }}</span>
                   <span class="case-context">
                     {{ context(entry) }}
