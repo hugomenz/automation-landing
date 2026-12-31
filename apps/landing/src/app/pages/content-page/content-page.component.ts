@@ -54,13 +54,13 @@ export class ContentPageComponent {
     ['Belege erfassen','Eingänge sammeln, Pflichtfelder strukturieren.'],
     ['Rechnung prüfen','Beträge gegen Bestellung abgleichen, Dubletten stoppen.'],
     ['Freigabe','Abweichungen mit Rückfrage-Entwurf vorlegen.'],
-    ['Buchung / Storno im Testsystem','Nachvollziehbare Testläufe mit Gegenbuchung.'],
+    ['Buchung / Storno im Journal','Nachvollziehbare Testläufe mit Gegenbuchung.'],
     ['E-Rechnung (XRechnung)','Strukturierte Felder aus UBL-Belegen auslesen.'],
   ] : [
     ['Capture documents','Collect incoming documents and structure required fields.'],
     ['Check invoices','Compare amounts to orders and flag duplicates.'],
     ['Approval','Present discrepancies with a draft question for review.'],
-    ['Posting / reversal in a test system','Traceable tests with offsetting entries.'],
+    ['Posting / reversal in the journal','Traceable tests with offsetting entries.'],
     ['E-invoice (XRechnung)','Read structured fields from UBL documents.'],
   ];
 
@@ -88,48 +88,45 @@ export class ContentPageComponent {
   private readonly catalogueWiso = this.isCatalogue ? this.page.sections.find(s => s.id === 'wiso-manual')?.items ?? [] : [];
   private readonly catalogueMistral = this.isCatalogue ? this.page.sections.find(s => s.id === 'mistral-workflows')?.items ?? [] : [];
   private readonly catalogueArchive = this.isCatalogue ? this.page.sections.find(s => s.id === 'power-automate-workflows')?.items ?? [] : [];
-  private readonly localTest = this.de ? 'Lokaler Test' : 'Local test';
   readonly catalogue: readonly CatalogueEntry[] = !this.isCatalogue ? [] : [
-    { category: 'accounting', platform: 'n8n', evidence: this.de ? 'Archivierter Testlauf' : 'Archived test run', item: this.catalogueSource.find(item => item.id === 'invoice-review')! },
+    { category: 'accounting', platform: 'n8n', item: this.catalogueSource.find(item => item.id === 'invoice-review')! },
     ...(this.page.sections.find(s => s.id === 'dolibarr')?.items ?? []).map(item => ({
       category: 'orders', platform: 'Dolibarr', item,
       also: item.id === 'dolibarr-partial' ? ['n8n'] : [],
-      evidence: this.de ? 'Lokaler API-Test' : 'Local API test',
+      evidence: 'REST API',
     })),
     ...(this.page.sections.find(s => s.id === 'workshop')?.items ?? [])
-      .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
     ...this.catalogueMake.map(item => ({
       category: item.id === 'make-document-review' ? 'accounting' : item.id === 'make-drying' ? 'property' : 'orders',
-      platform: 'Make', evidence: this.de ? 'Cloud-Test mit Testdaten' : 'Cloud test with sample data', item,
+      platform: 'Make', item,
     })),
-    { category: 'accounting', platform: 'Fava', also: ['Beancount'], evidence: this.localTest, item: favaCard(this.page.lang) },
-    ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'n8n', also: ['Lexware Office'], evidence: this.de ? 'Lesezugriff im Testkonto' : 'Read-only trial account test', item })),
+    { category: 'accounting', platform: 'Fava', also: ['Beancount'], item: favaCard(this.page.lang) },
+    ...this.catalogueLexware.map(item => ({ category: 'accounting', platform: 'n8n', also: ['Lexware Office'], evidence: this.de ? 'Lesezugriff' : 'Read-only access', item })),
     ...this.catalogueTryton.map(item => ({
       category: 'orders', platform: 'Tryton', also: ['Proteus', 'n8n'],
-      evidence: this.de ? 'Lokaler Test per Datei' : 'Local test using a file', item,
+      evidence: this.de ? 'Dateiimport' : 'File import', item,
     })),
     ...(this.page.sections.find(s => s.id === 'tryton-checks')?.items ?? [])
       .map(item => ({
         category: item.id === 'tryton-approval' ? 'accounting' : 'orders',
-        platform: 'Tryton', also: ['Proteus'], evidence: this.localTest, item,
+        platform: 'Tryton', also: ['Proteus'], item,
       })),
     ...(this.page.sections.find(s => s.id === 'tryton-invoice-reversal')?.items ?? [])
-      .map(item => ({ category: 'accounting', platform: 'Tryton', also: ['Proteus'], evidence: this.localTest, item })),
-    ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', evidence: this.de ? 'Manueller Test' : 'Manual test', item })),
+      .map(item => ({ category: 'accounting', platform: 'Tryton', also: ['Proteus'], item })),
+    ...this.catalogueWiso.map(item => ({ category: 'accounting', platform: 'WISO MeinBüro', evidence: this.de ? 'Manuelle Eingabe' : 'Manual entry', item })),
     ...(this.page.sections.find(s => s.id === 'service-reports')?.items ?? [])
-      .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
     ...(this.page.sections.find(s => s.id === 'trade-fair')?.items ?? [])
-      .map(item => ({ category: 'orders', platform: 'n8n', evidence: this.localTest, item })),
+      .map(item => ({ category: 'orders', platform: 'n8n', item })),
     ...(this.page.sections.find(s => s.id === 'property-management')?.items ?? [])
-      .map(item => ({ category: 'property', platform: 'n8n', evidence: this.localTest, item })),
-    { category: 'repair', platform: 'n8n', evidence: this.localTest, item: this.catalogueSource.find(item => item.id === 'retry-repair')! },
-    { category: 'communication', platform: 'n8n', also: ['Telegram'], evidence: this.de ? 'Isolierter Testeingang' : 'Isolated test intake', item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram-Testbot empfangen' : 'Receive a receipt photo through a Telegram test bot' } },
+      .map(item => ({ category: 'property', platform: 'n8n', item })),
+    { category: 'repair', platform: 'n8n', item: this.catalogueSource.find(item => item.id === 'retry-repair')! },
+    { category: 'communication', platform: 'n8n', also: ['Telegram'], evidence: this.de ? 'Fotoeingang' : 'Photo intake', item: { ...this.catalogueSource.find(x=>x.id==='receipt-journal')!, title: this.de ? 'Belegfoto über Telegram empfangen' : 'Receive a receipt photo via Telegram' } },
     ...this.catalogueSource.filter(x=>!['invoice-review','retry-repair','receipt-journal'].includes(x.id!)).map(item=>({
       category: (item.id==='webhook-replay' || item.id==='kit-check') ? 'orders' : item.id==='invoice-mail' ? 'communication' : 'accounting',
       platform: 'n8n', item,
-      ...(item.id === 'invoice-mail'
-        ? { also: ['Gmail'], evidence: this.de ? 'Testpostfach' : 'Test inbox' }
-        : { evidence: item.id === 'kit-check' ? this.localTest : (this.de ? 'Archivierter Testlauf' : 'Archived test run') }),
+      ...(item.id === 'invoice-mail' ? { also: ['Gmail'] } : {}),
     })),
     ...mistralEntries(this.catalogueMistral, this.page.lang),
     ...designerEntries(this.catalogueArchive, this.page.lang),

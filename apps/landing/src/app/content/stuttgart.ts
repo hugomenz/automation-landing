@@ -12,7 +12,7 @@ const copy = {
     items: [
       { id: 'erp', title: 'Bestellungen und ERP', body: 'Auftragsdaten prüfen, wiederholte Übertragungen erkennen und Entwürfe im ERP anlegen. Im Dolibarr-Test führten zwei Übermittlungen zu einem Entwurf.', link: { label: 'Auftragsentwurf in Dolibarr', href: PAGE_PAIRS.dolibarr[0] } },
       { id: 'buchhaltung', title: 'Rechnungen und Belege', body: 'Rechnungsdaten erfassen, Pflichtfelder prüfen und Abweichungen zur menschlichen Prüfung vorlegen. WISO MeinBüro und sevdesk habe ich in der Oberfläche getestet. Kontierung, Freigabe und Zahlung bleiben bei Ihrer Buchhaltung.', link: { label: 'Beispiele zur Buchhaltung', href: PAGE_PAIRS.accounting[0] } },
-      { id: 'n8n', title: 'Doppelte Eingänge erkennen', body: 'E-Mail, Formulare und Fachsysteme verbinden. Fehler und doppelte Eingänge kontrollieren. In Make prüften zwei KI-Agenten einen Testauftrag; ein Datensatz blieb zur Prüfung.', link: { label: 'Prozessautomatisierung', href: PAGE_PAIRS.automation[0] } },
+      { id: 'n8n', title: 'Doppelte Eingänge erkennen', body: 'E-Mail, Formulare und Fachsysteme verbinden. Fehler und doppelte Eingänge kontrollieren. In Make prüften zwei KI-Agenten einen Auftrag; ein Datensatz blieb zur Prüfung.', link: { label: 'Prozessautomatisierung', href: PAGE_PAIRS.automation[0] } },
       { id: 'agenten', title: 'Angaben aus Belegen lesen', body: 'Dokumente vorsortieren, Informationen auslesen und Entwürfe vorbereiten. Mistral Studio habe ich manuell getestet; MCP-Beispiele liefen lokal. Ob eine API passt, prüfen wir für Ihr Projekt.', link: { label: 'Belege mit Mistral Studio lesen', href: PAGE_PAIRS.mistralCases[0] } },
       { id: 'angular-qa', title: 'Formulare entwickeln und testen', body: 'Interne Webanwendungen und Formulare mit Angular erweitern. Mit Playwright prüfen, ob sich ein Auftrag speichern lässt.', link: { label: 'Anwendungen und QA', href: PAGE_PAIRS.angular[0] } },
     ],
@@ -24,7 +24,7 @@ const copy = {
     cooperationId: 'zusammenarbeit',
     cooperation: 'Zusammenarbeit in Stuttgart und Region',
     paragraphs: [
-      'Ich arbeite persönlich und nebenberuflich aus Stuttgart. Termine vor Ort oder remote stimmen wir im Voraus ab. Wir beginnen mit einem konkreten Ablauf, den beteiligten Systemen und einem Test mit fiktiven Daten.',
+      'Ich arbeite persönlich und nebenberuflich aus Stuttgart. Termine vor Ort oder remote stimmen wir im Voraus ab. Wir beginnen mit einem konkreten Ablauf, den beteiligten Systemen und einem klaren Ziel.',
       'Wenn Aufgabe und Schnittstellen passen, vereinbaren wir den Umfang, die Kosten, die Prüfung und die Übergabe. Sie entscheiden über die Übernahme in Ihr System.',
     ],
     about: 'Über Hugo Martin',
@@ -54,7 +54,7 @@ const copy = {
     cooperationId: 'working-together',
     cooperation: 'Working together in Stuttgart and the surrounding region',
     paragraphs: [
-      'I work independently alongside my main role, based in Stuttgart. We agree on in-person or remote meetings in advance. We start with one concrete workflow, the systems involved and a test using fictional data.',
+      'I work independently alongside my main role, based in Stuttgart. We agree on in-person or remote meetings in advance. We start with one concrete workflow, the systems involved and the expected outcome.',
       'If the task and interfaces are suitable, we agree on scope, cost, checks and handover. You decide whether to adopt the solution in your system.',
     ],
     about: 'About Hugo Martin',

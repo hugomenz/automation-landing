@@ -47,14 +47,14 @@ const READINGS = [
       description: "Prüfen Sie vor der Übergabe an die Kanzlei den Originalbeleg, die erfassten Angaben und die freigegebene Fassung.",
       topic: "Rechnungsübergabe",
       methodHeading: "Was die Prüfliste zeigen soll",
-      proofHeading: "Zwei Rechnungen im n8n-Labor",
+      proofHeading: "Zwei Rechnungen in n8n",
       proofRows: [
         { label: "R-001", value: "Eingangsdatensatz geprüft" },
         { label: "Fehlende Rechnungsnummer", value: "Zur Klärung vorgemerkt" },
       ],
       proof: "R-001 wurde aus strukturierten Angaben und einem fiktiven PDF eingelesen. Bei einer weiteren Eingabe fehlte die Rechnungsnummer. Der Lauf legte diesen Fall zur Klärung ab. Das Büro sieht damit, welche Rechnung es zuerst öffnen muss.",
       criteria: "Eine zweite Person findet die Rechnung über die Liste. Sie sieht den Originalbeleg, die freigegebene Fassung oder die noch offene Frage.",
-      limit: "Im Labor wurden die Eingangsprüfung und der lokale Status überprüft. Das Büro gibt eine konkrete Fassung für die Weitergabe frei und die Kanzlei entscheidet über die buchhalterische Behandlung.",
+      limit: "n8n prüfte den Eingang und den lokalen Status. Das Büro gibt eine konkrete Fassung für die Weitergabe frei und die Kanzlei entscheidet über die buchhalterische Behandlung.",
     },
     en: {
       title: "Which invoices are ready to send to your accountant?",
@@ -72,14 +72,14 @@ const READINGS = [
       description: "Check the original invoice, captured details and reviewed version before handing a supplier invoice to your accountant.",
       topic: "Invoice handover",
       methodHeading: "What the review list needs to show",
-      proofHeading: "Two invoices in the n8n lab",
+      proofHeading: "Two invoices in n8n",
       proofRows: [
         { label: "R-001", value: "Intake record checked" },
         { label: "Missing invoice number", value: "Held for review" },
       ],
-      proof: "The lab read R-001 from structured fields with a fictional PDF. Another input had no invoice number and went to review. The status gives the office a concrete item to open and check.",
+      proof: "n8n read R-001 from structured fields supplied with a PDF. Another input had no invoice number and went to review. The status gives the office a concrete item to open and check.",
       criteria: "A colleague can use the list to find the original invoice and tell which version was cleared or which question is still open.",
-      limit: "The lab checked intake and the local status. The office clears a specific version for handover and the accountant decides how to treat it in the accounts.",
+      limit: "n8n checked intake and the local status. The office clears a specific version for handover and the accountant decides how to treat it in the accounts.",
     },
   },
   {
@@ -276,7 +276,7 @@ const READINGS = [
       proofHeading: "Was wirklich getestet wurde",
       proofRows: [
         { label: "Offizielle Sandbox", value: "HTTP 200 bei einem Leseabruf" },
-        { label: "Separates n8n-Labor", value: "Lokales ZIP mit geprüfter XML-Struktur" },
+        { label: "Separater n8n-Ablauf", value: "Lokales ZIP mit geprüfter XML-Struktur" },
       ],
       proof: "Am 29. Dezember 2026 lieferte ein autorisierter Leseabruf in der offiziellen DATEV-Sandbox HTTP 200. Die vorgegebene Antwort zum Musterbestand zeigte das Wirtschaftsjahr sowie verfügbare Belege und Bücher für Eingangsrechnungen, Ausgangsrechnungen und Kasse.",
       criteria: "In einem getrennten Lauf mit fiktiven Belegen speicherte n8n ein ZIP lokal. Drei XML-Dateien im Paket bestanden die Prüfung gegen XSD v060. Für die Abnahme einer Übernahme müsste die zuständige Person die Musterrechnung im vereinbarten Zielbestand öffnen und Referenz, Betrag und Belegzuordnung prüfen.",
@@ -299,7 +299,7 @@ const READINGS = [
       proofHeading: "What the tests actually covered",
       proofRows: [
         { label: "Official sandbox", value: "HTTP 200 for one read request" },
-        { label: "Separate n8n lab", value: "Local ZIP with its XML structure checked" },
+        { label: "Separate n8n workflow", value: "Local ZIP with its XML structure checked" },
       ],
       proof: "On 29 December 2026, an authorised read request to the official DATEV sandbox returned HTTP 200. The predefined response for the sample dataset showed the financial year and availability of documents and ledgers for invoices payable, invoices receivable and cash.",
       criteria: "In a separate run with fictional records, n8n saved a ZIP locally. Three XML files in the package passed checks against XSD v060. To accept a transfer, the designated reviewer would have to open the sample invoice in the agreed destination and check the reference, amount and linked document.",

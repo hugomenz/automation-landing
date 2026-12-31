@@ -21,8 +21,8 @@ function accountingPage(lang: PageLanguage): PageDefinition {
   const [match, xml, ...otherChecks] = accountingCards(lang);
   const expense = {
     src: '/workflow-evidence/sevdesk-entwurf.jpg' as const, width: 1250, height: 250,
-    alt: de ? 'sevdesk zeigt den Testbeleg 23456 als Entwurf. 68,76 € sind offen. Die Lieferantenzuordnung „Muster“ steht noch aus.'
-      : 'sevdesk shows test expense 23456 as a draft with 68.76 € outstanding. The provisional supplier “Muster” needs review.',
+    alt: de ? 'sevdesk zeigt den Beleg 23456 als Entwurf. 68,76 € sind offen. Die Lieferantenzuordnung „Muster“ steht noch aus.'
+      : 'sevdesk shows expense 23456 as a draft with 68.76 € outstanding. The provisional supplier “Muster” needs review.',
   };
   const invoice = {
     label: de ? 'Rechnungsdaten mit Make prüfen' : 'Check invoice data with Make',
@@ -52,28 +52,28 @@ function accountingPage(lang: PageLanguage): PageDefinition {
     sections: [
       {
         id: 'pruefung', heading: de ? 'Belege, Rechnungen und Freigaben' : 'Documents, invoices and approvals',
-        intro: de ? 'Im Make-Test wurde eine Rechnung über 119 € zur Prüfung vorgemerkt. Vier weitere Eingaben erzeugten keinen neuen Datensatz.' : 'In a Make test, a 119 € invoice was saved for review. Four additional inputs created no new record.',
+        intro: de ? 'Make hat eine Rechnung über 119 € zur Prüfung vorgemerkt. Vier weitere Eingaben erzeugten keinen neuen Datensatz.' : 'Make saved a 119 € invoice for review. Four additional inputs created no new record.',
         layout: 'cards', initialItems: 4,
         items: [
           {
             ...match, previewArea: { x: 785, y: 330, width: 332 },
-            label: de ? 'n8n · Testdaten' : 'n8n · test data',
+            label: 'n8n',
             previewResult: de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted',
-            body: de ? 'Im n8n-Test wurde die Preisabweichung der Musterrechnung F-04 erkannt. Es erfolgte keine Buchung; eine menschliche Freigabe wurde nicht getestet.' : 'The n8n test flagged the price discrepancy in sample invoice F-04. No posting took place; human approval was not tested.',
+            body: de ? 'n8n markierte die Abweichung in Rechnung F-04. Der Ablauf endet vor der Freigabe und Buchung.' : 'n8n flagged the price discrepancy in invoice F-04. The workflow stops before approval or posting.',
           },
           { ...dolibarrCard(lang), previewArea: undefined,
             previewResult: de ? '2 Übermittlungen · 1 Entwurf' : '2 submissions · 1 draft',
-            body: de ? 'Lokaler API-Test mit zwei aufeinanderfolgenden Übergaben. Ein Auftragsentwurf mit zwei Positionen bleibt erhalten; keine Buchung oder Zahlung.' : 'Local API test with two sequential submissions. One order draft with two lines remains; no posting or payment.',
+            body: de ? 'Zwei aufeinanderfolgende Übergaben über die lokale API. Ein Auftragsentwurf mit zwei Positionen bleibt erhalten; keine Buchung oder Zahlung.' : 'Two consecutive submissions through the local API. One order draft with two lines remains; no posting or payment.',
           },
-          { ...fava, previewArea: undefined, previewResult: de ? 'Buchung und Storno · lokales Testbuch' : 'Posting and reversal · local test ledger',
+          { ...fava, previewArea: undefined, previewResult: de ? 'Buchung und Storno · lokales Buch' : 'Posting and reversal · local ledger',
           },
           wisoCard(lang),
           {
             id: 'sevdesk', title: de ? 'Ausgabe als Entwurf' : 'Draft expense',
-            label: de ? 'sevdesk · manueller UI-Test' : 'sevdesk · manual UI test',
+            label: de ? 'sevdesk · manuelle Eingabe' : 'sevdesk · manual entry',
             previewResult: de ? '68,76 € offen · manueller Entwurf' : '68.76 € outstanding · manual draft',
-            body: de ? 'Testbeleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
-              : 'Saved test receipt 23456 manually as a draft. 68.76 € outstanding. Supplier “Muster” needs review. No API, posting or payment.',
+            body: de ? 'Beleg 23456 manuell als Entwurf gespeichert. 68,76 € offen. Lieferant „Muster“ noch zu prüfen. Ohne API, Buchung oder Zahlung.'
+              : 'Saved receipt 23456 manually as a draft. 68.76 € outstanding. Supplier “Muster” needs review. No API, posting or payment.',
             preview: expense,
             cover: { title: de ? ['Beleg', 'vormerken.'] : ['Save a', 'draft expense.'], platformName: 'sevdesk', image: { src: '/case-evidence/cover-document.webp', width: 448, height: 546 } },
             link: { label: de ? 'Entwurf ansehen' : 'View draft', href: expense.src, download: true },
@@ -94,10 +94,10 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         layout: 'list',
         items: de ? [
           { title: 'DATEV · Formatprüfung', body: 'XML lokal gegen das DATEV-Schema v060 geprüft. Kein Import und keine Buchung in DATEV.' },
-          { title: 'WISO MeinBüro · manueller Test', body: 'Kein API-Import und keine automatisierte Übergabe geprüft.', link: { label: 'Buchungssätze ansehen', href: PAGE_PAIRS.wiso[index] } },
+          { title: 'WISO MeinBüro · manuelle Erfassung', body: 'Kein API-Import und keine automatisierte Übergabe geprüft.', link: { label: 'Buchungssätze ansehen', href: PAGE_PAIRS.wiso[index] } },
         ] : [
           { title: 'DATEV · format validation', body: 'XML checked locally against DATEV schema v060. No import or posting in DATEV.' },
-          { title: 'WISO MeinBüro · manual test', body: 'No API import or automated handover has been tested.', link: { label: 'See the entries', href: PAGE_PAIRS.wiso[index] } },
+          { title: 'WISO MeinBüro · manual entry', body: 'No API import or automated handover has been tested.', link: { label: 'See the entries', href: PAGE_PAIRS.wiso[index] } },
         ],
       },
     ],
@@ -114,7 +114,7 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         { question: 'Was wurde in WISO MeinBüro geprüft?',
           answer: 'Eine Ausgabe über 17,85 € wurde im Demo-Mandanten manuell erfasst. Die Buchungsübersicht zeigt zwei Buchungssätze für Nettobetrag und Vorsteuer. Kein API-Import und keine automatisierte Übergabe.' },
         { question: 'Wie prüfen wir die Übergabe?',
-          answer: 'Wir vereinbaren den erwarteten Eintrag und prüfen ihn nach der Übergabe im Zielsystem. Dafür brauche ich einen autorisierten Zugang. Das Fava-Beispiel zeigt diesen Abgleich in einem lokalen Testbuch.' },
+          answer: 'Wir vereinbaren den erwarteten Eintrag und prüfen ihn nach der Übergabe im Zielsystem. Dafür brauche ich einen autorisierten Zugang. Das Fava-Beispiel zeigt diesen Abgleich in einem lokalen Buch.' },
       ] : [
         { question: 'What does the work include?',
           answer: 'The pilot covers a matching invoice and a discrepancy or duplicate. The report includes document references, expected values and actual results. A posting connection requires a separate review using your approved rules and authorised test access.' },
@@ -125,13 +125,13 @@ function accountingPage(lang: PageLanguage): PageDefinition {
         { question: 'What was tested in WISO MeinBüro?',
           answer: 'A 17.85 € expense was entered manually in the demo tenant. The ledger displays two entries for the net amount and input VAT. No API import or automated handover.' },
         { question: 'How do we verify the handover?',
-          answer: 'We agree on the expected entry and read it back from the target system. That requires authorised access. The Fava example shows this check in a local test ledger.' },
+          answer: 'We agree on the expected entry and read it back from the target system. That requires authorised access. The Fava example shows this check in a local ledger.' },
       ],
     },
     finalCta: {
       heading: de ? 'Wo bleibt eine Rechnung liegen?' : 'Where do invoices get stuck?',
       body: de ? 'Nennen Sie mir den Arbeitsschritt und Ihre Software. Eine Beispielrechnung mit erfundenen Daten genügt.'
-        : 'Tell me which step holds you up and what software you use. A sample invoice with fictional data is enough.',
+        : 'Tell me which step holds you up and what software you use. Please leave out confidential invoice details.',
       action,
     },
     footer: pageFooter(lang),

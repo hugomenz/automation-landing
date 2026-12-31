@@ -558,7 +558,7 @@ describe('workflow catalogue and evidence', () => {
       expect(getPageLinks(catalogue).some(link => link.href === detail.path)).toBe(true);
       expect(detail.workflowOverview).toMatchObject({ image: card.preview });
       expect(detail.seo.title).not.toContain('Workflow');
-      expect(detail.hero.kicker).toMatch(/manueller UI-Test|manual UI test/i);
+      expect(detail.hero.kicker).toMatch(/Manuelle Erfassung|Manual entry/i);
       const text = JSON.stringify(detail);
       for (const account of ['4930', '1576', '70010']) expect(text).toContain(account);
       expect(text).toMatch(/kein API-Import|no API import/i);
@@ -661,9 +661,9 @@ describe('workflow catalogue and evidence', () => {
           ? 'Microsoft-Verbindungen lokal simuliert' : 'Microsoft connections simulated locally');
         expect(detail.hero.kicker).not.toContain('Mocked adapter');
         expect(detail.hero.lead).toContain(language === 'de'
-          ? 'Die Übung vom 11. Dezember 2026 lief separat mit fiktiven Daten.'
-          : 'The exercise on 11 December 2026 used fictional data and ran separately.');
-        expect(overview.resultLinkLabel).toBe(language === 'de' ? 'Zum lokalen Test' : 'See the local test');
+          ? 'Die Aufnahmen aus dem Designer zeigen einen separaten Ablauf.'
+          : 'The designer screenshots show a separate workflow.');
+        expect(overview.resultLinkLabel).toBe(language === 'de' ? 'Zum Ergebnis' : 'See the result');
         expect(overview.caption).toMatch(/14\.? De[cz]ember 2026/);
         const [steps, local, screenshots] = detail.sections;
         expect(steps.id).toBe('steps');
@@ -743,7 +743,7 @@ describe('workflow catalogue and evidence', () => {
         if (item.preview) {
           expect(item.preview.src).toMatch(/mistral-studio-/);
           expect('image' in overview && overview.image.src).toBe(item.preview.src);
-          expect(item.label).toMatch(/manueller Test|manual test/);
+          expect(item.label).toMatch(/manuelle Eingabe|manual input/);
         } else {
           expect(item.cover).toBeUndefined();
           expect(overview.evidenceKind).toBe('local-check');
@@ -790,7 +790,7 @@ describe('service positioning and contact intent', () => {
       if (!journalOverview || !('image' in journalOverview)) throw new Error('Missing receipt journal canvas');
       expect(journalOverview.image.alt).toMatch(/Telegram-Eingang und separatem Testpfad|Telegram intake and a separate test path/);
       const crm = getPageByKey(`workflow-hubspot-${language}`);
-      expect(crm.hero.kicker).toMatch(/Testansicht · keine ausgeführte Aufgabe|Test preview · no task executed/);
+      expect(crm.hero.kicker).toMatch(/Aufgabenvorschau|Task preview/);
       for (const id of ['knowledge-search', 'batch-review', 'order-tool'] as const) {
         const local = getPageByKey(`workflow-${id}-${language}`);
         expect(local.hero.h1).not.toMatch(/Mistral Embed|Mistral Batch API|Function Calling|function calling/);

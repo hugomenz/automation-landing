@@ -22,7 +22,7 @@ export const PARTIAL_DELIVERY_PAGES = (['de', 'en'] as const).map(lang => {
   const de = lang === 'de';
   return workflowDetailPage(lang, {
     id, platform: 'Dolibarr', feature: 'n8n', paths, title: title(de),
-    status: de ? 'Lokaler Test' : 'Local test',
+    status: de ? 'Wareneingang' : 'Goods receipt',
     summary: de
       ? 'Zweimal derselbe Winkel, einmal fünf Stück und einmal drei. Der Kunde will nur ganze Positionen. 5 + 0 passt. Bei 4 + 1 muss das Lager nachsehen.'
       : 'The same bracket appears on two lines for five and three units. The customer wants whole lines only. A pick of 5 + 0 fits. A pick of 4 + 1 needs review.',
@@ -33,8 +33,8 @@ export const PARTIAL_DELIVERY_PAGES = (['de', 'en'] as const).map(lang => {
         alt: de ? 'n8n liest die CSV und den Auftrag. Zwei unvollständige Positionen ergeben einen Prüfhinweis.'
           : 'n8n reads the CSV and the order. Two incomplete lines produce one review item.',
       },
-      caption: de ? 'Testdaten · n8n 2.50.7 und Dolibarr 24.0.4 · Ausschnitt aus dem zweiten Lauf'
-        : 'Sample data · n8n 2.50.7 and Dolibarr 24.0.4 · Crop from the second run',
+      caption: de ? 'n8n 2.50.7 und Dolibarr 24.0.4 · Ausschnitt aus dem zweiten Lauf'
+        : 'n8n 2.50.7 and Dolibarr 24.0.4 · Crop from the second run',
     },
     steps: de ? [
       ['Packliste einlesen', 'Die CSV enthält die vorgeschlagene Menge und die ID der Auftragsposition.'],

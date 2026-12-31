@@ -40,7 +40,7 @@ describe('Werk 17 local n8n test', () => {
       },
     });
     expect(page.seo.openGraph.imagePath).toBe(card?.preview?.src);
-    expect(page.hero.lead).toMatch(/fiktiv|fictional/);
+    expect(page.hero.lead).toMatch(/Im Beispiel Werk 17|In this example, Werk 17/);
     const result = page.sections.find(s => s.id === 'result')!;
     expect(result.evidence?.caption).toMatch(/Prüfbericht|test report/);
     expect(result.evidence?.src).toBe('/workflow-evidence/werk-17/execution-report.png');

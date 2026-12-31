@@ -14,7 +14,7 @@ const n8n = {
     ['xrechnung-error', ['Fehlerfall im XML-Zweig', 'XML branch on an unreadable file'], ['Lauf 15 gibt DATEI_NICHT_LESBAR mit einem Hinweis auf eine lesbare Kopie zurück.', 'Run 15 returns DATEI_NICHT_LESBAR and asks the reviewer for a readable copy.']],
   ],
   'invoice-mail': [
-    ['gmail-execution', ['Ausführung 5', 'Execution 5'], ['Der grüne Zweig zeigt ein Element auf dem Weg zu „Testmail gefunden“.', 'The green path shows one item reaching the email-found branch.']],
+    ['gmail-execution', ['Ausführung 5', 'Execution 5'], ['Der grüne Zweig zeigt ein Element auf dem Weg zu „E-Mail gefunden“.', 'The green path shows one item reaching the email-found branch.']],
     ['gmail-json', ['Ausgabe des letzten Knotens', 'Final node output'], ['Das Ergebnis enthält BK-20261206-01, TESTMAIL_GEFUNDEN und die Lauf-ID 5.', 'The result contains BK-20261206-01, TESTMAIL_GEFUNDEN and run ID 5.']],
     ['gmail-search', ['Konfiguration im Überblick · Gmail-Suche', 'Configuration summary · Gmail search'], ['Die Tabelle zeigt die Suche im Posteingang nach dem vereinbarten Testbetreff.', 'The table summarises the inbox search for the agreed test subject.']],
     ['gmail-rule', ['Konfiguration im Überblick · Betreff im IF-Knoten', 'Configuration summary · IF node subject check'], ['Der IF-Knoten prüft den Betreff Zeichen für Zeichen und beachtet die Groß- und Kleinschreibung.', 'The IF node checks the subject for an exact, case-sensitive match.']],
@@ -25,7 +25,7 @@ const n8n = {
     ['intake-due', ['R-01 in der Fristengruppe', 'R-01 in the due-date group'], ['n8n zeigt den Eintrag unter „Heute bis 7 Tage“.', 'n8n shows the record in the next-seven-days group.']],
     ['intake-duplicate', ['R-02 auf dem Dublettenzweig', 'R-02 on the duplicate path'], ['Die gespeicherte Ausgabe weist R-02 als möglichen Doppelbeleg aus.', 'The stored result flags R-02 as a possible duplicate.']],
     ['intake-match', ['Grund für den Treffer', 'Why the register matched'], ['Der Testbeleg und REG-DEMO-105 stimmen bei Gesellschaft, Lieferant und Rechnungsnummer überein.', 'The sample invoice and REG-DEMO-105 match on company, supplier and invoice number.']],
-    ['intake-retry', ['Zwei Abrufverläufe im Test', 'Two simulated read outcomes'], ['R-06 bleibt offen. R-09 kommt nach dem zweiten simulierten Versuch in die Prüfung.', 'R-06 stays open. R-09 returns to review after the second simulated attempt.']],
+    ['intake-retry', ['Zwei simulierte Abrufverläufe', 'Two simulated read outcomes'], ['R-06 bleibt offen. R-09 kommt nach dem zweiten simulierten Versuch in die Prüfung.', 'R-06 stays open. R-09 returns to review after the second simulated attempt.']],
   ],
   'invoice-review': [
     ['review-calculation', ['Rechenbeispiel · Ergebnistabelle', 'Calculation summary · table'], ['Die Regel berechnet die Abweichung von 1.500 Cent für F-04.', 'The rule calculates a difference of 1,500 cents for F-04.']],
@@ -35,20 +35,20 @@ const n8n = {
     ['review-incident', ['Quellenfehler im Vorfallprotokoll', 'Source failure in the incident record'], ['F-07 hält Referenz und nächsten Schritt für die Buchhaltung fest.', 'F-07 keeps the reference and the next step for accounting.']],
   ],
   'receipt-journal': [
-    ['journal-invoice', ['Musterrechnung aus Lauf 50', 'Sample invoice from run 50'], ['Das private Testjournal zeigt für DEMO-AV-105 den Bruttobetrag 595,00 in der Rechnungswährung EUR.', 'The private test journal shows a gross amount of 595.00 in invoice currency EUR for DEMO-AV-105.']],
-    ['journal-delivery', ['Lieferschein im Journal', 'Delivery note in the journal'], ['Beim Test LS-DEMO-27 trägt der Eintrag „Ohne Preisangabe“.', 'Test entry LS-DEMO-27 appears without an amount.']],
+    ['journal-invoice', ['Musterrechnung aus Lauf 50', 'Sample invoice from run 50'], ['Das private Journal zeigt für DEMO-AV-105 den Bruttobetrag 595,00 in der Rechnungswährung EUR.', 'The private journal shows a gross amount of 595.00 in invoice currency EUR for DEMO-AV-105.']],
+    ['journal-delivery', ['Lieferschein im Journal', 'Delivery note in the journal'], ['Bei LS-DEMO-27 trägt der Eintrag „Ohne Preisangabe“.', 'Test entry LS-DEMO-27 appears without an amount.']],
     ['telegram-run51', ['Lauf 51 im n8n-Editor', 'Run 51 in the n8n editor'], ['Der Lauf endete nach 3,616 Sekunden mit „Succeeded“.', 'The run shows “Succeeded” after 3.616 seconds.']],
-    ['journal-recovery', ['Lokaler Fehler und erneuter Lauf', 'Local failure and replay'], ['Im Lauf mit Testadaptern war zuerst der Leser gestört. Der zweite Lauf füllte dieselbe Journalzeile.', 'With local test adapters, the first reader call failed. The second run recovered the same journal row.']],
+    ['journal-recovery', ['Lokaler Fehler und erneuter Lauf', 'Local failure and replay'], ['Im Lauf mit Testadaptern war zuerst der Leser gestört. Der zweite Lauf füllte dieselbe Journalzeile.', 'With local adapters, the first reader call failed. The second run recovered the same journal row.']],
     ['journal-ack', ['Eine Zeile nach der Wiederholung', 'One row after replay'], ['Der lokale Kontrolllauf für DEMO-AV-104 hinterließ eine Zeile mit 59.500 Cent.', 'The local DEMO-AV-104 check left one row containing 59,500 cents.']],
   ],
   'retry-repair': [
-    ['o123-history', ['Ausführungsverlauf', 'Execution history'], ['Zwei erfolgreiche Ausführungen mit drei grünen Knoten im lokalen n8n-Labor.', 'Two successful runs with three green nodes in the local n8n lab.']],
+    ['o123-history', ['Ausführungsverlauf', 'Execution history'], ['Zwei erfolgreiche Ausführungen mit drei grünen Knoten in n8n.', 'Two successful runs with three green nodes in n8n.']],
     ['o123-editor', ['Workflow im Editor', 'Workflow in the editor'], ['Drei Knoten: manueller Start, Ereignisdaten und HTTP-Anfrage an den lokalen Empfänger.', 'Three nodes: manual start, event data and HTTP request to the local receiver.']],
     ['o123-settings', ['Retry On Fail', 'Retry On Fail'], ['Zwei Versuche und 250 ms Wartezeit sind konfiguriert.', 'Two attempts and a 250 ms wait are configured.']],
     ['o123-retry', ['Gleicher Schlüssel, vorhandene Lieferung', 'Same key, existing delivery'], ['Versuch 2 verwendet O-123 und erhält delivery_id 1 zurück.', 'Attempt 2 uses O-123 and returns delivery_id 1.']],
     ['o123-key', ['Stabile Ereignis-ID im Header', 'Stable event ID in the header'], ['Der HTTP-Header Idempotency-Key übernimmt die Ereignis-ID. Die Ausführungs-ID wird separat übertragen.', 'The Idempotency-Key header uses the event ID. The execution ID is sent separately.']],
     ['o123-replay', ['Wiederholung mit derselben Lieferung', 'Replay with the same delivery'], ['Der zweite Workflow-Lauf zeigt Versuch 3, dieselbe delivery_id 1 und already_delivered.', 'The second workflow run shows attempt 3, the same delivery_id 1 and already_delivered.']],
-    ['retry-before', ['Drei Einträge vor der Änderung (Protokoll)', 'Three records before the change (test log)'], ['Historisches lokales Prüfprotokoll: drei HTTP-Versuche hinterließen drei Zeilen, davon zwei Duplikate.', 'Historical local test record: three HTTP attempts left three rows, including two duplicates.']],
+    ['retry-before', ['Drei Einträge vor der Änderung (Protokoll)', 'Three records before the change (test log)'], ['Historisches lokales Prüfprotokoll: drei HTTP-Versuche hinterließen drei Zeilen, davon zwei Duplikate.', 'Before the fix: three HTTP attempts left three rows, including two duplicates.']],
     ['retry-rollback', ['Rückkehr zur vorherigen Version (Protokoll)', 'Restoring the previous version (test log)'], ['Das historische Prüfprotokoll dokumentiert die Rückkehr zur vorherigen Workflow-Version.', 'The historical test record documents restoring the earlier workflow version.']],
   ],
   'webhook-replay': [
@@ -59,11 +59,11 @@ const n8n = {
     ['replay-readback', ['Tabelle nach Lauf 42', 'Table after run 42'], ['Die Rückleseprüfung zeigt genau eine Zeile mit demselben Beleg.', 'The readback shows one row with the same receipt.']],
   ],
   hubspot: [
-    ['crm-contact', ['Fiktiver Kontakt im Testkonto', 'Fictitious contact in the test account'], ['HubSpot zeigt den fiktiven Kontakt Alex Demo im Testkonto.', 'HubSpot shows the fictitious contact Alex Demo in the test account.']],
+    ['crm-contact', ['Kontakt im Entwicklerkonto', 'Contact in the developer account'], ['HubSpot zeigt den Kontakt Alex Demo im Entwicklerkonto.', 'HubSpot shows the contact Alex Demo in the developer account.']],
     ['crm-setup', ['Aufnahme und Zuständigkeit', 'Enrolment and ownership'], ['Konfigurationsansicht des HubSpot-Entwurfs. Die Aufgabe geht an den Kontaktverantwortlichen.', 'Configuration view of the HubSpot draft. The review task is assigned to the contact owner.']],
-    ['crm-preview', ['Aufgabenvorschau in HubSpot', 'Task preview in HubSpot'], ['Die Testansicht zeigt die erwartete Aufgabe als Vorschau.', 'The HubSpot Test view shows the predicted review task.']],
-    ['crm-local', ['Sechs Fälle mit Testadapter', 'Six cases using the local adapter'], ['Ein getrennter lokaler Test führt die n8n-Knotenlogik für sechs Musterfälle aus.', 'A separate local test executes the n8n node logic for six sample events.']],
-    ['crm-boundary', ['Schreibgrenze des lokalen Tests', 'Write boundary in the local test'], ['Der simulierte HubSpot-Adapter blieb deaktiviert. Der Test erfasste null externe Schreibvorgänge.', 'The HubSpot adapter stayed disabled in the local rehearsal. It recorded zero external writes.']],
+    ['crm-preview', ['Aufgabenvorschau in HubSpot', 'Task preview in HubSpot'], ['Die Vorschau zeigt die geplante Aufgabe.', 'The HubSpot preview shows the predicted review task.']],
+    ['crm-local', ['Sechs Fälle mit Testadapter', 'Six cases using the local adapter'], ['Ein separater Lauf prüft die n8n-Knotenlogik für sechs Fälle.', 'A separate local run executes the n8n node logic for six sample events.']],
+    ['crm-boundary', ['Schreibgrenze im separaten Ablauf', 'Write boundary in the separate workflow'], ['Der simulierte HubSpot-Adapter blieb deaktiviert. Der Test erfasste null externe Schreibvorgänge.', 'The HubSpot adapter stayed disabled in the local rehearsal. It recorded zero external writes.']],
   ],
 } as const satisfies Record<string, readonly Capture[]>;
 
@@ -131,8 +131,8 @@ const studioDelivery = ['studio-delivery', ['Lieferschein in Document AI', 'Deli
   'Mistral Studio shows the sample next to the recognised page, with LS-017 and five boxes.',
 ]] as const satisfies Capture;
 const studioAudio = ['studio-voxtral', ['Transkription in Mistral Studio', 'Transcription in Mistral Studio'], [
-  'Voxtral hat beide Sätze aus der synthetischen Datei field-memo.wav transkribiert.',
-  'Voxtral transcribed both sentences from the synthetic recording field-memo.wav.',
+  'Voxtral hat beide Sätze aus der Datei field-memo.wav transkribiert.',
+  'Voxtral transcribed both sentences from the recording field-memo.wav.',
 ]] as const satisfies Capture;
 const studioInvoice = ['studio-invoice', ['Musterrechnung als JSON', 'Sample invoice as JSON'], [
   'Ausschnitt aus Mistral Studio. Das Feld invoice_number enthält INV-2026-0142.',

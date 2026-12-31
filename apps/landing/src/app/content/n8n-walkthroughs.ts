@@ -5,23 +5,23 @@ export const N8N_WALKTHROUGHS = {
   'invoice-mail': {
     de: {
       steps: [
-        ['Gmail abfragen', 'Der manuelle Start sucht im Testpostfach nach dem vereinbarten Betreff. Der Gmail-Knoten liest Nachrichten, die Anhänge bleiben im Postfach.'],
+        ['Gmail abfragen', 'Der manuelle Start sucht im Postfach nach dem vereinbarten Betreff. Der Gmail-Knoten liest Nachrichten, die Anhänge bleiben im Postfach.'],
         ['Betreff stimmt', 'Der IF-Knoten vergleicht den tatsächlichen Betreff Zeichen für Zeichen. Eine ähnliche oder leere Antwort gilt als fehlender Treffer.'],
         ['Suchstatus zurückgeben', 'Der letzte Knoten reicht Test-ID, Lauf-ID und TESTMAIL_GEFUNDEN oder TESTMAIL_FEHLT weiter. Das Team kann gezielt im Lauf nachsehen.'],
       ],
-      run: 'n8n Cloud · Lauf 5 vom 6. Dezember 2026 · verbundenes Testpostfach.',
+      run: 'n8n Cloud · Lauf 5 vom 6. Dezember 2026 · verbundenes Postfach.',
       checks: [
         ['Gesuchter Betreff', 'Buchhaltung n8n TEST BK-20261206-01'],
-        ['Beobachtete Ausgabe', 'Genau ein Element erreichte „Testmail gefunden“. Der Ergebnisstatus war TESTMAIL_GEFUNDEN.'],
+        ['Beobachtete Ausgabe', 'Genau ein Element erreichte „E-Mail gefunden“. Der Ergebnisstatus war TESTMAIL_GEFUNDEN.'],
       ],
     },
     en: {
       steps: [
-        ['Query Gmail', 'The manual trigger searches the test inbox for the agreed subject. The Gmail node reads messages and leaves attachments in the inbox.'],
+        ['Query Gmail', 'The manual trigger searches the inbox for the agreed subject. The Gmail node reads messages and leaves attachments in the inbox.'],
         ['Match the exact subject', 'The IF node compares the actual subject character by character. An empty or similar response counts as a missing match.'],
         ['Return the search status', 'The final node passes on the test ID, run ID and either TESTMAIL_GEFUNDEN or TESTMAIL_FEHLT so the team can trace the result.'],
       ],
-      run: 'n8n Cloud · Run 5 on 6 December 2026 · connected test inbox.',
+      run: 'n8n Cloud · Run 5 on 6 December 2026 · connected inbox.',
       checks: [
         ['Subject searched', 'Buchhaltung n8n TEST BK-20261206-01'],
         ['Observed output', 'Exactly one item reached the email-found branch. The result status was TESTMAIL_GEFUNDEN.'],
@@ -31,7 +31,7 @@ export const N8N_WALKTHROUGHS = {
   'invoice-intake': {
     de: {
       steps: [
-        ['Rechnungen und Register laden', 'Edit Fields legt zwei Beispieldatensätze an. Split Out macht aus jeder Rechnung und jedem Registereintrag ein eigenes Element.'],
+        ['Rechnungen und Register laden', 'Edit Fields legt zwei Datensätze an. Split Out macht aus jeder Rechnung und jedem Registereintrag ein eigenes Element.'],
         ['Belegregister abgleichen', 'Der Merge-Knoten sucht dieselbe Gesellschaft, denselben Lieferanten und dieselbe Rechnungsnummer im Register. Eine vorhandene Referenz landet in der Dublettenprüfung.'],
         ['Fälligkeit einordnen', 'Fehler beim Abruf und fehlende Werte gehen auf eigene Zweige. Die übrigen offenen Rechnungen werden relativ zu einem festen Prüfstichtag nach Frist sortiert.'],
       ],
@@ -83,11 +83,11 @@ export const N8N_WALKTHROUGHS = {
   'receipt-journal': {
     de: {
       steps: [
-        ['Fotos im Chat öffnen', 'Im Testbot steht die Rechnung direkt vor dem Lieferschein.'],
-        ['Belegnummern vergleichen', 'Suchen Sie DEMO-AV-105 und LS-DEMO-27 im Testjournal.'],
+        ['Fotos im Chat öffnen', 'Im Bot steht die Rechnung direkt vor dem Lieferschein.'],
+        ['Belegnummern vergleichen', 'Suchen Sie DEMO-AV-105 und LS-DEMO-27 im Journal.'],
         ['Betrag prüfen', 'Auf dem Lieferschein stehen Stückzahlen. Das Betragsfeld bleibt leer.'],
       ],
-      run: 'Separater Journaltest · n8n Cloud · 7. Dezember 2026',
+      run: 'Separater Journallauf · n8n Cloud · 7. Dezember 2026',
       checks: [
         ['Lauf 50 · 23:46:17 Uhr', 'Rechnung DEMO-AV-105 · Bruttobetrag 595,00.'],
         ['Lauf 51 · 23:48:16 Uhr', 'Lieferschein LS-DEMO-27 · „Ohne Preisangabe“.'],
@@ -95,11 +95,11 @@ export const N8N_WALKTHROUGHS = {
     },
     en: {
       steps: [
-        ['Open the chat photos', 'The invoice appears just before the delivery note in the test bot chat.'],
-        ['Match document numbers', 'Find DEMO-AV-105 and LS-DEMO-27 in the test journal.'],
+        ['Open the chat photos', 'The invoice appears just before the delivery note in the bot chat.'],
+        ['Match document numbers', 'Find DEMO-AV-105 and LS-DEMO-27 in the journal.'],
         ['Check the amount', 'The delivery note lists quantities. The amount stays blank.'],
       ],
-      run: 'Separate journal test · n8n Cloud · 7 December 2026',
+      run: 'Separate journal run · n8n Cloud · 7 December 2026',
       checks: [
         ['Run 50 · 23:46:17', 'Invoice DEMO-AV-105 · total including VAT 595.00.'],
         ['Run 51 · 23:48:16', 'Delivery note LS-DEMO-27 · no price given.'],
@@ -113,7 +113,7 @@ export const N8N_WALKTHROUGHS = {
         ['Mit derselben Kennung wiederholen', 'Der HTTP-Knoten sendet bei der Korrektur immer denselben Idempotency-Key. Der Empfänger prüft die Kennung und gibt bei Wiederholung die schon vorhandene ID zurück.'],
         ['Versuche mit Einträgen abgleichen', 'Der Check zählt die HTTP-Versuche und liest danach die gespeicherten Lieferungen. Eine Antwort mit 200 bestätigt für sich allein noch keine einmalige Ablage.'],
       ],
-      run: 'Lokaler Test mit n8n 2.50.7 und SQLite · je zwei Workflow-Läufe vor und nach der Korrektur.',
+      run: 'Ausführung mit n8n 2.50.7 und SQLite · je zwei Workflow-Läufe vor und nach der Korrektur.',
       checks: [
         ['Vor der Korrektur', 'Drei HTTP-Versuche hinterließen drei Einträge. Zwei davon waren Duplikate desselben Auftrags.'],
         ['Nach der Korrektur', '503, 200 und 200 hinterließen einen Eintrag und null Duplikate. Die Rückkehr zur vorherigen Workflow-Version wurde separat geprüft.'],
@@ -125,7 +125,7 @@ export const N8N_WALKTHROUGHS = {
         ['Retry with the same key', 'The corrected HTTP node sends the same Idempotency-Key each time. The receiver checks the key and returns the existing ID on replay.'],
         ['Reconcile attempts with stored records', 'The check counts HTTP attempts and then reads the stored deliveries. A 200 response alone cannot confirm that there was exactly one record.'],
       ],
-      run: 'Local test with n8n 2.50.7 and SQLite · two workflow runs for each version.',
+      run: 'Run with n8n 2.50.7 and SQLite · two workflow runs for each version.',
       checks: [
         ['Before the fix', 'Three HTTP attempts left three records. Two were duplicates of the same order.'],
         ['After the fix', '503, 200 and 200 left one record and zero duplicates. Rollback to the earlier workflow version was checked separately.'],
@@ -139,7 +139,7 @@ export const N8N_WALKTHROUGHS = {
         ['Auftrag prüfen', 'Der IF-Knoten lässt nur den vollständigen Auftrag zum Speicherschritt. Die beiden anderen Elemente landen mit einem Ablehnungsgrund auf dem Fehlerzweig.'],
         ['Beleg in der Data Table speichern', '„Guardar recibo“ speichert nach Auftragskennung. Beim zweiten Lauf wird derselbe Auftrag derselben Zeile zugeordnet.'],
       ],
-      run: 'n8n Cloud · Läufe 41 und 42 · dieselben Testdaten nacheinander in einer Labor-Data-Table.',
+      run: 'n8n Cloud · Läufe 41 und 42 · dieselbe Bestellung zweimal in einer Data Table.',
       checks: [
         ['Eingabeprüfung', 'Ein Auftrag war gültig. Der fehlende Schlüssel und der negative Betrag wurden abgewiesen.'],
         ['Tabelle nach Lauf 42', 'Eine Zeile für PED-017-CLOUD mit dem vorhandenen Beleg R-PED-017-CLOUD. Vor der ersten Ausführung war die Tabelle leer.'],
@@ -151,7 +151,7 @@ export const N8N_WALKTHROUGHS = {
         ['Validate orders', 'The IF node sends the complete order to storage. The other two items go down the reject branch with a reason.'],
         ['Store the receipt in the Data Table', 'The receipt node stores by order ID. The second run matches the same order to the same row.'],
       ],
-      run: 'n8n Cloud · Runs 41 and 42 · sequential replay of the same data in a lab Data Table.',
+      run: 'n8n Cloud · Runs 41 and 42 · sequential replay of the same data in a Data Table.',
       checks: [
         ['Input validation', 'One order passed. The missing key and negative amount were rejected.'],
         ['Table after run 42', 'One row for PED-017-CLOUD with the existing receipt R-PED-017-CLOUD. The table was empty before the first run.'],
@@ -161,26 +161,26 @@ export const N8N_WALKTHROUGHS = {
   hubspot: {
     de: {
       steps: [
-        ['Musterkontakt auswählen', 'Im HubSpot-Testkonto liegt ein fiktiver Kontakt mit der Lifecycle-Phase Lead. Eine Notiz hält den Prüfanlass fest.'],
-        ['Manuelle Aufnahme simulieren', 'Die Testansicht prüft, welchen Weg der Kontakt bei manueller Aufnahme nehmen würde. Der Workflow ist im Testkonto ausgeschaltet.'],
+        ['Musterkontakt auswählen', 'Im HubSpot-Entwicklerkonto liegt ein Kontakt mit der Lifecycle-Phase Lead. Eine Notiz hält den Prüfanlass fest.'],
+        ['Manuelle Aufnahme simulieren', 'Die Vorschau prüft, welchen Weg der Kontakt bei manueller Aufnahme nehmen würde. Der Workflow ist im Entwicklerkonto ausgeschaltet.'],
         ['Aufgabe für die Prüfung anzeigen', 'Als nächster Schritt ist eine Aufgabe für die zuständige Person definiert. Sie prüft den Lead vor einer Antwort oder einem Deal.'],
       ],
-      run: 'Testansicht im HubSpot-Entwicklerkonto · manueller Probelauf mit einem fiktiven Lead.',
+      run: 'Vorschau im HubSpot-Entwicklerkonto · manueller Probelauf mit einem Lead.',
       checks: [
         ['Vorhersage in HubSpot', 'Für den Musterkontakt zeigte HubSpot die Aufgabe zur manuellen Prüfung an. Die Ansicht zeigte den erwarteten Weg, ohne die Aufgabe anzulegen.'],
-        ['Separater lokaler Test', 'Die n8n-Logik lief mit einem simulierten Adapter über sechs Musterfälle, darunter ein doppeltes Ereignis und ein CRM-Ausfall.'],
+        ['Separater lokaler Lauf', 'Die n8n-Logik lief mit einem simulierten Adapter über sechs Musterfälle, darunter ein doppeltes Ereignis und ein CRM-Ausfall.'],
       ],
     },
     en: {
       steps: [
-        ['Select a sample contact', 'The HubSpot test account contains one fictitious contact at the Lead lifecycle stage. An activity note records the reason for review.'],
-        ['Simulate manual enrolment', 'The Test view checks the route the contact would take after manual enrolment. The workflow is off in the test account.'],
+        ['Select a sample contact', 'The HubSpot developer account contains one fictitious contact at the Lead lifecycle stage. An activity note records the reason for review.'],
+        ['Simulate manual enrolment', 'The preview shows the route the contact would take after manual enrolment. The workflow is off in the developer account.'],
         ['Preview the review task', 'The configured next step is a task for the contact owner, who can review the lead before replying or creating a deal.'],
       ],
-      run: 'HubSpot developer test account · manual preview for one fictitious lead.',
+      run: 'HubSpot developer account · manual preview for one fictitious lead.',
       checks: [
         ['HubSpot prediction', 'HubSpot predicted a review task for the sample contact. The Test view showed the expected path without creating the task.'],
-        ['Separate local test', 'The n8n logic ran against six sample cases with a mocked adapter, including replay and a CRM outage.'],
+        ['Separate local run', 'The n8n logic ran against six sample cases with a mocked adapter, including replay and a CRM outage.'],
       ],
     },
   },

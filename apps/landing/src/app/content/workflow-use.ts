@@ -16,12 +16,12 @@ export const WORKFLOW_USE = {
   },
   'invoice-mail': {
     de: {
-      situation: 'Vor einer Anbindung an die Buchhaltung lässt sich der Zugriff auf ein freigegebenes Postfach gezielt prüfen. Dafür reicht eine bekannte Testmail. Der Lauf prüft, ob die Verbindung genau diesen Betreff findet.',
+      situation: 'Vor einer Anbindung an die Buchhaltung lässt sich der Zugriff auf ein freigegebenes Postfach gezielt prüfen. Dafür reicht eine bekannte E-Mail. Der Lauf prüft, ob die Verbindung genau diesen Betreff findet.',
       finalStep: ['Fehlenden Treffer zuordnen', 'Bei TESTMAIL_FEHLT kann das Team zuerst Ordner und Betreff am Ursprung prüfen. Der Test endet mit einem Suchstatus. Die weitere Belegverarbeitung bekommt einen eigenen Eingang und eigene Prüfregeln.'],
       integration: 'In welchem Postfach kommen Ihre Rechnungen an und wo legen Sie sie ab?',
     },
     en: {
-      situation: 'Before connecting accounting, verify that the workflow can read the approved inbox. One known test email is enough to check whether the connection finds the exact subject.',
+      situation: 'Before connecting accounting, verify that the workflow can read the approved inbox. One known email is enough to check whether the connection finds the exact subject.',
       finalStep: ['Investigate a missing match', 'TESTMAIL_FEHLT gives the team a clear starting point for checking the folder and original subject. The lookup ends with a search status. Document processing has its own intake and rules.'],
       integration: 'Which inbox receives your invoices, and where do you file them?',
     },
@@ -88,13 +88,13 @@ export const WORKFLOW_USE = {
   },
   hubspot: {
     de: {
-      situation: 'Ein neuer Kontakt soll zuerst einer Person zur Prüfung vorliegen. Die HubSpot-Testansicht zeigt die beabsichtigte Übergabe anhand eines fiktiven Leads.',
-      finalStep: ['Entscheidung beim Lead-Verantwortlichen lassen', 'Die konfigurierte Aufgabe nennt den Prüfanlass. Der Mitarbeiter kann die CRM-Notiz lesen und über Antwort oder Deal entscheiden. Die getrennte n8n-Prüfung behandelt doppelte Ereignisse und CRM-Fehler mit Beispieldaten.'],
+      situation: 'Ein neuer Kontakt soll zuerst einer Person zur Prüfung vorliegen. Die HubSpot-Vorschau zeigt die beabsichtigte Übergabe anhand eines Leads.',
+      finalStep: ['Entscheidung beim Lead-Verantwortlichen lassen', 'Die konfigurierte Aufgabe nennt den Prüfanlass. Der Mitarbeiter kann die CRM-Notiz lesen und über Antwort oder Deal entscheiden. Die separate n8n-Prüfung behandelt doppelte Ereignisse und CRM-Fehler.'],
       integration: 'Wer prüft neue Kontakte in HubSpot, bevor Ihr Team antwortet?',
     },
     en: {
-      situation: 'A new contact should reach an owner for review first. HubSpot’s test view shows the intended handoff using a fictitious lead.',
-      finalStep: ['Let the contact owner decide', 'The configured task states the reason for review. The owner can read the CRM note and decide whether to reply or create a deal. A separate local n8n check covers repeated events and CRM failures using sample data.'],
+      situation: 'A new contact should reach an owner for review first. HubSpot’s preview shows the intended handoff using a fictitious lead.',
+      finalStep: ['Let the contact owner decide', 'The configured task states the reason for review. The owner can read the CRM note and decide whether to reply or create a deal. A separate local n8n check covers repeated events and CRM failures.'],
       integration: 'Who checks new contacts in HubSpot before your team replies?',
     },
   },
@@ -184,12 +184,12 @@ export const WORKFLOW_USE = {
   },
   'approval-workflow': {
     de: {
-      situation: 'Eine Freigabe soll auch dann nachvollziehbar bleiben, wenn ein Worker neu startet oder die Entscheidung erneut ankommt. Der lokale Test nutzt einen Antrag zu einem teilweise gepackten Auftrag.',
+      situation: 'Eine Freigabe soll auch dann nachvollziehbar bleiben, wenn ein Worker neu startet oder die Entscheidung erneut ankommt. Der Ablauf nutzt einen Antrag zu einem teilweise gepackten Auftrag.',
       finalStep: ['Freigabeverlauf nachvollziehen', 'Die Anwendung liest den Verlauf aus derselben SQLite-Datei zurück. Der Antrag ist freigegeben und enthält genau die Ereignisse für Eingang und Freigabe. Der Verlauf zeigt, dass die Wiederholung keine zweite Freigabe erzeugt hat.'],
       integration: 'Wer darf bei Ihnen eine Freigabe erteilen und wo halten Sie sie fest?',
     },
     en: {
-      situation: 'An approval needs to stay traceable if a worker restarts or the decision arrives twice. The local test uses an approval request for a partially packed order.',
+      situation: 'An approval needs to stay traceable if a worker restarts or the decision arrives twice. The workflow uses an approval request for a partially packed order.',
       finalStep: ['Read the approval history', 'The application reads the history back from the same SQLite file. The approved request contains the submission and approval events. The history shows that the replay did not record a second approval.'],
       integration: 'Who can approve a request, and where do you record the decision?',
     },

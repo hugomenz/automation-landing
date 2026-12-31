@@ -32,7 +32,7 @@ describe('Stuttgart unloading slot', () => {
 
     it(`preserves the ${lang} synthetic scenario, scope and recorded run counts`, () => {
       for (const time of ['08:30', '09:25', '10:15', '09:00', '10:00']) expect(page.hero.lead).toContain(time);
-      expect(page.hero.kicker).toMatch(de ? /fiktiven Daten/ : /synthetic data/);
+      expect(page.hero.kicker).toMatch(de ? /Zeitfenster und Einfahrt/ : /Time slot and entry/);
       const [steps, result] = page.sections;
       expect(steps.items).toHaveLength(4);
       const scope = steps.items?.at(-1)?.body;

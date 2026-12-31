@@ -17,7 +17,7 @@ export function amountCheck(de: boolean): PageSection[] {
         de ? 'Ein Entwurf mit zwei Positionen' : 'One draft with two lines',
         de ? 'Dolibarr zeigt MENZ-PO-025 als Entwurf mit 170,00 € netto und 32,30 € Umsatzsteuer.'
           : 'Dolibarr shows draft MENZ-PO-025 with 170.00 € net and 32.30 € VAT.',
-        de ? 'Ein lokales REST-Skript legte den Testauftrag mit einem POST an. Acht Kontrollen, darunter Mengen- und Artikelprüfungen, führten zu keinem weiteren Schreibzugriff.'
+        de ? 'Ein lokales REST-Skript legte den Auftrag mit einem POST an. Acht Kontrollen, darunter Mengen- und Artikelprüfungen, führten zu keinem weiteren Schreibzugriff.'
           : 'A local REST script created the sample order with one POST. Eight checks, including quantity and catalogue checks, made no further writes.'),
     },
     {
@@ -30,7 +30,7 @@ export function amountCheck(de: boolean): PageSection[] {
         de ? 'Ein Auftrag, zwei vorgegebene Vergleichsbeträge' : 'One order, two preset amounts to compare',
         de ? 'Der n8n-Ausschnitt zeigt die Abfrage und je ein Ergebnis für „Entwurf gefunden“ und „Manuell prüfen“.'
           : 'The n8n graph shows the read step and one result on each branch for a match and for manual review.',
-        de ? 'Ausschnitt aus dem dritten manuellen Lauf mit Testdaten.' : 'Cropped view of the third manual run with sample data.'),
+        de ? 'Ausschnitt aus dem dritten manuellen Lauf.' : 'Cropped view of the third manual run.'),
     },
     {
       id: 'comparison-025', layout: 'list',
@@ -60,7 +60,7 @@ export function amountCheck(de: boolean): PageSection[] {
         picture('timeout', 483, 152,
           de ? 'Zugriff prüfen' : 'Check access',
           de ? 'n8n meldet eine Zeitüberschreitung von 12.000 Millisekunden.' : 'n8n reports a timeout of 12,000 milliseconds.',
-          de ? 'Der Entwurf bleibt offen. Die Freigabe wurde nicht getestet.' : 'The draft stays open. Approval was outside the test.'),
+          de ? 'Der Entwurf bleibt zur Freigabe offen.' : 'The draft stays open for approval.'),
       ],
     },
   ];

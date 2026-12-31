@@ -50,7 +50,7 @@ describe('HubSpot test data in local n8n runs', () => {
         return createHash('sha256').update(png).digest('hex');
       })).toEqual(fingerprints);
       for (const page of pages) {
-        expect(page.hero.kicker).toContain('HubSpot DevTest');
+        expect(page.hero.kicker).toContain('HubSpot');
         expect(page.hero.kicker).toContain(lang === 'de' ? 'manuelle' : 'manual');
       }
       expect(pages[0].hero.lead).toContain('73');

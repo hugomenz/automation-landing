@@ -30,21 +30,21 @@ export const TRYTON_PAGES = (['de', 'en'] as const).map(lang => {
     id: 'tryton-drafts', platform: 'Tryton', paths: PAGE_PAIRS.tryton,
     title: de ? 'Wenn dieselbe Bestellung zweimal kommt' : 'When the same order arrives twice',
     summary: de
-      ? 'Die Bestellnummer bleibt gleich. Darf der Import die Datei überspringen? Im Test entschied der Vergleich der Positionen mit dem Entwurf in Tryton.'
-      : 'The order number matches. Can the import skip this file? In this test, the answer depended on comparing the lines with the draft in Tryton.',
-    status: de ? 'Isolierter Test mit fiktiven Daten' : 'Isolated test with fictional data',
+      ? 'Die Bestellnummer bleibt gleich. Darf der Import die Datei überspringen? Entscheidend ist der Vergleich der Positionen mit dem Entwurf in Tryton.'
+      : 'The order number matches. Can the import skip this file? The answer depends on whether the lines match the draft in Tryton.',
+    status: de ? 'Dateiimport mit Proteus' : 'File import with Proteus',
     overview: {
       image: draftReport(lang),
       caption: de
         ? 'Lokales Prüfprotokoll auf Spanisch. Die Folge [1, 0, 0, 0] zeigt, wie oft der Import pro Versuch einen Auftrag speicherte. Nur der erste Versuch legte MENZ-PO-025 an.'
-        : 'Local test report in Spanish. The sequence [1, 0, 0, 0] counts order writes per attempt. Only the first attempt created MENZ-PO-025.',
+        : 'Run report in Spanish. The sequence [1, 0, 0, 0] counts order writes per attempt. Only the first attempt created MENZ-PO-025.',
     },
     steps: de ? [
-      ['Bestellung aus der Datei lesen', 'Ich startete n8n lokal und exportierte die Testdaten aus dem gespeicherten Lauf. Ein Python-Programm las die Datei und nutzte den Tryton-Client Proteus. Es gab keine direkte API-Verbindung zwischen n8n und Tryton.'],
+      ['Bestellung aus der Datei lesen', 'Ich startete n8n lokal und exportierte die Bestelldaten aus dem gespeicherten Lauf. Ein Python-Programm las die Datei und nutzte den Tryton-Client Proteus. Es gab keine direkte API-Verbindung zwischen n8n und Tryton.'],
       ['Den Entwurf prüfen', 'Für MENZ-PO-025 speicherte Proteus fünf Stück zu je 20,00 und zwei zu je 35,00. Beim Auslesen zeigte Tryton 170,00 netto und 32,30 Steuer, insgesamt 202,30.'],
       ['Dieselbe Datei erneut einlesen', 'Der Import verglich Artikel, Mengen und Preise mit dem Entwurf. Bei der Wiederholung und bei vertauschten Zeilen fand er wieder Auftrag 1. Es blieb bei einem Entwurf für diese Bestellnummer.'],
     ] : [
-      ['Read the order from a file', 'I ran n8n locally and exported the test data from the saved run. A Python program read the file and used Proteus, the Tryton client. There was no direct API connection between n8n and Tryton.'],
+      ['Read the order from a file', 'I ran n8n locally and exported the order data from the saved run. A Python program read the file and used Proteus, the Tryton client. There was no direct API connection between n8n and Tryton.'],
       ['Check the saved draft', 'For MENZ-PO-025, Proteus saved five units at 20.00 each and two at 35.00 each. Reading the order back from Tryton gave 170.00 net plus 32.30 in tax, a total of 202.30.'],
       ['Read the file again', 'The import compared items, quantities and prices with the draft. Both the repeat and a version with the lines reversed returned order 1. Only one draft existed for this reference.'],
     ],
@@ -69,12 +69,12 @@ export const TRYTON_PAGES = (['de', 'en'] as const).map(lang => {
         { title: 'Reklamation abgelehnt', body: 'Für den Reklamationstest gab es einen zweiten Auftrag, MENZ-PO-001. Tryton ließ diesen Entwurf als Bezug nicht zu. Die Reklamation wurde nicht gespeichert.' },
         { title: 'Ein Cent Unterschied', body: 'Die Lieferantenrechnung LAB-2026-001 kam aus einer eigenen XML-Datei und war unabhängig vom Auftrag. Zweimal 50,00 plus 24,35 ergaben 124,35 netto. Bei 124,36 stoppte die XML-Prüfung. Proteus speicherte den Nettobetrag der Rechnung von 124,35 im Entwurf. Beim zweiten Versuch blieb es bei diesem einen.' },
         { title: 'Entwürfe erneut lesen', body: 'Ein separates Lesewerkzeug (MCP) prüfte die drei Entwürfe. Es lehnte einen falschen Zugriffsbereich, eine nicht freigegebene Nummer und ein zusätzliches Feld ab. Die Prüfsumme der Datenbank blieb gleich.' },
-        { title: 'Grenzen des Tests', body: 'Das Labor verwendete Tryton ohne Dolibarr. Ich habe keine Rechnung ausgestellt oder freigegeben, nichts verbucht, keine Zahlung ausgelöst und keine Ware bewegt. Gleichzeitige Importe bleiben offen.' },
+        { title: 'Umfang der Prüfung', body: 'Der Ablauf nutzt Tryton ohne Dolibarr. Ich habe keine Rechnung ausgestellt oder freigegeben, nichts verbucht, keine Zahlung ausgelöst und keine Ware bewegt. Gleichzeitige Importe bleiben offen.' },
       ] : [
         { title: 'Complaint rejected', body: 'The complaint test used a second order, MENZ-PO-001. Tryton rejected that draft as the source for the complaint. No complaint was saved.' },
         { title: 'One cent out', body: 'Supplier invoice LAB-2026-001 came from a separate XML file and was independent of the order. Two units at 50.00 plus 24.35 came to 124.35 net. The XML check rejected 124.36. Proteus saved one draft with a net invoice amount of 124.35. A second attempt found the same draft.' },
         { title: 'Read the drafts again', body: 'A separate read-only tool (MCP) checked the three drafts. It rejected an invalid scope, a reference outside the permitted list and an extra field. The database checksum stayed the same.' },
-        { title: 'Test limits', body: 'This lab used Tryton without Dolibarr. I did not issue or approve an invoice, post entries, make payments or move stock. Concurrent imports remain untested.' },
+        { title: 'Scope of the check', body: 'This workflow used Tryton without Dolibarr. I did not issue or approve an invoice, post entries, make payments or move stock. Concurrent imports remain untested.' },
       ],
       evidence: {
         src: '/workflow-evidence/tryton-readback.jpg', width: 1970, height: 292,

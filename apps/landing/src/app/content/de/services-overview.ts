@@ -12,7 +12,7 @@ export const SERVICES_OVERVIEW_DE = {
     'de',
     '/leistungen/',
     'Prozessautomatisierung, Webanwendungen & QA | Hugo Martin',
-    'Aufträge erfassen, Rechnungen für die Buchhaltung prüfen, Angular-Anwendungen erweitern und Tests automatisieren. Beispiele nach Branche mit Testdaten.',
+    'Aufträge erfassen, Rechnungen für die Buchhaltung prüfen, Angular-Anwendungen erweitern und Tests automatisieren. Beispiele nach Branche.',
     PAGE_PAIRS.services,
   ),
   header: pageHeader('de', PAGE_PAIRS.services[1]),

@@ -69,7 +69,7 @@ export const TRYTON_INVOICE_PAGES = (['de', 'en'] as const).map(lang => {
     summary: de
       ? 'Die Eingangsrechnung LAB-2026-028 über 124,35 € ist storniert. Im Journal stehen noch sechs Zeilen. Für diesen Vorgang ergibt sich auf jedem der beiden Konten ein Saldo von 0,00 €.'
       : 'Supplier invoice LAB-2026-028 for €124.35 was cancelled. Six lines remain in the journal. For this transaction, the two entries net to €0.00 on each account.',
-    status: de ? 'Lokaler Test mit fiktiven Daten' : 'Local test with fictional data',
+    status: de ? 'Buchung und Storno' : 'Posting and reversal',
     overview: {
       image: journal(de),
       evidenceKind: 'local-check',

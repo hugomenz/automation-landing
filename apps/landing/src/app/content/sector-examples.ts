@@ -10,15 +10,15 @@ export function sectorExamples(lang: PageLanguage): PageSection {
     id: de ? 'branchen' : 'industries',
     heading: de ? 'Beispiele nach Branche' : 'Examples by industry',
     intro: de
-      ? 'So könnten Sie die getesteten Schritte in Ihrem Betrieb nutzen. Alle Tests liefen mit Beispieldaten.'
-      : 'These tests use sample data. Each example shows how one step could fit into a business process.',
+      ? 'Fünf Beispiele zeigen, welche Aufgaben der Workflow übernimmt und wo Ihr Team entscheidet.'
+      : 'Five examples show what the workflow handles and where your team decides.',
     layout: 'list',
     items: [
       {
         title: de ? 'Handwerk' : 'Skilled trades',
         body: de
-          ? 'Wohin mit dem Belegfoto von der Baustelle? Ein Telegram-Testbot empfing ein Musterfoto. Die Ablage im n8n-Journal wurde separat geprüft.'
-          : 'Where should a photo of a receipt from a job site go? A Telegram test bot received a sample photo. The n8n journal was tested separately.',
+          ? 'Wohin mit dem Belegfoto von der Baustelle? Ein Telegram-Bot empfing ein Musterfoto. Die Ablage im n8n-Journal wurde separat geprüft.'
+          : 'Where should a photo of a receipt from a job site go? A Telegram bot received a sample photo. The n8n journal was tested separately.',
         link: de
           ? { label: 'Belegfotos erfassen', href: '/wissen/belegfotos-journal-erfassen/' }
           : { label: 'Record receipt photos', href: '/en/insights/record-document-photos/' },
@@ -34,7 +34,7 @@ export function sectorExamples(lang: PageLanguage): PageSection {
         title: de ? 'Onlinehandel' : 'E-commerce',
         body: de
           ? 'Eine Bestellung geht zweimal ein. Make speicherte sie einmal zur Prüfung. Es entstand kein ERP-Auftrag.'
-          : 'An order arrives twice. Make saved it once for review. The test did not create an ERP order.',
+          : 'An order arrives twice. Make saved it once for review. The workflow did not create an ERP order.',
         link: { label: de ? 'Bestellung prüfen' : 'Review an order', href: MAKE_WORKFLOW_PATHS['make-order-review'][i] },
       },
       {

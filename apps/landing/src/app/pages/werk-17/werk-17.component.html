@@ -19,7 +19,7 @@
       </figure>
       <nav [attr.aria-label]="de ? 'Werk 17 im Detail' : 'Werk 17 in detail'">
         <a [href]="page.path + '#outputs'">{{ de ? 'Knotenausgaben' : 'Node outputs' }}</a>
-        <a [href]="page.path + '#result'">{{ de ? 'Testergebnisse' : 'Test results' }}</a>
+        <a [href]="page.path + '#result'">{{ de ? 'Ergebnisse' : 'Results' }}</a>
         <a [href]="page.path + '#screenshots'">{{ de ? 'Teilworkflows' : 'Sub-workflows' }}</a>
       </nav>
       @for (segment of segments; track segment.src) {

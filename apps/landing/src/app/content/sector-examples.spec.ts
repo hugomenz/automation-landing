@@ -33,7 +33,7 @@ describe('industry examples on the services overview', () => {
 
     it(`${lang} distinguishes sample runs, manual checks and possible handoffs`, () => {
       const [trades, tax, shop, logistics, facilities] = section.items!;
-      expect(section.intro).toMatch(/Beispieldaten|sample data/);
+      expect(section.intro).toMatch(/Fünf Beispiele|Five examples/);
       expect(trades.body).toMatch(/separat/);
       expect(tax.body).toMatch(/möglichen Doppelbeleg|possible duplicate/);
       expect(shop.body).toMatch(/kein ERP-Auftrag|did not create an ERP order/);

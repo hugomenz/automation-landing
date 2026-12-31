@@ -47,7 +47,7 @@ const checks: readonly Check[] = [
     paths: ['/workflows/fava/fehlende-lizenzrate/', '/en/cases/fava/missing-licence-charge/'],
     de: {
       title: 'Fehlende Lizenzrate im August erkennen',
-      summary: 'Die Ausgaben bleiben bei 24 €. Im Testbuch stehen L1 und L3. Die fällige Rate für L2 fehlt.',
+      summary: 'Die Ausgaben bleiben bei 24 €. Im Buch stehen L1 und L3. Die fällige Rate für L2 fehlt.',
       rule: 'n8n sucht die aktiven Verträge L1 und L2 in den Augustbuchungen. L4 pausiert.',
       normal: 'Für L1 und L2 sind jeweils 12 € gebucht.',
       review: 'Der Einkauf prüft, ob L2 gekündigt wurde oder die Abrechnung fehlt.',
@@ -158,7 +158,7 @@ export const FAVA_CHECK_PAGES = checks.flatMap(check => (['de', 'en'] as const).
   const count = branch === 3 ? 2 : 1;
   return workflowDetailPage(lang, {
     id: check.id, paths: check.paths, platform: 'Beancount / Fava',
-    status: de ? 'n8n · Lokaler Test' : 'n8n · Local test',
+    status: de ? 'n8n · Lesezugriff' : 'n8n · Read-only access',
     title: copy.title, summary: copy.summary,
     overview: {
       evidenceKind: 'n8n-editor',
@@ -166,7 +166,7 @@ export const FAVA_CHECK_PAGES = checks.flatMap(check => (['de', 'en'] as const).
         ? `n8n mit fünf Fava-Prüfungen. ${entry} prüft ${refs}.`
         : `Five Fava checks in n8n. ${entry} checks ${refs}.`),
       caption: de
-        ? `${entry} · Fiktives Buch vom 31. August 2026. n8n liest Fava 1.31 lokal per HTTP.`
+        ? `${entry} · Buch vom 31. August 2026. n8n liest Fava 1.31 lokal per HTTP.`
         : `${entry} · Sample ledger as at 31 August 2026. n8n reads Fava 1.31 over local HTTP.`,
       featuredPart: 1,
       parts: [
@@ -181,21 +181,21 @@ export const FAVA_CHECK_PAGES = checks.flatMap(check => (['de', 'en'] as const).
       ],
     },
     steps: [
-      [de ? 'Testbuch lesen' : 'Read the test ledger', de
-        ? 'Ein lokaler Webhook startet n8n. Fava liest das Beancount-Testbuch mit Beanquery.'
+      [de ? 'Buch lesen' : 'Read the ledger', de
+        ? 'Ein lokaler Webhook startet n8n. Fava liest das Beancount-Buch mit Beanquery.'
         : 'A local webhook starts n8n. Fava queries the Beancount ledger with Beanquery.'],
       [de ? 'Regel anwenden' : 'Apply the rule', copy.rule],
       [de ? 'Zur Prüfung vormerken' : 'Flag for review', copy.finding],
     ],
     use: {
-      situation: de ? 'Zwei fiktive Testbücher im Lesezugriff. Der Workflow nutzt nur Favas lokale HTTP-Schnittstelle.'
-        : 'Two fictional ledgers in read-only mode. The workflow uses Fava’s local HTTP interface.',
+      situation: de ? 'Zwei Bücher im Lesezugriff. Der Workflow nutzt nur Favas lokale HTTP-Schnittstelle.'
+        : 'Two ledgers in read-only mode. The workflow uses Fava’s local HTTP interface.',
       finalStep: [de ? 'Nächster Schritt im Betrieb' : 'Next step for the team', copy.review],
       integration: copy.question,
     },
     sections: [{
       id: 'result', layout: 'list',
-      heading: de ? 'Ergebnis des lokalen Tests' : 'Local test results',
+      heading: de ? 'Ergebnis' : 'Results',
       captures: [
         {
           ...capture(second + 'output', size.output, de ? `Prüfliste · Lauf ${run} erfasst ${refs}` : `Review list · Run ${run} records ${refs}`),

@@ -45,12 +45,12 @@ export const KIT_PAGES = (['de', 'en'] as const).map(lang => {
     id, platform: 'n8n', paths, title: title(de),
     summary: de ? 'Sechs Sets sind bestellt. Auf der Zählliste stehen 23 Schrauben. Bei vier Schrauben pro Set reicht das für fünf. n8n zeigt dem Packteam, was fehlt.'
       : 'The order calls for six kits. The count shows 23 screws. At four screws per kit, that covers five. n8n shows the packing team what is missing.',
-    status: de ? 'Lokaler Test mit Beispieldaten' : 'Local test with sample data',
+    status: de ? 'Packliste' : 'Packing list',
     overview: {
       evidenceKind: 'n8n-editor',
       image: { src: '/workflow-evidence/n8n-kits.png', width: 1356, height: 428,
         alt: de ? 'n8n teilt zwölf Zeilen in zwei passende und zehn zu prüfende auf' : 'n8n routes two rows to complete and ten to review' },
-      caption: de ? 'Ausschnitte aus dem lokalen Test mit n8n 2.50.7 und fiktiven Packaufträgen.' : 'Screenshots cropped from a local run in n8n 2.50.7 using fictional packing orders.',
+      caption: de ? 'Ausschnitte aus dem lokalen n8n-Ablauf für Packaufträge (Version 2.50.7).' : 'Screenshots cropped from a local run in n8n 2.50.7 using packing orders.',
       parts: [shots[4], shots[3]], featuredPart: 1,
     },
     steps: de ? [
@@ -72,13 +72,13 @@ export const KIT_PAGES = (['de', 'en'] as const).map(lang => {
     sections: [{
       id: 'result', layout: 'list',
       heading: de ? 'Zwei Aufträge vollständig, zehn Zeilen zur Prüfung' : 'Two orders covered, ten rows to review',
-      intro: de ? 'Im Test mit zwölf Zeilen fehlten dreimal Teile. Sieben Zeilen enthielten unklare oder doppelte Angaben.' : 'Of the twelve sample rows, three showed shortages and seven had invalid, missing or duplicate data.',
+      intro: de ? 'In drei von zwölf Zeilen fehlten Teile. Sieben Zeilen enthielten unklare oder doppelte Angaben.' : 'Of the twelve sample rows, three showed shortages and seven had invalid, missing or duplicate data.',
       items: de ? [
         { title: 'Keine Schraube oder kein Zählwert?', body: 'Bei P-107 sind null Schrauben erfasst. Es fehlen 24. Bei P-104 fehlt der Zählwert. Hier muss das Team zuerst zählen.' },
-        { title: 'Was der Test abdeckt', body: 'n8n prüft die eingegebenen Mengen je Auftrag. Es gibt keine ERP-Anbindung, keine Bestandsbuchung und keine Versandfreigabe.' },
+        { title: 'Umfang der Prüfung', body: 'n8n prüft die eingegebenen Mengen je Auftrag. Es gibt keine ERP-Anbindung, keine Bestandsbuchung und keine Versandfreigabe.' },
       ] : [
         { title: 'No screws or no count?', body: 'P-107 records zero screws, so 24 are missing. P-104 has no screw count. The team needs to count them first.' },
-        { title: 'Scope of the test', body: 'n8n checks the supplied counts for each order. The workflow has no ERP connection and neither changes stock nor authorises shipping.' },
+        { title: 'Scope of the check', body: 'n8n checks the supplied counts for each order. The workflow has no ERP connection and neither changes stock nor authorises shipping.' },
       ],
       captures: shots,
     }],

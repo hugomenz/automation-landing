@@ -78,7 +78,7 @@ const cases = [
     ],
     original: [
       'X62 mit Testbeleg und abweichendem Entwurf',
-      'Test receipt X62 and the conflicting draft',
+      'Receipt X62 and the conflicting draft',
     ],
     primary: [
       '157,20 € im Entwurf und 175,20 € im PDF',
@@ -138,7 +138,7 @@ const cases = [
       'One follow-up today',
     ],
     limit: [
-      'Stichtag im Test ist der 28. Dezember 2026. Bei X62 sind alle geprüften Felder gefüllt, obwohl der Betrag falsch ist.',
+      'Stichtag ist der 28. Dezember 2026. Bei X62 sind alle geprüften Felder gefüllt, obwohl der Betrag falsch ist.',
       'The test uses 28 December 2026 as a fixed date. X62 has every checked field filled in and still has the wrong amount.',
     ],
     original: [
@@ -167,8 +167,8 @@ const cases = [
       'Check a draft against its purchase limit',
     ],
     summary: [
-      'Der Entwurf für TEST-P2 liegt 7,20 € über dem fiktiven Limit. Der Einkauf klärt den Betrag vor der Freigabe.',
-      'The TEST-P2 draft exceeds its fictional limit by €7.20. Purchasing checks the amount before approval.',
+      'Der Entwurf für TEST-P2 liegt 7,20 € über dem Limit. Der Einkauf klärt den Betrag vor der Freigabe.',
+      'The TEST-P2 draft exceeds its limit by €7.20. Purchasing checks the amount before approval.',
     ],
     input: [
       'Auftrag zuordnen',
@@ -203,8 +203,8 @@ const cases = [
       '€7.20 over the limit',
     ],
     limit: [
-      'Die Freigabeliste ist fiktiv. Die Rechnung verwendet den absichtlich fehlerhaften Entwurfsbetrag von X62.',
-      'The approval list is fictional. This calculation uses the deliberately incorrect amount in draft X62.',
+      'Die Freigabeliste enthält feste Betragsgrenzen. Die Rechnung verwendet den absichtlich fehlerhaften Entwurfsbetrag von X62.',
+      'The approval list sets spending limits. This calculation uses the deliberately incorrect amount in draft X62.',
     ],
     original: [
       'X62 mit der Auftragsnummer TEST-P2',
@@ -232,8 +232,8 @@ const cases = [
       'Check expenses against the project fee',
     ],
     summary: [
-      'Die fiktive Pauschale für TEST-P2 deckt X62 ab. Für TEST-P1 prüft die Projektleitung den Beleg X61 einzeln.',
-      'The fictional flat fee for TEST-P2 covers X62. The project lead reviews receipt X61 separately for TEST-P1.',
+      'Die Pauschale für TEST-P2 deckt X62 ab. Für TEST-P1 prüft die Projektleitung den Beleg X61 einzeln.',
+      'The flat fee for TEST-P2 covers X62. The project lead reviews receipt X61 separately for TEST-P1.',
     ],
     input: [
       'Projekt erkennen',
@@ -248,8 +248,8 @@ const cases = [
       'Look up the agreement',
     ],
     rule: [
-      'Die fiktive Vertragsliste trennt Pauschalen und Abrechnung nach Beleg. Für X63 fehlen die Konditionen.',
-      'The fictional contract list separates flat fees from receipt-based charges. X63 has no matching terms.',
+      'Die Vertragsliste trennt Pauschalen und Abrechnung nach Beleg. Für X63 fehlen die Konditionen.',
+      'The contract list separates flat fees from receipt-based charges. X63 has no matching terms.',
     ],
     decision: [
       'Auslage vorlegen',
@@ -333,8 +333,8 @@ const cases = [
       'Provisional totals by due month',
     ],
     limit: [
-      'Die 246,90 € für Dezember enthalten den Testfehler in X62. Zahlungen sind ungeprüft. Die Werte eignen sich nicht zur Liquiditätsplanung.',
-      'The €246.90 December total includes the test error in X62. Payments remain unverified. The totals cannot support a cash forecast.',
+      'Die 246,90 € für Dezember enthalten die Abweichung in X62. Zahlungen sind ungeprüft. Die Werte eignen sich nicht zur Liquiditätsplanung.',
+      'The €246.90 December total includes the discrepancy in X62. Payments remain unverified. The totals cannot support a cash forecast.',
     ],
     original: [
       'X61 vom Dezember mit Fälligkeit im Januar',
@@ -382,11 +382,11 @@ export const SEVDESK_PAGES = cases.flatMap(item => (['de', 'en'] as const).map(l
     id: item.id, platform: 'sevdesk', paths: item.paths,
     title: item.title[i],
     summary: item.summary[i],
-    status: de ? 'Manueller CSV-Export · Fiktive Daten · n8n lokal' : 'Manual CSV export · Fictional data · Local n8n',
+    status: de ? 'Manueller CSV-Export · n8n' : 'Manual CSV export · n8n',
     overview: {
       image: capture(graph, de ? `n8n-Ablauf für „${item.title[i]}“` : `n8n workflow for “${item.title[i]}”`),
       evidenceKind: 'n8n-editor',
-      caption: de ? 'Lokaler Testlauf mit drei Entwürfen aus der sevdesk-Demo.' : 'Local test run with three drafts from the sevdesk demo.',
+      caption: de ? 'Lokaler Abgleich mit drei Entwürfen aus der sevdesk-Demo.' : 'Three draft records exported from sevdesk.',
     },
     steps: [[item.input[i], item.source[i]], [item.check[i], item.rule[i]]],
     use: {

@@ -37,7 +37,7 @@ const examples: readonly MistralCase[] = [
         ['Ticket D-17'], ['Mistral · JSON-Schema'], ['Ticket-ID und Kategorie prüfen'], ['Lieferprüfung', 'Fehler zur Prüfung'],
       ],
       title: ['Anfragen', 'vorsortieren.'],
-      outcome: 'Der Test ordnet eine Meldung über fehlende Kartons der Lieferprüfung zu.',
+      outcome: 'Der Ablauf ordnet eine Meldung über fehlende Kartons der Lieferprüfung zu.',
       action: 'Ticket-Test öffnen',
     },
     en: {
@@ -46,7 +46,7 @@ const examples: readonly MistralCase[] = [
         ['Ticket D-17'], ['Mistral · JSON schema'], ['Check ticket ID and category'], ['Delivery review', 'Flag a validation error'],
       ],
       title: ['Route incoming', 'requests.'],
-      outcome: 'The test marks a report about missing boxes for delivery review.',
+      outcome: 'The workflow flags a report about missing boxes for delivery review.',
       action: 'Open ticket test',
     },
   },
@@ -78,7 +78,7 @@ const examples: readonly MistralCase[] = [
     de: {
       headline: 'Sprachnotiz mit Voxtral transkribieren',
       stages: [
-        ['Synthetische WAV-Datei'], ['Voxtral · Transkription'], ['Text prüfen'], ['Text vorlegen', 'Leeres Transkript melden'],
+        ['WAV-Datei'], ['Voxtral · Transkription'], ['Text prüfen'], ['Text vorlegen', 'Leeres Transkript melden'],
       ],
       title: ['Sprachnotizen', 'als Text.'],
       outcome: 'Eine deutsche Sprachnotiz über ein fehlendes Etikett liegt als Text zur Prüfung vor.',
@@ -87,7 +87,7 @@ const examples: readonly MistralCase[] = [
     en: {
       headline: 'Transcribe a service note with Voxtral',
       stages: [
-        ['Synthetic WAV file'], ['Voxtral transcription'], ['Check the text'], ['Show transcript', 'Flag an empty transcript'],
+        ['WAV file'], ['Voxtral transcription'], ['Check the text'], ['Show transcript', 'Flag an empty transcript'],
       ],
       title: ['Turn field notes', 'into text.'],
       outcome: 'A German voice memo about a missing label becomes a transcript for review.',
@@ -122,7 +122,7 @@ const examples: readonly MistralCase[] = [
     de: {
       headline: 'Auftragsstatus für eine Abfrage bereitstellen',
       stages: [
-        ['Musterauftrag SO-18'], ['Tool-Aufruf anfordern'], ['Werkzeug und Auftrags-ID prüfen'], ['Testdatensatz lesen', 'Fremde ID abweisen'], ['Packstatus anzeigen'],
+        ['Musterauftrag SO-18'], ['Tool-Aufruf anfordern'], ['Werkzeug und Auftrags-ID prüfen'], ['Datensatz lesen', 'Fremde ID abweisen'], ['Packstatus anzeigen'],
       ],
       title: ['Auftragsstatus', 'gezielt abfragen.'],
       outcome: 'Die Abfrage zeigt fünf von acht gepackten Kartons für den Musterauftrag SO-18.',
@@ -144,10 +144,10 @@ const examples: readonly MistralCase[] = [
     de: {
       headline: 'Ticket-Ergebnisse im Stapel abgleichen',
       stages: [
-        ['Drei Testtickets'], ['Batch mit Ticket-IDs einreichen'], ['Batch-Beleg zurückgeben'], ['Ergebnisse nach ID abgleichen'], ['Fertig', 'Fehlt', 'Fehlgeschlagen'],
+        ['Drei Tickets'], ['Batch mit Ticket-IDs einreichen'], ['Batch-Beleg zurückgeben'], ['Ergebnisse nach ID abgleichen'], ['Fertig', 'Fehlt', 'Fehlgeschlagen'],
       ],
       title: ['Tickets', 'im Stapel prüfen.'],
-      outcome: 'Bei drei Testtickets erkennt die Auswertung je ein fertiges, fehlendes und fehlgeschlagenes Ergebnis.',
+      outcome: 'Bei drei Tickets erkennt die Auswertung je ein fertiges, fehlendes und fehlgeschlagenes Ergebnis.',
       action: 'Batch-Test öffnen',
     },
     en: {
@@ -227,9 +227,9 @@ function studioTest(entry: MistralCase): boolean {
 function mistralStatus(entry: MistralCase, lang: PageLanguage): string {
   const de = lang === 'de';
   return studioTest(entry)
-    ? (de ? 'Studio · manueller Test, keine API' : 'Studio · manual test, no API')
+    ? (de ? 'Studio · manuelle Eingabe, keine API' : 'Studio · manual input, no API')
     : entry.id === 'approval-workflow'
-      ? (de ? 'In Vorbereitung · lokaler SQLite-Test' : 'In preparation · local SQLite test')
+      ? (de ? 'In Vorbereitung · SQLite' : 'In preparation · SQLite')
       : (de ? 'In Vorbereitung · simulierte Antworten' : 'In preparation · simulated responses');
 }
 
@@ -241,10 +241,10 @@ export function mistralWorkflowCards(lang: PageLanguage, featured = false): read
     title: entry[lang].headline,
     label: mistralStatus(entry, lang),
     body: studioTest(entry) ? (de ? 'Manuell in Mistral Studio geprüft. Keine API-Verbindung.' : 'Manually checked in Mistral Studio. No API connection.')
-      : (de ? 'Lokaler Logiktest. Eine Verbindung zu Mistral steht noch aus.' : 'Local logic test. A Mistral connection has not yet been tested.'),
+      : (de ? 'Lokaler Ablauf. Eine Verbindung zu Mistral steht noch aus.' : 'Local workflow. A Mistral connection has not yet been tested.'),
     ...(studioTest(entry) && {
       preview: mistralCaptures(entry.id, lang)[0],
-      previewResult: de ? 'Studio · manueller Test' : 'Studio · manual test',
+      previewResult: de ? 'Studio · manuelle Eingabe' : 'Studio · manual input',
       cover: {
         title: entry[lang].title,
         image: { src: `/case-evidence/mistral-${entry.id}.webp` as const, width: 540, height: 720 },
@@ -275,10 +275,10 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
   const result: PageSection = {
     ...workflowChecks(lang, walkthrough),
     captures: mistralCaptures(entry.id, lang).map((capture, index) => studioTest(entry) && index === 0 ? capture : {
-      ...capture, caption: (de ? 'Lokaler Test · ' : 'Local test · ') + capture.caption,
+      ...capture, caption: (de ? 'Prüfung · ' : 'Check · ') + capture.caption,
     }),
     codeExample: {
-      label: de ? 'Lokale Testausgabe' : 'Local test output',
+      label: de ? 'Ergebnis' : 'Output',
       code: JSON.stringify(proof[entry.id], null, 2),
     },
     links: [
@@ -305,7 +305,7 @@ function mistralDetail(entry: MistralCase, lang: PageLanguage): PageDefinition {
     platform: 'Mistral AI',
     paths: mistralPaths(entry),
     title: copy.headline,
-    summary: studioTest(entry) ? (de ? `Manueller Test in Mistral Studio, ohne API. ${copy.outcome}` : `Manual test in Mistral Studio, without an API. ${copy.outcome}`) : (de ? `Lokaler Logiktest ohne Mistral-Verbindung. ${copy.outcome}` : `Local logic test without a Mistral connection. ${copy.outcome}`),
+    summary: studioTest(entry) ? (de ? `Manuelle Eingabe in Mistral Studio, ohne API. ${copy.outcome}` : `Manual input in Mistral Studio, without an API. ${copy.outcome}`) : (de ? `Lokaler Ablauf ohne Mistral-Verbindung. ${copy.outcome}` : `Local workflow without a Mistral connection. ${copy.outcome}`),
     status: mistralStatus(entry, lang),
     feature: entry.feature,
     steps: walkthrough.steps,
@@ -336,7 +336,7 @@ function mistralPage(lang: PageLanguage): PageDefinition {
   const invoice: SectionItem = {
     id: 'studio-invoice',
     title: german ? 'Musterrechnung als JSON' : 'Sample invoice as JSON',
-    label: german ? 'Studio · manueller UI-Test' : 'Studio · manual UI test',
+    label: german ? 'Studio · manuelle Eingabe' : 'Studio · manual input',
     body: german ? 'Mistral Studio erkennt die Rechnungsnummer INV-2026-0142 und zeigt Felder als JSON. Manuelle Verarbeitung eines Musterbelegs; keine API-Verbindung.' : 'Mistral Studio reads invoice INV-2026-0142 and shows fields as JSON. Manual processing of a sample invoice; no API connection.',
     preview: invoiceCapture,
     previewArea: { x: 630, y: 0, width: 630 },
@@ -356,7 +356,7 @@ function mistralPage(lang: PageLanguage): PageDefinition {
   const audioCapture = mistralCaptures('field-audio', lang)[0];
   const audioCard: SectionItem = {
     ...audio,
-    body: german ? 'Voxtral transkribiert zwei Sätze der synthetischen Datei field-memo.wav. Manueller UI-Test, keine API-Verbindung.' : 'Voxtral transcribes two sentences from synthetic field-memo.wav. Manual UI test, no API connection.',
+    body: german ? 'Voxtral transkribiert zwei Sätze der Datei field-memo.wav. Manuelle Eingabe, keine API-Verbindung.' : 'Voxtral transcribes two sentences from field-memo.wav. Manual entry, no API connection.',
     preview: audioCapture,
     previewResult: german ? 'Zwei Sätze transkribiert' : 'Two sentences transcribed',
     cover: audio.cover,
@@ -366,8 +366,8 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     path,
     german ? 'Mistral Studio: OCR und Transkription | Hugo Martin' : 'Mistral Studio: OCR and transcription | Hugo Martin',
     german
-      ? 'Musterrechnung und Lieferschein mit Mistral Studio per OCR auslesen sowie eine Sprachnotiz transkribieren. Manuelle UI-Tests mit Originalaufnahmen, keine API.'
-      : 'Read sample invoices and delivery notes in Mistral Studio using OCR and transcribe a voice memo. Manual UI tests with original captures; no API.',
+      ? 'Musterrechnung und Lieferschein mit Mistral Studio per OCR auslesen sowie eine Sprachnotiz transkribieren. Manuelle Eingaben mit Originalaufnahmen, keine API.'
+      : 'Read sample invoices and delivery notes in Mistral Studio using OCR and transcribe a voice memo. Manual entrys with original captures; no API.',
     PAGE_PAIRS.mistralCases,
   );
   const social = { imagePath: '/og-mistral.png', imageAlt: heading } as const;
@@ -387,8 +387,8 @@ function mistralPage(lang: PageLanguage): PageDefinition {
     hero: {
       h1: german ? 'Dokumente mit KI vorbereiten und prüfen.' : 'Prepare and review documents with AI.',
       lead: german
-        ? 'KI kann Dokumente vorsortieren und bearbeitbare Felder für die Prüfung vorbereiten. Hier sehen Sie manuelle Mistral-Studio-Tests; keine API-Verbindung und kein Produktiv-Agent.'
-        : 'AI can prepare document fields for review. These are manual Mistral Studio tests, without an API connection or production agent.',
+        ? 'KI kann Dokumente vorsortieren und bearbeitbare Felder für die Prüfung vorbereiten. Die Eingabe erfolgt direkt in Mistral Studio, ohne API.'
+        : 'AI can prepare document fields for review. Documents are entered directly in Mistral Studio, without an API.',
       secondaryCta: { label: german ? 'Originalaufnahmen ansehen' : 'See original captures', href: path + '#cases' },
     },
     sections: [
@@ -431,10 +431,10 @@ function mistralPage(lang: PageLanguage): PageDefinition {
         heading: german ? 'Mistral im Einsatz' : 'Where Mistral fits',
         paragraphs: german ? [
           'Vibe bietet einen Arbeitsbereich für Chat und Coding. Über die API kann eine Anwendung Modelle für Aufgaben wie Texterkennung oder Transkription aufrufen. Studio bietet Bausteine für Agenten, Workflows und deren Betrieb.',
-          'Hugo Martin entwickelt und prüft Automatisierungen von Stuttgart aus. Ein möglicher Pilot beginnt mit einem abgegrenzten Eingang, einem Beispieldatensatz und einer klaren Entscheidung für die verantwortliche Person.',
+          'Hugo Martin entwickelt und prüft Automatisierungen von Stuttgart aus. Ein möglicher Pilot beginnt mit einem abgegrenzten Eingang, einem Datensatz und einer klaren Entscheidung für die verantwortliche Person.',
         ] : [
           'Vibe is the chat and coding workspace. An application can call models through the API for tasks such as document recognition or transcription. Studio provides tools for building and running agents and workflows.',
-          'Hugo Martin builds and tests automations from Stuttgart, Germany. A pilot can start with one input, a sample dataset and a clear decision for the person responsible.',
+          'Hugo Martin builds and tests automations from Stuttgart, Germany. A pilot can start with one input, a defined dataset and a clear decision for the person responsible.',
         ],
         links: [
           { label: german ? 'Mistral Studio: Funktionen und Zugang' : 'Mistral Studio features and access', href: 'https://docs.mistral.ai/studio', external: true },

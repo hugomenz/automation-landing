@@ -36,7 +36,7 @@ export function workflowSteps(
 export function workflowChecks(lang: PageLanguage, walkthrough: WorkflowWalkthrough): PageSection {
   return {
     id: 'result',
-    heading: lang === 'de' ? 'Was der Test gezeigt hat' : 'What the test showed',
+    heading: lang === 'de' ? 'Ergebnis' : 'Result',
     intro: walkthrough.run,
     layout: 'list',
     items: items(walkthrough.checks),

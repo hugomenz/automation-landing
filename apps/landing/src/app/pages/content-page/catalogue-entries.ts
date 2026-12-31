@@ -13,7 +13,7 @@ export function datevEntries(lang: PageLanguage): CatalogueEntry[] {
     category: datevCategory(id),
     platform: 'DATEV',
     also: ['n8n'],
-    evidence: lang === 'de' ? 'Lokaler Test' : 'Local test',
+    evidence: lang === 'de' ? 'Vor der Übergabe' : 'Before handover',
     item: datevCard(id, lang),
   }));
 }
@@ -33,7 +33,7 @@ export function designerEntries(items: readonly SectionItem[], lang: PageLanguag
   return items.map(item => ({
     category: designerTasks[item.id!] ?? 'communication',
     platform: 'Power Automate',
-    evidence: lang === 'de' ? 'Designerübung mit simulierten Verbindungen' : 'Designer exercise with simulated connections',
+    evidence: lang === 'de' ? 'Designer · simulierte Verbindungen' : 'Designer · simulated connections',
     item,
   }));
 }
@@ -45,12 +45,12 @@ export function mistralEntries(studio: readonly SectionItem[], lang: PageLanguag
   return [
     ...manual.map(item => ({
       category: 'communication', platform: 'Mistral',
-      evidence: lang === 'de' ? 'Manueller Test in Mistral Studio' : 'Manual test in Mistral Studio',
+      evidence: lang === 'de' ? 'Studio · manuelle Eingabe' : 'Studio · manual input',
       item,
     })),
     ...local.map(item => ({
       category: item.id === 'order-tool' ? 'orders' : 'communication', platform: 'Mistral',
-      evidence: lang === 'de' ? 'Lokaler Test ohne Mistral-Anbindung' : 'Local test without a Mistral connection',
+      evidence: lang === 'de' ? 'Ablauflogik ohne Modellaufruf' : 'Logic without a model call',
       item,
     })),
   ];
@@ -67,17 +67,17 @@ export function specialistEntries(lang: PageLanguage): CatalogueEntry[] {
     category: item.id === 'hubspot-list-replay' ? 'repair' : 'communication',
     platform: 'HubSpot',
     also: ['n8n'],
-    evidence: de ? 'Testdaten manuell übertragen' : 'Test data transferred by hand',
+    evidence: de ? 'Manuelle Datenübergabe' : 'Manual data transfer',
     item,
   }));
   return [
     ...crmChecks.slice(0, 2),
     { category: 'communication', platform: 'HubSpot',
-      evidence: de ? 'Vorschau im Testkonto' : 'Test account preview', item: selectedWorkflow('hubspot', lang) },
+      evidence: de ? 'Aufgabenvorschau' : 'Task preview', item: selectedWorkflow('hubspot', lang) },
     ...crmChecks.slice(2),
     ...invoiceChecks.slice(0, 2),
     ...(expense ? [{
-      category: 'accounting', platform: 'sevdesk', evidence: de ? 'Manueller Test' : 'Manual test',
+      category: 'accounting', platform: 'sevdesk', evidence: de ? 'Manuelle Eingabe' : 'Manual entry',
       item: { ...expense, link: { label: de ? 'Beleg ansehen' : 'See receipt', href: PAGE_PAIRS.accounting[i] + '#sevdesk' } },
     }] : []),
     ...invoiceChecks.slice(2),
@@ -87,6 +87,6 @@ export function specialistEntries(lang: PageLanguage): CatalogueEntry[] {
 function sevdeskEntry(item: SectionItem, lang: PageLanguage): CatalogueEntry {
   return {
     category: 'accounting', platform: 'sevdesk', also: ['n8n'], item,
-    evidence: lang === 'de' ? 'Manueller CSV-Export · n8n lokal' : 'Manual CSV export · Local n8n',
+    evidence: lang === 'de' ? 'Manueller CSV-Export' : 'Manual CSV export',
   };
 }

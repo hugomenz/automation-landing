@@ -98,7 +98,7 @@ function complaintPage(lang: PageLanguage) {
     sections: [{
       id: 'result', layout: 'list',
       heading: de ? 'Ein Entwurf, zwei Mengenangaben' : 'One draft, two reported quantities',
-      intro: de ? 'Lokaler Test mit fiktiven Daten. Ein lokaler Adapter prüfte die Datei aus der n8n-Kommandozeile und erfasste den Fall über Proteus in Tryton.' : 'Local test with fictional data. The adapter read a file from the n8n CLI, checked the report and used Proteus to record it in Tryton.',
+      intro: de ? 'Ein lokaler Adapter prüfte die Datei aus der n8n-Kommandozeile und erfasste den Fall über Proteus in Tryton.' : 'A local adapter read a file from the n8n CLI, checked the report and used Proteus to record it in Tryton.',
       items: de ? [
         { title: 'Wiederholung', body: 'Ein Entwurf für MENZ-RMA-025.' },
         { title: 'Offene Frage', body: 'Hat der Kunde drei oder vier Teile erhalten?' },
@@ -150,7 +150,7 @@ function receiptPage(lang: PageLanguage) {
     sections: [{
       id: 'result', layout: 'list',
       heading: de ? 'Eine Bestellung, zwei Lieferwege' : 'One order, two delivery patterns',
-      intro: de ? 'Lokaler Test mit fiktiven Daten in zwei getrennten Kopien. Ein Adapter prüfte die Datei aus der n8n-Kommandozeile und erfasste die Wareneingänge über Proteus in Tryton.' : 'Local test with fictional data in two separate copies. An adapter checked the file from the n8n CLI and recorded the receipts in Tryton using Proteus.',
+      intro: de ? 'Zwei getrennte Kopien der Datenbank. Ein Adapter prüfte die Datei aus der n8n-Kommandozeile und erfasste die Wareneingänge über Proteus in Tryton.' : 'Two separate database copies. An adapter checked the file from the n8n CLI and recorded the receipts in Tryton using Proteus.',
       items: de ? [
         { title: 'Erste Kopie', body: 'Eine Lieferung mit sieben Teilen.' },
         { title: 'Zweite Kopie', body: 'Sechs Teile und eine Nachlieferung. Die Tryton-Bilder zeigen den Endstand.' },

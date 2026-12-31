@@ -46,7 +46,7 @@ const batches: readonly Batch[] = [
       review: 'Die Montageleitung klärt zuerst offene Vorarbeiten. Ist der Putz fertig, prüft sie die Zusage für den Zugang. Sie entscheidet selbst über die Fahrt.',
       check: ['Vom 12. auf den 14. Februar', 'In r1 stimmen die Angaben. In r2 gilt die Zusage noch für den 12. Februar. Nur beim Hausmeister muss das Büro erneut nachfragen.'],
       exception: ['Eine Korrektur zum Putz', 'In r3 ist der Zugang geklärt. Fassung 2 meldet den Putz als offen, Fassung 1 als fertig. Eine doppelte Eingabe im selben Stapel erzeugte nur eine Prüfzeile.'],
-      limit: 'In r4 ändert sich nur der Terminstand. Auch dann verlangt die Testregel eine neue Zusage. Weder ein Kalender noch die zeitliche Reihenfolge eingehender Nachrichten wurden geprüft.',
+      limit: 'In r4 ändert sich nur der Terminstand. Auch dann verlangt die Regel eine neue Zusage. Weder ein Kalender noch die zeitliche Reihenfolge eingehender Nachrichten wurden geprüft.',
       question: 'Welche Zusage müssen Sie beim Verschieben eines Montagetermins erneuern?',
       output: ['Leitung prüft', 'Zugang neu bestätigen', 'Putzstatus klären', 'Zugang neu bestätigen'],
     },
@@ -59,7 +59,7 @@ const batches: readonly Batch[] = [
       review: 'The installation lead checks unfinished work first, then verifies access and decides whether to send the team.',
       check: ['Moving the appointment', 'The details match in r1. In r2 the caretaker has confirmed access for 12 February, two days before the new date. Only access needs reconfirming.'],
       exception: ['Conflicting reports', 'In r3 access is confirmed. Revision 2 lists the plastering as pending while revision 1 says complete. The duplicate row generated one review line in the batch.'],
-      limit: 'In r4 the day stays the same but the revision changes. This strict rule asks again. The test did not read a calendar or track the order in which messages arrived.',
+      limit: 'In r4 the day stays the same but the revision changes. This strict rule asks again. The workflow did not read a calendar or track the order in which messages arrived.',
       question: 'Which confirmations need renewing when an installation date changes?',
       output: ['Review by team lead', 'Reconfirm access', 'Check plastering status', 'Reconfirm access'],
     },
@@ -76,7 +76,7 @@ const batches: readonly Batch[] = [
       review: 'Das Büro kontrolliert die Originale vor dem Abschluss. „Extra prüfen“ heißt, dass die erfassten Angaben zusammenpassen.',
       check: ['Woche und Zusatzauftrag trennen', 'In A passen W04 zur Woche und P8 zur Position E1. In B liegt nur der Wochenbeleg vor. Für E1 fehlt die Bestätigung.'],
       exception: ['E2 verweist ebenfalls auf P8', 'In C gilt P8 nur für E1. Bei E2 gab es trotz doppelter Zeile im selben Stapel genau einen Prüfhinweis. In D passt die Fassung erst mit dem neuen Beleg aus F.'],
-      limit: 'Der Test verwendet vorab eingetragene Zuordnungen. Make hat weder Belege ausgelesen noch Unterschriften geprüft oder eine Rechnung erstellt.',
+      limit: 'Der Ablauf verwendet vorab eingetragene Zuordnungen. Make hat weder Belege ausgelesen noch Unterschriften geprüft oder eine Rechnung erstellt.',
       question: 'Wie ordnen Sie einen externen Beleg der richtigen Auftragsposition zu?',
       output: ['Woche prüfen', 'Extra prüfen', 'Woche prüfen', 'Abnahme fehlt', 'Extra prüfen', 'Position falsch', 'Stand falsch', 'KW falsch', 'Extra prüfen'],
     },
@@ -101,12 +101,12 @@ const batches: readonly Batch[] = [
       title: 'Wenn der Tarif den Zeitraum nicht abdeckt',
       summary: 'Das Trocknungsprotokoll reicht bis zum 9. Dezember, der Tarifbeleg nur bis zum 7. Die Hausverwaltung sieht, welche Angaben sie klären muss.',
       situation: 'Nach der Trocknung liegen Verbrauch und Strompreis in getrennten Unterlagen vor. Für die Zuordnung braucht das Büro die Vorgangsnummer, den Zeitraum und die Einheit des Preises.',
-      read: 'Sechs fiktive Belegpaare enthalten je 120 kWh für den 2. bis 9. Dezember. Die Zahl der möglichen Tarife ist pro Zeile vorgegeben.',
+      read: 'Sechs Belegpaare enthalten je 120 kWh für den 2. bis 9. Dezember. Die Zahl der möglichen Tarife ist pro Zeile vorgegeben.',
       compare: 'Make vergleicht die Referenzen, prüft die vollständige zeitliche Abdeckung und rechnet Cent je Kilowattstunde in Euro je Kilowattstunde um, wenn die Angaben eindeutig sind.',
       review: 'Die Verwaltung sieht im Original nach, welche Einheit fehlt oder für welche Tage ein weiterer Nachweis nötig ist.',
       check: ['Zwei gleichwertige Einheiten', 'Bei D1 stehen 32 ct/kWh, bei D6 ist der Wert bereits in Euro angegeben. Beide ergeben denselben Preis je Kilowattstunde. D2 verweist auf S8 statt S7.'],
       exception: ['Wann die Umrechnung ausbleibt', 'Bei D3 fehlt die Einheit. Die Kopie erscheint nur einmal. D4 nennt zwei mögliche Tarife. Bei D5 endet der Tarif am 7. Dezember und damit zu früh.'],
-      limit: 'Make hat keine Tarife gesucht, Kosten berechnet oder Versicherungsleistungen bewertet. Der Test prüft nur die erfassten Belegdaten.',
+      limit: 'Make hat keine Tarife gesucht, Kosten berechnet oder Versicherungsleistungen bewertet. Der Ablauf prüft nur die erfassten Belegdaten.',
       question: 'Welche Angaben fehlen Ihrem Büro bei der Zuordnung von Trocknungsbelegen?',
       output: ['0,32 EUR/kWh', 'Vorgänge trennen', 'Einheit fehlt/prüfen', 'Tarifzahl klären', 'Tarifzeit prüfen', '0,32 EUR/kWh'],
     },
@@ -114,7 +114,7 @@ const batches: readonly Batch[] = [
       title: 'When a tariff ends before the drying period does',
       summary: 'The drying record runs to 9 December. The tariff document ends on 7 December. The property manager can see which evidence still needs checking.',
       situation: 'Consumption and electricity prices come from separate documents. The office needs the case number, dates and price unit to match them.',
-      read: 'Six fictional document pairs each list 120 kWh for 2 to 9 December. Each row includes a predefined count of possible tariffs.',
+      read: 'Six document pairs each list 120 kWh for 2 to 9 December. Each row includes a predefined count of possible tariffs.',
       compare: 'Make checks case references and coverage of the full period. Where the details are unambiguous it converts cents per kilowatt-hour to euros per kilowatt-hour.',
       review: 'The property manager checks the original documents for the missing unit or the dates that need further evidence.',
       check: ['Two ways to state the same rate', 'D1 lists 32 ct/kWh. D6 gives the rate in euros. Both yield the same unit price. D2 points to S8 instead of S7.'],
@@ -131,12 +131,12 @@ const batches: readonly Batch[] = [
       title: 'Wer braucht die Mietbühne nach den Malern?',
       summary: 'Die Maler sind am 9. Dezember fertig. Die Glasreinigung hat die Bühne bis zum 10. reserviert. Was sollte das Büro vor der Abmeldung prüfen?',
       situation: 'Zwei Gewerke teilen sich eine Mietbühne. Im Büro liegt die Frist für die Meldung an den Vermieter vor. Der interne Belegungsplan steht an anderer Stelle.',
-      read: 'Für die Bühne M3 und den Vertrag V9 gibt es sieben fiktive Varianten. Stichtag ist der 8. Dezember. Das geplante Mietende ist der 9. Dezember.',
+      read: 'Für die Bühne M3 und den Vertrag V9 gibt es sieben Varianten. Stichtag ist der 8. Dezember. Das geplante Mietende ist der 9. Dezember.',
       compare: 'Make vergleicht die Nutzungsdaten mit dem Mietende und unterscheidet zwischen aktiver und stornierter Reservierung. Meldung und Rückgabeprotokoll sind getrennte Angaben.',
       review: 'Das Büro klärt offene Reservierungen mit den Gewerken und prüft die vertraglichen Nachweise vor dem Abschluss.',
       check: ['Eine spätere Reservierung', 'In r1 bleibt der Konflikt sichtbar. In r2 steht die Buchung auf storniert. Das Büro soll die Meldung heute prüfen. Die identische Zeile ergab im selben Stapel nur eine Prüfzeile.'],
       exception: ['Die Meldung liegt vor', 'In r3 fehlt das im Beispiel geforderte Protokoll. In r4 zeigt Make die Schlussprüfung an. In r5 gehört der Beleg zur Bühne M8.'],
-      limit: 'Fristen und Zustände waren vorgegeben. Der Test hat weder das Mietportal aufgerufen noch eine Abmeldung verschickt, Kosten berechnet oder das Gerät gesteuert.',
+      limit: 'Fristen und Zustände waren vorgegeben. Der Ablauf hat weder das Mietportal aufgerufen noch eine Abmeldung verschickt, Kosten berechnet oder das Gerät gesteuert.',
       question: 'Wer sieht die Buchungen aller Gewerke vor der Abmeldung?',
       output: ['Nutzungskonflikt', 'Meldung heute prüfen', 'Protokoll fehlt', 'Schlussprüfung', 'Geräte-ID klären', 'Frist vormerken', 'Reservierung klären'],
     },
@@ -144,12 +144,12 @@ const batches: readonly Batch[] = [
       title: 'Who needs the hired lift after the painters?',
       summary: 'The painters finish on 9 December. The window cleaners have the lift booked until the 10th. What should the office check before giving notice?',
       situation: 'Two trades share a lift. The office has a deadline for notifying the hire company, while another team keeps the internal booking schedule.',
-      read: 'Seven fictional variants refer to lift M3 and contract V9. The review date is 8 December and the planned end of hire is 9 December.',
+      read: 'Seven variants refer to lift M3 and contract V9. The review date is 8 December and the planned end of hire is 9 December.',
       compare: 'Make checks bookings against the planned end date and distinguishes active and cancelled bookings. Notice and a return report are separate fields.',
       review: 'The office checks outstanding bookings with the trades and verifies the required records before closing the file.',
       check: ['A later booking', 'In r1 the booking conflicts with the end date. In r2 it is marked cancelled and the office needs to review notice today. Two identical rows produced one review line in that batch.'],
       exception: ['Notice already given', 'In r3 the required return report is missing. In r4 the file goes to final review. In r5 the report belongs to lift M8.'],
-      limit: 'Deadlines and statuses were supplied. The test did not access a rental portal, send notice, calculate charges or control any equipment.',
+      limit: 'Deadlines and statuses were supplied. The workflow did not access a rental portal, send notice, calculate charges or control any equipment.',
       question: 'Who checks bookings across trades before the office gives notice?',
       output: ['Booking conflict', 'Review notice today', 'Report missing', 'Final review', 'Check equipment ID', 'Note deadline', 'Check booking'],
     },
@@ -178,10 +178,10 @@ export function makeBatchCards(lang: PageLanguage): readonly SectionItem[] {
     id: batch.id,
     title: batch[lang].title,
     body: batch[lang].summary,
-    label: de ? 'Make · Testdaten' : 'Make · Test data',
+    label: 'Make',
     preview: canvas(batch, de),
     previewResult: result(batch, de),
-    link: { label: de ? 'Workflow und Test ansehen' : 'See workflow and test', href: MAKE_BATCH_PATHS[batch.id][de ? 0 : 1] },
+    link: { label: de ? 'Workflow ansehen' : 'View workflow', href: MAKE_BATCH_PATHS[batch.id][de ? 0 : 1] },
   }));
 }
 
@@ -196,18 +196,18 @@ export const MAKE_BATCH_PAGES = batches.flatMap(batch =>
         ? 'Make legt die Prüfliste für diesen Lauf ab. Identische Ausgabezeilen erscheinen innerhalb des Stapels nur einmal.'
         : 'Make holds the list for this run. Identical output lines appear once within the batch.'],
     ];
-    const checks: Row[] = [copy.check, copy.exception, [de ? 'Testgrenzen' : 'Test limits', copy.limit]];
+    const checks: Row[] = [copy.check, copy.exception, [de ? 'Umfang' : 'Scope of the check', copy.limit]];
     const run = result(batch, de) + (de
-      ? ' pro Lauf. Zwei manuelle Tests mit denselben fiktiven Daten ergaben dieselbe Liste. Jeder Lauf verbrauchte drei Credits. Kein Speicher zwischen Läufen, keine KI und keine ERP-Anbindung.'
-      : ' per run. Two manual runs with the same fictional data returned the same list. Each used three credits. No persistent state, AI or ERP connection.');
-    const caption = de ? 'Ausgabe von Set variable im ersten Testlauf.' : 'Set variable output from the first run, in German.';
+      ? ' pro Lauf. Zwei Durchläufe mit denselben Eingaben ergaben dieselbe Liste. Jeder Lauf verbrauchte drei Credits. Kein Speicher zwischen Läufen, keine KI und keine ERP-Anbindung.'
+      : ' per run. Two manual runs with the same data returned the same list. Each used three credits. No persistent state, AI or ERP connection.');
+    const caption = de ? 'Ausgabe von Set variable im ersten Durchlauf.' : 'Set variable output from the first run, in German.';
     return workflowDetailPage(lang, {
       id: batch.id,
       platform: 'Make',
       paths: MAKE_BATCH_PATHS[batch.id],
       title: copy.title,
       summary: copy.summary,
-      status: de ? 'Cloud-Test mit fiktiven Daten' : 'Cloud test with fictional data',
+      status: de ? 'Prüfliste' : 'Review list',
       overview: {
         evidenceKind: 'make-editor',
         image: canvas(batch, de),
@@ -222,7 +222,7 @@ export const MAKE_BATCH_PAGES = batches.flatMap(batch =>
       sections: [{
         ...workflowChecks(lang, { steps, run, checks }),
         captures: [{ ...original(proof[batch.id].output), title: de ? 'Originalausgabe' : 'Original output', caption, alt: caption }],
-        editorialProofTitle: de ? 'Prüfliste aus dem Testlauf' : 'Review list translated from German',
+        editorialProofTitle: de ? 'Prüfliste' : 'Review list translated from German',
         editorialProof: batch.labels.map((label, i) => ({ label, value: copy.output[i] })),
       }],
     });

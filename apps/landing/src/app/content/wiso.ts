@@ -22,11 +22,11 @@ export function wisoCard(lang: PageLanguage): SectionItem {
   return {
     id: 'wiso',
     title: de ? 'Eingangsbeleg erfassen und Buchungssätze prüfen' : 'Record an incoming expense and check the entries',
-    label: de ? 'WISO MeinBüro · manueller UI-Test' : 'WISO MeinBüro · manual UI test',
+    label: de ? 'WISO MeinBüro · manuelle Erfassung' : 'WISO MeinBüro · manual entry',
     previewResult: de ? '17,85 € offen · 2 Buchungssätze' : '17.85 € outstanding · 2 entries',
     body: de
-      ? 'Ein Testbeleg über 17,85 € wurde manuell erfasst. WISO erzeugte zwei Buchungssätze für den Nettobetrag und die Vorsteuer. Der Beleg bleibt offen.'
-      : 'A 17.85 € test expense was entered manually. WISO generated two entries for the net amount and input VAT. The expense remains unpaid.',
+      ? 'Ein Beleg über 17,85 € wurde manuell erfasst. WISO erzeugte zwei Buchungssätze für den Nettobetrag und die Vorsteuer. Der Beleg bleibt offen.'
+      : 'A 17.85 € expense was entered manually. WISO generated two entries for the net amount and input VAT. The expense remains unpaid.',
     preview: bookingImage(lang),
     previewArea: { x: 680, y: 170, width: 245 },
     cover: {
@@ -44,20 +44,20 @@ export const WISO_PAGES = (['de', 'en'] as const).map(lang => {
     id: 'wiso', platform: 'WISO MeinBüro', paths: PAGE_PAIRS.wiso, manualTest: true,
     title: de ? 'Eingangsbeleg erfassen und Buchungssätze prüfen' : 'Record an incoming expense and check the entries',
     summary: de
-      ? 'Ein Testbeleg über 17,85 € wird manuell erfasst. WISO erzeugt zwei Buchungssätze für den Nettobetrag und die Vorsteuer. Der Beleg bleibt offen.'
-      : 'A 17.85 € test expense is entered manually. WISO generates two entries for the net amount and input VAT. The expense remains unpaid.',
-    status: de ? 'Manueller UI-Test im Demo-Mandanten' : 'Manual UI test in a demo tenant',
+      ? 'Ein Beleg über 17,85 € wird manuell erfasst. WISO erzeugt zwei Buchungssätze für den Nettobetrag und die Vorsteuer. Der Beleg bleibt offen.'
+      : 'A 17.85 € expense is entered manually. WISO generates two entries for the net amount and input VAT. The expense remains unpaid.',
+    status: de ? 'Manuelle Erfassung' : 'Manual entry',
     overview: {
       image: bookingImage(lang),
       caption: de ? 'Originalaufnahme: Buchungsübersicht im WISO-Demo-Mandanten.'
         : 'Original screenshot: ledger overview in the WISO demo tenant.',
     },
     steps: de ? [
-      ['Ausgabe erfassen', 'Einen fiktiven Eingangsbeleg über 17,85 € in der WISO-Oberfläche manuell anlegen.'],
+      ['Ausgabe erfassen', 'Einen Eingangsbeleg über 17,85 € in der WISO-Oberfläche manuell anlegen.'],
       ['Kontierung wählen', 'Bürobedarf (4930) und Vorsteuer im Demo-Mandanten zuordnen.'],
       ['Speichern', 'Die Ausgabe bleibt offen. Es wird keine Zahlung erfasst oder ausgelöst.'],
     ] : [
-      ['Record the expense', 'Enter a fictional 17.85 € incoming expense manually in the WISO interface.'],
+      ['Record the expense', 'Enter a 17.85 € incoming expense manually in the WISO interface.'],
       ['Assign the account', 'Select office supplies (4930) and input VAT in the demo tenant.'],
       ['Save', 'The expense stays unpaid. No payment is recorded or initiated.'],
     ],
@@ -75,13 +75,13 @@ export const WISO_PAGES = (['de', 'en'] as const).map(lang => {
       intro: de ? '17,85 € brutto, davon 15,00 € netto und 2,85 € Vorsteuer. Beide Einträge wurden in WISO erneut gelesen.'
         : '17.85 € gross: 15.00 € net and 2.85 € input VAT. Both entries were read back in WISO.',
       items: de ? [
-        { title: '15,00 € netto', body: 'Soll 4930 / Haben 70010 (fiktiver Lieferant).' },
-        { title: '2,85 € Vorsteuer', body: 'Soll 1576 / Haben 70010 (fiktiver Lieferant).' },
+        { title: '15,00 € netto', body: 'Soll 4930 / Haben 70010 (Lieferant).' },
+        { title: '2,85 € Vorsteuer', body: 'Soll 1576 / Haben 70010 (Lieferant).' },
         { title: 'Früherer Eingangstest ohne Screenshot', body: 'Ein separater Beleg über 77,11 € blieb im Dokumentenposteingang zur Prüfung offen. Er wurde nicht gebucht.' },
         { body: 'Eigene REST-API laut Buhl ab Auftragswesen oder in Warenwirtschaft; DATEV-Datenservices zur Übergabe an DATEV ab Buchhaltung (bzw. XS). Kein API-Import; DATEV-Anbindung, automatisierte Übergabe, Zahlung und Storno nicht getestet. Tarif, Rechte und freigegebenen Mandanten prüfen wir vor der Anbindung.' },
       ] : [
-        { title: '15.00 € net', body: 'Debit 4930 / credit 70010 (fictional supplier).' },
-        { title: '2.85 € input VAT', body: 'Debit 1576 / credit 70010 (fictional supplier).' },
+        { title: '15.00 € net', body: 'Debit 4930 / credit 70010 (supplier).' },
+        { title: '2.85 € input VAT', body: 'Debit 1576 / credit 70010 (supplier).' },
         { title: 'Earlier inbox test (no screenshot)', body: 'A separate 77.11 € document remained in the inbox for review. It was not posted.' },
         { body: 'Custom REST API: Buhl lists Auftragswesen and Warenwirtschaft; DATEV data services for transfer to DATEV are available from Buchhaltung (or XS). No API import; DATEV integration, automated handover, payment and reversal were not tested. We check the plan, permissions and authorised tenant before connecting.' },
       ],

@@ -51,13 +51,13 @@ const workflows: readonly WorkflowCase[] = [
       title: 'E-Rechnung auslesen',
       cover: ['E-Rechnung', 'auslesen.'],
       result: 'n8n liest Nummer, Währung und Bruttobetrag aus einem UBL-Beispiel, das die KoSIT-Prüfung bestanden hat.',
-      action: 'XRechnung-Test ansehen',
+      action: 'XRechnung ansehen',
     },
     en: {
       title: 'Read an e-invoice',
       cover: ['E-invoice', 'fields from XML.'],
       result: 'n8n reads the invoice number, currency and gross amount from a UBL sample that passed KoSIT validation.',
-      action: 'See the XRechnung test',
+      action: 'See the XRechnung',
     },
   },
   {
@@ -68,14 +68,14 @@ const workflows: readonly WorkflowCase[] = [
     de: {
       title: 'Rechnungseingang im Postfach prüfen',
       cover: ['Rechnung', 'im Postfach.'],
-      result: 'n8n findet eine Testmail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
-      action: 'Postfachtest ansehen',
+      result: 'n8n findet eine E-Mail anhand ihres Betreffs in einem verbundenen Gmail-Postfach.',
+      action: 'Postfachsuche ansehen',
     },
     en: {
-      title: 'Find a test email for invoice intake',
-      cover: ['Invoice intake', 'in the test inbox.'],
-      result: 'n8n finds a test email by subject in a connected Gmail inbox.',
-      action: 'See the inbox test',
+      title: 'Find an invoice email by subject',
+      cover: ['Invoice intake', 'in the inbox.'],
+      result: 'n8n finds an email by subject in a connected Gmail inbox.',
+      action: 'See the inbox search',
     },
   },
   {
@@ -122,13 +122,13 @@ const workflows: readonly WorkflowCase[] = [
     de: {
       title: 'Telegram-Eingang und Belegjournal prüfen',
       cover: ['Telegram-Eingang', 'und Belegjournal.'],
-      result: 'Zwei getrennte Tests: Ein Telegram-Testbot empfing ein Belegfoto; Musterbelege wurden separat im Journal erfasst. Kein durchgängiger Telegram-Workflow geprüft.',
+      result: 'Zwei getrennte Tests: Ein Telegram-Bot empfing ein Belegfoto; Musterbelege wurden separat im Journal erfasst. Kein durchgängiger Telegram-Workflow geprüft.',
       action: 'Belegjournal ansehen',
     },
     en: {
       title: 'Check Telegram intake and the receipt journal',
       cover: ['Telegram intake', 'and receipt journal.'],
-      result: 'Two separate tests: a Telegram test bot received a document photo; sample documents were recorded in the journal separately. No end-to-end Telegram workflow was tested.',
+      result: 'Two separate tests: a Telegram bot received a document photo; sample documents were recorded in the journal separately. No end-to-end Telegram workflow was tested.',
       action: 'See the receipt journal',
     },
   },
@@ -141,13 +141,13 @@ const workflows: readonly WorkflowCase[] = [
       title: 'Doppelte Einträge bei Neuversuchen beheben',
       cover: ['n8n wiederholt.', 'Ein Eintrag.'],
       result: 'Nach der Korrektur ergeben drei HTTP-Versuche einen gespeicherten Eintrag.',
-      action: 'Reparaturtest ansehen',
+      action: 'Korrektur ansehen',
     },
     en: {
       title: 'Prevent retries from creating duplicates',
       cover: ['n8n retry', 'one record.'],
       result: 'After the fix, three HTTP attempts leave one stored record.',
-      action: 'See the repair test',
+      action: 'See the fix',
     },
   },
   {
@@ -156,16 +156,16 @@ const workflows: readonly WorkflowCase[] = [
     platform: 'n8n',
     coverImage: { src: '/case-evidence/cover-order-replay.webp', width: 540, height: 720 },
     de: {
-      title: 'Testbestellung ohne doppelten Eintrag wiederholen',
+      title: 'Bestellung ohne doppelten Eintrag wiederholen',
       cover: ['Bestellung', 'erneut zustellen.'],
-      result: 'Zwei nacheinander gestartete Läufe derselben Testbestellung behalten einen Eintrag und denselben Beleg.',
-      action: 'Tests zur Zuverlässigkeit ansehen',
+      result: 'Zwei nacheinander gestartete Läufe derselben Bestellung behalten einen Eintrag und denselben Beleg.',
+      action: 'Wiederholung ansehen',
     },
     en: {
-      title: 'Replay a test order without duplication',
+      title: 'Replay an order without duplication',
       cover: ['Replay an order', 'keep the receipt.'],
       result: 'Two sequential runs of the same sample order keep one record and the same receipt.',
-      action: 'See the reliability tests',
+      action: 'See the repeat submission',
     },
   },
   {
@@ -175,13 +175,13 @@ const workflows: readonly WorkflowCase[] = [
     de: {
       title: 'HubSpot-Aufgabe vor der Ausführung prüfen',
       cover: ['HubSpot-Aufgabe', 'vorab prüfen.'],
-      result: 'Die HubSpot-Testansicht zeigt, welche Aufgabe bei manueller Aufnahme eines fiktiven Leads entstehen würde.',
+      result: 'Die HubSpot-Vorschau zeigt, welche Aufgabe bei manueller Aufnahme eines Leads entstehen würde.',
       action: 'CRM-Vorschau ansehen',
     },
     en: {
       title: 'Preview a HubSpot review task',
       cover: ['HubSpot task', 'preview the review.'],
-      result: 'HubSpot’s test view shows which task manual enrolment of a fictitious lead would create.',
+      result: 'HubSpot’s preview shows which task manual enrolment of a fictitious lead would create.',
       action: 'See the CRM preview',
     },
   },
@@ -193,8 +193,7 @@ function workflowCard(workflow: WorkflowCase, lang: PageLanguage): SectionItem {
   const paths = workflow.id === 'e-invoice' ? PAGE_PAIRS.eInvoice : N8N_WORKFLOW_PATHS[workflow.id];
   return {
     id: workflow.id,
-    label: workflow.id === 'retry-repair' ? (lang === 'de' ? 'Lokaler n8n-Test' : 'Local n8n test') : workflow.id === 'hubspot' ? (lang === 'de' ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed')
-    : workflow.status === 'Built and testable' ? (lang === 'de' ? 'Getestet' : 'Tested') : (lang === 'de' ? 'Testkonto' : 'Test account'),
+    label: workflow.id === 'hubspot' ? 'HubSpot' : 'n8n',
     title: copy.title,
     body: copy.result,
     cover: {
@@ -214,16 +213,16 @@ export function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): Se
   const item = workflowCard(workflow, lang);
   const de = lang === 'de';
   const descriptions: Partial<Record<WorkflowCase['id'], string>> = {
-    'invoice-review': de ? 'n8n prüft die Testrechnung F-04. Die KI entwirft eine Rückfrage zur Abweichung.'
-      : 'n8n checks test invoice F-04. AI drafts a question about the discrepancy.',
-    'webhook-replay': de ? 'Zwei Testläufe, ein Eintrag über 12,50 €. Beim zweiten Versuch findet n8n die Bestellung wieder.'
-      : 'Two test runs leave one 12.50 € entry. The second run finds the order already on file.',
+    'invoice-review': de ? 'n8n prüft die Rechnung F-04. Die KI entwirft eine Rückfrage zur Abweichung.'
+      : 'n8n checks invoice F-04. AI drafts a question about the discrepancy.',
+    'webhook-replay': de ? 'Zwei Durchläufe, ein Eintrag über 12,50 €. Beim zweiten Versuch findet n8n die Bestellung wieder.'
+      : 'Two runs leave one 12.50 € entry. The second run finds the order already on file.',
     'e-invoice': de ? 'n8n liest Rechnungsnummer, Währung und Bruttobetrag aus dem UBL-XML. Die Formatprüfung erfolgt separat.'
       : 'n8n extracts the invoice number, currency and gross amount from UBL XML. Validation is a separate step.',
     'invoice-intake': de ? 'Zu R-02 findet n8n einen Eintrag im Register und meldet die mögliche Dublette.'
       : 'n8n finds a matching entry for R-02 in the register and flags a possible duplicate.',
-    'invoice-mail': de ? 'Die Suche im Gmail-Testkonto findet genau die Nachricht mit dem vereinbarten Betreff.'
-      : 'A search in the Gmail test account finds the message with the specified subject.',
+    'invoice-mail': de ? 'Die Suche im Gmail-Postfach findet genau die Nachricht mit dem vereinbarten Betreff.'
+      : 'A search in the Gmail inbox finds the message with the specified subject.',
     'receipt-journal': de ? 'Zwei getrennte Tests zeigen den Telegram-Eingang und eine Musterrechnung im Journal.'
       : 'Separate runs show the Telegram intake and a sample invoice in the journal.',
   };
@@ -231,7 +230,7 @@ export function selectedWorkflow(id: WorkflowCase['id'], lang: PageLanguage): Se
     ? { src: '/workflow-evidence/n8n-xrechnung.webp' as const, width: 776, height: 327, alt: item.title! }
     : id === 'retry-repair' ? undefined : { ...canvasImages[id], alt: canvasLabels[id][lang] };
   return {
-    ...item, preview, body: descriptions[id] ?? item.body, label: de ? 'Testdaten' : 'Test data',
+    ...item, preview, body: descriptions[id] ?? item.body,
     ...(id === 'invoice-review' && {
       previewArea: { x: 10, y: 138, width: 310 },
       previewResult: de ? '610 € vs. 595 € (+15 €), nicht gebucht' : '610 € vs 595 € (+15 €), not posted.',
@@ -246,9 +245,9 @@ export function studioInvoiceCard(lang: PageLanguage): SectionItem {
     ...item, id: 'studio', preview: mistralInvoiceCapture(lang),
     previewArea: { x: 310, y: 23, width: 339 },
     title: de ? 'Rechnungsnummer auslesen' : 'Read the invoice number',
-    label: de ? 'Mistral Studio · manueller Test' : 'Mistral Studio · manual test',
-    body: de ? 'Mistral Studio liest INV-2026-0142 im manuellen OCR-Test aus der Rechnung.'
-      : 'Mistral Studio reads INV-2026-0142 from a sample invoice in a manual OCR test.',
+    label: de ? 'Mistral Studio · manuelle Eingabe' : 'Mistral Studio · manual input',
+    body: de ? 'Nach dem manuellen Upload liest Mistral Studio die Rechnungsnummer INV-2026-0142 per OCR aus.'
+      : 'After manual upload, Mistral Studio reads invoice number INV-2026-0142 using OCR.',
     cover: { ...item.cover!, platformName: 'Mistral Studio', title: de ? ['Rechnung', 'auslesen.'] : ['Read', 'an invoice.'] },
     link: { label: de ? 'OCR-Ausgabe ansehen' : 'See the OCR output', href: item.link!.href + '#invoice-ocr' },
   };
@@ -273,12 +272,12 @@ const canvasImages = {
 } as const;
 const canvasLabels = {
   'invoice-mail': {
-    de: 'Gmail-Workflow vom manuellen Start über die Suche bis zur Ausgabe für gefundene oder fehlende Testmails.',
-    en: 'Gmail workflow from manual trigger through search to the found or missing test email output.',
+    de: 'Gmail-Workflow vom manuellen Start über die Suche bis zur Ausgabe für gefundene oder fehlende E-Mails.',
+    en: 'Gmail workflow from manual trigger through search to the found or missing email output.',
   },
   'invoice-intake': {
-    de: 'n8n-Workflow mit Testdaten, Registerabgleich und Zweigen für Duplikate, Fehler und Fälligkeiten.',
-    en: 'n8n workflow with sample data, register matching and branches for duplicates, errors and due dates.',
+    de: 'n8n-Workflow mit Registerabgleich und Zweigen für Duplikate, Fehler und Fälligkeiten.',
+    en: 'n8n workflow with register matching and branches for duplicates, errors and due dates.',
   },
   'invoice-review': {
     de: 'n8n-Workflow mit Vergleich, Ausnahmezweigen, Vorfallprotokoll und KI-Rückfrage.',
@@ -307,12 +306,12 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
         ? 'n8n 2.50.7 · Ablauf der Wiederholung'
         : 'n8n 2.50.7 · retry sequence',
       stages: de
-        ? [['Testauftrag O-123'], ['n8n · HTTP-Anfrage mit Idempotency-Key'], ['Empfänger · SQLite'], ['503 → gleicher Schlüssel beim Retry', '200 → gespeicherten Beleg zurückgeben']]
+        ? [['Auftrag O-123'], ['n8n · HTTP-Anfrage mit Idempotency-Key'], ['Empfänger · SQLite'], ['503 → gleicher Schlüssel beim Retry', '200 → gespeicherten Beleg zurückgeben']]
         : [['Sample order O-123'], ['n8n · HTTP request with Idempotency-Key'], ['Receiver · SQLite'], ['503 → retry with the same key', '200 → return the saved receipt']],
     };
   }
   const caption = id === 'hubspot'
-    ? (de ? 'Vollständiger Workflow im HubSpot-Testkonto' : 'Complete workflow in the HubSpot test account')
+    ? (de ? 'Vollständiger Workflow im HubSpot-Entwicklerkonto' : 'Complete workflow in the HubSpot developer account')
     : id === 'webhook-replay'
       ? (de ? 'Vollständiger Workflow in n8n Cloud · Ausführung 41' : 'Complete workflow in n8n Cloud · Execution 41')
       : (de ? 'Vollständiger Workflow im Editor von n8n Cloud' : 'Complete workflow in the n8n Cloud editor');
@@ -329,8 +328,8 @@ function overviewFor(id: WorkflowId, lang: PageLanguage): WorkflowOverview {
     };
     return {
       image, evidenceKind: 'n8n-editor', parts: [parts[0], chat], featuredPart: 2,
-      caption: de ? 'Telegram Web · Fotos vom 7. Dezember 2026. Der n8n-Editor zeigt den separaten Journaltest.'
-        : 'Telegram Web · Photos from 7 December 2026. The n8n editor shows the separate journal test.',
+      caption: de ? 'Telegram Web · Fotos vom 7. Dezember 2026. Der n8n-Editor zeigt den separaten Journallauf.'
+        : 'Telegram Web · Photos from 7 December 2026. The n8n editor shows the separate journal run.',
     };
   }
   return { image, caption, evidenceKind: 'n8n-editor', parts, featuredPart: 1 };
@@ -351,15 +350,15 @@ export const N8N_WORKFLOW_PAGES = workflows.flatMap((workflow) => {
         ? (de ? 'Doppelte Einträge bei Wiederholungen vermeiden' : 'Prevent duplicate orders on retry')
         : copy.title,
       summary: id === 'invoice-review'
-        ? (de ? 'Testrechnung F-04 über 610 € statt 595 €. n8n meldet +15 € Differenz. Die KI entwirft eine Rückfrage. Es wurde nichts gebucht.'
-          : 'Test invoice F-04 totals 610 € instead of 595 €. n8n flags a +15 € difference. AI drafts a question. No entry was posted.')
+        ? (de ? 'Rechnung F-04 über 610 € statt 595 €. n8n meldet +15 € Differenz. Die KI entwirft eine Rückfrage. Es wurde nichts gebucht.'
+          : 'Invoice F-04 totals 610 € instead of 595 €. n8n flags a +15 € difference. AI drafts a question. No entry was posted.')
         : id === 'receipt-journal'
-          ? (de ? 'Rechnung und Lieferschein im Telegram-Testchat. Im separaten Journaltest bleibt der Lieferschein ohne Betrag. Kein durchgängiger Telegram-Workflow geprüft.'
-            : 'Two photos in the Telegram test chat. In the separate journal test, only the invoice shows an amount. No end-to-end Telegram workflow was tested.')
+          ? (de ? 'Rechnung und Lieferschein im Telegram-Chat. Im separaten Journallauf bleibt der Lieferschein ohne Betrag. Kein durchgängiger Telegram-Workflow geprüft.'
+            : 'Two photos in the Telegram chat. In the separate journal run, only the invoice shows an amount. No end-to-end Telegram workflow was tested.')
           : copy.result,
       status: id !== 'retry-repair' && id !== 'hubspot'
-        ? (de ? 'Archivierter Testlauf' : 'Archived test run')
-        : id === 'retry-repair' ? (de ? 'Lokaler n8n-Test' : 'Local n8n test') : (de ? 'Testansicht · keine ausgeführte Aufgabe' : 'Test preview · no task executed'),
+        ? (de ? 'Cloud-Ausführung' : 'Cloud run')
+        : id === 'retry-repair' ? (de ? 'Wiederholung nach HTTP 503' : 'Retry after HTTP 503') : (de ? 'Aufgabenvorschau' : 'Task preview'),
       overview: overviewFor(id, lang),
       steps: walkthrough.steps,
       use: WORKFLOW_USE[id][lang],
@@ -498,8 +497,8 @@ function casesPage(lang: PageLanguage): PageDefinition {
         id: POWER_AUTOMATE_SECTION,
         heading: de ? 'Archiv: Power-Automate-Designer' : 'Archive: Power Automate designer',
         intro: de
-          ? 'Acht Designerübungen mit fiktiven Daten und simulierten Microsoft-Verbindungen. Keine getestete Live-Anbindung.'
-          : 'Eight designer exercises with sample data and simulated Microsoft connectors. No live connection was tested.',
+          ? 'Acht Designerübungen mit simulierten Microsoft-Verbindungen. Keine getestete Live-Anbindung.'
+          : 'Eight designer exercises with simulated Microsoft connectors. No live connection was tested.',
         items: powerAutomateCards(lang),
         layout: 'cards',
       },

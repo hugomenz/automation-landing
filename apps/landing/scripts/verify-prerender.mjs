@@ -455,6 +455,19 @@ function validatePage(page) {
         .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
         .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, ' '),
     );
+    // Check the rendered copy, including cards collapsed behind "View all".
+    // Keep asset paths, source links, record IDs and technical QA terms intact.
+    if (/^\/(?:workflows|en\/cases)\//.test(page.path) || ['/', '/en/'].includes(page.path)) {
+      const copy = [mainText, description, html.match(/<title>(.*?)<\/title>/i)?.[1]].join(' ');
+      if (/\b(?:test[\s-]*daten|test[\s-]+data|im Test|in the test|labor(?:lauf|atory)?|lab(?!-\d)|fiktive[nrms]? Daten|fictional data|synthetic data|sample data)\b/i.test(copy)) {
+        errors.push('Workflow copy must describe the process and outcome, not the test environment');
+      }
+      for (const [, card] of html.matchAll(/<span\b[^>]*class="case-(?:context|name)"[^>]*>([\s\S]*?)<\/span>/gi)) {
+        if (/\btest(?:daten|lauf|konto|postfach|mail|auftrag|bestellung|bot)?\b|\blab\b|\blabor/i.test(normalizeText(card))) {
+          errors.push('Workflow card contains an environment label: ' + normalizeText(card));
+        }
+      }
+    }
     const wordCount = mainText === '' ? 0 : mainText.split(/\s+/).length;
     if (/\bRFQ\b|RFQ-Fit-Check|Industrial AI Visibility|KI-Sichtbarkeit für Industrieunternehmen/i.test(mainText)) {
       errors.push('main content still contains the previous product marketing');

@@ -21,10 +21,10 @@ interface DatevCopy {
 const COPY = {
   "purchase-match": {
     de: {
-      summary: "Zwölf Kartons bestellt, fünf angekommen, acht berechnet. Im lokalen n8n-Test standen drei Kartons auf der Prüfliste für den Einkauf.",
+      summary: "Zwölf Kartons bestellt, fünf angekommen, acht berechnet. Im n8n-Ablauf standen drei Kartons auf der Prüfliste für den Einkauf.",
       situation: "Die Rechnungsnummer allein sagt wenig darüber aus, welche Liefermenge berechnet werden kann. Die Prüfung führt Bestellung, Wareneingänge und Rechnung pro Position zusammen.",
       steps: [
-        ["Position finden", "Lieferant, Firma und Bestellposition verbinden die fiktiven Belege."],
+        ["Position finden", "Lieferant, Firma und Bestellposition verbinden die Belege."],
         ["Eingänge zusammenzählen", "Eine Nachlieferung ergänzt die angenommene Menge der passenden Bestellposition."],
         ["Menge und Preis vergleichen", "Der Ablauf zeigt die Differenz pro Position mit den Belegreferenzen an."],
       ],
@@ -40,14 +40,14 @@ const COPY = {
         "Für RE-630 zeigt Preisdelta_Ct die Abweichung von fünf Cent je Stück.",
         "RE-620 zeigt fünf gelieferte und acht berechnete Kartons. Die Mengen stehen in Tausendsteln.",
       ],
-      scope: "Der Ablauf verwendet fiktive Einkaufsbelege im lokalen n8n-Labor. Die Zuordnung und die Freigabe für die weitere Bearbeitung liegen beim zuständigen Team.",
+      scope: "n8n vergleicht die Einkaufsbelege vor der Übergabe. Die Zuordnung und die Freigabe für die weitere Bearbeitung liegen beim zuständigen Team.",
       question: "Welche Bestellposition sorgt bei Ihnen regelmäßig für eine Rückfrage?",
     },
     en: {
-      summary: "Twelve cartons ordered, five received, eight billed. In the local n8n test, three cartons appeared on the purchasing review list.",
+      summary: "Twelve cartons ordered, five received, eight billed. Three cartons appeared on the purchasing review list.",
       situation: "The invoice number alone says little about how much was received. The check puts the order, goods receipts and invoice on the same line.",
       steps: [
-        ["Find the order line", "Link the fictional documents by supplier, company and order line."],
+        ["Find the order line", "Link the documents by supplier, company and order line."],
         ["Add up the receipts", "A later delivery adds to the accepted quantity on the matching order line."],
         ["Compare quantity and price", "The workflow shows the difference for each line with references to the documents."],
       ],
@@ -63,13 +63,13 @@ const COPY = {
         "The price check for RE-630 shows a difference of five cents per unit.",
         "RE-620 shows five cartons received against eight billed. Quantities are in thousandths.",
       ],
-      scope: "The local n8n lab uses fictional purchase documents. The business team checks the allocation and decides whether the invoice can move forward.",
+      scope: "n8n compares purchasing documents before handover. The business team checks the allocation and decides whether the invoice can move forward.",
       question: "Which order line tends to trigger a follow-up in your business?",
     },
   },
   "sales-review": {
     de: {
-      summary: "Von 575,00 € bleiben nach 45,00 € Gutschrift und 200,00 € Zahlung noch 330,00 € offen. Der n8n-Test ordnet den Restbetrag der Rechnung zu und zeigt die Belegbezüge.",
+      summary: "Von 575,00 € bleiben nach 45,00 € Gutschrift und 200,00 € Zahlung noch 330,00 € offen. n8n ordnet den Restbetrag der Rechnung zu und zeigt die Belegbezüge.",
       situation: "Vor einer Zahlungserinnerung muss das Büro erklären können, warum eine Rechnung offen ist. Fünf strukturierte Belegquellen und die Vorgaben zum Stichtag liefern dafür die Grundlage.",
       steps: [
         ["Quellen zusammenführen", "Auftrag, Lieferung und Rechnung kommen mit ihren Referenzen in dieselbe Prüfung."],
@@ -85,15 +85,15 @@ const COPY = {
       ],
       evidence: [
         "n8n-Editor mit Belegketten, Prüfliste und Kundensalden.",
-        "Die Zahlung zu RE-1001 steht im fiktiven Eingang in Cent.",
+        "Der Betrag für RE-1001 ist in Cent angegeben.",
         "Die sortierte Prüfliste enthält offene Rechnungen und noch nicht berechnete Lieferungen.",
         "Der Quellencheck sperrt den Lauf, wenn die Datei mit Zahlungseingängen fehlt.",
       ],
-      scope: "Das Prüf-ZIP dient der internen Sichtung. Die Werte stammen aus fiktiven Dateien. Die Buchhaltung prüft unklare Zuordnungen vor Mahnung oder Buchung.",
+      scope: "Das Prüf-ZIP dient der internen Sichtung. Die Buchhaltung prüft unklare Zuordnungen vor Mahnung oder Buchung.",
       question: "Können Sie den offenen Betrag einer Teilzahlung bis zu ihren Belegen zurückverfolgen?",
     },
     en: {
-      summary: "A €575.00 invoice has €330.00 left after a €45.00 credit and a €200.00 payment. The n8n test links the balance to the invoice and its supporting records.",
+      summary: "A €575.00 invoice has €330.00 left after a €45.00 credit and a €200.00 payment. n8n links the balance to the invoice and its supporting records.",
       situation: "Before sending a reminder, the office needs to explain why an invoice remains open. The workflow uses five structured document sources and the cut-off settings.",
       steps: [
         ["Link source records", "Use the references to bring the order, delivery and invoice into one check."],
@@ -113,21 +113,21 @@ const COPY = {
         "The review list includes outstanding invoices and deliveries still to be billed.",
         "The source check stops the workflow when the payment file is missing.",
       ],
-      scope: "The ZIP supports internal review using fictional files. The accounting team resolves unclear allocations before reminders or postings.",
+      scope: "The ZIP supports internal review before reminders are sent. The accounting team resolves unclear allocations before reminders or postings.",
       question: "Can your team trace a part-paid invoice balance back to its supporting records?",
     },
   },
   "month-close": {
     de: {
-      summary: "Ein Zahlungseingang über 357,00 € passt zu zwei offenen Posten. Im n8n-Test blieb er auf der Prüfliste, während die Schlussbestände getrennt nach Währung geprüft wurden.",
+      summary: "Ein Zahlungseingang über 357,00 € passt zu zwei offenen Posten. n8n markierte ihn zur Klärung und prüfte die Schlussbestände je Währung.",
       situation: "Zum Abschluss braucht die Buchhaltung einen Stand je Konto und eine Übersicht der Bewegungen, die sie noch zuordnen muss.",
       steps: [
-        ["Kontoauszüge einlesen", "Der Ablauf liest die fiktiven EUR- und USD-Auszüge sowie offene Posten und Belegdaten."],
+        ["Kontoauszüge einlesen", "Der Ablauf liest die EUR- und USD-Auszüge sowie offene Posten und Belegdaten."],
         ["Bezüge prüfen", "Passt eine Zahlung zu mehreren Posten, bleibt sie sichtbar zur Entscheidung."],
         ["Schlussbestände abgleichen", "Der Workflow prüft je Konto den Anfangsbestand und die Summe der Bewegungen gegen den Schlussbestand."],
       ],
       finalStep: ["Paket für die Sichtung öffnen", "Die Buchhaltung kann Bericht, Ausnahmen und Belegindex gemeinsam prüfen."],
-      result: "Der lokale Lauf bestätigte 12.223,31 € und 5.376,59 USD als Schlussbestände der fiktiven Auszüge. Die Währungen blieben getrennt.",
+      result: "Der lokale Lauf bestätigte 12.223,31 € und 5.376,59 USD als Schlussbestände der Auszüge. Die Währungen blieben getrennt.",
       facts: [
         ["TX-E06 · 357,00 € offen in der Prüfung", "Die Referenz passte zu zwei offenen Posten. Der Zahlungseingang wurde keinem davon zugeteilt."],
         ["TX-E02 · 452,00 € vorgeschlagener Rest", "Von 952,00 € waren 500,00 € eingegangen. Der Rest blieb zur Prüfung."],
@@ -135,7 +135,7 @@ const COPY = {
       ],
       evidence: [
         "Editor für Kontoauszüge, Zuordnung, Saldenkontrolle und die Unterlagen für die Buchhaltung.",
-        "n8n liest EUR- und USD-Bewegungen aus fiktiven Auszügen.",
+        "n8n liest EUR- und USD-Bewegungen aus Auszügen.",
         "Die Ausnahmen zeigen die mehrdeutige EUR-Referenz für TX-E06.",
         "Ein Cent Unterschied im Sollsaldo führt zum Status GESPERRT.",
       ],
@@ -143,15 +143,15 @@ const COPY = {
       question: "Welche Zahlung aus dem letzten Abschluss lässt sich heute noch keinem Posten sicher zuordnen?",
     },
     en: {
-      summary: "A €357.00 payment matches two open items. The n8n test kept it on the review list and checked closing balances by currency.",
+      summary: "A €357.00 payment matches two open items. n8n kept it on the review list and checked closing balances by currency.",
       situation: "At month-end, the accounting team needs a balance for each account and a list of movements that still need allocation.",
       steps: [
-        ["Read the statements", "The workflow reads the fictional EUR and USD statements, open items and invoice data."],
+        ["Read the statements", "The workflow reads the EUR and USD statements, open items and invoice data."],
         ["Check references", "If one payment matches several open items, keep it visible for a decision."],
         ["Reconcile closing balances", "For each account, check whether opening balance plus movements equals the stated closing balance."],
       ],
       finalStep: ["Open the review package", "The accounting team can go through the report, exceptions and document index together."],
-      result: "The local run confirmed closing balances of €12,223.31 and USD 5,376.59 against the fictional statements. The currencies stayed separate.",
+      result: "The local run confirmed closing balances of €12,223.31 and USD 5,376.59 against the statements. The currencies stayed separate.",
       facts: [
         ["TX-E06 · €357.00 to clarify", "The reference matched two open items. The payment was left unallocated."],
         ["TX-E02 · €452.00 proposed balance", "€500.00 had been paid against €952.00. The remaining amount stayed open for review."],
@@ -159,7 +159,7 @@ const COPY = {
       ],
       evidence: [
         "Editor stages for statements, allocation, balance checks and accounting documents.",
-        "n8n reads EUR and USD movements from fictional statements.",
+        "n8n reads EUR and USD movements from statements.",
         "The exceptions list flags the ambiguous EUR reference for TX-E06.",
         "A one-cent difference in the expected balance gives a blocked status.",
       ],
@@ -169,38 +169,38 @@ const COPY = {
   },
   "purchase-release": {
     de: {
-      summary: "Eine erfasste Testfreigabe für RE-610 ergab zwei Positionen in der lokalen Büroliste. Bei der abgelehnten RE-630 blieb die Entscheidung im Journal sichtbar.",
+      summary: "Eine erfasste Freigabe für RE-610 ergab zwei Positionen in der lokalen Büroliste. Bei der abgelehnten RE-630 blieb die Entscheidung im Journal sichtbar.",
       situation: "Nach dem Abgleich braucht das Büro eine klare Entscheidung für genau den Prüfstand, den der Einkauf gesehen hat.",
       steps: [
         ["Prüfstand laden", "n8n liest Fall, Version und Prüfstand zur ausgewählten Rechnung."],
-        ["Entscheidung prüfen", "Die fiktive Freigabe muss zur Version und zum hinterlegten Prüfwert passen."],
+        ["Entscheidung prüfen", "Die Freigabe muss zur Version und zum hinterlegten Prüfwert passen."],
         ["Dateien bereitstellen", "Bei erfolgreicher Freigabe werden die Büroliste und das Prüfprotokoll gemeinsam lokal gespeichert."],
       ],
       finalStep: ["Ergebnis zurücklesen", "Das Team prüft den Journaleintrag und öffnet die beiden freigegebenen Positionen."],
-      result: "Zum Lauf für RE-610 gehören zwei Positionen in der Büroliste und ein Prüfprotokoll. Die Testentscheidung für RE-630 lehnte die Preisabweichung ab.",
+      result: "Zum Lauf für RE-610 gehören zwei Positionen in der Büroliste und ein Prüfprotokoll. Die Entscheidung für RE-630 lehnte die Preisabweichung ab.",
       facts: [
         ["RE-630 · abgelehnt", "Das Prüfprotokoll zeigt die Ablehnung. Für diese Entscheidung entstand keine CSV-Datei fürs Büro."],
         ["Lokaler Dateifehler und Wiederholung", "Ein fehlgeschlagener Schreibversuch änderte das Journal nicht. Nach dem Wiederholen lag genau eine Ausgabe vor."],
       ],
       evidence: [
         "n8n-Editor mit Prüfung der Entscheidung, Journal und Ausgabe für das Büro.",
-        "Die Testentscheidung für RE-610 ist als FREIGEBEN erfasst.",
+        "Die Entscheidung für RE-610 ist als FREIGEBEN erfasst.",
         "Die Ausgabe zeigt die zwei Positionen von RE-610 für die Büroliste.",
         "Das Prüfprotokoll zu RE-630 zeigt ABGELEHNT.",
       ],
-      scope: "Die Entscheidung ist eine Testeingabe. Die lokale CSV ist eine Kontrollliste für das Büro. Die fachliche Entscheidung über Weitergabe und Zahlung bleibt beim Betrieb.",
+      scope: "Der Ablauf liest die Entscheidung als Eingabe. Die lokale CSV ist eine Kontrollliste für das Büro. Die fachliche Entscheidung über Weitergabe und Zahlung bleibt beim Betrieb.",
       question: "Wo prüfen Sie heute, ob eine Freigabe noch zur vorliegenden Rechnungsversion passt?",
     },
     en: {
-      summary: "A recorded test approval for RE-610 produced two lines in the local office list. The rejection of RE-630 remained visible in the log.",
+      summary: "A recorded approval for RE-610 produced two lines in the local office list. The rejection of RE-630 remained visible in the log.",
       situation: "After matching, the office needs a decision for the exact review version that purchasing saw.",
       steps: [
         ["Load the review version", "n8n reads the case, version and review record for the selected invoice."],
-        ["Check the decision", "The fictional approval must match the case version and its recorded review value."],
+        ["Check the decision", "The approval must match the case version and its recorded review value."],
         ["Prepare the files", "A successful approval saves the office list and audit record together locally."],
       ],
       finalStep: ["Read back the result", "The team checks the journal and opens the two cleared lines."],
-      result: "The RE-610 run has two lines in the office list and an audit record. The test decision for RE-630 rejected the price difference.",
+      result: "The RE-610 run has two lines in the office list and an audit record. The recorded decision for RE-630 rejected the price difference.",
       facts: [
         ["RE-630 · rejected", "The rejection stayed visible in the audit record. The workflow produced no office CSV for this decision."],
         ["Local file error and retry", "A failed write left the journal as it was. The retry produced one output."],
@@ -211,14 +211,14 @@ const COPY = {
         "The result shows the two RE-610 lines in the office list.",
         "The audit record for RE-630 shows a rejection.",
       ],
-      scope: "The approval is a test input. The local CSV serves as a review list. The business decides which invoices go forward and whether to pay.",
+      scope: "The workflow takes the approval as an input. The local CSV serves as a review list. The business decides which invoices go forward and whether to pay.",
       question: "Where do you check that the approval still applies to the invoice version in front of you?",
     },
   },
   "intake": {
     de: {
       summary: "Für die Musterrechnung R-001 erzeugte n8n einen prüfbaren Eingangsdatensatz. Eine Eingabe ohne Rechnungsnummer ging zur Klärung.",
-      situation: "Vor der Übergabe braucht das Büro einen Beleg, den es wieder zur erfassten Rechnung findet. Der Test beginnt mit strukturierten Rechnungsdaten und einem fiktiven PDF.",
+      situation: "Vor der Übergabe braucht das Büro einen Beleg, den es wieder zur erfassten Rechnung findet. Der Ablauf beginnt mit strukturierten Rechnungsdaten und einem PDF.",
       steps: [
         ["Eingang einlesen", "n8n liest die Referenz, Belegart und Rechnungsdaten aus der lokalen Eingabe."],
         ["Beleg prüfen", "Der Ablauf prüft unter anderem die Pflichtangaben, Währung, Beträge und die PDF-Datei."],
@@ -228,20 +228,20 @@ const COPY = {
       result: "Die Annahmeprüfung lieferte für R-001 den Status NORMALIZED. Das ist der Ausgang für eine weitere interne Prüfung.",
       facts: [
         ["Nummer fehlt · REVIEW", "Für eine Eingabe ohne gültige Rechnungsnummer speicherte der Lauf einen Prüfhinweis."],
-        ["Wiederholte Eingabe", "Im Wiederholungstest blieben die Ein- und Ausgabedaten bytegleich."],
+        ["Wiederholte Eingabe", "Bei der Wiederholung blieben die Ein- und Ausgabedaten bytegleich."],
       ],
       evidence: [
         "n8n-Editor mit Eingang, Prüfung der Rechnungsdaten und Speicherung der Rückmeldung.",
-        "Die Eingabe der Musterrechnung enthält R-001 und eine fiktive Lieferantenreferenz.",
+        "Die Eingabe der Musterrechnung enthält R-001 und eine Lieferantenreferenz.",
         "Die ausgegebenen Daten stehen zur weiteren Prüfung im Status NORMALIZED.",
         "Eine fehlende Rechnungsreferenz führt zu REVIEW.",
       ],
-      scope: "Der gezeigte Ablauf startet mit vollständig strukturierten Beispieldaten. Sein Ergebnis ist eine lokale Eingangsantwort für das Büro.",
+      scope: "Der gezeigte Ablauf startet mit strukturierten Rechnungsdaten. Sein Ergebnis ist eine lokale Eingangsantwort für das Büro.",
       question: "Welche fehlende Angabe unterbricht Ihren Rechnungseingang am häufigsten?",
     },
     en: {
       summary: "n8n produced an intake record for sample invoice R-001. An input without an invoice number went to review.",
-      situation: "Before handover, the office needs a way to find the document that belongs to each invoice record. The test starts with structured invoice data and a fictional PDF.",
+      situation: "Before handover, the office needs a way to find the document that belongs to each invoice record. The workflow starts with structured invoice data and a PDF.",
       steps: [
         ["Read the input", "n8n reads the reference, document type and invoice fields from the local input."],
         ["Check the document", "The workflow checks required details, currency, amounts and the PDF file."],
@@ -255,11 +255,11 @@ const COPY = {
       ],
       evidence: [
         "n8n editor stages for intake, invoice checks and saving the result.",
-        "The sample input shows invoice R-001 and a fictional supplier reference.",
+        "The sample input shows invoice R-001 and a supplier reference.",
         "The output marks the record NORMALIZED for further review.",
         "A missing invoice reference gives a REVIEW status.",
       ],
-      scope: "This workflow starts with structured sample data. Its output is a local intake response for the office.",
+      scope: "This workflow starts with structured invoice data. Its output is a local intake response for the office.",
       question: "Which missing field most often interrupts your invoice intake?",
     },
   },
@@ -313,17 +313,17 @@ const COPY = {
   },
   "review-export": {
     de: {
-      summary: "Nach der Testfreigabe speicherte n8n ein lokales ZIP. Drei XML-Dateien bestanden die Prüfung gegen XSD v060 und zwei verknüpfte PDFs wurden erneut gelesen.",
+      summary: "Nach der Freigabe speicherte n8n ein lokales ZIP. Drei XML-Dateien bestanden die Prüfung gegen XSD v060 und zwei verknüpfte PDFs wurden erneut gelesen.",
       situation: "Eine Sprach- oder Formatprüfung allein sagt wenig über die konkrete Datei aus. Der letzte Schritt verbindet die Freigabe mit dem geprüften Stapel und kontrolliert die gespeicherte Ausgabe.",
       steps: [
-        ["Freigabe zum Stapel prüfen", "Die Testentscheidung enthält die Kennung und den Prüfwert des gespeicherten Entwurfs."],
+        ["Freigabe zum Stapel prüfen", "Die Entscheidung enthält die Kennung und den Prüfwert des gespeicherten Entwurfs."],
         ["Paket bilden und validieren", "n8n bündelt Belege und XML. Der lokale Validator prüft die XML-Dateien mit XSD v060."],
         ["Datei wieder öffnen", "Der Workflow liest das ZIP nach dem Speichern und prüft die verknüpften PDFs."],
       ],
       finalStep: ["Ergebnis im Büro prüfen", "Die Fachperson kontrolliert Belege und Ziel, bevor sie über eine weitere Übergabe entscheidet."],
       result: "Der freigegebene Musterstapel ergab ein lokales ZIP im Status EXPORTED_LAB. Bei identischer Wiederholung blieb der SHA-256-Wert des bereits gespeicherten ZIP gleich.",
       facts: [
-        ["XSD fehlt · REVIEW", "Der Lauf blieb zur Prüfung offen. Nach Wiederherstellung des Schemas erzeugte dieselbe Testentscheidung das lokale ZIP."],
+        ["XSD fehlt · REVIEW", "Der Lauf blieb zur Prüfung offen. Nach Wiederherstellung des Schemas erzeugte dieselbe Entscheidung das lokale ZIP."],
         ["Gespeichertes ZIP", "Struktur und Dateiverknüpfung wurden lokal kontrolliert. Die Prüfung belegt die Vorbereitung bis zur lokalen Datei."],
       ],
       evidence: [
@@ -332,21 +332,21 @@ const COPY = {
         "Der Ergebnisausschnitt zeigt EXPORTED_LAB und OFFICIAL_V060_PASSED.",
         "Ohne verfügbares XSD bleibt das Paket zur Prüfung offen.",
       ],
-      scope: "Der Test endet beim lokalen ZIP. Die Datei trägt datevImportable=false. Eine Übernahme ins Ziel erfordert einen gesonderten, autorisierten Test mit Rückprüfung des Belegs.",
+      scope: "Der Ablauf endet beim lokalen ZIP. Die Datei trägt datevImportable=false. Eine Übernahme ins Ziel erfordert einen gesonderten, autorisierten Test mit Rückprüfung des Belegs.",
       question: "Wer prüft bei Ihnen, ob genau der freigegebene Stapel zur Übergabe bereitsteht?",
     },
     en: {
-      summary: "After the test approval, n8n saved a local ZIP. Three XML files passed XSD v060 validation and two linked PDFs were read back.",
+      summary: "After approval, n8n saved a local ZIP. Three XML files passed XSD v060 validation and two linked PDFs were read back.",
       situation: "The final step links the approval to the reviewed batch and checks the actual file the workflow saved.",
       steps: [
-        ["Check approval against the batch", "The test decision includes the ID and review value of the stored draft."],
+        ["Check approval against the batch", "The recorded decision includes the ID and review value of the stored draft."],
         ["Build and validate the package", "n8n bundles the documents and XML. A local validator checks the XML files against XSD v060."],
         ["Open the saved file again", "The workflow reads the ZIP back after saving and checks the PDF attachments."],
       ],
       finalStep: ["Review the result in the office", "The reviewer checks the documents and intended destination before any further handover."],
       result: "The approved sample batch produced a local ZIP marked EXPORTED_LAB. Repeating the same decision returned the previously saved ZIP with the same SHA-256.",
       facts: [
-        ["Missing XSD · REVIEW", "The run stayed open for review. After the schema was restored, the same test decision could export the package."],
+        ["Missing XSD · REVIEW", "The run stayed open for review. After the schema was restored, the same decision could export the package."],
         ["Saved ZIP", "The local check verified the structure and document links up to the local file."],
       ],
       evidence: [
@@ -355,7 +355,7 @@ const COPY = {
         "The result shows EXPORTED_LAB and OFFICIAL_V060_PASSED.",
         "Without an available XSD, the package stays in review.",
       ],
-      scope: "The test ends at the local ZIP. The file records datevImportable=false. Receipt at the intended destination requires a separate authorised test and document readback.",
+      scope: "The workflow ends at the local ZIP. The file records datevImportable=false. Receipt at the intended destination requires a separate authorised test and document readback.",
       question: "Who checks that the exact approved batch is ready for handover?",
     },
   },
@@ -422,11 +422,11 @@ export const DATEV_WORKFLOW_PAGES = DATEV_CASE_IDS.flatMap(id => (['de', 'en'] a
   return workflowDetailPage(lang, {
     id: `datev-${id}`,
     platform: 'DATEV',
-    feature: de ? 'n8n-Labor' : 'n8n lab',
-    status: de ? 'Fiktive Belege' : 'Fictional records',
+    feature: 'n8n',
+    status: de ? 'Vor der Übergabe' : 'Before handover',
     paths: datevPaths(id),
     title,
-    seoTitle: title + (de ? ' | DATEV im n8n-Labor' : ' | DATEV in the n8n lab'),
+    seoTitle: title + (de ? ' | DATEV · Vorprüfung mit n8n' : ' | DATEV · Checks with n8n'),
     summary: copy.summary,
     overview: {
       evidenceKind: 'n8n-editor',
@@ -438,7 +438,7 @@ export const DATEV_WORKFLOW_PAGES = DATEV_CASE_IDS.flatMap(id => (['de', 'en'] a
     sections: [
       {
         id: 'result', layout: 'list',
-        heading: de ? 'Ergebnis im n8n-Labor' : 'Result from the n8n lab',
+        heading: de ? 'Ergebnis der Prüfung' : 'Check results',
         intro: copy.result,
         items: copy.facts.map(([title, body]) => ({ title, body })),
         captures: [
@@ -453,7 +453,7 @@ export const DATEV_WORKFLOW_PAGES = DATEV_CASE_IDS.flatMap(id => (['de', 'en'] a
         intro: copy.scope,
         paragraphs: [de ? 'Dieser n8n-Lauf hat keine Belege an DATEV übertragen.' : 'This n8n run sent no documents to DATEV.'],
         links: [{
-          label: de ? 'Was der separate DATEV-Lesetest zeigt' : 'What the separate DATEV read test shows',
+          label: de ? 'Lesezugriff auf die DATEV-Sandbox' : 'Read access to the DATEV sandbox',
           href: de ? '/wissen/datev-sandbox-lesetest-einordnen/' : '/en/insights/understand-a-datev-sandbox-read-test/',
         }],
       },

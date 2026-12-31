@@ -397,7 +397,7 @@ const guides: readonly PracticeGuide[] = [
         "Die Abfrage nach einer Statusänderung und nach der Abmeldung wiederholen. Auch dann prüfen, ob die Antworten zur vereinbarten Regel passen.",
       ],
       result: "Eine von neun Abfragen lieferte Rechnungsdaten",
-      context: "Ein eigener lokaler Adapter nutzte das MCP SDK und las die Tryton-Testdatenbank schreibgeschützt. Für LAB-2026-028 prüfte ich beide Rollen und wiederholte Abfragen nach dem Storno und der Abmeldung.",
+      context: "Ein eigener lokaler Adapter nutzte das MCP SDK und las die lokale Tryton-Datenbank schreibgeschützt. Für LAB-2026-028 prüfte ich beide Rollen und wiederholte Abfragen nach dem Storno und der Abmeldung.",
       rows: [
         ["Erfassungsrolle · Entwurf", "ROLE_DENIED"],
         ["Prüfrolle · Entwurf", "Zwei Positionen und 124,35 € netto"],

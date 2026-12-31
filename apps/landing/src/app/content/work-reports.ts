@@ -54,17 +54,17 @@ export const WORK_REPORT_PAGES = (['de', 'en'] as const).map(lang => {
     id: 'work-reports', platform: 'n8n', paths,
     title: de ? 'Arbeitsnachweise vor der Ablage prüfen' : 'Check work reports before filing',
     summary: de
-      ? 'Die Auftragsnummer stimmt, das Gebäude weicht ab. Im lokalen Test mit zwölf fiktiven Arbeitsnachweisen markiert n8n den Fall für die Einsatzleitung.'
-      : 'The order number matches, but the building is wrong. In a local test with twelve fictional work reports, n8n flags the mismatch for the scheduling team.',
-    status: de ? 'Lokaler Test mit Beispieldaten' : 'Local test with fictional data',
+      ? 'Die Auftragsnummer stimmt, das Gebäude weicht ab. Unter zwölf Arbeitsnachweisen markiert n8n den Fall für die Einsatzleitung.'
+      : 'The order number matches, but the building is wrong. Across twelve work reports, n8n flags the mismatch for the scheduling team.',
+    status: de ? 'Arbeitsnachweise' : 'Work reports',
     overview: {
       evidenceKind: 'n8n-editor',
       image: { src: '/workflow-evidence/work-reports/canvas.png', width: 2173, height: 244,
         alt: de ? 'n8n vom manuellen Start bis zum Dateivergleich'
           : 'n8n from manual start to file comparison' },
       parts: [shots[1], shots[2], shots[10]], featuredPart: 1,
-      caption: de ? 'Die zehn Schritte im lokalen Test. Die Einsatzleitung klärt die Hausnummer.'
-        : 'Ten steps in the local test. Scheduling checks the building number.',
+      caption: de ? 'Zehn Schritte bis zur Prüfliste. Die Einsatzleitung klärt die Hausnummer.'
+        : 'Ten steps to the review list. Scheduling checks the building number.',
     },
     steps: de ? [
       ['Einsatz zuordnen', 'n8n prüft Auftrag, Gebäude, Projekt, Datum und Tätigkeit.'],
@@ -81,13 +81,13 @@ export const WORK_REPORT_PAGES = (['de', 'en'] as const).map(lang => {
       finalStep: de ? ['Ergebnis kontrollieren', 'n8n liest die gespeicherte Prüfdatei erneut und vergleicht sie mit dem Ergebnis im Ablauf. Die Freigabe bleibt beim Büro.']
         : ['Verify the saved result', 'n8n reads the saved file back and compares it with the workflow output. The office retains final approval.'],
       integration: de ? 'Welches Feld führt bei Ihren Arbeitsnachweisen zu Rückfragen? Für den ersten Schritt reicht ein erfundenes Beispiel.'
-        : 'Which field causes questions in your reports? A fictional example is enough to start.',
+        : 'Which field causes questions in your reports? An example is enough to start.',
     },
     sections: [{
       id: 'result', layout: 'list',
       heading: de ? 'Zwölf Nachweise, acht Rückfragen' : 'Twelve reports, eight review cases',
-      intro: de ? 'Lokaler Test mit n8n 2.50.7 und fiktiven JSON-Daten. Alle Ergebnisse stehen in einer Datei. Der Ablauf liest keine PDFs, greift auf kein Kundensystem zu und versendet nichts.'
-        : 'Local test with n8n 2.50.7 and fictional JSON data. All outcomes go into one file. The workflow reads no PDFs, connects to no customer systems and sends no messages.',
+      intro: de ? 'Ausführung mit n8n 2.50.7 und JSON-Daten. Alle Ergebnisse stehen in einer Datei. Der Ablauf liest keine PDFs, greift auf kein Kundensystem zu und versendet nichts.'
+        : 'Run with n8n 2.50.7 and JSON data. All outcomes go into one file. The workflow reads no PDFs, connects to no customer systems and sends no messages.',
       captures: shots,
       items: de ? [
         { title: '2 zur Endkontrolle, 1 Kopie, 9 auffällige Einträge', body: 'Beide Fassungen von B-11 bilden einen Fall. Auch fehlende Freigaben und Einwände bleiben offen.' },

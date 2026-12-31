@@ -16,8 +16,8 @@ export function unloadingSection(lang: PageLanguage): PageSection {
       id: 'stuttgart-unloading',
       title: de ? 'Entladezeit an der Messe Stuttgart prüfen' : 'Check an unloading slot at Messe Stuttgart',
       body: de
-        ? 'Der Lkw kommt um 10:15 Uhr. Das Zeitfenster endet um 10:00 Uhr. Wie früh erkennt die Disposition den Konflikt im lokalen Test?'
-        : 'The truck is due at 10:15. Its slot ends at 10:00. How much time does dispatch have to act in this local test?',
+        ? 'Der Lkw kommt um 10:15 Uhr. Das Zeitfenster endet um 10:00 Uhr. Wie früh erkennt die Disposition den Konflikt?'
+        : 'The truck is due at 10:15. Its slot ends at 10:00. How much time does dispatch have to act?',
       link: { label: de ? 'Zeitvergleich ansehen' : 'Compare arrival times', href: paths[de ? 0 : 1] },
     }],
   };
@@ -27,7 +27,7 @@ const walkthroughs: Record<PageLanguage, WorkflowWalkthrough> = {
   de: {
     steps: [
       ['Ankunft vergleichen', 'R04 verspätet sich um 50 Minuten. 09:00 Uhr gilt als pünktlich, 10:00 Uhr als zu spät.'],
-      ['Belege prüfen', 'Halle und Buchung müssen passen. Ein Reservierungsschein ersetzt keinen Einfahrtsschein. Beide Quellen dürfen im Test höchstens 30 Minuten alt sein.'],
+      ['Belege prüfen', 'Halle und Buchung müssen passen. Ein Reservierungsschein ersetzt keinen Einfahrtsschein. Beide Quellen dürfen höchstens 30 Minuten alt sein.'],
       ['Grund anzeigen', 'R04 erscheint mit LATE, Buchungsreferenz, beiden Ankunftszeiten und 30 Minuten Vorlauf.'],
     ],
     run: 'In 3 getrennten lokalen Profilen ergaben 6 Ausführungen mit 8 Knoten dieselben Ergebnisse wie die zwei gezeigten Läufe mit 9 Knoten in n8n 2.50.7.',
@@ -63,7 +63,7 @@ function unloadingPage(lang: PageLanguage) {
     summary: de
       ? 'Um 08:30 Uhr erfährt die Disposition, dass der Lkw um 10:15 statt um 09:25 Uhr an der Messe Stuttgart ankommt. Gebucht ist die Entladung von 09:00 bis 10:00 Uhr.'
       : 'At 08:30, dispatch learns that a truck due at Messe Stuttgart at 09:25 will arrive at 10:15. Its unloading slot runs from 09:00 to 10:00.',
-    status: de ? 'Lokaler Test mit fiktiven Daten' : 'Local test with synthetic data',
+    status: de ? 'Zeitfenster und Einfahrt' : 'Time slot and entry',
     overview: {
       evidenceKind: 'n8n-editor',
       image: labImage('unloading', 2029, 809,

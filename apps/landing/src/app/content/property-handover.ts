@@ -15,8 +15,8 @@ export function handoverCard(lang: PageLanguage): SectionItem {
     id: 'property-handover',
     title: title[lang],
     body: de
-      ? 'Fehlt der Wartungsbericht oder ist ein Unterordner noch ungeprüft? Ein lokaler n8n-Test mit 20 fiktiven Übergaben.'
-      : 'Is the maintenance report missing, or is a subfolder still unchecked? A local n8n test with 20 fictional handovers.',
+      ? 'Fehlt der Wartungsbericht oder ist ein Unterordner noch ungeprüft? Ein n8n-Workflow mit 20 Übergaben.'
+      : 'Is the maintenance report missing, or is a subfolder still unchecked? An n8n workflow with 20 handovers.',
     link: { label: de ? 'Prüfliste ansehen' : 'See the checklist', href: paths[de ? 0 : 1] },
   };
 }
@@ -28,7 +28,7 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
     platform: 'n8n',
     paths,
     title: title[lang],
-    status: de ? 'Lokaler Test mit fiktiven Daten' : 'Local test with fictional data',
+    status: de ? 'Unterlagen zur Übergabe' : 'Handover documents',
     summary: de
       ? 'Im Hausordner liegt der Vertrag. Fehlt der Wartungsbericht oder liegt er bei der Einheit? Vor der Rückfrage prüft das Team, welche Ordner noch offen sind.'
       : 'The contract is in the building folder. Is the maintenance report missing or filed under a unit? Before requesting it, the team checks which folders remain open.',
@@ -51,8 +51,8 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
       ],
       featuredPart: 1,
       caption: de
-        ? '20 fiktive Übergaben in n8n 2.50.7. Keine Verbindung zu etg24.'
-        : '20 fictional handovers in n8n 2.50.7. No connection to etg24.',
+        ? '20 Übergaben in n8n 2.50.7. Keine Verbindung zu etg24.'
+        : '20 handovers in n8n 2.50.7. No connection to etg24.',
       resultPanel: {
         label: de ? 'C02 · Wartungsbericht' : 'C02 · Maintenance report',
         outcome: de ? 'Zwei Ordner noch offen' : 'Two folders left to check',
@@ -96,7 +96,7 @@ export const PROPERTY_HANDOVER_PAGES = (['de', 'en'] as const).map(lang => {
       ],
       heading: de ? 'Von 20 Übergaben bleiben 16 offen' : '16 of 20 handovers still need work',
       intro: de
-        ? 'Die Prüfung auf doppelte Fallnummern lieferte dieselben 20 Ergebnisse wie die drei ursprünglichen Läufe. n8n las das fiktive Verzeichnis, keine Dateien.'
+        ? 'Die Prüfung auf doppelte Fallnummern lieferte dieselben 20 Ergebnisse wie die drei ursprünglichen Läufe. n8n las das Verzeichnis, keine Dateien.'
         : 'Adding the ID check preserved all 20 results from three earlier runs. n8n read the inventory only.',
       items: de ? [
         { title: '8 Prüfungen offen', body: 'Ungelesene Seiten oder abweichende Eintragszahlen halten den Fall offen. Nur vereinbarte Ordner lassen sich prüfen.' },

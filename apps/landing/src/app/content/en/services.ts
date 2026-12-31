@@ -62,7 +62,7 @@ export const ANGULAR_DEVELOPMENT_EN = {
       id: 'design-systems',
       navigationLabel: 'Menz UI',
       heading: 'Try the components in Menz UI',
-      paragraphs: ['My independent open-source project demonstrates components for chat, approvals and error states using sample data.'],
+      paragraphs: ['My independent open-source project demonstrates components for chat, approvals and error states.'],
       links: [
         { label: 'Try Menz UI', href: 'https://hugomenz.github.io/menz-design-system/', external: true },
         { label: 'View source on GitHub', href: 'https://github.com/hugomenz/menz-design-system', external: true },
@@ -138,7 +138,7 @@ export const GITHUB_COPILOT_EN = {
   ],
   hero: {
     h1: 'Testing document and order checks',
-    lead: 'Can AI read an invoice? What happens when an order contains a suspicious instruction? I ran the following tests separately using sample data.',
+    lead: 'Can AI read an invoice? What happens when an order contains a suspicious instruction? These two workflows run independently.',
     primaryCta: contactAction('en', 'process-automation', 'Discuss your workflow'),
     secondaryCta: { label: 'Back to process automation', href: PAGE_PAIRS.automation[1] },
   },
@@ -163,7 +163,7 @@ export const GITHUB_COPILOT_EN = {
           id: 'handover',
           title: 'A suspicious instruction in an order',
           body: 'A rule in Make stopped the sample order before the AI call. No new record was created. The test covered structured order data only. It did not cover emails or PDFs.',
-          link: { label: 'See the Make test result', href: '/en/cases/make/order-review/#result' },
+          link: { label: 'See the result in Make', href: '/en/cases/make/order-review/#result' },
         },
       ],
       layout: 'list',
@@ -205,7 +205,7 @@ export const PROCESS_AUTOMATION_EN = {
     'en',
     '/en/process-automation/',
     'Automate Order Entry and Office Workflows | Hugo Martin',
-    'Enter customer orders in your ERP and detect duplicates. In a local Dolibarr test, submitting the same order twice left one draft.',
+    'Enter customer orders in your ERP and detect duplicates. In Dolibarr, submitting the same order twice left one draft.',
     PAGE_PAIRS.automation,
   ),
   header: pageHeader('en', PAGE_PAIRS.automation[0], 'process-automation'),
@@ -235,8 +235,8 @@ export const PROCESS_AUTOMATION_EN = {
       heading: 'What happens if the same order arrives twice?',
       intro: '2 submissions · 1 draft',
       paragraphs: [
-        'In a local Dolibarr test, submitting the same sample order twice in succession left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.',
-        'In a separate Make test, two AI agents checked a structured sample order. It remained pending human review.',
+        'In Dolibarr, submitting the same sample order twice in succession left one draft with two line items totalling 170.00 € net. Nothing was sent, paid or posted. Concurrent requests were not tested.',
+        'In a separate Make workflow, two AI agents checked a structured order. It remained pending human review.',
       ],
       evidence: {
         src: '/workflow-evidence/dolibarr-order.png',
@@ -246,12 +246,12 @@ export const PROCESS_AUTOMATION_EN = {
         caption: 'Dolibarr · draft order MENZ-PO-001 with two line items.',
       },
       items: [
-        { title: 'Prevent duplicate orders', body: 'Three attempts left one order on file in a local n8n test.', link: { label: 'How the receiver detects retries', href: '/en/process-automation/#n8n-repair-test' } },
+        { title: 'Prevent duplicate orders', body: 'Three attempts in n8n left the receiver with one order.', link: { label: 'How the receiver detects retries', href: '/en/process-automation/#n8n-repair-test' } },
         { title: 'Receipts and e-invoices', body: 'Read invoice information and flag discrepancies for approval.', link: { label: 'Accounting automation', href: PAGE_PAIRS.accounting[1] } },
         { title: 'Extract details from documents', body: 'When document layouts vary, AI can suggest field values. Your team checks them before import.', link: { label: 'Document and order checks', href: PAGE_PAIRS.copilot[1] } },
       ],
       links: [
-        { label: 'View the Dolibarr test', href: PAGE_PAIRS.dolibarr[1] },
+        { label: 'View the Dolibarr draft', href: PAGE_PAIRS.dolibarr[1] },
         { label: 'Check order data with Make', href: '/en/cases/make/order-review/' },
       ],
       layout: 'list',
@@ -271,7 +271,7 @@ export const PROCESS_AUTOMATION_EN = {
       id: 'tools',
       heading: 'Communication & storage',
       intro: 'WhatsApp, Google Drive and Slack are possible connections that still need testing.',
-      paragraphs: ['In a Gmail test inbox, n8n searched for a specific subject line. Telegram intake and the receipt journal were tested in separate runs. Run 51 shows a sample delivery note reaching the journal, not a production ERP connection.'],
+      paragraphs: ['In a Gmail inbox, n8n searched for a specific subject line. Telegram intake and the receipt journal were tested in separate runs. Run 51 shows a sample delivery note reaching the journal, not a production ERP connection.'],
       evidence: {
         src: '/workflow-evidence/captures/telegram-run51.webp',
         width: 565,
@@ -305,7 +305,7 @@ export const PROCESS_AUTOMATION_EN = {
         },
         {
           title: 'Rollback',
-          body: 'I restored the original workflow configuration in the test environment. The log still showed the three attempts and the single stored record.',
+          body: 'I restored the original workflow configuration in the isolated environment. The log still showed the three attempts and the single stored record.',
         },
       ],
       evidence: {
