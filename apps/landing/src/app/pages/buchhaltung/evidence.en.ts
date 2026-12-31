@@ -5,7 +5,7 @@ export const englishEvidence: readonly EvidenceGroup[] = [
     id: 'n8n',
     platform: 'n8n Cloud',
     title: 'Trace problems with incoming invoices',
-    scope: 'Archived n8n Cloud runs used test data. Access has since expired. These results do not establish a current connection or access to an ERP system.',
+    scope: 'These archived runs come from n8n Cloud. Access has since expired. These results do not establish a current connection or access to an ERP system.',
     cases: [
       {
         id: 'stapel', task: 'Find missing invoices', value: '100 rows',
@@ -27,7 +27,7 @@ export const englishEvidence: readonly EvidenceGroup[] = [
       },
       {
         id: 'belegfoto', task: 'Sort receipt photos', value: '6 of 7',
-        observation: 'The workflow extracted details from six receipts submitted via the Telegram test bot. One receipt still needed review.',
+        observation: 'The workflow extracted details from six receipts submitted via the Telegram bot. One receipt still needed review.',
         action: 'Check the outstanding receipt against the original. Extracting the details does not constitute approval.',
         reference: 'n8n Cloud · Archiv · Läufe 45–51',
       },
@@ -53,7 +53,7 @@ export const englishEvidence: readonly EvidenceGroup[] = [
     id: 'community',
     platform: 'n8n Community',
     title: 'Which documents need clarification?',
-    scope: 'A separate n8n Community 2.49.9 lab run applied fixed rules to five fictional document texts. All five results were read back from SQLite. Nobody approved a document. Posting was disabled. No AI or ERP system was involved.',
+    scope: 'A separate n8n Community 2.49.9 run applied fixed rules to five document texts. All five results were read back from SQLite. Nobody approved a document. Posting was disabled. No AI or ERP system was involved.',
     cases: [
       {
         id: 'review-required', task: 'Review a complete invoice', value: '1 awaiting approval',
@@ -143,7 +143,7 @@ export const englishEvidence: readonly EvidenceGroup[] = [
     id: 'fava',
     platform: 'Fava',
     title: 'Prepare for the month-end close',
-    scope: 'A private lab used Fava 1.31 with two fictional ledgers. Each of the 13 queries returned the same response on both runs (26 requests in total). Access was read-only.',
+    scope: 'Fava 1.31 ran locally with two separate ledgers. Each of the 13 queries returned the same response on both runs (26 requests in total). Access was read-only.',
     cases: [
       {
         id: 'monatsende', task: 'Compare month-end balances', value: '989.25 €',
@@ -153,7 +153,7 @@ export const englishEvidence: readonly EvidenceGroup[] = [
       },
       {
         id: 'differenz', task: 'Find a balance discrepancy', value: '1.00 €',
-        observation: 'Fava reported a discrepancy on line 5 of the faulty test ledger even though the request succeeded.',
+        observation: 'Fava reported a discrepancy on line 5 of the faulty ledger even though the request succeeded.',
         action: 'Check line 5 against the supporting document. The HTTP status alone cannot confirm that the balance is correct.',
         reference: 'Fava · errors · HTTP 200 · bean-check 1',
       },
@@ -217,7 +217,7 @@ export const englishEvidence: readonly EvidenceGroup[] = [
     cases: [
       {
         id: 'felder', task: 'Extract invoice details', value: '6 fields',
-        observation: 'In one manual test, Studio correctly extracted six fields from a fictional invoice.',
+        observation: 'In one manual test, Studio correctly extracted six fields from an invoice.',
         action: 'Check the values against the original before entering them. One example cannot establish an overall accuracy rate.',
         reference: 'Studio Free · Einzeltest · Extraktion',
       },

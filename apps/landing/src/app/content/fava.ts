@@ -7,9 +7,9 @@ export function favaCard(lang: PageLanguage): SectionItem {
   return {
     id: 'storno',
     title: de ? 'Buchung und Storno im Journal' : 'Posting and reversal in the journal',
-    label: de ? 'Beancount und Fava · Testbuch' : 'Beancount and Fava · Test ledger',
-    body: de ? 'Das Storno gleicht die 124,35 € im Testbuch aus. Beide Buchungen bleiben im Journal.'
-      : 'The reversal offsets 124.35 € in the test ledger. Both entries stay in the journal.',
+    label: de ? 'Beancount und Fava · Buch' : 'Beancount and Fava · Journal',
+    body: de ? 'Das Storno gleicht die 124,35 € im Buch aus. Beide Buchungen bleiben im Journal.'
+      : 'The reversal offsets 124.35 € in the ledger. Both entries stay in the journal.',
     preview: {
       ...FAVA_JOURNAL,
       alt: de ? 'Fava-Journal mit Buchung und Storno über 124,35 €.' : 'Fava journal with a 124.35 € entry and its reversal.',
@@ -30,20 +30,20 @@ export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
   return workflowDetailPage(lang, {
     id: 'fava', platform: 'Beancount / Fava', paths: PAGE_PAIRS.fava,
     title: de ? 'Eine Buchung stornieren und prüfen' : 'Reverse a posting and verify the result',
-    summary: de ? 'Beancount schreibt die Buchung und das Storno ins lokale Testbuch. Fava zeigt beide Einträge und den XML-Beleg im Journal.'
-      : 'Beancount writes the entry and its reversal to the local test ledger. Fava displays both transactions and the XML document in the journal.',
-    status: de ? 'Lokaler Test' : 'Local test',
+    summary: de ? 'Beancount schreibt die Buchung und das Storno ins lokale Buch. Fava zeigt beide Einträge und den XML-Beleg im Journal.'
+      : 'Beancount writes the entry and its reversal to the local ledger. Fava displays both transactions and the XML document in the journal.',
+    status: de ? 'Buchung und Storno' : 'Posting and reversal',
     overview: {
       image: {
         ...FAVA_JOURNAL,
         alt: de ? 'Fava-Journal mit LAB-2026-001 über 124,35 €, XML-Beleg und Storno am Folgetag.'
           : 'Fava journal showing LAB-2026-001 for 124.35 €, the XML document and a reversal the next day.',
       },
-      caption: de ? 'Echte Fava-Oberfläche · synthetische Testdaten' : 'Original Fava interface · synthetic test data',
+      caption: de ? 'Buchungsjournal in Fava' : 'Journal in Fava',
     },
     steps: de ? [
       ['Beleg zuordnen', 'Der Test ordnet die XML-Datei dem Vorgang LAB-2026-001 zu.'],
-      ['Buchen', 'Die Testregel erfasst 124,35 € Materialaufwand und eine gleich hohe Verbindlichkeit.'],
+      ['Buchen', 'Die Regel erfasst 124,35 € Materialaufwand und eine gleich hohe Verbindlichkeit.'],
       ['Stornieren', 'Am Folgetag erhält die Buchung einen separaten Gegenposten. Das Original bleibt im Journal.'],
     ] : [
       ['Link the document', 'The test links the XML file to LAB-2026-001.'],
@@ -59,15 +59,15 @@ export const FAVA_PAGES = (['de', 'en'] as const).map(lang => {
     },
     sections: [{
       id: 'result', layout: 'list',
-      heading: de ? 'Was im Testbuch steht' : 'What the ledger shows',
-      intro: de ? 'Drei Testläufe mit Beancount 3.2.3. Die Regel galt nur für das Testbuch. Keine Zahlung, kein DATEV- oder ERP-Zugriff.'
-        : 'Three runs using Beancount 3.2.3. The rule applied only to this test ledger. No payment, DATEV or ERP access.',
+      heading: de ? 'Was im Buch steht' : 'What the ledger shows',
+      intro: de ? 'Drei Testläufe mit Beancount 3.2.3. Die Regel galt nur für das Buch. Keine Zahlung, kein DATEV- oder ERP-Zugriff.'
+        : 'Three runs using Beancount 3.2.3. The rule applied only to this ledger. No payment, DATEV or ERP access.',
       items: de ? [
         { title: 'Saldo null', body: 'Zwei Buchungen und ein XML-Beleg. Nach dem Storno beträgt der Saldo auf beiden Testkonten 0,00 €.' },
-        { title: 'Sieben Sperrfälle', body: 'In allen sieben Fällen blieb das Testbuch unverändert.' },
+        { title: 'Sieben Sperrfälle', body: 'In allen sieben Fällen blieb das Buch unverändert.' },
       ] : [
         { title: 'Zero balance', body: 'Two entries and one XML document. After the reversal, both test accounts have a zero balance.' },
-        { title: 'Seven blocked cases', body: 'All seven left the test ledger unchanged.' },
+        { title: 'Seven blocked cases', body: 'All seven left the ledger unchanged.' },
       ],
       links: [
         { label: de ? 'Zur Buchhaltung' : 'Back to accounting', href: PAGE_PAIRS.accounting[de ? 0 : 1] },

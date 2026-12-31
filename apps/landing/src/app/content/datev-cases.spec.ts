@@ -50,7 +50,7 @@ describe('DATEV lab evidence', () => {
         expect(page.seo.canonicalPath).toBe(path);
         expect(page.seo.alternates?.map(entry => entry.path)).toContain(paths[1 - i]);
         expect(page.hero.kicker).toContain('DATEV');
-        expect(page.seo.title).toContain(i === 0 ? 'n8n-Labor' : 'n8n lab');
+        expect(page.seo.title).toContain(i === 0 ? 'DATEV · Vorprüfung mit n8n' : 'DATEV · Checks with n8n');
         const scope = page.sections.find(section => section.id === 'scope')!;
         expect(scope.paragraphs?.[0]).toContain(i === 0 ? 'keine Belege an DATEV' : 'no documents to DATEV');
         const readTest = findPageByPath(scope.links![0].href)!;

@@ -30,7 +30,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
     seo: pageSeo(
       lang,
       path,
-      german ? 'E-Rechnung mit n8n auslesen | XRechnung im Test' : 'Read an e-invoice with n8n | XRechnung test',
+      german ? 'E-Rechnung mit n8n auslesen | XRechnung' : 'Read an e-invoice with n8n | XRechnung',
       german
         ? 'So liest n8n Rechnungsnummer, Währung und Bruttobetrag aus einer validierten XRechnung im UBL-Format. Mit Beispiel-XML, Testergebnis und Fehlerbehandlung.'
         : 'See how n8n reads the invoice number, currency and gross amount from a validated XRechnung UBL file. Includes the sample XML, test output and error handling.',
@@ -43,7 +43,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
       { label: caseLabel, path },
     ],
     hero: {
-      kicker: german ? 'n8n · Archivierter Testlauf' : 'n8n · Archived test run',
+      kicker: german ? 'n8n · UBL-XML' : 'n8n · UBL XML',
       h1: german ? 'Eine XRechnung mit n8n auslesen' : 'Read an XRechnung e-invoice with n8n',
       lead: german
         ? 'Der n8n-Workflow liest Rechnungsnummer, Währung und Bruttobetrag aus einer strukturierten UBL-Datei.'
@@ -67,7 +67,7 @@ function eInvoiceCase(lang: PageLanguage): PageDefinition {
         navigationLabel: german ? 'Leseergebnis' : 'Test output',
         heading: german ? 'Drei Felder aus einer XRechnung' : 'Three fields read from an XRechnung',
         intro: german
-          ? 'n8n Cloud · Lauf 52 vom 10. Dezember 2026 mit einer fiktiven Rechnung. n8n meldete XML_UBL_FELDER_GELESEN. Die separate KoSIT-Prüfung mit XRechnung 3.0.2 akzeptierte dieselbe Datei.'
+          ? 'n8n Cloud · Lauf 52 vom 10. Dezember 2026 mit einer Musterrechnung. n8n meldete XML_UBL_FELDER_GELESEN. Die separate KoSIT-Prüfung mit XRechnung 3.0.2 akzeptierte dieselbe Datei.'
           : 'n8n Cloud · Run 52 on 10 December 2026 with a fictitious invoice. n8n returned XML_UBL_FELDER_GELESEN. A separate KoSIT validation using XRechnung 3.0.2 accepted the same file.',
         items: [
           { title: german ? 'Rechnungsnummer' : 'Invoice number', body: invoice.number },

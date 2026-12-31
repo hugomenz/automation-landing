@@ -41,7 +41,7 @@ const scenarios: readonly Scenario[] = [
     de: {
       title: 'Formularanfragen in Microsoft Lists erfassen',
       cover: ['Anfragen', 'aus Formularen.'],
-      summary: 'Eine Anfrage für ein Druckeretikett kommt zweimal an. Einer zweiten fehlt die Beschreibung. Im lokalen Test bleibt ein Listeneintrag übrig.',
+      summary: 'Eine Anfrage für ein Druckeretikett kommt zweimal an. Einer zweiten fehlt die Beschreibung. Ein Eintrag bleibt in der Liste.',
       steps: [
         ['Antworten manuell abrufen', 'Die Abfrage liest in Forms zuerst Antwort 1, dann 2 und noch einmal 1. So lässt sich eine Wiederholung prüfen.'],
         ['Beschreibung prüfen', 'Nach dem Entfernen von Leerzeichen müssen Titel und Beschreibung ausgefüllt sein. Sonst endet die Prüfung vor dem Eintrag.'],
@@ -61,7 +61,7 @@ const scenarios: readonly Scenario[] = [
     en: {
       title: 'Capture form requests in Microsoft Lists',
       cover: ['Capture', 'form requests.'],
-      summary: 'A printer label request comes in twice. A second request has no details. The local test leaves one list entry.',
+      summary: 'A printer label request comes in twice. A second request has no details. One entry remains on the list.',
       steps: [
         ['Read three responses manually', 'Look up Forms responses 1, 2 and 1 again. Using the same ID twice lets us check the repeat path.'],
         ['Check the description', 'Trim the title and details. A blank field stops the request before it reaches Lists.'],
@@ -87,11 +87,11 @@ const scenarios: readonly Scenario[] = [
     de: {
       title: 'Outlook-Anhänge in SharePoint ablegen',
       cover: ['Anhänge', 'aus Outlook.'],
-      summary: 'Was passiert, wenn der Anhang schon in SharePoint liegt und der Protokolleintrag fehlt? Im lokalen Test ergänzt der zweite Versuch nur den fehlenden Eintrag.',
+      summary: 'Was passiert, wenn der Anhang schon in SharePoint liegt und der Protokolleintrag fehlt? Der zweite Versuch ergänzt nur den fehlenden Eintrag.',
       steps: [
-        ['Mit Entwürfen beginnen', 'Zwei fiktive Outlook-Entwürfe ohne Empfänger enthalten visitor-guide.txt und visitor-inventory.csv.'],
+        ['Mit Entwürfen beginnen', 'Zwei Outlook-Entwürfe ohne Empfänger enthalten visitor-guide.txt und visitor-inventory.csv.'],
         ['Anhänge prüfen', 'Nur eine gefüllte .txt-Datei mit dem Typ text/plain darf direkt in die Ablage. Bei einem Prüffall bleibt das Ziel leer.'],
-        ['Nach dem Abbruch fortsetzen', 'Der lokale Test simuliert einen Abbruch nach dem Speichern der Textdatei. Beim nächsten Versuch findet die Suche nach dem Dateinamen die vorhandene Kopie.'],
+        ['Nach dem Abbruch fortsetzen', 'Der Ablauf simuliert einen Abbruch nach dem Speichern der Textdatei. Beim nächsten Versuch findet die Suche nach dem Dateinamen die vorhandene Kopie.'],
       ],
       use: {
         situation: 'Der Besucherleitfaden gehört in die Bibliothek. Die Tabelle aus demselben Ordner muss vorher jemand prüfen.',
@@ -107,11 +107,11 @@ const scenarios: readonly Scenario[] = [
     en: {
       title: 'File Outlook attachments in SharePoint',
       cover: ['File Outlook', 'attachments.'],
-      summary: 'What if the attachment is already in SharePoint but its log entry is missing? In the local test, a retry adds just the missing entry.',
+      summary: 'What if the attachment is already in SharePoint but its log entry is missing? A retry adds just the missing entry.',
       steps: [
-        ['Start with unsent drafts', 'Read visitor-guide.txt and visitor-inventory.csv from two fictional Outlook drafts. Both have empty recipient lists.'],
+        ['Start with unsent drafts', 'Read visitor-guide.txt and visitor-inventory.csv from two Outlook drafts. Both have empty recipient lists.'],
         ['Check each attachment', 'Accept a nonempty .txt file with the type text/plain. Leave the destination blank for files that need review.'],
-        ['Recover a partial save', 'The local test simulates a failure after the file is saved. On retry, the flow checks the file name and reuses the saved copy.'],
+        ['Recover a partial save', 'The workflow simulates a failure after the file is saved. On retry, the flow checks the file name and reuses the saved copy.'],
       ],
       use: {
         situation: 'A visitor guide belongs in the shared library. A spreadsheet in the same folder needs a person to check it first.',
@@ -410,8 +410,8 @@ export function supportDesigns(lang: PageLanguage): PageSection {
     eyebrow: 'Microsoft Power Automate · Architecture only',
     heading: de ? 'Zwei Abläufe für den Teams-Support' : 'Two support workflows in Teams',
     intro: de
-      ? 'Beide Abläufe wurden nur lesend geprüft. Die Beispiele verwenden fiktive Angaben.'
-      : 'Both designs were reviewed in read-only mode. These examples use fictional data.',
+      ? 'Beide Abläufe wurden nur lesend geprüft.'
+      : 'Both designs were reviewed in read-only mode.',
     columns: [
       {
         heading: 'Support Channel Tracker',
@@ -481,14 +481,14 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
     paths: pathsFor(scenario),
     title: copy.title,
     summary: copy.summary + (german
-      ? ' Die Übung vom 11. Dezember 2026 lief separat mit fiktiven Daten.'
-      : ' The exercise on 11 December 2026 used fictional data and ran separately.'),
+      ? ' Die Aufnahmen aus dem Designer zeigen einen separaten Ablauf.'
+      : ' The designer screenshots show a separate workflow.'),
     status: german ? 'Microsoft-Verbindungen lokal simuliert' : 'Microsoft connections simulated locally',
     feature: scenario.connectors,
     overview: {
       ...expandedFlow(scenario.id, lang, copy.title),
       caption: german ? 'Power Automate-Designer vom 14. Dezember 2026' : 'Power Automate designer on 14 December 2026',
-      resultLinkLabel: german ? 'Zum lokalen Test' : 'See the local test',
+      resultLinkLabel: german ? 'Zum Ergebnis' : 'See the result',
     },
     steps: copy.steps,
     use: copy.use,
@@ -497,11 +497,11 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
         ...workflowChecks(lang, {
           steps: copy.steps,
           run: german
-            ? 'Dieser lokale Test verwendet fiktive Daten und simuliert die Microsoft-Verbindungen.'
-            : 'This local test uses fictional data and simulates the Microsoft connectors.',
+            ? 'Der Ablauf simuliert die Microsoft-Verbindungen lokal.'
+            : 'The workflow simulates Microsoft connectors locally.',
           checks: copy.checks,
         }),
-        heading: german ? 'Ergebnis des lokalen Tests' : 'What the local test showed',
+        heading: german ? 'Ergebnis' : 'Results',
         codeExample: {
           label: german ? 'Lokale Ausgabe (JSON)' : 'Local output (JSON)',
           code: JSON.stringify(replay[scenario.id], null, 2),
@@ -511,8 +511,8 @@ function detail(scenario: Scenario, lang: PageLanguage): PageDefinition {
         id: 'screenshots',
         heading: german ? 'Aufnahmen aus der Übung' : 'Practice screenshots',
         intro: german
-          ? 'Diese Aufnahmen zeigen die Power Automate-Übung vom 11. Dezember 2026 mit fiktiven Daten. Eingaben und Regeln können vom lokalen Test abweichen.'
-          : 'These screenshots show the Power Automate exercise on 11 December 2026 with fictional data. Its inputs and rules can differ from the local test.',
+          ? 'Diese Aufnahmen zeigen die Power Automate-Übung vom 11. Dezember 2026. Eingaben und Regeln können vom simulierten Ablauf abweichen.'
+          : 'These screenshots show the Power Automate exercise on 11 December 2026. Its inputs and rules can differ from the simulated workflow.',
         captures: practiceCaptures(scenario.id, lang),
         links: [{
           label: german ? 'Dokumentation bei Microsoft Learn' : 'Documentation on Microsoft Learn',

@@ -11,13 +11,13 @@ const copy = {
     description: "KoSIT meldet BR-CO-16. Zwei Testrechnungen zeigen, wie Sie den Zahlbetrag prüfen, eine Anzahlung erkennen und eine doppelte Datei einordnen.",
     teaser: "Ein Euro Unterschied zwischen Brutto- und Zahlbetrag. Wann ist das ein Fehler? Zwei Testrechnungen zeigen, welche Felder Sie prüfen können.",
     read: "Beispiel zur XRechnung lesen",
-    lead: "Der Bruttobetrag einer XRechnung liegt einen Euro über dem Zahlbetrag. Ist das ein Fehler? Im Test hat der KoSIT-Validator denselben Zahlbetrag einmal abgelehnt und einmal akzeptiert. Der Unterschied war eine eingetragene Anzahlung.",
+    lead: "Der Bruttobetrag einer XRechnung liegt einen Euro über dem Zahlbetrag. Ist das ein Fehler? Der KoSIT-Validator hat denselben Zahlbetrag einmal abgelehnt und einmal akzeptiert. Der Unterschied war eine eingetragene Anzahlung.",
     sections: [
       {
         id: "vergleich",
         heading: "Wo fehlt der Euro?",
         navigationLabel: "Zwei Rechnungen vergleichen",
-        intro: "Öffnen Sie die XML-Datei schreibgeschützt. Suchen Sie im Abschnitt LegalMonetaryTotal nach dem Bruttobetrag (TaxInclusiveAmount) und dem Zahlbetrag (PayableAmount). In den beiden fiktiven XRechnungen sind die Beträge in Euro angegeben.",
+        intro: "Öffnen Sie die XML-Datei schreibgeschützt. Suchen Sie im Abschnitt LegalMonetaryTotal nach dem Bruttobetrag (TaxInclusiveAmount) und dem Zahlbetrag (PayableAmount). In den beiden XRechnungen sind die Beträge in Euro angegeben.",
         editorialProofTitle: "Beträge in Euro",
         editorialProof: [
           {
@@ -54,7 +54,7 @@ const copy = {
         navigationLabel: "BR-CO-16 prüfen",
         intro: "Ziehen Sie vom Bruttobetrag ab, was bereits bezahlt wurde (PrepaidAmount, BT-113). Addieren Sie dann den Rundungsbetrag für die Zahlung (PayableRoundingAmount, BT-114). Beide Felder fehlen in Datei 04. Nach der Regel BR-CO-16 ergibt sich damit ein Zahlbetrag von 119,00.",
         paragraphs: [
-          "In einer Kopie von Datei 04 habe ich nur den Zahlbetrag auf 119,00 gesetzt. In einer zweiten Kopie blieb er bei 118,00. Dort habe ich nur eine fiktive Anzahlung von 1,00 eingetragen. KoSIT akzeptierte beide Kopien.",
+          "In einer Kopie von Datei 04 habe ich nur den Zahlbetrag auf 119,00 gesetzt. In einer zweiten Kopie blieb er bei 118,00. Dort habe ich nur eine Anzahlung von 1,00 eingetragen. KoSIT akzeptierte beide Kopien.",
           "Welche Variante zu einer echten Rechnung passt, zeigt erst der Abgleich mit den Zahlungsdaten. Ein Eintrag im XML belegt keinen Zahlungseingang."
         ],
         editorialCalloutKind: "practice",
@@ -76,7 +76,7 @@ const copy = {
         navigationLabel: "Ergebnisse und Grenzen",
         intro: "In der abschließenden Testreihe stimmten alle acht Ergebnisse mit den Erwartungen überein (8/8). KoSIT akzeptierte zwei XML-Dateien und lehnte sechs ab. Eine davon war abgeschnitten und ließ sich nicht vollständig einlesen. Nach dem lokalen Vergleich blieb eine Rechnung zur fachlichen Prüfung übrig. Die drei Zusatztests zählen separat.",
         paragraphs: [
-          "Getestet wurde lokal mit fiktiven Daten, dem KoSIT-Validator 1.6.3 und der Konfiguration für XRechnung 3.0.2 (UBL). Der lokale Vergleich speichert keine Prüfwerte über einen Neustart hinweg. Gleichzeitige Eingänge wurden nicht getestet."
+          "Die lokale Prüfung lief mit dem KoSIT-Validator 1.6.3 und der Konfiguration für XRechnung 3.0.2 (UBL). Der lokale Vergleich speichert keine Prüfwerte über einen Neustart hinweg. Gleichzeitige Eingänge wurden nicht getestet."
         ],
         editorialCalloutKind: "limit",
         callout: "Die technische Prüfung bestätigt weder die Echtheit der Rechnung noch ihre steuerliche Richtigkeit. Es gab keine ERP-Anbindung, Freigabe, Buchung oder Zahlung. Der Beitrag ist keine Steuerberatung."
@@ -108,7 +108,7 @@ const copy = {
       }
     ],
     cta: "Rechnungsprüfung besprechen",
-    ctaBody: "Beschreiben Sie Ihren Ablauf mit Beispieldaten. Bitte senden Sie keine echten Rechnungen."
+    ctaBody: "Beschreiben Sie Ihren Ablauf. Bitte senden Sie keine echten Rechnungen."
   },
   en: {
     title: "XRechnung rejected? Check the amount due",
@@ -123,7 +123,7 @@ const copy = {
         id: "comparison",
         heading: "Where did the euro go?",
         navigationLabel: "Compare the invoices",
-        intro: "Open the XML file in read-only mode. Under LegalMonetaryTotal, find the total including VAT (TaxInclusiveAmount) and the amount due (PayableAmount). Both fictional XRechnung files use euros.",
+        intro: "Open the XML file in read-only mode. Under LegalMonetaryTotal, find the total including VAT (TaxInclusiveAmount) and the amount due (PayableAmount). Both XRechnung files use euros.",
         editorialProofTitle: "Amounts in euros",
         editorialProof: [
           {
@@ -160,7 +160,7 @@ const copy = {
         navigationLabel: "Check BR-CO-16",
         intro: "Start with the total including VAT. Subtract any amount already paid (PrepaidAmount, BT-113), then add the rounding adjustment for the payment (PayableRoundingAmount, BT-114). File 04 contains neither field, so the amount due should be 119.00.",
         paragraphs: [
-          "I ran two extra checks on separate copies of file 04. In the first, I changed only the amount due to 119.00. In the second, I left it at 118.00 and added just one field for a fictional prepayment of 1.00. KoSIT accepted both copies.",
+          "I ran two extra checks on separate copies of file 04. In the first, I changed only the amount due to 119.00. In the second, I left it at 118.00 and added just one field for a prepayment of 1.00. KoSIT accepted both copies.",
           "Which version reflects a real invoice? Check the payment records. An entry in an XML file cannot prove that a payment took place."
         ],
         editorialCalloutKind: "practice",
@@ -182,7 +182,7 @@ const copy = {
         navigationLabel: "Results and limits",
         intro: "All eight outcomes in the final series matched expectations (8/8). KoSIT accepted two XML files and rejected six, including a truncated file that could not be parsed. The local duplicate check left one invoice for review. The three extra checks are separate.",
         paragraphs: [
-          "I used fictional data, KoSIT Validator 1.6.3 and the configuration for XRechnung 3.0.2 (UBL) locally. The script keeps no hashes after restart. The test did not cover simultaneous submissions."
+          "I used KoSIT Validator 1.6.3 and the configuration for XRechnung 3.0.2 (UBL) locally. The script keeps no hashes after restart. The test did not cover simultaneous submissions."
         ],
         editorialCalloutKind: "limit",
         callout: "Technical validation does not establish authenticity or tax compliance. No ERP was connected. No one approved, posted or paid an invoice. This article provides no tax advice."
@@ -214,7 +214,7 @@ const copy = {
       }
     ],
     cta: "Discuss invoice checks",
-    ctaBody: "Describe your process with sample data. Please leave out real invoices."
+    ctaBody: "Describe your process. Please leave out real invoices."
   },
 } as const;
 

@@ -137,12 +137,12 @@ export const DOLIBARR_CHECK_PAGES = checks.flatMap(check => (['de', 'en'] as con
   return workflowDetailPage(lang, {
     id: check.id, paths: check.paths, platform: 'Dolibarr',
     title: copy.title, summary: copy.summary,
-    status: de ? 'n8n · Lokaler Lesetest' : 'n8n · Local read-only test',
+    status: de ? 'n8n · Lesezugriff' : 'n8n · Read-only access',
     overview: {
       evidenceKind: 'n8n-editor',
       image: capture('flow', [995, 342], de ? 'n8n · CSV einlesen, Dolibarr-Entwurf abrufen und prüfen' : 'n8n · Read the CSV, retrieve the Dolibarr draft and check it'),
-      caption: de ? 'Fiktive Daten · Dolibarr 24.0.4 und n8n 2.50.7. n8n liest den Entwurf per GET.'
-        : 'Fictional data · Dolibarr 24.0.4 and n8n 2.50.7. n8n reads the draft with GET.',
+      caption: de ? 'Dolibarr 24.0.4 und n8n 2.50.7. n8n liest den Entwurf per GET.'
+        : 'Dolibarr 24.0.4 and n8n 2.50.7. n8n reads the draft with GET.',
       featuredPart: 1,
       parts: [capture('erp', check.erpSize, copy.record)],
     },
@@ -158,7 +158,7 @@ export const DOLIBARR_CHECK_PAGES = checks.flatMap(check => (['de', 'en'] as con
     },
     sections: [{
       id: 'result', layout: 'list',
-      heading: de ? 'Ergebnis der Stichprobe' : 'Sample test result',
+      heading: de ? 'Ergebnis der Prüfung' : 'Result',
       intro: de ? 'Zwei lokale Läufe lieferten dasselbe Ergebnis. Die Entwürfe blieben unverändert.'
         : 'Two local runs returned the same result. The drafts stayed unchanged.',
       captures: [{ ...result, title: de ? 'n8n · Ausgabe' : 'n8n · Output', caption: copy.finding }],

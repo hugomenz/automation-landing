@@ -196,7 +196,7 @@ describe('editorial pages', () => {
     const accounting = getPageByPath(de ? '/workflows/buchhaltung/' : '/en/cases/accounting/');
     const content = JSON.stringify(accounting.sections);
     expect(content).toContain('F-04');
-    expect(content).toContain(de ? 'eine menschliche Freigabe wurde nicht getestet' : 'human approval was not tested');
+    expect(content).toContain(de ? 'Der Ablauf endet vor der Freigabe und Buchung' : 'The workflow stops before approval or posting');
     expect(content).toContain(de ? '+15 € Abweichung' : '+15 € discrepancy');
     const gallery = getPageByPath(de ? '/workflows/' : '/en/cases/');
     expect(JSON.stringify(gallery.sections)).toContain(de ? 'simulierten Microsoft-Verbindungen. Keine getestete Live-Anbindung.' : 'simulated Microsoft connectors. No live connection was tested.');

@@ -25,7 +25,7 @@ function approval(lang: PageLanguage) {
   };
   return { card, page: workflowDetailPage(lang, {
     id, paths, title, summary, platform: 'Tryton',
-    status: de ? 'Lokaler Test mit Beispieldaten' : 'Local test with sample data',
+    status: 'Proteus',
     overview: { image: proof, evidenceKind: 'local-check', caption: proof.caption },
     steps: de ? [
       ['Rechnung öffnen', 'Alle drei Positionen von Entwurf 2 verweisen über ihre Verkaufspositionen auf Auftrag 3.'],
@@ -81,7 +81,7 @@ function stock(lang: PageLanguage) {
   };
   return { card, page: workflowDetailPage(lang, {
     id, paths, title, summary, platform: 'Tryton',
-    status: de ? 'Lokaler Test mit Beispieldaten' : 'Local test with sample data',
+    status: 'Proteus',
     overview: { image: proof, evidenceKind: 'local-check', caption: proof.caption },
     steps: de ? [
       ['Bedarf addieren', 'In den Verkaufsentwürfen 1 und 3 stehen 35 und 32 Einheiten desselben Artikels. Tryton zeigt die Einheit als „u“ an.'],

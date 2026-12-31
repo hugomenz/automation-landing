@@ -17,8 +17,8 @@ export function accountingNotes(lang: PageLanguage): readonly TestNoteGroup[] {
     },
     {
       id: 'community', headingId: 'community-title', title: 'n8n Community 2.49.9 · CLI / SQLite',
-      scope: de ? 'Ein Laborlauf prüfte fünf erfundene Belegtexte nach festen Regeln. Alle fünf Ergebnisse wurden aus SQLite zurückgelesen. Keine Freigabe, Buchung, KI- oder ERP-Anbindung.'
-        : 'One lab run checked five sample texts against fixed rules. All five results were read back from SQLite. No approval, posting, AI or ERP connection.',
+      scope: de ? 'n8n prüfte fünf Belegtexte nach festen Regeln. Alle fünf Ergebnisse wurden aus SQLite zurückgelesen. Keine Freigabe, Buchung, KI- oder ERP-Anbindung.'
+        : 'n8n checked five sample texts against fixed rules. All five results were read back from SQLite. No approval, posting, AI or ERP connection.',
       results: [
         ['review-required', de ? 'Eine Rechnung über 42,50 € bestand die Feldprüfung und blieb zur Freigabe offen.' : 'One invoice for 42.50 € passed the field checks and awaited approval.'],
         ['clarify-input', de ? 'Drei Eingänge blieben unklar. Ein Angebot, ein fehlender Betrag und ein mehrdeutiger Text erforderten eine Rückfrage.' : 'Three items needed clarification. One was a quote, one lacked an amount and one was ambiguous.'],
@@ -57,7 +57,7 @@ export function accountingNotes(lang: PageLanguage): readonly TestNoteGroup[] {
     },
     {
       headingId: 'n8n-title', title: de ? 'n8n Cloud · Archiv' : 'n8n Cloud · Archive',
-      scope: de ? 'Frühere Läufe mit Testdaten. Der Cloud-Zugang ist abgelaufen.' : 'Earlier runs with test data. The Cloud account has expired.',
+      scope: de ? 'Archivierte Läufe. Der Cloud-Zugang ist abgelaufen.' : 'Archived runs. The Cloud account has expired.',
       results: [
         ['stapel', de ? 'Lauf 36 zählte 100 Zeilen. F-100 fehlte und F-006 kam doppelt vor.' : 'Run 36 counted 100 rows. F-100 was missing and F-006 appeared twice.'],
         ['offene-posten', de ? 'In Lauf 17 war R-01 in zwei Tagen fällig. Zu R-02 existierte ein Eintrag.' : 'In run 17, R-01 was due in two days. R-02 already had a record.'],
@@ -69,7 +69,7 @@ export function accountingNotes(lang: PageLanguage): readonly TestNoteGroup[] {
     },
     {
       headingId: 'fava-title', title: de ? 'Fava 1.31 · Leseprüfung' : 'Fava 1.31 · Read checks',
-      scope: de ? '26 Abrufe aus zwei lokalen Testbüchern. Diese Leseprüfung lief getrennt vom Stornotest.' : '26 reads from two local test ledgers, separate from the reversal test.',
+      scope: de ? '26 Abrufe aus zwei lokalen Büchern. Diese Leseprüfung lief getrennt vom Stornotest.' : '26 reads from two local ledgers, separate from the reversal test.',
       results: [
         ['monatsende', de ? 'Der Saldo stieg von 774,50 € Ende Januar auf 989,25 € Ende Februar.' : 'The balance rose from 774.50 € at the end of January to 989.25 € at the end of February.'],
         ['differenz', de ? 'Im zweiten Buch meldete Fava 1,00 € Differenz trotz HTTP 200.' : 'Fava reported a 1.00 € imbalance in the second ledger despite HTTP 200.'],
@@ -81,7 +81,7 @@ export function accountingNotes(lang: PageLanguage): readonly TestNoteGroup[] {
     },
     {
       headingId: 'studio-title', title: 'Mistral Studio Free',
-      scope: de ? 'Manuelle Eingaben mit Testdaten. Keine API oder automatische Freigabe.' : 'Manual input with test data. No API or automatic approval.',
+      scope: de ? 'Manuelle Eingaben. Keine API oder automatische Freigabe.' : 'Manual input. No API or automatic approval.',
       results: [
         ['felder', de ? 'In einem Einzeltest wurden sechs Felder richtig ausgelesen.' : 'One test extracted six fields correctly.'],
         ['rueckfrage', de ? 'Studio erkannte 1,00 € Differenz und schlug eine Prüfung vor.' : 'Studio detected a 1.00 € discrepancy and suggested a review.'],

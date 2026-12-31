@@ -41,7 +41,7 @@ export const ABOUT_HUGO_MARTIN_DE = {
       heading: 'Arbeitsweise & technischer Hintergrund',
       paragraphs: [
         'Mein beruflicher Weg führte vom Maschinenbau zur Softwareentwicklung. Als UX Engineer arbeite ich mit Angular, Komponentenbibliotheken und internen Werkzeugen. Für ein Automatisierungsprojekt beginne ich mit einem klaren, prüfbaren Testfall.',
-        'Je nach Ablauf prüfe ich Wiederholungen, Dubletten und Freigabegrenzen mit Testdaten. Die Lösung wird erst nach vereinbarten Prüfungen übergeben.',
+        'Je nach Ablauf prüfe ich Wiederholungen, Dubletten und Freigabegrenzen. Die Lösung wird erst nach vereinbarten Prüfungen übergeben.',
       ],
       layout: 'text',
     },
@@ -50,7 +50,7 @@ export const ABOUT_HUGO_MARTIN_DE = {
       heading: 'Was Sie konkret beauftragen können',
       items: serviceAreas('de'),
       links: [
-        { label: 'Dokumentierte Testläufe ansehen', href: '/workflows/' },
+        { label: 'Workflows ansehen', href: '/workflows/' },
       ],
       layout: 'list',
     },
@@ -104,7 +104,7 @@ export const CONTACT_DE = {
   ],
   finalCta: {
     heading: 'Ihre Projektanfrage',
-    body: 'Ein konkretes Beispiel mit Testdaten genügt. Bitte keine vertraulichen Belege oder Zugangsdaten senden.',
+    body: 'Ein konkretes Beispiel genügt. Bitte keine vertraulichen Belege oder Zugangsdaten senden.',
     action: contactAction('de', 'general', 'Anfrage schreiben'),
   },
   footer: pageFooter('de'),

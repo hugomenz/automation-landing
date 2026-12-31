@@ -12,14 +12,14 @@
   "/workflows/sevdesk/fehlende-angaben/": [],
   "/en/cases/sevdesk/missing-details/": [],
   "/workflows/sevdesk/einkaufslimit/": [
-    "Der Entwurf für TEST-P2 liegt 7,20 € über dem fiktiven Limit. Der Einkauf klärt den Betrag vor der Freigabe.",
+    "Der Entwurf für TEST-P2 liegt 7,20 € über dem Limit. Der Einkauf klärt den Betrag vor der Freigabe.",
     "n8n zieht den Entwurfsbetrag vom Limit für den Auftrag ab. X61 bleibt 1 € darunter.",
     "7,20 € über der Freigabe",
     "157,20 € bei einem Limit von 150 €",
     "Bei TEST-P1 bleibt 1 € übrig"
   ],
   "/en/cases/sevdesk/purchase-limit/": [
-    "The TEST-P2 draft exceeds its fictional limit by €7.20. Purchasing checks the amount before approval.",
+    "The TEST-P2 draft exceeds its limit by €7.20. Purchasing checks the amount before approval.",
     "n8n subtracts the draft amount from the order limit. X61 is €1 below its limit.",
     "€7.20 over the limit",
     "€157.20 against a €150 limit",
@@ -35,13 +35,13 @@
   ],
   "/workflows/sevdesk/faelligkeitsmonat/": [
     "Von drei Dezemberbelegen ist X61 über 124 € erst im Januar fällig. Der vorläufige Dezemberwert enthält einen absichtlichen Fehler.",
-    "Die 246,90 € für Dezember enthalten den Testfehler in X62. Zahlungen sind ungeprüft. Die Werte eignen sich nicht zur Liquiditätsplanung.",
+    "Die 246,90 € für Dezember enthalten die Abweichung in X62. Zahlungen sind ungeprüft. Die Werte eignen sich nicht zur Liquiditätsplanung.",
     "124 € sind am 8. Januar fällig",
     "Dezember 246,90 € und Januar 124 € vor Prüfung"
   ],
   "/en/cases/sevdesk/due-month/": [
     "Of three December receipts, X61 for €124 falls due in January. The provisional December total includes a deliberate error.",
-    "The €246.90 December total includes the test error in X62. Payments remain unverified. The totals cannot support a cash forecast.",
+    "The €246.90 December total includes the discrepancy in X62. Payments remain unverified. The totals cannot support a cash forecast.",
     "€124 falls due on 8 January",
     "December €246.90 and January €124 before review"
   ]

@@ -147,7 +147,7 @@
         }
         @if (isInvoiceDetail) {
           <aside class="hero-result-panel">
-            <span class="catalog-metadata">{{ de ? 'Ergebnis im Testlauf (fiktive Belegdaten)' : 'Test result (fictional invoice data)' }}</span>
+            <span class="catalog-metadata">{{ de ? 'Ergebnis der Rechnungsprüfung' : 'Invoice review result' }}</span>
             <strong class="proof-result">{{ de ? '+15 € Abweichung · nicht gebucht' : '+15 € discrepancy · not posted' }}</strong>
             <dl><div><dt>{{ de ? 'Eingangsrechnung' : 'Incoming invoice' }}</dt><dd>610,00 €</dd></div><div><dt>{{ de ? 'Bestellung' : 'Order' }}</dt><dd>595,00 €</dd></div><div><dt>{{ de ? 'Freigabe' : 'Approval' }}</dt><dd>{{ de ? 'Team vor Buchung' : 'Team before posting' }}</dd></div></dl>
           </aside>
@@ -163,7 +163,7 @@
           </aside>
         }
         @if (isMistralCases) {
-          <aside class="hero-result-panel"><span class="catalog-metadata">{{ de ? 'Was getestet wurde' : 'What was tested' }}</span><p>{{ de ? 'Die Mistral-Studio-Beispiele sind manuelle UI-Tests mit Musterbelegen. Keine autonom laufenden Produktiv-Agenten.' : 'The Mistral Studio examples are manual UI tests with sample documents. No autonomous production agents.' }}</p></aside>
+          <aside class="hero-result-panel"><span class="catalog-metadata">{{ de ? 'Arbeitsweise' : 'How it works' }}</span><p>{{ de ? 'Belege und Sprachnotizen werden direkt in Mistral Studio eingegeben. Die Verarbeitung startet von Hand.' : 'Documents and voice notes go directly into Mistral Studio. Processing starts manually.' }}</p></aside>
         }
 
       @if (page.hero.diagram) {
@@ -203,7 +203,7 @@
           <button class="workflow-original" [appCapture]="invoiceBranch" [captureLang]="page.lang">
             <img [src]="invoiceBranch.src" [alt]="invoiceBranch.alt" width="332" height="150" loading="eager" />
           </button>
-          <figcaption>{{ de ? 'Originalausschnitt aus dem archivierten n8n-Testworkflow: Kreditorenprüfung → Textvorschlag vorhanden? → Prüfkarte mit KI-Entwurf (manuelle Freigabe).' : 'Original excerpt from the archived n8n test workflow: supplier check → draft available? → review card with AI draft (manual approval).' }}</figcaption>
+          <figcaption>{{ de ? 'Originalausschnitt aus dem archivierten n8n-Workflow: Kreditorenprüfung → Textvorschlag vorhanden? → Prüfkarte mit KI-Entwurf (manuelle Freigabe).' : 'Original excerpt from the archived n8n workflow: supplier check → draft available? → review card with AI draft (manual approval).' }}</figcaption>
         </figure>
       </div>
     </section>
@@ -238,12 +238,12 @@
             <p>{{ check.decision }}</p>
           </div>
           <details>
-            <summary>{{ de ? 'Testaufbau und Originalaufnahmen' : 'Test setup and original screenshots' }}</summary>
+            <summary>{{ de ? 'Ablauf und Originalaufnahmen' : 'Workflow and original screenshots' }}</summary>
             <p>{{ check.scope }}</p>
             <p>{{ check.limits }}</p>
             <div class="access-sources">
               <button class="capture-text-trigger" [appCapture]="overview.image" [captureLang]="page.lang">
-                {{ de ? 'Testprotokoll' : 'Test report' }}
+                {{ de ? 'Ausführungsprotokoll' : 'Execution log' }}
               </button>
               <button class="capture-text-trigger" [appCapture]="check.keyList" [captureLang]="page.lang">
                 {{ de ? 'Schlüsselverwaltung' : 'Key manager' }}
@@ -313,7 +313,7 @@
             <a [href]="overview.image.src">{{ de ? 'Originalbild öffnen' : 'Open original image' }}</a>
           }
           <a [href]="page.path + '#result'">
-            {{ overview.resultLinkLabel ?? (page.lang === 'de' ? 'Zum Testergebnis' : 'See the test results') }} <span aria-hidden="true">↓</span>
+            {{ overview.resultLinkLabel ?? (page.lang === 'de' ? 'Zum Ergebnis' : 'See the results') }} <span aria-hidden="true">↓</span>
           </a>
           @if (hasScreenshots) {
             <a [href]="page.path + '#screenshots'">
@@ -717,7 +717,7 @@
           }
           @if (section.testNotes; as notes) {
             <details class="case-index">
-              <summary>{{ page.lang === 'de' ? 'Weitere dokumentierte Tests' : 'More documented tests' }}</summary>
+              <summary>{{ page.lang === 'de' ? 'Weitere Ergebnisse' : 'More results' }}</summary>
               <nav class="mcp-project-index" [attr.aria-label]="page.lang === 'de' ? 'Lokale Prüfungen' : 'Local checks'">
                 <a [href]="page.path + '#community'">n8n Community · CLI</a>
                 <a [href]="page.path + '#datev'">DXSO · XSD</a>

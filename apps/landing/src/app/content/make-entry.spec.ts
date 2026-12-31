@@ -12,7 +12,7 @@ describe('Make flagship first view', () => {
       expect(order.hero.primaryCta).toEqual(order.finalCta.action);
       expect(order.hero.primaryCta?.contactContext).toBe('process-automation');
       expect(order.hero.h1).toBe(lang === 'de' ? 'Bestellungen prüfen und doppelte Einträge vermeiden' : 'Check orders and prevent duplicate entries');
-      expect(order.hero.lead).toMatch(lang === 'de' ? /Ein Testauftrag.*zur manuellen Prüfung.*vier weitere Eingaben.*keinen neuen Datensatz/ : /One sample order.*for human review.*four additional inputs.*no new record/);
+      expect(order.hero.lead).toMatch(lang === 'de' ? /Ein Auftrag.*zur manuellen Prüfung.*vier weitere Eingaben.*keinen neuen Datensatz/ : /One sample order.*for human review.*four additional inputs.*no new record/);
     });
     it(`${lang}: limits exception claims to the observed test and retains the original amounts`, () => {
       const de = lang === 'de';

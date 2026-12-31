@@ -24,8 +24,8 @@ function home(lang: PageLanguage): PageDefinition {
     breadcrumbs: [{ label: de ? 'Startseite' : 'Home', path }],
     hero: {
       h1: de ? 'Geschäftsprozesse automatisieren.' : 'Automate business processes.',
-      lead: de ? 'Tippen Sie Rechnungen, Aufträge und Anfragen von Hand ab? Ich verbinde Ihre Systeme und zeige im Test, was Ihr Team noch prüfen muss.'
-        : 'Still retyping invoices, orders and requests? I connect your systems and use a sample run to show what your team still needs to review.',
+      lead: de ? 'Tippen Sie Rechnungen, Aufträge und Anfragen von Hand ab? Ich verbinde Ihre Systeme und zeige, wo Ihr Team noch entscheiden muss.'
+        : 'Still retyping invoices, orders and requests? I connect your systems and show where your team still needs to make a decision.',
       portrait: { src: siteConfig.founder.portraitSrc, alt: 'Hugo Martin', width: 400, height: 400 },
       primaryCta: { label: de ? 'Workflows ansehen' : 'View workflows', href: catalogue },
       secondaryCta: action,
@@ -34,7 +34,7 @@ function home(lang: PageLanguage): PageDefinition {
     sections: [
       {
         id: 'examples',
-        heading: de ? 'Praxisbeispiele mit Testdaten' : 'Case studies with sample data',
+        heading: de ? 'Workflows für Einkauf und Buchhaltung' : 'Purchasing and accounting workflows',
         items: [
           { ...dolibarrCard(lang), previewArea: undefined,
             label: de ? 'Onlinehandel · Dolibarr' : 'E-commerce · Dolibarr',
@@ -47,15 +47,15 @@ function home(lang: PageLanguage): PageDefinition {
             preview: n8nCaptures('e-invoice',lang)[1],
             previewResult: de ? '3 Felder ausgelesen' : '3 fields extracted',
             body: de ? 'n8n las Nummer, Währung und Bruttobetrag (595,00 €) aus der Musterrechnung. Die Datei bestand die separate KoSIT-Prüfung. Es gab keine Buchung.' : 'n8n read the number, currency and gross amount (595.00 €) from a sample invoice. The file passed a separate KoSIT check. Nothing was posted.',
-            link: { label: de ? 'E-Rechnungs-Test ansehen' : 'See the e-invoice test', href: PAGE_PAIRS.eInvoice[index] },
+            link: { label: de ? 'E-Rechnung ansehen' : 'See the e-invoice', href: PAGE_PAIRS.eInvoice[index] },
           },
           { id: 'journal-delivery-home', title: de ? 'Was tun, wenn der Preis fehlt?' : 'What if the price is missing?',
             label: de ? 'Logistik · n8n' : 'Logistics · n8n',
             cover: { title: de ? ['Lieferscheine', 'im Belegjournal prüfen'] : ['Review delivery notes', 'in the receipt journal'], platformName: 'n8n / Telegram', image: { src: '/case-evidence/cover-receipt-journal.webp', width: 540, height: 720 } },
             preview: n8nCaptures('receipt-journal',lang)[1],
             previewResult: de ? 'Lieferschein ohne Betrag erfasst' : 'Delivery note saved without a price',
-            body: de ? 'Das Betragsfeld blieb im Testjournal leer. Den Fotoeingang über Telegram und den Eintrag im Journal habe ich getrennt getestet.' : 'The amount field stayed blank in the test journal. I tested photo intake via Telegram and the journal entry separately.',
-            link: { label: de ? 'Lieferschein-Test ansehen' : 'See the delivery note test', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
+            body: de ? 'Das Betragsfeld blieb im Journal leer. Den Fotoeingang über Telegram und den Eintrag im Journal habe ich getrennt getestet.' : 'The amount field stayed blank in the journal. I tested photo intake via Telegram and the journal entry separately.',
+            link: { label: de ? 'Lieferschein ansehen' : 'See the delivery note', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
           },
         ], layout: 'cards',
       },

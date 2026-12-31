@@ -11,8 +11,8 @@ const draft = proof['support-agent'].result.draft;
 const history = proof['approval-workflow'].result.history.join(' → ');
 
 const adapterRun = {
-  de: 'Lokaler Test mit Beispieldaten und simulierter Modellantwort.',
-  en: 'Local test with sample data and a simulated model response.',
+  de: 'Lokaler Ablauf mit simulierter Modellantwort.',
+  en: 'Local workflow with a simulated model response.',
 } as const;
 
 export const MISTRAL_WALKTHROUGHS = {
@@ -52,7 +52,7 @@ export const MISTRAL_WALKTHROUGHS = {
       run: 'Document AI in Mistral Studio mit Muster-PDF · separater lokaler Parser-Test.',
       checks: [
         ['Muster in Studio', `Die erkannte Seite zeigt ${document.deliveryNote} und ${document.cartons} Kartons. Die Aufnahme unten zeigt Vorlage und OCR-Ausgabe.`],
-        ['Menge fehlt im Text', 'Beim lokalen Test mit unvollständiger Markdown-Antwort war das Mengenfeld null.'],
+        ['Menge fehlt im Text', 'Bei unvollständiger Markdown-Antwort war das Mengenfeld null.'],
       ],
     },
     en: {
@@ -64,44 +64,44 @@ export const MISTRAL_WALKTHROUGHS = {
       run: 'Document AI in Mistral Studio with the sample PDF · separate local parser test.',
       checks: [
         ['Sample in Studio', `The OCR page shows ${document.deliveryNote} and ${document.cartons} boxes. The screenshot below shows the sample and the OCR output.`],
-        ['Missing quantity', 'In the local test with an incomplete Markdown response, the quantity field was null.'],
+        ['Missing quantity', 'With an incomplete Markdown response, the quantity field was null.'],
       ],
     },
   },
   'field-audio': {
     de: {
       steps: [
-        ['Synthetische Aufnahme übergeben', 'Die WAV-Datei enthält einen kurzen deutschen Hinweis zu einem fehlenden Etikett. Der lokale Aufruf übergibt die Audiodatei mit deutschem Sprachhinweis an Voxtral.'],
+        ['Aufnahme übergeben', 'Die WAV-Datei enthält einen kurzen deutschen Hinweis zu einem fehlenden Etikett. Der lokale Aufruf übergibt die Audiodatei mit deutschem Sprachhinweis an Voxtral.'],
         ['Transkript übernehmen', 'Die Antwort liefert Text. Der Ablauf kürzt Rand-Leerzeichen und stoppt mit TRANSCRIPT_EMPTY, wenn kein Text übrig bleibt.'],
         ['Ort und Auftrag prüfen', 'Die Transkription geht zur Sichtprüfung. Das Serviceteam kann Tor und Aufgabe mit der Aufnahme abgleichen.'],
       ],
-      run: 'Voxtral in Mistral Studio mit dem Labor-WAV · separater lokaler Test für leeren Text.',
+      run: 'Voxtral in Mistral Studio mit field-memo.wav · separate Prüfung auf leeren Text.',
       checks: [
         ['Transkript in Studio', '„Am Tor 3 fehlt das Etikett. Das Serviceteam soll ein neues Etikett anbringen.“'],
-        ['Leere Modellantwort', 'Eine Antwort nur aus Leerzeichen löste im lokalen Test TRANSCRIPT_EMPTY aus.'],
+        ['Leere Modellantwort', 'Eine Antwort nur aus Leerzeichen löste TRANSCRIPT_EMPTY aus.'],
       ],
     },
     en: {
       steps: [
-        ['Pass the synthetic recording', 'The WAV file contains a short German note about a missing label. The local request sends the audio file to Voxtral with German as the language hint.'],
+        ['Pass the recording', 'The WAV file contains a short German note about a missing label. The local request sends the audio file to Voxtral with German as the language hint.'],
         ['Read the transcript', 'The response returns text. The workflow trims whitespace and stops with TRANSCRIPT_EMPTY if nothing remains.'],
         ['Check the location and task', 'The transcript goes to the service team so they can compare the gate and the task with the recording.'],
       ],
-      run: 'Voxtral in Mistral Studio with the lab WAV · separate local check for empty text.',
+      run: 'Voxtral in Mistral Studio with field-memo.wav · separate local check for empty text.',
       checks: [
         ['Transcript from Studio', '“Am Tor 3 fehlt das Etikett. Das Serviceteam soll ein neues Etikett anbringen.” The note asks the service team to replace the label at gate 3.'],
-        ['Empty model response', 'A whitespace-only response triggered TRANSCRIPT_EMPTY in the local test.'],
+        ['Empty model response', 'A whitespace-only response triggered TRANSCRIPT_EMPTY.'],
       ],
     },
   },
   'knowledge-search': {
     de: {
       steps: [
-        ['Frage und Handbuchabschnitte übergeben', 'Das Labor fragt nach einem beschädigten Paket. Der Embed-Aufruf ordnet der Frage und jedem Textabschnitt einen Vektor zu.'],
-        ['Ähnlichsten Abschnitt suchen', 'Der Ablauf vergleicht den Fragevektor mit den Textvektoren. Im Lab gilt ein Ähnlichkeitswert von 0,6 als Mindestwert.'],
+        ['Frage und Handbuchabschnitte übergeben', 'Die Frage betrifft ein beschädigtes Paket. Der Embed-Aufruf ordnet der Frage und jedem Textabschnitt einen Vektor zu.'],
+        ['Ähnlichsten Abschnitt suchen', 'Der Ablauf vergleicht den Fragevektor mit den Textvektoren. Hier gilt ein Ähnlichkeitswert von 0,6 als Mindestwert.'],
         ['Fundstelle ausgeben', 'Die Antwort übernimmt das Zitat direkt aus dem gespeicherten Abschnitt und gibt Datei und Abschnitt mit. Unterhalb des Grenzwerts bleibt die Fundstelle leer.'],
       ],
-      run: 'Lokaler Test mit vorbereiteten Vektoren aus dem Beispielhandbuch.',
+      run: 'Lokaler Ablauf mit vorbereiteten Vektoren aus dem Beispielhandbuch.',
       checks: [
         ['Gefundener Abschnitt', `${source.file}, Abschnitt ${source.section}. „${source.quote}“`],
         ['Zu geringe Ähnlichkeit', 'Mit den Vektoren des Gegentests gab der Ablauf null als Fundstelle zurück.'],
@@ -109,11 +109,11 @@ export const MISTRAL_WALKTHROUGHS = {
     },
     en: {
       steps: [
-        ['Pass a question and handbook passages', 'The lab asks about a damaged parcel. The embedding request associates a vector with the question and each passage.'],
-        ['Find the closest passage', 'The workflow compares the question vector with the passage vectors. The lab uses a minimum similarity score of 0.6.'],
+        ['Pass a question and handbook passages', 'The question concerns a damaged parcel. The embedding request associates a vector with the question and each passage.'],
+        ['Find the closest passage', 'The workflow compares the question vector with the passage vectors. The workflow uses a minimum similarity score of 0.6.'],
         ['Return the source', 'The response copies the exact quote from the stored passage and returns the file and section. Below the threshold there is no result.'],
       ],
-      run: 'Local test with prepared vectors and a sample handbook.',
+      run: 'Local workflow with prepared vectors and a sample handbook.',
       checks: [
         ['Matching passage', `${source.file}, section ${source.section}. The quoted passage asks the reviewer to obtain a photo of the damaged parcel first.`],
         ['Similarity below the threshold', 'The low-similarity test returned null for the source.'],
@@ -125,7 +125,7 @@ export const MISTRAL_WALKTHROUGHS = {
       steps: [
         ['Auftragsabfrage vorbereiten', 'Die Modellanfrage enthält den freigegebenen Musterauftrag und das Lesewerkzeug lookup_demo_order.'],
         ['Werkzeugaufruf prüfen', 'Die Anwendung erwartet einen einzelnen Werkzeugaufruf mit der erlaubten Auftrags-ID. Ein anderer Aufruf wird vor dem Zugriff blockiert.'],
-        ['Packstatus zurückgeben', 'Das Werkzeug liest den Testdatensatz und gibt gepackte und bestellte Menge zurück. Die Auftragsdaten bleiben im Lesemodus.'],
+        ['Packstatus zurückgeben', 'Das Werkzeug liest den Datensatz und gibt gepackte und bestellte Menge zurück. Die Auftragsdaten bleiben im Lesemodus.'],
       ],
       run: adapterRun.de,
       checks: [
@@ -153,7 +153,7 @@ export const MISTRAL_WALKTHROUGHS = {
         ['Ergebnisse mit Eingang abgleichen', 'Der Abgleich ordnet jede Antwort über ihre ID zu. Damit kann eine Zeile auch dann gefunden werden, wenn die Ergebnisse in anderer Reihenfolge eintreffen.'],
         ['Fehlende und fehlerhafte Fälle zeigen', 'Fehlende, fehlgeschlagene und ungeklärte Antworten erhalten einen eigenen Status. Eine doppelte Ergebnis-ID stoppt den Abgleich.'],
       ],
-      run: 'Lokaler Test mit simulierter Batch-Annahme und vorbereiteten Ausgabezeilen.',
+      run: 'Lokaler Ablauf mit simulierter Batch-Annahme und vorbereiteten Ausgabezeilen.',
       checks: [
         ['Drei Ticket-IDs', 'D-17 war klassifiziert. Für B-05 fehlte die Ausgabe. T-09 war fehlgeschlagen.'],
         ['Doppelte Ausgabereihe', 'Eine wiederholte custom_id löste DUPLICATE_BATCH_ID aus.'],
@@ -165,7 +165,7 @@ export const MISTRAL_WALKTHROUGHS = {
         ['Match outputs to inputs', 'The reconciliation uses ticket IDs so each response can be matched even if it arrives in a different order.'],
         ['Show missing and failed cases', 'Missing, failed and invalid responses receive separate statuses. A duplicate output ID stops reconciliation.'],
       ],
-      run: 'Local test with simulated batch acceptance and prepared output rows.',
+      run: 'Local workflow with simulated batch acceptance and prepared output rows.',
       checks: [
         ['Three ticket IDs', 'D-17 was classified. B-05 had no result. T-09 failed.'],
         ['Duplicate output row', 'A repeated custom_id triggered DUPLICATE_BATCH_ID.'],
@@ -176,7 +176,7 @@ export const MISTRAL_WALKTHROUGHS = {
     de: {
       steps: [
         ['Kategorie prüfen', 'Die Klassifikation prüft die Ticket-ID und unterscheidet Lieferung, Abrechnung und andere Anliegen. Nur Lieferfälle gehen zur Auftragsabfrage.'],
-        ['Auftrag lesen', 'Der Lesezugriff prüft Werkzeug und Auftragsnummer. Für SO-18 erhält der Entwurf die gepackte und bestellte Menge aus dem Testdatensatz.'],
+        ['Auftrag lesen', 'Der Lesezugriff prüft Werkzeug und Auftragsnummer. Für SO-18 erhält der Entwurf die gepackte und bestellte Menge aus dem Datensatz.'],
         ['Entwurf zur Freigabe vorlegen', 'Der Ablauf prüft den Antworttext und gibt ihn an den Support weiter. Der Support prüft Fakten und Versand. Andere Kategorien gehen direkt zur Sichtprüfung.'],
       ],
       run: adapterRun.de,
@@ -205,7 +205,7 @@ export const MISTRAL_WALKTHROUGHS = {
         ['Datenbank neu öffnen und wiederholen', 'Der Test schließt SQLite und öffnet dieselbe Datei erneut. Anschließend reicht er denselben Prüfantrag noch einmal ein.'],
         ['Freigabe einmal festhalten', 'Der Test gibt den Antrag frei und wiederholt die Entscheidung. Der Verlauf soll genau eine Freigabe enthalten.'],
       ],
-      run: 'Lokaler Test mit SQLite. Die separate Vorlage für Mistral Studio wartet auf eine Freigabe und muss dort noch ausgeführt werden.',
+      run: 'Lokaler Ablauf mit SQLite. Die separate Vorlage für Mistral Studio wartet auf eine Freigabe und muss dort noch ausgeführt werden.',
       checks: [
         ['Nach dem Neustart', 'Die Antrags-ID blieb gleich. Die Anwendung erkannte den erneut eingereichten Antrag als Wiederholung.'],
         ['Nach der zweiten Entscheidung', `Der Vorgang war approved. Der gespeicherte Verlauf war ${history}.`],

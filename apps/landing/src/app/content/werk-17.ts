@@ -23,10 +23,10 @@ export function werk17Card(lang: PageLanguage): SectionItem {
     id: 'werk-17',
     title: de ? 'Werk 17 braucht sieben weitere Halter' : 'Werk 17 needs seven more brackets',
     body: de
-      ? '12 bestellt, 5 auf Lager. Der Testauftrag trifft mehrfach ein. n8n legt dem Einkauf einen einzigen Vorschlag zur Prüfung vor.'
-      : '12 ordered, 5 in stock. The test order arrives more than once. n8n prepares a single proposal for purchasing to review.',
+      ? '12 bestellt, 5 auf Lager. Der Auftrag trifft mehrfach ein. n8n legt dem Einkauf einen einzigen Vorschlag zur Prüfung vor.'
+      : '12 ordered, 5 in stock. The order arrives more than once. n8n prepares a single proposal for purchasing to review.',
     preview: overview(lang),
-    link: { label: de ? 'Testauftrag verfolgen' : 'Trace the test order', href: paths[de ? 0 : 1] },
+    link: { label: de ? 'Auftrag verfolgen' : 'Trace the order', href: paths[de ? 0 : 1] },
   };
 }
 
@@ -49,8 +49,8 @@ function subflows(lang: PageLanguage): PageEvidence[] {
       'Schadensmeldungen zu bekannten Aufträgen gehen ans Qualitätsteam.',
       'Damage reports for known orders go to the quality team.'],
     ['review', 'Prüfauftrag', 'Review task',
-      '„Freigabe blockieren“ prüft die Sperre. Der Einkauf erhält eine offene Aufgabe im Labor.',
-      '“Freigabe blockieren” checks the block. A task stays open for purchasing in the lab.'],
+      '„Freigabe blockieren“ prüft die Sperre. Der Einkauf erhält eine offene Aufgabe.',
+      '“Freigabe blockieren” checks the block. A task stays open for purchasing.'],
     ['audit', 'Journal', 'Journal',
       '„Eintrag identisch?“ vergleicht den gespeicherten Eintrag mit den Ausgangsdaten.',
       '“Eintrag identisch?” compares the saved entry with the original data.'],
@@ -74,8 +74,8 @@ function page(lang: PageLanguage) {
       ['Prepare a proposal', 'The proposal for the 7 missing brackets stays blocked.'],
     ],
     run: de
-      ? `${proof.cases} Testfälle mit fiktiven Daten in n8n ${proof.version}. ${proof.executions} Ausführungen, davon ${proof.children} in Teilworkflows. Feste Regeln, kein KI-Modell.`
-      : `${proof.cases} synthetic cases in n8n ${proof.version}. The ${proof.executions} executions include ${proof.children} sub-workflow runs. No AI model ran.`,
+      ? `${proof.cases} Fälle in n8n ${proof.version}. ${proof.executions} Ausführungen, davon ${proof.children} in Teilworkflows. Feste Regeln, kein KI-Modell.`
+      : `${proof.cases} cases in n8n ${proof.version}. The ${proof.executions} executions include ${proof.children} sub-workflow runs. No AI model ran.`,
     checks: de ? [
       ['Erster Eingang', `#${order.execution} speichert ${order.draft}. Die Prüfung bleibt offen.`],
       ['Wiederholung', `#${replay.execution} verweist auf #${order.execution}. Kein zweiter Vorschlag.`],
@@ -84,7 +84,7 @@ function page(lang: PageLanguage) {
       ['Schaden', '#20 ordnet T17-0001 dem ersten Auftrag zu. Das Qualitätsteam prüft den Fall mit hoher Priorität.'],
       ['Zeitüberschreitung', '#69 wartet vergeblich auf das Testlager. #74 holt den Vorschlag nach. Bei #80 erkennt n8n die Wiederholung.'],
       ['Neustart', '#95 verarbeitet dieselben Daten erneut und verweist auf #1.'],
-      ['Grenzen', 'Das ERP ist simuliert. Im Labor lässt sich nichts bestellen, buchen oder versenden.'],
+      ['Grenzen', 'Das ERP ist simuliert. Der Workflow löst keine Bestellung, Buchung oder Lieferung aus.'],
     ] : [
       ['First submission', `#${order.execution} saves ${order.draft}. Review stays open.`],
       ['Repeat', `#${replay.execution} points back to #${order.execution}. No second proposal.`],
@@ -93,7 +93,7 @@ function page(lang: PageLanguage) {
       ['Damage', '#20 links T17-0001 to the first order for urgent quality review.'],
       ['Timeout', '#69 times out. The retry in #74 creates the proposal. #80 recognises the repeat.'],
       ['Restart', '#95 replays the same data and points to #1.'],
-      ['Scope', 'The ERP is simulated. The lab cannot place orders, post invoices or send messages.'],
+      ['Scope', 'The ERP is simulated. The workflow cannot place orders, post invoices or send messages.'],
     ],
   };
   return workflowDetailPage(lang, {
@@ -101,10 +101,10 @@ function page(lang: PageLanguage) {
     platform: 'n8n',
     paths,
     title: de ? 'Vom Auftrag zum Einkaufsvorschlag' : 'From order to purchase proposal',
-    status: de ? 'Werk 17 · Lokaler Test' : 'Werk 17 · Local test',
+    status: de ? 'Werk 17 · Materialbedarf' : 'Werk 17 · Material requirements',
     summary: de
-      ? 'Im fiktiven Betrieb Werk 17 trifft Auftrag W17-1001 mehrfach ein. Der Einkauf bekommt einen einzigen Vorschlag. Der Versand bleibt gesperrt.'
-      : 'Werk 17, a fictional manufacturer, receives W17-1001 more than once. Purchasing gets one proposal. Dispatch stays blocked.',
+      ? 'Im Beispiel Werk 17 trifft Auftrag W17-1001 mehrfach ein. Der Einkauf bekommt einen einzigen Vorschlag. Der Versand bleibt gesperrt.'
+      : 'In this example, Werk 17 receives W17-1001 more than once. Purchasing gets one proposal. Dispatch stays blocked.',
     overview: {
       image: overview(lang),
       evidenceKind: 'local-check',

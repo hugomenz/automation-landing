@@ -174,7 +174,7 @@ describe('accounting evidence', () => {
     expect(evidence.find(g => g.id === 'camt')?.scope).toContain('Kein Bankzugriff');
     expect(evidence.find(g => g.id === 'datev')?.scope).toContain('Kein Import');
     expect(evidence.find(g => g.id === 'studio')?.scope).toContain('Keine API');
-    expect(evidence.find(g => g.id === 'fava')?.scope).toContain('Privates Labor');
+    expect(evidence.find(g => g.id === 'fava')?.scope).toContain('Lokale Fava-Instanz');
     expect(evidence.find(g => g.id === 'logger')?.scope).toContain('nicht geprüft');
   });
 });

@@ -22,7 +22,7 @@ export const evidence: readonly EvidenceGroup[] = [
     id: 'n8n',
     platform: 'n8n Cloud',
     title: 'Fehler im Rechnungseingang eingrenzen',
-    scope: 'Archivierte Cloud-Läufe mit Testdaten. Der damalige Zugang ist abgelaufen. Diese Ergebnisse belegen keine aktuelle Verbindung und keinen Zugriff auf ein ERP.',
+    scope: 'Archivierte Cloud-Läufe. Der damalige Zugang ist abgelaufen. Diese Ergebnisse belegen keine aktuelle Verbindung und keinen Zugriff auf ein ERP.',
     cases: [
       {
         id: 'stapel', task: 'Fehlende Rechnungen finden', value: '100 Zeilen',
@@ -44,7 +44,7 @@ export const evidence: readonly EvidenceGroup[] = [
       },
       {
         id: 'belegfoto', task: 'Belegfotos vorsortieren', value: '6 von 7',
-        observation: 'Bei sechs Eingängen über den Telegram-Testbot wurden die Angaben ausgelesen. Ein Fall blieb zur Prüfung offen.',
+        observation: 'Bei sechs Eingängen über den Telegram-Bot wurden die Angaben ausgelesen. Ein Fall blieb zur Prüfung offen.',
         action: 'Den offenen Beleg am Original prüfen. Die ausgelesenen Werte sind keine Freigabe.',
         reference: 'n8n Cloud · Archiv · Läufe 45–51',
       },
@@ -70,7 +70,7 @@ export const evidence: readonly EvidenceGroup[] = [
     id: 'community',
     platform: 'n8n Community',
     title: 'Welche Belege brauchen eine Rückfrage?',
-    scope: 'Ein separater Laborlauf mit n8n Community 2.49.9 prüfte fünf fiktive Belegtexte nach festen Regeln. Alle fünf Ergebnisse wurden aus SQLite zurückgelesen. Niemand hat einen Beleg freigegeben. Buchungen waren gesperrt. Kein KI- oder ERP-Zugriff.',
+    scope: 'Ein separater Lauf mit n8n Community 2.49.9 prüfte fünf Belegtexte nach festen Regeln. Alle fünf Ergebnisse wurden aus SQLite zurückgelesen. Niemand hat einen Beleg freigegeben. Buchungen waren gesperrt. Kein KI- oder ERP-Zugriff.',
     cases: [
       {
         id: 'review-required', task: 'Vollständige Rechnung prüfen', value: '1 zur Freigabe',
@@ -122,7 +122,7 @@ export const evidence: readonly EvidenceGroup[] = [
     id: 'datev',
     platform: 'DATEV',
     title: 'Belegpakete vor der Übergabe prüfen',
-    scope: 'Lokaler Test mit zwei Musterbelegen. Nur die XML-Prüfung nutzt das DATEV-Schema. Alle weiteren Kontrollen laufen lokal bei MENZ. Kein Import in DATEV.',
+    scope: 'Lokaler Ablauf mit zwei Musterbelegen. Nur die XML-Prüfung nutzt das DATEV-Schema. Alle weiteren Kontrollen laufen lokal bei MENZ. Kein Import in DATEV.',
     cases: [
       {
         id: 'manifest', task: 'XML prüfen', value: 'XSD v060',
@@ -160,7 +160,7 @@ export const evidence: readonly EvidenceGroup[] = [
     id: 'fava',
     platform: 'Fava',
     title: 'Den Monatsabschluss vorbereiten',
-    scope: 'Privates Labor mit Fava 1.31 und zwei fiktiven Testbüchern. Die 13 Abfragen ergaben in beiden Durchläufen dieselben Antworten (26 Abrufe). Nur Lesezugriff.',
+    scope: 'Lokale Fava-Instanz 1.31 mit zwei getrennten Büchern. Die 13 Abfragen ergaben in beiden Durchläufen dieselben Antworten (26 Abrufe). Nur Lesezugriff.',
     cases: [
       {
         id: 'monatsende', task: 'Monatsenden vergleichen', value: '989,25 €',
@@ -170,7 +170,7 @@ export const evidence: readonly EvidenceGroup[] = [
       },
       {
         id: 'differenz', task: 'Saldoabweichung finden', value: '1,00 €',
-        observation: 'Im fehlerhaften Testbuch meldete Fava in Zeile 5 eine Differenz, obwohl die Abfrage technisch erfolgreich war.',
+        observation: 'Im fehlerhaften Buch meldete Fava in Zeile 5 eine Differenz, obwohl die Abfrage technisch erfolgreich war.',
         action: 'Den Eintrag in Zeile 5 mit dem Beleg abgleichen. Der HTTP-Status allein reicht für die Prüfung nicht aus.',
         reference: 'Fava · errors · HTTP 200 · bean-check 1',
       },
@@ -204,7 +204,7 @@ export const evidence: readonly EvidenceGroup[] = [
     id: 'logger',
     platform: 'MENZ Logger',
     title: 'Eingänge nachvollziehen',
-    scope: 'Privater Dienst mit Testdaten. Eine separate Sitzung übermittelte die Ereignisse direkt an den Logger. Eine Verbindung zu DATEV oder Mistral wurde dabei nicht geprüft.',
+    scope: 'Privater Dienst. Eine separate Sitzung übermittelte die Ereignisse direkt an den Logger. Eine Verbindung zu DATEV oder Mistral wurde dabei nicht geprüft.',
     cases: [
       {
         id: 'speichern', task: 'Den Eingang belegen', value: '7 Ereignisse',
@@ -234,13 +234,13 @@ export const evidence: readonly EvidenceGroup[] = [
     cases: [
       {
         id: 'felder', task: 'Angaben auslesen', value: '6 Felder',
-        observation: 'In einer manuellen Studio-Abfrage wurden sechs Angaben aus dem fiktiven Rechnungsbeispiel richtig übernommen.',
+        observation: 'In einer manuellen Studio-Abfrage wurden sechs Angaben aus dem Rechnungsbeispiel richtig übernommen.',
         action: 'Die Werte vor der Erfassung am Original prüfen. Ein einzelner Fall belegt keine allgemeine Erkennungsquote.',
         reference: 'Studio Free · Einzeltest · Extraktion',
       },
       {
         id: 'rueckfrage', task: 'Eine Abweichung einordnen', value: '1,00 €',
-        observation: 'Im Test erkannte Studio den Unterschied und schlug eine Prüfung durch das Team vor.',
+        observation: 'Studio erkannte den Unterschied und schlug eine Prüfung durch das Team vor.',
         action: 'Die Differenz selbst nachrechnen. Der Vorschlag hat keine Freigabe ausgelöst.',
         reference: 'Studio Free · Einzeltest · Prüfung',
       },

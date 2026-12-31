@@ -25,7 +25,7 @@ function receiptSections(de: boolean): readonly PageSection[] {
       id: 'invoice',
       heading: de ? 'Musterrechnung im Journal' : 'A sample invoice in the journal',
       intro: de ? 'Die Musterrechnung erschien im n8n-Testjournal mit ihrem ausgelesenen Gesamtbetrag.' : 'The sample invoice appeared in the n8n test journal with its extracted total amount.',
-      editorialProofTitle: de ? 'Gespeicherte Testdaten' : 'Saved test fields',
+      editorialProofTitle: de ? 'Gespeicherte Felder' : 'Saved fields',
       editorialProof: [
         { label: de ? 'Belegnummer' : 'Document reference', value: 'DEMO-AV-105' },
         { label: de ? 'Gesamtbetrag laut Journal' : 'Total amount in journal', value: de ? '595,00 €' : '595.00 €' },

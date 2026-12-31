@@ -7,7 +7,7 @@ const ORDER = { src: '/workflow-evidence/dolibarr-order.png', width: 1290, heigh
 const LIST = { src: '/workflow-evidence/dolibarr-order-list.png', width: 1280, height: 315 } as const;
 const API = { src: '/workflow-evidence/dolibarr-order-api.png', width: 430, height: 178 } as const;
 const orderAlt = (de: boolean) => de
-  ? 'Dolibarr: Testauftrag MENZ-PO-001, zwei Positionen, 170,00 € netto und Status Entwurf.'
+  ? 'Dolibarr: Auftrag MENZ-PO-001, zwei Positionen, 170,00 € netto und Status Entwurf.'
   : 'Dolibarr: sample order MENZ-PO-001, two lines, 170.00 € net, draft status.';
 
 export function dolibarrListPreview(lang: PageLanguage) {
@@ -21,7 +21,7 @@ export function dolibarrCard(lang: PageLanguage): SectionItem {
     label: de ? 'Dolibarr · API-Test' : 'Dolibarr · API test',
     title: de ? 'Kundenauftrag im ERP erfassen' : 'Enter a customer order in the ERP',
     body: de
-      ? 'Ein Testauftrag wird in Dolibarr als Entwurf angelegt. Bei erneuter Übergabe bleibt es bei einem Auftrag.'
+      ? 'Ein Auftrag wird in Dolibarr als Entwurf angelegt. Bei erneuter Übergabe bleibt es bei einem Auftrag.'
       : 'A sample order is saved as a draft in Dolibarr. Submitting it again leaves one order.',
     cover: {
       platformName: 'Dolibarr',
@@ -31,7 +31,7 @@ export function dolibarrCard(lang: PageLanguage): SectionItem {
     preview: { ...ORDER, alt: orderAlt(de) },
     previewArea: { x: 660, y: 100, width: 620 },
     previewResult: de ? '170,00 € netto · 1 Entwurf' : '170.00 € net · 1 draft',
-    link: { label: de ? 'Auftragstest ansehen' : 'See the order test', href: PAGE_PAIRS.dolibarr[de ? 0 : 1] },
+    link: { label: de ? 'Auftrag ansehen' : 'See the order', href: PAGE_PAIRS.dolibarr[de ? 0 : 1] },
   };
 }
 
@@ -42,9 +42,9 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
     id: 'dolibarr-order', platform: 'Dolibarr', paths: PAGE_PAIRS.dolibarr,
     title: de ? 'Kundenaufträge automatisch in Dolibarr erfassen' : 'Enter customer orders automatically in Dolibarr',
     summary: de
-      ? 'Bleibt es bei einem Entwurf? Stimmt der Betrag? Zwei lokale Tests zeigen, wie Dolibarr und n8n bei der Auftragsprüfung helfen.'
-      : 'Does a repeat create another draft? Does the total match? Two local tests show how Dolibarr and n8n help check customer orders.',
-    status: de ? 'Lokaler API-Test' : 'Local API test',
+      ? 'Bleibt es bei einem Entwurf? Stimmt der Betrag? Zwei Beispiele zeigen, wie Dolibarr und n8n bei der Auftragsprüfung helfen.'
+      : 'Does a repeat create another draft? Does the total match? Two examples show how Dolibarr and n8n help check customer orders.',
+    status: de ? 'Auftragsentwurf über die API' : 'Order draft via API',
     overview: {
       image: { ...ORDER, alt: orderAlt(de) },
       caption: de ? 'Dolibarr 24.0.4 · Auftragsentwurf, Bildausschnitt'
@@ -81,16 +81,16 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
           },
         ],
         intro: de
-          ? 'Lokale Dolibarr-Installation, Version 24.0.4, mit synthetischen Testdaten. Die API schreibt und liest den Auftrag. Freigabe, Versand, Zahlung und Buchung wurden nicht ausgeführt.'
-          : 'Local Dolibarr installation, version 24.0.4, using synthetic test data. The API writes and reads back the order. Approval, sending, payment and posting were not performed.',
+          ? 'Lokale Dolibarr-Installation, Version 24.0.4. Die API schreibt und liest den Auftrag. Freigabe, Versand, Zahlung und Buchung wurden nicht ausgeführt.'
+          : 'Local Dolibarr installation, version 24.0.4. The API writes and reads back the order. Approval, sending, payment and posting were not performed.',
         items: de ? [
           { title: '1 Auftrag statt 2', body: 'Vor dem Test: 0 Aufträge. Danach: 1 Entwurf mit zwei Positionen. Eine Wiederholung nacheinander liefert dieselbe ID 1.' },
           { title: 'Zwei Abweichungen', body: 'Ein geänderter Preis und eine geänderte Menge wurden jeweils zur Prüfung markiert. Der bestehende Entwurf blieb unverändert.' },
-          { title: 'Grenzen des Tests', body: 'Keine gleichzeitigen Anfragen, kein produktiver Betrieb. Die Freigabe bleibt ein separater Arbeitsschritt.' },
+          { title: 'Umfang der Prüfung', body: 'Keine gleichzeitigen Anfragen, kein produktiver Betrieb. Die Freigabe bleibt ein separater Arbeitsschritt.' },
         ] : [
           { title: '1 order instead of 2', body: 'Before the test: 0 orders. After: 1 draft with two lines. A sequential repeat returns the same ID 1.' },
           { title: 'Two discrepancies', body: 'A price change and a quantity change were both flagged for review. The existing draft remained unchanged.' },
-          { title: 'Test limits', body: 'No concurrent requests or production use. Approval remains a separate step.' },
+          { title: 'Scope of the check', body: 'No concurrent requests or production use. Approval remains a separate step.' },
         ],
       },
       {
@@ -105,8 +105,8 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
             caption: de ? 'Antwort beim Lesen des Auftrags. Status 0 bedeutet Entwurf. Originalaufnahme, zugeschnitten.' : 'Response when reading the order. Status 0 means draft. Cropped original screenshot.' },
         ],
         links: [
-          { label: de ? 'Gmail-Eingang separat getestet' : 'Separate Gmail inbox test', href: N8N_WORKFLOW_PATHS['invoice-mail'][index] },
-          { label: de ? 'Telegram-Belege separat getestet' : 'Separate Telegram receipts test', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
+          { label: de ? 'Gmail-Eingang ansehen' : 'See Gmail intake', href: N8N_WORKFLOW_PATHS['invoice-mail'][index] },
+          { label: de ? 'Telegram-Belege ansehen' : 'See Telegram intake', href: N8N_WORKFLOW_PATHS['receipt-journal'][index] },
         ],
         intro: de ? 'Eine Anbindung dieses Auftragsablaufs an E-Mail oder Telegram ist noch nicht geprüft. Die verlinkten Beispiele sind eigenständige n8n-Tests.'
           : 'Connecting this order flow to email or Telegram has not yet been tested. The linked examples are independent n8n tests.',

@@ -25,7 +25,7 @@ export function bundleStockCard(lang: PageLanguage): SectionItem {
     id: 'bundle-stock',
     title: de ? 'Produktsets aus einem Lager versenden' : 'Shipping bundles from one warehouse',
     body: de
-      ? 'Vier Becher und zwei Kannen reichen für zwei Sets. Der lokale Test zeigt, wann trotzdem zwei Lager liefern müssten.'
+      ? 'Vier Becher und zwei Kannen reichen für zwei Sets. Der Abgleich zeigt, wann trotzdem zwei Lager liefern müssten.'
       : 'Four cups and two pots make two bundles. This local test shows when the order would still need two dispatch locations.',
     preview: readback(lang),
     link: { label: de ? 'Lagervergleich ansehen' : 'Compare warehouses', href: paths[de ? 0 : 1] },
@@ -40,9 +40,9 @@ function bundlePage(lang: PageLanguage) {
     paths,
     title: de ? 'Kann ein Lager beide Sets verschicken?' : 'Can one warehouse ship both bundles?',
     summary: de
-      ? 'Ein Set braucht zwei Becher und eine Kanne. Der n8n-Test vergleicht den Gesamtbestand mit den Sets, die jedes Lager vor Ort packen kann.'
-      : 'Each bundle needs two cups and a pot. This n8n test compares total stock with the number of complete bundles each warehouse can pack on site.',
-    status: de ? 'Lokaler Test mit fiktiven Daten' : 'Local test with synthetic data',
+      ? 'Ein Set braucht zwei Becher und eine Kanne. n8n vergleicht den Gesamtbestand mit den Sets, die jedes Lager vor Ort packen kann.'
+      : 'Each bundle needs two cups and a pot. n8n compares total stock with the number of complete bundles each warehouse can pack on site.',
+    status: de ? 'Stückliste und Bestand' : 'Parts list and stock',
     overview: {
       evidenceKind: 'n8n-editor',
       image: labImage('bundles', 2049, 629,
@@ -119,7 +119,7 @@ function bundlePage(lang: PageLanguage) {
         id: 'limits',
         evidence: readback(lang),
         layout: 'text',
-        heading: de ? 'Was der Test abdeckt' : 'What the test covers',
+        heading: de ? 'Umfang der Prüfung' : 'Scope of the check',
         paragraphs: de ? [
           'Bei zwei Aufträgen fehlt Bestand, bei zwei weiteren liegen die Teile getrennt. n8n erkennt Wiederholungen nur innerhalb desselben Laufs.',
           'Test ohne Verbindung zu Shopify. Keine Bestandsänderung, Reservierung oder Lieferung. Paketgröße, Laufzeit und Kosten blieben offen.',

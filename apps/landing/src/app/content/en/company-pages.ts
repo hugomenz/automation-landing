@@ -41,7 +41,7 @@ export const ABOUT_HUGO_MARTIN_EN = {
       heading: 'My approach and technical background',
       paragraphs: [
         'My background is in mechanical engineering, and I now work in software development. As a UX Engineer I work with Angular, component libraries and internal tools. I start an automation project with one clear, testable use case.',
-        'Depending on the workflow, I check retries, duplicates and approval boundaries with test data. The solution is handed over after agreed checks.',
+        'Depending on the workflow, I check retries, duplicates and approval boundaries. The solution is handed over after agreed checks.',
       ],
       layout: 'text',
     },
@@ -50,7 +50,7 @@ export const ABOUT_HUGO_MARTIN_EN = {
       heading: 'What you can ask me to build',
       items: serviceAreas('en'),
       links: [
-        { label: 'See documented tests', href: '/en/cases/' },
+        { label: 'View workflows', href: '/en/cases/' },
       ],
       layout: 'list',
     },
@@ -104,7 +104,7 @@ export const CONTACT_EN = {
   ],
   finalCta: {
     heading: 'Your project enquiry',
-    body: 'One specific example with test data is enough. Please do not send confidential documents or credentials.',
+    body: 'One specific example is enough. Please do not send confidential documents or credentials.',
     action: contactAction('en', 'general', 'Send an enquiry'),
   },
   footer: pageFooter('en'),

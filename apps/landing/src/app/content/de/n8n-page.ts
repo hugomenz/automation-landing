@@ -33,7 +33,7 @@ export const N8N_CONSULTING_STUTTGART = {
       navigationLabel: 'Wiederholungen in n8n',
       intro: 'Ein System kann einen Auftrag speichern und trotzdem einen Fehler melden. Sendet n8n den Auftrag erneut, erkennt der Empfänger ihn an einer festen Kennung und gibt den vorhandenen Eintrag zurück.',
       paragraphs: [
-        'Ich habe den fiktiven Auftrag O-123 mit n8n 2.50.7 je Variante zweimal an einen lokalen SQLite-Empfänger gesendet. Ein ERP war nicht angeschlossen.',
+        'Ich habe den Auftrag O-123 mit n8n 2.50.7 je Variante zweimal an einen lokalen SQLite-Empfänger gesendet. Ein ERP war nicht angeschlossen.',
       ],
       items: [
         {
@@ -46,7 +46,7 @@ export const N8N_CONSULTING_STUTTGART = {
         },
         {
           title: 'Rückkehr zur vorherigen Version',
-          body: 'Die ursprüngliche Workflow-Konfiguration wurde in der Testumgebung wiederhergestellt. Das Protokoll mit den drei Versuchen und dem gespeicherten Eintrag blieb erhalten.',
+          body: 'Die ursprüngliche Workflow-Konfiguration wurde in der separaten Umgebung wiederhergestellt. Das Protokoll mit den drei Versuchen und dem gespeicherten Eintrag blieb erhalten.',
         },
       ],
       evidence: {

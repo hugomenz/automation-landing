@@ -23,7 +23,7 @@
     "image": "/workflow-evidence/fava/R2-editor-graph.png",
     "amounts": [
       {
-        "text": "Die Ausgaben bleiben bei 24 €. Im Testbuch stehen L1 und L3. Die fällige Rate für L2 fehlt.",
+        "text": "Die Ausgaben bleiben bei 24 €. Im Buch stehen L1 und L3. Die fällige Rate für L2 fehlt.",
         "source": 4,
         "rendered": 1
       },

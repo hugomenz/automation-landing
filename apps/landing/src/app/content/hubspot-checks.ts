@@ -76,7 +76,7 @@ const checks: readonly SalesCheck[] = [
       contact: 'Welcher Schlüssel bleibt bei wiederholten Listen gleich?',
       captions: [
         'Erst die Liste prüfen, dann mit früheren Läufen vergleichen.',
-        'K02 steht in Zeile 2 und in der zusätzlichen Testzeile 4.',
+        'K02 steht in Zeile 2 und in der zusätzlichen Zeile 4.',
         'Die erste Zeile für K02 bleibt. Drei Kürzel sind übrig.',
         'Lauf 9 · Drei neue Kürzel.',
         'Lauf 10 · Drei bekannt, kein neues Kürzel.',
@@ -91,7 +91,7 @@ const checks: readonly SalesCheck[] = [
       contact: 'Which key stays the same across lists?',
       captions: [
         'Check each batch, then compare it with previous runs.',
-        'K02 appears in row 2 and the added test row 4.',
+        'K02 appears in row 2 and the added row 4.',
         'The first K02 row stays. Three keys remain.',
         'Run 9 · Three new keys.',
         'Run 10 · Three known keys, zero new ones.',
@@ -228,12 +228,12 @@ export const HUBSPOT_PAGES = checks.flatMap(check =>
       alt: copy.captions[i],
     }));
     const steps = [
-      [de ? 'Testdaten lesen' : 'Read test data', de
-        ? 'Der Konnektor liest fiktive Daten aus einem HubSpot-Entwicklertestkonto.'
-        : 'The connector reads fictional records from a HubSpot developer test account.'],
+      [de ? 'Datensätze lesen' : 'Read records', de
+        ? 'Der Konnektor liest Daten aus einem HubSpot-Entwicklerkonto.'
+        : 'The connector reads records from a HubSpot developer account.'],
       [de ? 'Manuell übertragen' : 'Transfer by hand', de
-        ? 'Wir ersetzen IDs durch Kürzel und übertragen die Testzeilen von Hand in n8n.'
-        : 'We replace IDs with aliases and copy the test rows into n8n by hand.'],
+        ? 'Wir ersetzen IDs durch Kürzel und übertragen die Zeilen von Hand in n8n.'
+        : 'We replace IDs with aliases and copy the rows into n8n by hand.'],
     ] as const;
     const replay = check.series === 'C'
       ? (de ? 'Drei bekannte Schlüssel, null neue.' : 'Three known keys, zero new keys.')
@@ -243,7 +243,7 @@ export const HUBSPOT_PAGES = checks.flatMap(check =>
       run: `n8n 2.50.7 · ${de ? 'Läufe' : 'Runs'} ${check.runs}`,
       checks: [
         [de ? 'Zweiter Lauf' : 'Second run', replay],
-        [de ? 'Testumfang' : 'Scope', de
+        [de ? 'Umfang' : 'Scope', de
           ? 'Keine direkte Anbindung, keine CRM-Änderung und kein Versand. Die Nachfrage wurde nicht geprüft.'
           : 'No direct connection, CRM changes or messages sent. Customer demand was not tested.'],
       ],
@@ -252,7 +252,7 @@ export const HUBSPOT_PAGES = checks.flatMap(check =>
       id: check.id,
       paths: check.paths,
       platform: 'n8n',
-      status: de ? 'HubSpot DevTest · manuelle Übergabe' : 'HubSpot DevTest · manual transfer',
+      status: de ? 'HubSpot · manuelle Übergabe' : 'HubSpot · manual transfer',
       title: copy.title,
       summary: copy.result,
       overview: {

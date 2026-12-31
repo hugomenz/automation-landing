@@ -13,7 +13,7 @@ describe('local kit check', () => {
     expect(page.seo.canonicalPath).toBe(path);
     expect(JSON.stringify(page.seo.alternates)).toContain(alternate);
     expect(page.hero.lead).toContain(count);
-    expect(page.hero.kicker).toMatch(/lokaler Test|local test/i);
+    expect(page.hero.kicker).toMatch(/Packliste|Packing list/);
     const proof = page.sections.find(section => section.id === 'result')!;
     expect(JSON.stringify(proof.items)).toContain(scope);
     expect(proof.captures?.map(image => image.src)).toEqual(

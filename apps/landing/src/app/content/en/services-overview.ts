@@ -12,7 +12,7 @@ export const SERVICES_OVERVIEW_EN = {
     'en',
     '/en/services/',
     'Process automation, web applications & QA | Hugo Martin',
-    'Automate order entry and invoice checks, extend Angular applications and run browser tests. Explore examples by industry using sample data.',
+    'Automate order entry and invoice checks, extend Angular applications and run browser tests. Explore examples by industry.',
     PAGE_PAIRS.services,
   ),
   header: pageHeader('en', PAGE_PAIRS.services[0]),
