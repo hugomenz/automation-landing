@@ -40,7 +40,7 @@ async function audit(browser, base, width, lang) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(15000);
   page.on('pageerror', e => warnings.push(e.message));
-  const directory = lang === 'de' ? '/faelle/' : '/en/cases/';
+  const directory = lang === 'de' ? '/workflows/' : '/en/cases/';
   await page.goto(base + directory);
   const group = page.locator('.workflow-group[data-platform="Make"]');
   const expand = group.locator('button.expand-group');

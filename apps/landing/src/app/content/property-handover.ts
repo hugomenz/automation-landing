@@ -3,7 +3,7 @@ import { PAGE_PAIRS } from './page.helpers';
 import type { PageLanguage, SectionItem } from './page.types';
 import { workflowDetailPage } from './workflow-detail';
 
-const paths = ['/faelle/n8n/verwalterwechsel/', '/en/cases/n8n/property-handover/'] as const;
+const paths = ['/workflows/n8n/verwalterwechsel/', '/en/cases/n8n/property-handover/'] as const;
 const title = {
   de: 'Unterlagen beim Verwalterwechsel prüfen',
   en: 'Check property handover records',

@@ -2,7 +2,7 @@ import { labImage } from './n8n-lab-image';
 import type { PageEvidence, PageLanguage, SectionItem } from './page.types';
 import { N8N_WORKFLOW_PATHS, workflowDetailPage } from './workflow-detail';
 
-const paths = ['/faelle/n8n/sets-je-lager/', '/en/cases/n8n/bundle-stock-by-location/'] as const;
+const paths = ['/workflows/n8n/sets-je-lager/', '/en/cases/n8n/bundle-stock-by-location/'] as const;
 
 function readback(lang: PageLanguage): PageEvidence {
   const de = lang === 'de';

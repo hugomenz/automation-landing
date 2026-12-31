@@ -3,13 +3,13 @@ import { workflowSteps, type WorkflowUse, type WorkflowWalkthrough } from './wor
 import type { ContactFormVariant, ContentLink, FinalCta, PageDefinition, PageLanguage, PagePath, PageSection, WorkflowOverview } from './page.types';
 
 export const N8N_WORKFLOW_PATHS = {
-  'invoice-mail': ['/faelle/n8n/rechnungspostfach/', '/en/cases/n8n/invoice-mail/'],
-  'invoice-intake': ['/faelle/n8n/rechnungsduplikate/', '/en/cases/n8n/duplicate-invoices/'],
-  'invoice-review': ['/faelle/n8n/rechnungsabgleich/', '/en/cases/n8n/invoice-review/'],
-  'receipt-journal': ['/faelle/n8n/telegram-belegjournal/', '/en/cases/n8n/telegram-receipt-journal/'],
-  'retry-repair': ['/faelle/n8n/retry-reparatur/', '/en/cases/n8n/retry-repair/'],
-  'webhook-replay': ['/faelle/n8n/bestellung-wiederholen/', '/en/cases/n8n/order-replay/'],
-  hubspot: ['/faelle/hubspot/freigabeaufgabe/', '/en/cases/hubspot/review-task/'],
+  'invoice-mail': ['/workflows/n8n/rechnungspostfach/', '/en/cases/n8n/invoice-mail/'],
+  'invoice-intake': ['/workflows/n8n/rechnungsduplikate/', '/en/cases/n8n/duplicate-invoices/'],
+  'invoice-review': ['/workflows/n8n/rechnungsabgleich/', '/en/cases/n8n/invoice-review/'],
+  'receipt-journal': ['/workflows/n8n/telegram-belegjournal/', '/en/cases/n8n/telegram-receipt-journal/'],
+  'retry-repair': ['/workflows/n8n/retry-reparatur/', '/en/cases/n8n/retry-repair/'],
+  'webhook-replay': ['/workflows/n8n/bestellung-wiederholen/', '/en/cases/n8n/order-replay/'],
+  hubspot: ['/workflows/hubspot/freigabeaufgabe/', '/en/cases/hubspot/review-task/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
 
 export interface WorkflowDetail {

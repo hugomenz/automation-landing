@@ -4,8 +4,8 @@ import type { PageDefinition, PageLanguage, PageEvidence, PageSection, SectionIt
 
 const RECEIPT_PATHS = ['/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/'] as const;
 const AUDIO_PATHS = ['/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/'] as const;
-const RECEIPT_CASES = ['/faelle/n8n/telegram-belegjournal/', '/en/cases/n8n/telegram-receipt-journal/'] as const;
-const AUDIO_CASES = ['/faelle/mistral/sprachnotiz-voxtral/', '/en/cases/mistral/field-audio/'] as const;
+const RECEIPT_CASES = ['/workflows/n8n/telegram-belegjournal/', '/en/cases/n8n/telegram-receipt-journal/'] as const;
+const AUDIO_CASES = ['/workflows/mistral/sprachnotiz-voxtral/', '/en/cases/mistral/field-audio/'] as const;
 
 const evidence = (src: keyof typeof images, alt: string, caption: string): PageEvidence =>
   ({ ...images[src], alt, caption });

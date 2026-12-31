@@ -44,7 +44,7 @@ describe('unreadable XRechnung editorial article', () => {
     expect(page.sections[2].heading).toMatch(de ? /könnte/ : /could/);
     expect(page.sections[3].points).toHaveLength(4);
     expect(page.sections[4].links).toHaveLength(1);
-    expect(page.sections[4].links![0].href).toBe(de ? '/faelle/e-rechnung/#read-error' : '/en/cases/e-invoicing/#read-error');
+    expect(page.sections[4].links![0].href).toBe(de ? '/workflows/e-rechnung/#read-error' : '/en/cases/e-invoicing/#read-error');
     expect(page.finalCta.action.contactFormVariant).toBe('invoice-review');
     expect(page.finalCta.action.contactContext).toBe('process-automation');
     const text = JSON.stringify([item, page.hero, page.sections]);

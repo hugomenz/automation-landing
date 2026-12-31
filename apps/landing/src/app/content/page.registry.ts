@@ -228,7 +228,7 @@ export function validatePageRegistry(
       // Both translations of the directory use the same word. No other page may reuse it.
       if (field === 'H1' && duplicate === 'Workflows') {
         const paths = registry.filter(page => page.hero.h1 === duplicate).map(page => page.path);
-        if (paths.length === 2 && paths.includes('/faelle/') && paths.includes('/en/cases/')) continue;
+        if (paths.length === 2 && paths.includes('/workflows/') && paths.includes('/en/cases/')) continue;
       }
       errors.push(`Duplicate ${field}: ${duplicate}`);
     }

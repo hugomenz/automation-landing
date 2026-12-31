@@ -84,7 +84,7 @@ async function check(browser, origin, scenario) {
     return route.continue();
   });
   await context.routeWebSocket('**/*', socket => socket.close());
-  const catalogue = origin + (lang === 'de' ? '/faelle/' : '/en/cases/');
+  const catalogue = origin + (lang === 'de' ? '/workflows/' : '/en/cases/');
   let entry = catalogue;
   const group = page.locator('[data-platform="Power Automate"]');
   const id = fragment === 'row' ? 'power-automate-review-queue' : 'power-automate-operations-summary';

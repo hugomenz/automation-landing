@@ -54,5 +54,313 @@
   {
     "from": "/en/ai-search-readiness-industrial-companies/",
     "to": "/en/"
+  },
+  {
+    "from": "/faelle/buchhaltung/",
+    "to": "/workflows/buchhaltung/"
+  },
+  {
+    "from": "/faelle/",
+    "to": "/workflows/"
+  },
+  {
+    "from": "/faelle/e-rechnung/",
+    "to": "/workflows/e-rechnung/"
+  },
+  {
+    "from": "/faelle/mcp/",
+    "to": "/workflows/mcp/"
+  },
+  {
+    "from": "/faelle/mistral/",
+    "to": "/workflows/mistral/"
+  },
+  {
+    "from": "/faelle/mistral/ticket-vorsortieren/",
+    "to": "/workflows/mistral/ticket-vorsortieren/"
+  },
+  {
+    "from": "/faelle/mistral/lieferschein-ocr/",
+    "to": "/workflows/mistral/lieferschein-ocr/"
+  },
+  {
+    "from": "/faelle/mistral/sprachnotiz-voxtral/",
+    "to": "/workflows/mistral/sprachnotiz-voxtral/"
+  },
+  {
+    "from": "/faelle/mistral/wissenssuche/",
+    "to": "/workflows/mistral/wissenssuche/"
+  },
+  {
+    "from": "/faelle/mistral/auftragsstatus/",
+    "to": "/workflows/mistral/auftragsstatus/"
+  },
+  {
+    "from": "/faelle/mistral/ticket-stapel/",
+    "to": "/workflows/mistral/ticket-stapel/"
+  },
+  {
+    "from": "/faelle/mistral/support-agent/",
+    "to": "/workflows/mistral/support-agent/"
+  },
+  {
+    "from": "/faelle/mistral/freigabe/",
+    "to": "/workflows/mistral/freigabe/"
+  },
+  {
+    "from": "/faelle/n8n/rechnungspostfach/",
+    "to": "/workflows/n8n/rechnungspostfach/"
+  },
+  {
+    "from": "/faelle/n8n/rechnungsduplikate/",
+    "to": "/workflows/n8n/rechnungsduplikate/"
+  },
+  {
+    "from": "/faelle/n8n/rechnungsabgleich/",
+    "to": "/workflows/n8n/rechnungsabgleich/"
+  },
+  {
+    "from": "/faelle/n8n/telegram-belegjournal/",
+    "to": "/workflows/n8n/telegram-belegjournal/"
+  },
+  {
+    "from": "/faelle/n8n/werk-17/",
+    "to": "/workflows/n8n/werk-17/"
+  },
+  {
+    "from": "/faelle/n8n/verwalterwechsel/",
+    "to": "/workflows/n8n/verwalterwechsel/"
+  },
+  {
+    "from": "/faelle/n8n/messe-stuttgart-zeitfenster/",
+    "to": "/workflows/n8n/messe-stuttgart-zeitfenster/"
+  },
+  {
+    "from": "/faelle/n8n/retry-reparatur/",
+    "to": "/workflows/n8n/retry-reparatur/"
+  },
+  {
+    "from": "/faelle/n8n/arbeitsnachweise/",
+    "to": "/workflows/n8n/arbeitsnachweise/"
+  },
+  {
+    "from": "/faelle/n8n/sets-je-lager/",
+    "to": "/workflows/n8n/sets-je-lager/"
+  },
+  {
+    "from": "/faelle/n8n/bestellung-wiederholen/",
+    "to": "/workflows/n8n/bestellung-wiederholen/"
+  },
+  {
+    "from": "/faelle/n8n/montagesets-pruefen/",
+    "to": "/workflows/n8n/montagesets-pruefen/"
+  },
+  {
+    "from": "/faelle/hubspot/freigabeaufgabe/",
+    "to": "/workflows/hubspot/freigabeaufgabe/"
+  },
+  {
+    "from": "/faelle/hubspot/termin-und-frist/",
+    "to": "/workflows/hubspot/termin-und-frist/"
+  },
+  {
+    "from": "/faelle/hubspot/kontaktliste-wiederholen/",
+    "to": "/workflows/hubspot/kontaktliste-wiederholen/"
+  },
+  {
+    "from": "/faelle/hubspot/offene-aufgaben/",
+    "to": "/workflows/hubspot/offene-aufgaben/"
+  },
+  {
+    "from": "/faelle/hubspot/lead-zustaendigkeit/",
+    "to": "/workflows/hubspot/lead-zustaendigkeit/"
+  },
+  {
+    "from": "/faelle/hubspot/notiz-und-aufgabe/",
+    "to": "/workflows/hubspot/notiz-und-aufgabe/"
+  },
+  {
+    "from": "/faelle/power-automate/formular-anfragen/",
+    "to": "/workflows/power-automate/formular-anfragen/"
+  },
+  {
+    "from": "/faelle/power-automate/outlook-anhaenge/",
+    "to": "/workflows/power-automate/outlook-anhaenge/"
+  },
+  {
+    "from": "/faelle/power-automate/dateien-pruefen/",
+    "to": "/workflows/power-automate/dateien-pruefen/"
+  },
+  {
+    "from": "/faelle/power-automate/excel-tabellen-abgleichen/",
+    "to": "/workflows/power-automate/excel-tabellen-abgleichen/"
+  },
+  {
+    "from": "/faelle/power-automate/pruefentscheidungen/",
+    "to": "/workflows/power-automate/pruefentscheidungen/"
+  },
+  {
+    "from": "/faelle/power-automate/dubletten-und-retry/",
+    "to": "/workflows/power-automate/dubletten-und-retry/"
+  },
+  {
+    "from": "/faelle/power-automate/ueberfaellige-aufgaben/",
+    "to": "/workflows/power-automate/ueberfaellige-aufgaben/"
+  },
+  {
+    "from": "/faelle/power-automate/tagesuebersicht/",
+    "to": "/workflows/power-automate/tagesuebersicht/"
+  },
+  {
+    "from": "/faelle/buchhaltung/buchung-stornieren/",
+    "to": "/workflows/buchhaltung/buchung-stornieren/"
+  },
+  {
+    "from": "/faelle/dolibarr/kundenauftrag/",
+    "to": "/workflows/dolibarr/kundenauftrag/"
+  },
+  {
+    "from": "/faelle/dolibarr/teillieferung/",
+    "to": "/workflows/dolibarr/teillieferung/"
+  },
+  {
+    "from": "/faelle/make/bestellungen-pruefen/",
+    "to": "/workflows/make/bestellungen-pruefen/"
+  },
+  {
+    "from": "/faelle/make/rechnungsdaten-pruefen/",
+    "to": "/workflows/make/rechnungsdaten-pruefen/"
+  },
+  {
+    "from": "/faelle/buchhaltung/wiso-buchungssaetze/",
+    "to": "/workflows/buchhaltung/wiso-buchungssaetze/"
+  },
+  {
+    "from": "/faelle/n8n/lexware-zugriff/",
+    "to": "/workflows/n8n/lexware-zugriff/"
+  },
+  {
+    "from": "/faelle/tryton/auftragsentwurf/",
+    "to": "/workflows/tryton/auftragsentwurf/"
+  },
+  {
+    "from": "/faelle/tryton/reklamation/",
+    "to": "/workflows/tryton/reklamation/"
+  },
+  {
+    "from": "/faelle/tryton/wareneingang/",
+    "to": "/workflows/tryton/wareneingang/"
+  },
+  {
+    "from": "/faelle/tryton/auftragsfreigabe/",
+    "to": "/workflows/tryton/auftragsfreigabe/"
+  },
+  {
+    "from": "/faelle/tryton/einkaufsbedarf/",
+    "to": "/workflows/tryton/einkaufsbedarf/"
+  },
+  {
+    "from": "/faelle/tryton/eingangsrechnung-stornieren/",
+    "to": "/workflows/tryton/eingangsrechnung-stornieren/"
+  },
+  {
+    "from": "/faelle/make/montagetermin/",
+    "to": "/workflows/make/montagetermin/"
+  },
+  {
+    "from": "/faelle/make/sonderreinigung/",
+    "to": "/workflows/make/sonderreinigung/"
+  },
+  {
+    "from": "/faelle/make/trocknungsbelege/",
+    "to": "/workflows/make/trocknungsbelege/"
+  },
+  {
+    "from": "/faelle/make/mietbuehne/",
+    "to": "/workflows/make/mietbuehne/"
+  },
+  {
+    "from": "/faelle/sevdesk/belegabgleich/",
+    "to": "/workflows/sevdesk/belegabgleich/"
+  },
+  {
+    "from": "/faelle/sevdesk/fehlende-angaben/",
+    "to": "/workflows/sevdesk/fehlende-angaben/"
+  },
+  {
+    "from": "/faelle/sevdesk/einkaufslimit/",
+    "to": "/workflows/sevdesk/einkaufslimit/"
+  },
+  {
+    "from": "/faelle/sevdesk/projektpauschale/",
+    "to": "/workflows/sevdesk/projektpauschale/"
+  },
+  {
+    "from": "/faelle/sevdesk/faelligkeitsmonat/",
+    "to": "/workflows/sevdesk/faelligkeitsmonat/"
+  },
+  {
+    "from": "/faelle/fava/beleg-zuordnen/",
+    "to": "/workflows/fava/beleg-zuordnen/"
+  },
+  {
+    "from": "/faelle/fava/fehlende-lizenzrate/",
+    "to": "/workflows/fava/fehlende-lizenzrate/"
+  },
+  {
+    "from": "/faelle/fava/umbuchung-pruefen/",
+    "to": "/workflows/fava/umbuchung-pruefen/"
+  },
+  {
+    "from": "/faelle/fava/materialbudget/",
+    "to": "/workflows/fava/materialbudget/"
+  },
+  {
+    "from": "/faelle/fava/restbetrag/",
+    "to": "/workflows/fava/restbetrag/"
+  },
+  {
+    "from": "/faelle/dolibarr/menge-stueckpreis/",
+    "to": "/workflows/dolibarr/menge-stueckpreis/"
+  },
+  {
+    "from": "/faelle/dolibarr/bestellnummer-abgleichen/",
+    "to": "/workflows/dolibarr/bestellnummer-abgleichen/"
+  },
+  {
+    "from": "/faelle/dolibarr/angebotsfrist-pruefen/",
+    "to": "/workflows/dolibarr/angebotsfrist-pruefen/"
+  },
+  {
+    "from": "/faelle/dolibarr/wartungszeitraum-pruefen/",
+    "to": "/workflows/dolibarr/wartungszeitraum-pruefen/"
+  },
+  {
+    "from": "/faelle/datev/bestellung-lieferschein-rechnung/",
+    "to": "/workflows/datev/bestellung-lieferschein-rechnung/"
+  },
+  {
+    "from": "/faelle/datev/offene-kundenrechnungen-pruefen/",
+    "to": "/workflows/datev/offene-kundenrechnungen-pruefen/"
+  },
+  {
+    "from": "/faelle/datev/monatsabschluss-vorbereiten/",
+    "to": "/workflows/datev/monatsabschluss-vorbereiten/"
+  },
+  {
+    "from": "/faelle/datev/einkaufsrechnung-freigeben/",
+    "to": "/workflows/datev/einkaufsrechnung-freigeben/"
+  },
+  {
+    "from": "/faelle/datev/rechnungseingang-pruefen/",
+    "to": "/workflows/datev/rechnungseingang-pruefen/"
+  },
+  {
+    "from": "/faelle/datev/rechnungsstapel-pruefen/",
+    "to": "/workflows/datev/rechnungsstapel-pruefen/"
+  },
+  {
+    "from": "/faelle/datev/geprueften-stapel-exportieren/",
+    "to": "/workflows/datev/geprueften-stapel-exportieren/"
   }
 ]

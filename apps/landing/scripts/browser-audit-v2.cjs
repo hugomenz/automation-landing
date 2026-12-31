@@ -80,32 +80,32 @@ const originalCovers={
  'power-automate-reconciliation.webp':'7cbfb5d0312ffb634f78910545b12b1956fa850f2522cdef1dc45588f016b693',
  'power-automate-review-queue.webp':'b63ff457fd819c706eff14ebf3f0506ce82c158c09288553d140e4aef3624cbf',
 };
-const bundlePaths=['/faelle/n8n/sets-je-lager/','/en/cases/n8n/bundle-stock-by-location/'];
+const bundlePaths=['/workflows/n8n/sets-je-lager/','/en/cases/n8n/bundle-stock-by-location/'];
 const routePairs=[
  ...(!before ? [['bundle-stock',...bundlePaths]] : []),
  ['services','/leistungen/','/en/services/'],
- ['catalogue','/faelle/','/en/cases/'],
- ['accounting','/faelle/buchhaltung/','/en/cases/accounting/'],
+ ['catalogue','/workflows/','/en/cases/'],
+ ['accounting','/workflows/buchhaltung/','/en/cases/accounting/'],
  ['process','/leistungen/prozessautomatisierung/','/en/process-automation/'],
- ['mistral','/faelle/mistral/','/en/cases/mistral/'],
- ['mcp','/faelle/mcp/','/en/cases/mcp/'],
+ ['mistral','/workflows/mistral/','/en/cases/mistral/'],
+ ['mcp','/workflows/mcp/','/en/cases/mcp/'],
  ['angular-qa','/leistungen/angular-entwicklung/','/en/angular-development/'],
  ['copilot','/leistungen/github-copilot/','/en/github-copilot/'],
- ['e-invoice','/faelle/e-rechnung/','/en/cases/e-invoicing/'],
- ['invoice-review','/faelle/n8n/rechnungsabgleich/','/en/cases/n8n/invoice-review/'],
- ['dolibarr','/faelle/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
- ...(!before ? [['dolibarr-partial','/faelle/dolibarr/teillieferung/','/en/cases/dolibarr/partial-delivery/']] : []),
- ['journal','/faelle/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
- ['fava','/faelle/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
- ...(!before ? [['lexware','/faelle/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
- ...(!before ? [['tryton','/faelle/tryton/auftragsentwurf/','/en/cases/tryton/order-draft/']] : []),
- ...(!before ? [['tryton-reversal','/faelle/tryton/eingangsrechnung-stornieren/','/en/cases/tryton/reverse-supplier-invoice/']] : []),
- ['wiso','/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
- ['make-order','/faelle/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
- ['make-invoice','/faelle/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
- ...(!before ? [['werk-17','/faelle/n8n/werk-17/','/en/cases/n8n/werk-17/']] : []),
- ['retry','/faelle/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
- ['power-automate','/faelle/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
+ ['e-invoice','/workflows/e-rechnung/','/en/cases/e-invoicing/'],
+ ['invoice-review','/workflows/n8n/rechnungsabgleich/','/en/cases/n8n/invoice-review/'],
+ ['dolibarr','/workflows/dolibarr/kundenauftrag/','/en/cases/dolibarr/customer-order/'],
+ ...(!before ? [['dolibarr-partial','/workflows/dolibarr/teillieferung/','/en/cases/dolibarr/partial-delivery/']] : []),
+ ['journal','/workflows/n8n/telegram-belegjournal/','/en/cases/n8n/telegram-receipt-journal/'],
+ ['fava','/workflows/buchhaltung/buchung-stornieren/','/en/cases/accounting/reverse-entry/'],
+ ...(!before ? [['lexware','/workflows/n8n/lexware-zugriff/','/en/cases/n8n/lexware-access/']] : []),
+ ...(!before ? [['tryton','/workflows/tryton/auftragsentwurf/','/en/cases/tryton/order-draft/']] : []),
+ ...(!before ? [['tryton-reversal','/workflows/tryton/eingangsrechnung-stornieren/','/en/cases/tryton/reverse-supplier-invoice/']] : []),
+ ['wiso','/workflows/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/'],
+ ['make-order','/workflows/make/bestellungen-pruefen/','/en/cases/make/order-review/'],
+ ['make-invoice','/workflows/make/rechnungsdaten-pruefen/','/en/cases/make/invoice-data-review/'],
+ ...(!before ? [['werk-17','/workflows/n8n/werk-17/','/en/cases/n8n/werk-17/']] : []),
+ ['retry','/workflows/n8n/retry-reparatur/','/en/cases/n8n/retry-repair/'],
+ ['power-automate','/workflows/power-automate/formular-anfragen/','/en/cases/power-automate/form-intake/'],
  ['about','/ueber-hugo-martin/','/en/about/'],
  ['contact','/kontakt/','/en/contact/'],
 ];
@@ -172,8 +172,8 @@ const visibleControls=()=>{
     const response=await page.goto(origin+p,{waitUntil});
     if(response)assert.equal(response.status(),200,'expected local route: '+p);
   };
-  const contactPath=de?'/kontakt/':'/en/contact/', catalogue=de?'/faelle/':'/en/cases/';
-  const invoiceDetail=de?'/faelle/n8n/rechnungsabgleich/':'/en/cases/n8n/invoice-review/';
+  const contactPath=de?'/kontakt/':'/en/contact/', catalogue=de?'/workflows/':'/en/cases/';
+  const invoiceDetail=de?'/workflows/n8n/rechnungsabgleich/':'/en/cases/n8n/invoice-review/';
   const services=de?'/leistungen/':'/en/services/', counterpart=de?'/en/':'/';
   const menu=page.locator('app-header .nav-toggle');
   const nav=page.locator('app-header #primary-nav');
@@ -484,13 +484,13 @@ const visibleControls=()=>{
         result.families.push(label);
       }
       // Prove the language switch travels to the counterpart, not the opposite homepage.
-      const langPath=de?'/en/cases/accounting/':'/faelle/buchhaltung/';
-      await open(de?'/faelle/buchhaltung/':'/en/cases/accounting/');
+      const langPath=de?'/en/cases/accounting/':'/workflows/buchhaltung/';
+      await open(de?'/workflows/buchhaltung/':'/en/cases/accounting/');
       if(await menu.isVisible())await menu.click();
       await page.locator('app-header .language-link').click();await page.waitForURL(origin+langPath);
       assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
       await open(catalogue);
-      const unloadingPath = de ? '/faelle/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
+      const unloadingPath = de ? '/workflows/n8n/messe-stuttgart-zeitfenster/' : '/en/cases/n8n/stuttgart-unloading-slot/';
       const categories=['all','accounting','orders','communication','repair','property'];
       const filters=page.locator('select.catalogue-filter');
       const caseRows=page.locator('article[data-technologies]');
@@ -515,12 +515,12 @@ const visibleControls=()=>{
       assert.equal(await bundleRow.getAttribute('data-category'),'orders');
       assert.equal(await bundleRow.locator('a').getAttribute('href'),bundlePaths[de?0:1]);
       const reportRow=page.locator('.stitch-catalogue article#work-reports[data-category=orders]');
-      assert.equal(await reportRow.locator('a').getAttribute('href'),de?'/faelle/n8n/arbeitsnachweise/':'/en/cases/n8n/work-reports/');
+      assert.equal(await reportRow.locator('a').getAttribute('href'),de?'/workflows/n8n/arbeitsnachweise/':'/en/cases/n8n/work-reports/');
       const lexwareRow=page.locator('.stitch-catalogue article#lexware-access');
       assert.equal(await lexwareRow.getAttribute('data-category'),'accounting');
-      assert.equal(await lexwareRow.locator('a').getAttribute('href'),de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/');
+      assert.equal(await lexwareRow.locator('a').getAttribute('href'),de?'/workflows/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/');
       const trytonRow=page.locator('.stitch-catalogue article#tryton-drafts');
-      const trytonPath=de?'/faelle/tryton/auftragsentwurf/':'/en/cases/tryton/order-draft/';
+      const trytonPath=de?'/workflows/tryton/auftragsentwurf/':'/en/cases/tryton/order-draft/';
       assert.equal(await trytonRow.getAttribute('data-category'),'orders');
       assert.equal(await trytonRow.locator('a').getAttribute('href'),trytonPath);
       assert.equal(await page.locator('#stuttgart-unloading[data-category=orders] a').getAttribute('href'), unloadingPath);
@@ -536,7 +536,7 @@ const visibleControls=()=>{
       await page.locator('#power-automate-form-intake a').waitFor();
       assert(await page.locator('#power-automate-form-intake a').isVisible());
       if(width===390) {
-        const accounting=de?'/faelle/buchhaltung/':'/en/cases/accounting/';
+        const accounting=de?'/workflows/buchhaltung/':'/en/cases/accounting/';
         for(const id of ['fragen','datev']){
           await open(accounting+'#'+id);assert.equal(await page.locator('#'+id).count(),1,'legacy accounting fragment '+id);
         }
@@ -550,7 +550,7 @@ const visibleControls=()=>{
         assert.equal(await page.locator('.hero-result-panel dl > div').count(), 3);
         assert.equal(await page.locator('#result .workflow-captures img').count(), 2);
       };
-      const handover = de ? '/faelle/n8n/verwalterwechsel/' : '/en/cases/n8n/property-handover/';
+      const handover = de ? '/workflows/n8n/verwalterwechsel/' : '/en/cases/n8n/property-handover/';
       await open(catalogue);
       await page.locator('.task-toggle').click();
       await filters.selectOption('property');
@@ -571,7 +571,7 @@ const visibleControls=()=>{
       await checkLabEvidence('handover');
       assert.match(await page.locator('#workflow figcaption').innerText(), /Keine Verbindung zu etg24|No connection to etg24/);
       await checkImages(page.locator('main'));
-      assert.equal(await page.locator('app-header .language-link').getAttribute('href'), de ? '/en/cases/n8n/property-handover/' : '/faelle/n8n/verwalterwechsel/');
+      assert.equal(await page.locator('app-header .language-link').getAttribute('href'), de ? '/en/cases/n8n/property-handover/' : '/workflows/n8n/verwalterwechsel/');
       await shot('property-handover');
       await handoverShot('property-handover');
       const missingRecord = page.locator('#workflow details').filter({hasText: 'C04'});
@@ -636,7 +636,7 @@ const visibleControls=()=>{
       await page.screenshot({path:path.join(out,lang+'-'+width+'-tryton-order.png'),fullPage:true,animations:'disabled'});
       if(await menu.isVisible())await menu.click();
       await page.locator('app-header .language-link').click();
-      await page.waitForURL(origin+(de?'/en/cases/tryton/order-draft/':'/faelle/tryton/auftragsentwurf/'));
+      await page.waitForURL(origin+(de?'/en/cases/tryton/order-draft/':'/workflows/tryton/auftragsentwurf/'));
       assert.equal(await page.locator('html').getAttribute('lang'),de?'en':'de');
       // Verify contextual CTA entry points, not just the topic picker.
       await open(home);
@@ -645,11 +645,11 @@ const visibleControls=()=>{
         invoice:invoiceDetail,
         eInvoice:await proofLink(page,'e-invoice-home').getAttribute('href'),
         journal:await proofLink(page,'journal-delivery-home').getAttribute('href'),
-        retry:de?'/faelle/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/'
+        retry:de?'/workflows/n8n/retry-reparatur/':'/en/cases/n8n/retry-repair/'
       };
-      assert.equal(proofPaths.dolibarr,de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/');
-      assert.equal(proofPaths.eInvoice,de?'/faelle/e-rechnung/':'/en/cases/e-invoicing/');
-      assert.equal(proofPaths.journal,de?'/faelle/n8n/telegram-belegjournal/':'/en/cases/n8n/telegram-receipt-journal/');
+      assert.equal(proofPaths.dolibarr,de?'/workflows/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/');
+      assert.equal(proofPaths.eInvoice,de?'/workflows/e-rechnung/':'/en/cases/e-invoicing/');
+      assert.equal(proofPaths.journal,de?'/workflows/n8n/telegram-belegjournal/':'/en/cases/n8n/telegram-receipt-journal/');
 
       // Order entry: follow the actual same-language links, including a repeat after Back.
       const orderService = de ? '/leistungen/prozessautomatisierung/' : '/en/process-automation/';
@@ -672,7 +672,7 @@ const visibleControls=()=>{
       await page.waitForURL(origin + orderService);
       result.orderEntry = { service: orderService, example: proofPaths.dolibarr, returnedBy: ['keyboard', 'click'] };
 
-      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'process-automation'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/faelle/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
+      for(const [url,expectedTopic] of [[bundlePaths[de?0:1],'process-automation'],[proofPaths.dolibarr,'erp-order'],[proofPaths.retry,'process-automation'],[proofPaths.eInvoice,'invoice-review'],[proofPaths.journal,'process-automation'],[de?'/workflows/n8n/lexware-zugriff/':'/en/cases/n8n/lexware-access/','process-automation'],[unloadingPath,'process-automation'],[trytonPath,'process-automation']]) {
         await open(url);
         if (url === bundlePaths[de?0:1]) {
           await checkLabEvidence('bundles');
@@ -959,7 +959,7 @@ const visibleControls=()=>{
            assert.equal(await body.locator('.capture-trigger').first().getAttribute('data-capture-src'),'/workflow-evidence/captures/xrechnung-error.webp');
            assert.deepEqual(await body.locator('.proof-table td').allTextContents(),['15','xml-fehler-demo.xml','DATEI_NICHT_LESBAR','Datei lokal prüfen und eine lesbare Beispielkopie hochladen.']);
            assert.equal(await body.locator('.article-close a').count(),1);
-           assert.equal(await body.locator('.article-close a').getAttribute('href'),de?'/faelle/e-rechnung/#read-error':'/en/cases/e-invoicing/#read-error');
+           assert.equal(await body.locator('.article-close a').getAttribute('href'),de?'/workflows/e-rechnung/#read-error':'/en/cases/e-invoicing/#read-error');
            assert.equal(await body.locator('.article-close button').count(),1,'one contact action');
          }
         assert.equal(await page.locator('app-header .language-link').getAttribute('href'),de?english:german);
@@ -1029,7 +1029,7 @@ const visibleControls=()=>{
       await open(catalogue);
       if(!await page.locator('select.catalogue-filter').isVisible())await page.locator('.task-toggle').click();
       await page.locator('select.catalogue-filter').selectOption('orders');
-      const kitPath=de?'/faelle/n8n/montagesets-pruefen/':'/en/cases/n8n/kit-check/';
+      const kitPath=de?'/workflows/n8n/montagesets-pruefen/':'/en/cases/n8n/kit-check/';
       const kitLink=page.locator('article#kit-check[data-category="orders"] a[href]');
       assert.equal(await kitLink.getAttribute('href'),kitPath);
       await kitLink.click();
@@ -1051,10 +1051,10 @@ const visibleControls=()=>{
       }));
       assert.equal(entries.length,175+2*(addedArticlePairs+addedDatevPairs),'canonical inventory including bilingual articles');
       for (const route of [
-        '/faelle/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
-        '/faelle/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
-        '/faelle/tryton/auftragsfreigabe/', '/en/cases/tryton/order-approval/',
-        '/faelle/tryton/einkaufsbedarf/', '/en/cases/tryton/purchase-coverage/',
+        '/workflows/tryton/reklamation/', '/en/cases/tryton/duplicate-complaint/',
+        '/workflows/tryton/wareneingang/', '/en/cases/tryton/goods-receipt/',
+        '/workflows/tryton/auftragsfreigabe/', '/en/cases/tryton/order-approval/',
+        '/workflows/tryton/einkaufsbedarf/', '/en/cases/tryton/purchase-coverage/',
       ]) {
         assert(entries.some(entry => new URL(entry.canonical).pathname === route), 'Tryton canonical ' + route);
       }
@@ -1064,9 +1064,9 @@ const visibleControls=()=>{
       const stuttgartAlternates=['de-DE:https://www.hugomenz.de'+stuttgartDe,'en:https://www.hugomenz.de'+stuttgartEn,'x-default:https://www.hugomenz.de'+stuttgartDe].sort();
       for(const [entry] of stuttgartEntries.slice(0,2)) assert.deepEqual(entry.alternate,stuttgartAlternates,'reciprocal Stuttgart locale pair '+entry.canonical);
       assert.deepEqual(stuttgartEntries[2][0].alternate,[],'German n8n automation is distinct, not a Stuttgart translation');
-      for(const route of ['/faelle/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
-      for(const route of ['/faelle/n8n/arbeitsnachweise/','/en/cases/n8n/work-reports/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'work report canonical inventory '+route);
-      for (const route of ['/faelle/n8n/messe-stuttgart-zeitfenster/', '/en/cases/n8n/stuttgart-unloading-slot/']) {
+      for(const route of ['/workflows/buchhaltung/wiso-buchungssaetze/','/en/cases/accounting/wiso-posting-check/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'WISO canonical inventory '+route);
+      for(const route of ['/workflows/n8n/arbeitsnachweise/','/en/cases/n8n/work-reports/']) assert(entries.some(e=>new URL(e.canonical).pathname===route),'work report canonical inventory '+route);
+      for (const route of ['/workflows/n8n/messe-stuttgart-zeitfenster/', '/en/cases/n8n/stuttgart-unloading-slot/']) {
         assert(entries.some(entry => new URL(entry.canonical).pathname === route), 'unloading slot canonical ' + route);
       }
       assert.equal(new Set(entries.map(e=>e.canonical)).size,entries.length,'unique canonical routes');
@@ -1087,7 +1087,7 @@ const visibleControls=()=>{
         assert.deepEqual(seo.alternate,entry.alternate,'hreflang '+route);
         result.sitemapRoutes.push(route);
       }
-      assert(result.sitemapRoutes.includes(de?'/faelle/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
+      assert(result.sitemapRoutes.includes(de?'/workflows/tryton/eingangsrechnung-stornieren/':'/en/cases/tryton/reverse-supplier-invoice/'),'Tryton reversal in locale inventory');
       assert.equal(result.sitemapRoutes.length,(de?88:87)+addedArticlePairs+addedDatevPairs,'locale inventory including new articles and the German-only n8n page');
     }
     if(width===1366||width===1440){

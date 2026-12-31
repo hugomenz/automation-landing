@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 
 module.exports = async function checkDirectory(page, categories, de) {
   assert.equal(await page.locator('h1').innerText(), 'Workflows');
-  const path = de ? '/faelle/' : '/en/cases/';
+  const path = de ? '/workflows/' : '/en/cases/';
   assert.equal((await page.locator('app-header #primary-nav a[href="' + path + '"]').textContent()).trim(), 'Workflows');
   assert.equal(await page.locator('.catalog-archive, .catalog-anchors a, [data-designer-archive]').count(), 0);
   for (const platform of ['Mistral', 'Power Automate']) {
@@ -80,12 +80,12 @@ module.exports = async function checkDirectory(page, categories, de) {
   const reversal = inventory.find(row => row.id === 'tryton-invoice-reversal');
   assert.equal(reversal?.task, 'accounting');
   assert.deepEqual(reversal.tools, ['Tryton', 'Proteus']);
-  assert.equal(reversal.href, de ? '/faelle/tryton/eingangsrechnung-stornieren/' : '/en/cases/tryton/reverse-supplier-invoice/');
+  assert.equal(reversal.href, de ? '/workflows/tryton/eingangsrechnung-stornieren/' : '/en/cases/tryton/reverse-supplier-invoice/');
   assert.equal(new Set(inventory.map(r => r.id)).size, total);
   assert.equal(new Set(inventory.map(r => r.href)).size, total);
   assert.equal(await page.locator('.stitch-catalogue img').count(), 0);
   assert.equal(await page.locator('#lexware-access a').getAttribute('href'),
-    de ? '/faelle/n8n/lexware-zugriff/' : '/en/cases/n8n/lexware-access/');
+    de ? '/workflows/n8n/lexware-zugriff/' : '/en/cases/n8n/lexware-access/');
   const toggle = page.locator('.task-toggle');
   const badge = toggle.locator('.filter-count');
   const panel = page.locator('#filter-options');

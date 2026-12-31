@@ -48,7 +48,7 @@ describe('new field service and document intake articles', () => {
     const expected = {
       de: {
         caseKey: 'workflow-field-audio-de',
-        casePath: '/faelle/mistral/sprachnotiz-voxtral/',
+        casePath: '/workflows/mistral/sprachnotiz-voxtral/',
         guidePath: '/wissen/sprachnotizen-servicemeldungen/',
         href: '/wissen/sprachnotizen-servicemeldungen/#fields',
         label: 'Welche Angaben gehören in eine Servicemeldung?',
@@ -85,9 +85,9 @@ describe('new field service and document intake articles', () => {
       '/wissen/belegfotos-journal-erfassen/', '/en/insights/record-document-photos/',
       '/wissen/sprachnotizen-servicemeldungen/', '/en/insights/prepare-service-voice-notes/',
       '/leistungen/prozessautomatisierung/', '/en/process-automation/',
-      '/faelle/buchhaltung/', '/en/cases/accounting/',
-      '/faelle/n8n/retry-reparatur/', '/en/cases/n8n/retry-repair/',
-      '/faelle/make/bestellungen-pruefen/', '/en/cases/make/order-review/',
+      '/workflows/buchhaltung/', '/en/cases/accounting/',
+      '/workflows/n8n/retry-reparatur/', '/en/cases/n8n/retry-repair/',
+      '/workflows/make/bestellungen-pruefen/', '/en/cases/make/order-review/',
     ];
     for (const path of paths) {
       const loc = `<loc>https://www.hugomenz.de${path}</loc>`;

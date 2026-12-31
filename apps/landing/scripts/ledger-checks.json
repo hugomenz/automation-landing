@@ -1,5 +1,5 @@
 {
-  "/faelle/fava/beleg-zuordnen/": {
+  "/workflows/fava/beleg-zuordnen/": {
     "image": "/workflow-evidence/fava/R2-editor-graph.png",
     "amounts": [
       {
@@ -19,7 +19,7 @@
       }
     ]
   },
-  "/faelle/fava/fehlende-lizenzrate/": {
+  "/workflows/fava/fehlende-lizenzrate/": {
     "image": "/workflow-evidence/fava/R2-editor-graph.png",
     "amounts": [
       {
@@ -49,7 +49,7 @@
       }
     ]
   },
-  "/faelle/fava/umbuchung-pruefen/": {
+  "/workflows/fava/umbuchung-pruefen/": {
     "image": "/workflow-evidence/fava/R2-editor-graph.png",
     "amounts": [
       {
@@ -79,7 +79,7 @@
       }
     ]
   },
-  "/faelle/fava/materialbudget/": {
+  "/workflows/fava/materialbudget/": {
     "image": "/workflow-evidence/fava/R2-editor-graph.png",
     "amounts": [
       {
@@ -119,7 +119,7 @@
       }
     ]
   },
-  "/faelle/fava/restbetrag/": {
+  "/workflows/fava/restbetrag/": {
     "image": "/workflow-evidence/fava/R2-editor-graph.png",
     "amounts": [
       {
@@ -159,7 +159,7 @@
       }
     ]
   },
-  "/faelle/dolibarr/menge-stueckpreis/": {
+  "/workflows/dolibarr/menge-stueckpreis/": {
     "image": "/workflow-evidence/dolibarr-drafts/d3-flow.png",
     "amounts": [
       {
@@ -179,7 +179,7 @@
       }
     ]
   },
-  "/faelle/dolibarr/bestellnummer-abgleichen/": {
+  "/workflows/dolibarr/bestellnummer-abgleichen/": {
     "image": "/workflow-evidence/dolibarr-drafts/d4-flow.png",
     "amounts": [
       {
@@ -199,7 +199,7 @@
       }
     ]
   },
-  "/faelle/dolibarr/angebotsfrist-pruefen/": {
+  "/workflows/dolibarr/angebotsfrist-pruefen/": {
     "image": "/workflow-evidence/dolibarr-drafts/d5-flow.png",
     "amounts": []
   },
@@ -207,7 +207,7 @@
     "image": "/workflow-evidence/dolibarr-drafts/d5-flow.png",
     "amounts": []
   },
-  "/faelle/dolibarr/wartungszeitraum-pruefen/": {
+  "/workflows/dolibarr/wartungszeitraum-pruefen/": {
     "image": "/workflow-evidence/dolibarr-drafts/d6-flow.png",
     "amounts": []
   },

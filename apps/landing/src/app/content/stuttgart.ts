@@ -17,7 +17,7 @@ const copy = {
       { id: 'angular-qa', title: 'Formulare entwickeln und testen', body: 'Interne Webanwendungen und Formulare mit Angular erweitern. Mit Playwright prüfen, ob sich ein Auftrag speichern lässt.', link: { label: 'Anwendungen und QA', href: PAGE_PAIRS.angular[0] } },
     ],
     links: [
-      { label: 'Make: Bestellungen prüfen', href: '/faelle/make/bestellungen-pruefen/' },
+      { label: 'Make: Bestellungen prüfen', href: '/workflows/make/bestellungen-pruefen/' },
       { label: 'Aufträge mit n8n automatisieren', href: '/n8n-beratung-stuttgart/' },
       { label: 'Lokale MCP-Tests', href: PAGE_PAIRS.mcpProjects[0] },
     ],

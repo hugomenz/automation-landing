@@ -4,10 +4,10 @@ import type { PageImage, PageLanguage, PagePath, SectionItem } from './page.type
 import proof from './make-batch-proof.json';
 
 export const MAKE_BATCH_PATHS = {
-  'make-installation': ['/faelle/make/montagetermin/', '/en/cases/make/installation-date/'],
-  'make-extra-cleaning': ['/faelle/make/sonderreinigung/', '/en/cases/make/extra-cleaning/'],
-  'make-drying': ['/faelle/make/trocknungsbelege/', '/en/cases/make/drying-records/'],
-  'make-rental': ['/faelle/make/mietbuehne/', '/en/cases/make/shared-lift/'],
+  'make-installation': ['/workflows/make/montagetermin/', '/en/cases/make/installation-date/'],
+  'make-extra-cleaning': ['/workflows/make/sonderreinigung/', '/en/cases/make/extra-cleaning/'],
+  'make-drying': ['/workflows/make/trocknungsbelege/', '/en/cases/make/drying-records/'],
+  'make-rental': ['/workflows/make/mietbuehne/', '/en/cases/make/shared-lift/'],
 } as const satisfies Record<keyof typeof proof, readonly [PagePath, PagePath]>;
 
 type Row = readonly [string, string];

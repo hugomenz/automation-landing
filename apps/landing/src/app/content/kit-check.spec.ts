@@ -3,8 +3,8 @@ import { getPageByKey, getPageByPath } from './page.registry';
 
 describe('local kit check', () => {
   it.each([
-    ['de', '/faelle/n8n/montagesets-pruefen/', '/en/cases/n8n/kit-check/', '23 Schrauben', 'keine Versandfreigabe'],
-    ['en', '/en/cases/n8n/kit-check/', '/faelle/n8n/montagesets-pruefen/', '23 screws', 'nor authorises shipping'],
+    ['de', '/workflows/n8n/montagesets-pruefen/', '/en/cases/n8n/kit-check/', '23 Schrauben', 'keine Versandfreigabe'],
+    ['en', '/en/cases/n8n/kit-check/', '/workflows/n8n/montagesets-pruefen/', '23 screws', 'nor authorises shipping'],
   ] as const)('connects the %s orders example to the checked run', (lang, path, alternate, count, scope) => {
     const gallery = getPageByKey(`cases-${lang}`);
     const card = gallery.sections.flatMap(section => section.items ?? []).find(item => item.id === 'kit-check');

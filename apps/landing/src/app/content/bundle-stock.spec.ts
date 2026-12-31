@@ -17,7 +17,7 @@ describe('bundle stock by location', () => {
       expect(result.captures).toHaveLength(2);
       expect(page.workflowOverview?.evidenceKind).toBe('n8n-editor');
       expect(limits.links?.map(link => link.href)).toEqual(de
-        ? ['/faelle/n8n/bestellung-wiederholen/', '/faelle/']
+        ? ['/workflows/n8n/bestellung-wiederholen/', '/workflows/']
         : ['/en/cases/n8n/order-replay/', '/en/cases/']);
       expect(page.finalCta?.body).toContain(de ? 'keine Kundendaten' : 'leave out customer details');
     });

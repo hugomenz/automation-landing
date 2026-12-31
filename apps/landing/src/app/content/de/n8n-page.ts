@@ -57,7 +57,7 @@ export const N8N_CONSULTING_STUTTGART = {
         caption: 'Drei Versuche für O-123, ein gespeicherter Auftrag.',
       },
       links: [
-        { label: 'Protokoll und Aufnahmen zu O-123', href: '/faelle/n8n/retry-reparatur/' },
+        { label: 'Protokoll und Aufnahmen zu O-123', href: '/workflows/n8n/retry-reparatur/' },
         {
           label: 'Automatische Neuversuche in der n8n-Dokumentation (Englisch)',
           href: 'https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes#node-settings',

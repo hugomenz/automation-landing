@@ -21,7 +21,7 @@ async function serveLocal(page, origin) {
   });
 }
 const locales=[
-  ['de','/','/faelle/buchhaltung/','/faelle/n8n/rechnungsabgleich/','/faelle/buchhaltung/buchung-stornieren/'],
+  ['de','/','/workflows/buchhaltung/','/workflows/n8n/rechnungsabgleich/','/workflows/buchhaltung/buchung-stornieren/'],
   ['en','/en/','/en/cases/accounting/','/en/cases/n8n/invoice-review/','/en/cases/accounting/reverse-entry/'],
 ];
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jfif':'image/jpeg','.woff2':'font/woff2'};
@@ -326,7 +326,7 @@ const checkContrast = async page => {
         await shot('dolibarr-card');
         await inspectOriginal(page.locator('#dolibarr-order .capture-link'),null);
         await orderCard.press('Enter');
-        await page.waitForURL(origin+(de?'/faelle/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/'));
+        await page.waitForURL(origin+(de?'/workflows/dolibarr/kundenauftrag/':'/en/cases/dolibarr/customer-order/'));
         assert.match(await page.locator('#result').innerText(),/ID 1/);
         assert.match(await page.locator('#result').innerText(),/170|0 Aufträge|0 orders/);
         assert.match(await page.locator('#screenshots').innerText(),/noch nicht geprüft|has not yet been tested/);
@@ -341,7 +341,7 @@ const checkContrast = async page => {
         await inspectOriginal(orderAPI,'dolibarr-api');
         await layout(page);
         await textZoom(page);
-        await page.goto(origin+(de?'/faelle/':'/en/cases/')+'#dolibarr');
+        await page.goto(origin+(de?'/workflows/':'/en/cases/')+'#dolibarr');
         await page.locator('#dolibarr-order .case-preview').evaluate(img=>img.decode());
         await page.locator('#dolibarr').evaluate(n=>n.scrollIntoView({block:'start'}));
         if(width>=1280) assert((await page.locator('#dolibarr-order').boundingBox()).width<=450);
@@ -350,7 +350,7 @@ const checkContrast = async page => {
         await layout(page);
         await page.goto(origin+home);
         await page.locator('.platform-band').getByRole('link',{name:/Mistral Studio/}).press('Enter');
-        await page.waitForURL(origin+(de?'/faelle/mistral/lieferschein-ocr/':'/en/cases/mistral/delivery-note-ocr/')+'#invoice-ocr');
+        await page.waitForURL(origin+(de?'/workflows/mistral/lieferschein-ocr/':'/en/cases/mistral/delivery-note-ocr/')+'#invoice-ocr');
         const studio=page.locator('#invoice-ocr');
         assert.match(await studio.innerText(),/INV-2026-0142.*(keine API|No API)/s);
         await studio.locator('img[src$="mistral-studio-invoice.webp"]').evaluate(img=>img.decode());
@@ -424,15 +424,15 @@ const checkContrast = async page => {
     // cannot establish legibility, so keep task-level screenshots as separate evidence.
     const inventory=new Set();
     for(const [lang,,, ,ledger] of locales) {
-      const cases=lang==='de'?'/faelle/':'/en/cases/';
+      const cases=lang==='de'?'/workflows/':'/en/cases/';
       const page=await browser.newPage({ viewport:{width:390,height:844},reducedMotion:'reduce' });
       await serveLocal(page,origin);
       await page.goto(origin+cases);
       const paths=await page.locator('.case-cover').evaluateAll(links=>links.map(link=>link.pathname));
       assert.equal(new Set(paths).size,18);
       const localSlugs=lang==='de'?['ticket-vorsortieren','wissenssuche','auftragsstatus','ticket-stapel','support-agent','freigabe']:['ticket-triage','knowledge-search','order-tool','batch-review','support-agent','approval-workflow'];
-      paths.push(...localSlugs.map(slug=>(lang==='de'?'/faelle/mistral/':'/en/cases/mistral/')+slug+'/'));
-      for(const route of [...paths,ledger,lang==='de'?'/faelle/hubspot/freigabeaufgabe/':'/en/cases/hubspot/review-task/']) {
+      paths.push(...localSlugs.map(slug=>(lang==='de'?'/workflows/mistral/':'/en/cases/mistral/')+slug+'/'));
+      for(const route of [...paths,ledger,lang==='de'?'/workflows/hubspot/freigabeaufgabe/':'/en/cases/hubspot/review-task/']) {
         await page.goto(origin+route);
         const images=await page.locator('.workflow-overview img, .section-evidence img').evaluateAll(async imgs=>
           Promise.all(imgs.map(async img=>{

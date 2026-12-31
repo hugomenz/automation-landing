@@ -22,7 +22,7 @@ interface Copy {
 const checks: readonly Check[] = [
   {
     id: 'fava-receipt', branch: 1,
-    paths: ['/faelle/fava/beleg-zuordnen/', '/en/cases/fava/missing-receipt-link/'],
+    paths: ['/workflows/fava/beleg-zuordnen/', '/en/cases/fava/missing-receipt-link/'],
     de: {
       title: 'Fahrtkosten ohne verknüpften Beleg finden',
       summary: 'Zwei Bahnfahrten kosten je 35 €. Beide Dateien liegen vor. Im Journal fehlt die Zuordnung für B18.',
@@ -44,7 +44,7 @@ const checks: readonly Check[] = [
   },
   {
     id: 'fava-licence', branch: 2,
-    paths: ['/faelle/fava/fehlende-lizenzrate/', '/en/cases/fava/missing-licence-charge/'],
+    paths: ['/workflows/fava/fehlende-lizenzrate/', '/en/cases/fava/missing-licence-charge/'],
     de: {
       title: 'Fehlende Lizenzrate im August erkennen',
       summary: 'Die Ausgaben bleiben bei 24 €. Im Testbuch stehen L1 und L3. Die fällige Rate für L2 fehlt.',
@@ -66,7 +66,7 @@ const checks: readonly Check[] = [
   },
   {
     id: 'fava-transfer', branch: 3,
-    paths: ['/faelle/fava/umbuchung-pruefen/', '/en/cases/fava/transfer-pairs/'],
+    paths: ['/workflows/fava/umbuchung-pruefen/', '/en/cases/fava/transfer-pairs/'],
     de: {
       title: 'Beide Seiten einer Umbuchung prüfen',
       summary: 'Das Verrechnungskonto steht auf null. Der Abgang über 80 € trägt T1, der Eingang T2.',
@@ -88,7 +88,7 @@ const checks: readonly Check[] = [
   },
   {
     id: 'fava-material', branch: 4,
-    paths: ['/faelle/fava/materialbudget/', '/en/cases/fava/material-budget/'],
+    paths: ['/workflows/fava/materialbudget/', '/en/cases/fava/material-budget/'],
     de: {
       title: 'Materialkosten je Auftrag prüfen',
       summary: 'Die Werkstatt gibt insgesamt 170 € aus. Bei J31 kosten Holz und Farbe 120 €. Freigegeben sind 105 €.',
@@ -110,7 +110,7 @@ const checks: readonly Check[] = [
   },
   {
     id: 'fava-open', branch: 5,
-    paths: ['/faelle/fava/restbetrag/', '/en/cases/fava/overdue-balance/'],
+    paths: ['/workflows/fava/restbetrag/', '/en/cases/fava/overdue-balance/'],
     de: {
       title: 'Überfälligen Restbetrag ermitteln',
       summary: 'Von 120 € für R81 bleiben nach 40 € Teilzahlung und 20 € Gutschrift noch 60 € offen.',

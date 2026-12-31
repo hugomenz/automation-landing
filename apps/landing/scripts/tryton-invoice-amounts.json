@@ -1,5 +1,5 @@
 {
-  "/faelle/tryton/eingangsrechnung-stornieren/": [
+  "/workflows/tryton/eingangsrechnung-stornieren/": [
     "Die Eingangsrechnung LAB-2026-028 über 124,35 € ist storniert. Im Journal stehen noch sechs Zeilen. Für diesen Vorgang ergibt sich auf jedem der beiden Konten ein Saldo von 0,00 €.",
     "Die 0,00 € beziehen sich nur auf LAB-2026-028.",
     "100,00 € und 24,35 € gleichen sich mit −100,00 € und −24,35 € aus.",

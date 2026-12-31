@@ -3,7 +3,7 @@ import { getPageByPath } from './page.registry';
 
 describe('minimal SEO proof links', () => {
   const cases = [
-    ['/faelle/buchhaltung/', '/faelle/make/rechnungsdaten-pruefen/', '/wissen/xrechnung-zahlbetrag-pruefen/', 'Rechnungseingang automatisieren & Belegprüfung | Hugo Martin', 'Vorbereitende Buchhaltung & Belegkontrolle.'],
+    ['/workflows/buchhaltung/', '/workflows/make/rechnungsdaten-pruefen/', '/wissen/xrechnung-zahlbetrag-pruefen/', 'Rechnungseingang automatisieren & Belegprüfung | Hugo Martin', 'Vorbereitende Buchhaltung & Belegkontrolle.'],
     ['/en/cases/accounting/', '/en/cases/make/invoice-data-review/', '/en/insights/xrechnung-amount-due/', 'Automate invoice intake and document checks | Hugo Martin', 'Preliminary accounting and document checks.'],
   ] as const;
   it.each(cases)('keeps accounting structure and points to verified proof (%s)', (path, make, article, title, h1) => {
@@ -22,7 +22,7 @@ describe('minimal SEO proof links', () => {
   });
 
   it.each([
-    ['/leistungen/prozessautomatisierung/', '/faelle/make/bestellungen-pruefen/', 'praxis', 'Kaufmännische Abläufe automatisieren.'],
+    ['/leistungen/prozessautomatisierung/', '/workflows/make/bestellungen-pruefen/', 'praxis', 'Kaufmännische Abläufe automatisieren.'],
     ['/en/process-automation/', '/en/cases/make/order-review/', 'examples', 'Automate business and administrative processes.'],
   ] as const)('adds one separate Make example without rewriting the ERP proof (%s)', (path, make, sectionId, h1) => {
     const page = getPageByPath(path);
@@ -57,7 +57,7 @@ describe('minimal SEO proof links', () => {
     }
     expect(page.serviceAreaServed).toEqual(['Stuttgart', 'Region Stuttgart']);
     expect(page.sections.find(section => section.id === 'zusammenarbeit')?.paragraphs?.[0]).toBe('Ich arbeite nebenberuflich aus Stuttgart. Die Zusammenarbeit erfolgt remote nach vorheriger Absprache.');
-    expect(page.sections[0].links?.filter(link => link.href === '/faelle/n8n/retry-reparatur/')).toHaveLength(1);
+    expect(page.sections[0].links?.filter(link => link.href === '/workflows/n8n/retry-reparatur/')).toHaveLength(1);
     expect(page.sections[0].evidence?.src).toBe('/case-evidence/retry-repair.webp');
   });
 });

@@ -1,7 +1,7 @@
 import type { PageEvidence, PageLanguage, SectionItem } from './page.types';
 import { workflowDetailPage } from './workflow-detail';
 
-const paths = ['/faelle/n8n/arbeitsnachweise/', '/en/cases/n8n/work-reports/'] as const;
+const paths = ['/workflows/n8n/arbeitsnachweise/', '/en/cases/n8n/work-reports/'] as const;
 
 function captures(de: boolean): readonly PageEvidence[] {
   function shot(file: string, width: number, height: number, alt: string, caption: string): PageEvidence {

@@ -10,7 +10,7 @@ const routePath = (path: string): string => path.replace(/^\/+|\/+$/g, '');
 
 export const loadEditorial = () => import('./content/wissen');
 
-const ledgerCheckPrefixes = ['/faelle/fava/', '/en/cases/fava/', '/faelle/dolibarr/', '/en/cases/dolibarr/'];
+const ledgerCheckPrefixes = ['/workflows/fava/', '/en/cases/fava/', '/workflows/dolibarr/', '/en/cases/dolibarr/'];
 
 export const routes: Routes = [
   ...EAGER_PAGE_REGISTRY.map((page) => ({

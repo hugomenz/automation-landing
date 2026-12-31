@@ -43,7 +43,7 @@ export function sectorExamples(lang: PageLanguage): PageSection {
           ? 'Wie viele Kartons stehen auf dem Lieferschein? Im manuellen Test las Mistral Studio die Belegnummer und fünf Kartons aus dem Muster-PDF.'
           : 'How many boxes are on the delivery note? In a manual test, Mistral Studio read the reference and five boxes from a sample PDF.',
         link: de
-          ? { label: 'Lieferschein lesen', href: '/faelle/mistral/lieferschein-ocr/' }
+          ? { label: 'Lieferschein lesen', href: '/workflows/mistral/lieferschein-ocr/' }
           : { label: 'Read a delivery note', href: '/en/cases/mistral/delivery-note-ocr/' },
       },
       {

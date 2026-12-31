@@ -50,7 +50,7 @@ export const ABOUT_HUGO_MARTIN_DE = {
       heading: 'Was Sie konkret beauftragen können',
       items: serviceAreas('de'),
       links: [
-        { label: 'Dokumentierte Testläufe ansehen', href: '/faelle/' },
+        { label: 'Dokumentierte Testläufe ansehen', href: '/workflows/' },
       ],
       layout: 'list',
     },

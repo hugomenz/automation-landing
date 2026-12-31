@@ -45,8 +45,8 @@ describe('contact intent and privacy',()=>{
   });
   it('preserves the original contract and does not transmit query, unknown hash or raw path',()=>{
     const draft={name:' A ',email:' a@example.invalid ',phone:'',message:' A sample process for a test. '};
-    const payload=contactPayload(draft,'erp-order','https://example.invalid/private/?note=never#private','/faelle/dolibarr/kundenauftrag/');
-    expect(payload).toEqual({name:'A',email:'a@example.invalid',phone:'',message:'A sample process for a test.',page_url:'https://example.invalid/faelle/dolibarr/kundenauftrag/',source:'website_contact_form',contact_context:'process-automation',contact_variant:'erp-order'});
+    const payload=contactPayload(draft,'erp-order','https://example.invalid/private/?note=never#private','/workflows/dolibarr/kundenauftrag/');
+    expect(payload).toEqual({name:'A',email:'a@example.invalid',phone:'',message:'A sample process for a test.',page_url:'https://example.invalid/workflows/dolibarr/kundenauftrag/',source:'website_contact_form',contact_context:'process-automation',contact_variant:'erp-order'});
     expect(contactPayload(draft,'general','https://example.invalid/?name=never#examples','/')).toMatchObject({page_url:'https://example.invalid/#examples',contact_context:'general'});
     expect(contactPayload(draft,'general','https://example.invalid','/')).not.toHaveProperty('contact_variant');
   });

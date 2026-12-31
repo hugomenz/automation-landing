@@ -10,18 +10,18 @@ describe('Localized social preview artwork', () => {
     );
     const nativeImages = new Map<string, string>([
       ...Object.entries(ledgerChecks).map(([path, { image }]): [string, string] => [path, image]),
-      ['/faelle/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
+      ['/workflows/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
       ['/en/cases/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
-      ['/faelle/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
+      ['/workflows/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
       ['/en/cases/accounting/reverse-entry/', '/workflow-evidence/fava-journal.png'],
-      ['/faelle/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],
+      ['/workflows/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],
       ['/en/cases/dolibarr/customer-order/', '/workflow-evidence/dolibarr-order.png'],
-      ['/faelle/dolibarr/teillieferung/', '/workflow-evidence/dolibarr-lines/flow.png'],
+      ['/workflows/dolibarr/teillieferung/', '/workflow-evidence/dolibarr-lines/flow.png'],
       ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
     ]);
     for (const page of PAGE_REGISTRY) {
       const expected = nativeImages.get(page.path)
-        ?? (/^\/(?:faelle|en\/cases)\/mistral\//.test(page.path) ? '/og-mistral.png'
+        ?? (/^\/(?:workflows|en\/cases)\/mistral\//.test(page.path) ? '/og-mistral.png'
           : page.lang === 'en' ? '/og-ai-services-en.png' : '/og-ai-services.png');
       expect(page.seo.openGraph.imagePath, page.path).toBe(expected);
       expect(page.seo.twitter.imagePath, page.path).toBe(expected);

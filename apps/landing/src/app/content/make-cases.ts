@@ -5,8 +5,8 @@ import proof from './make-proof.json';
 import { MAKE_BATCH_PAGES, MAKE_BATCH_PATHS, makeBatchCards } from './make-batches';
 
 const originalPaths = {
-  'make-order-review': ['/faelle/make/bestellungen-pruefen/', '/en/cases/make/order-review/'],
-  'make-document-review': ['/faelle/make/rechnungsdaten-pruefen/', '/en/cases/make/invoice-data-review/'],
+  'make-order-review': ['/workflows/make/bestellungen-pruefen/', '/en/cases/make/order-review/'],
+  'make-document-review': ['/workflows/make/rechnungsdaten-pruefen/', '/en/cases/make/invoice-data-review/'],
 } as const satisfies Record<string, readonly [PagePath, PagePath]>;
 
 export const MAKE_WORKFLOW_PATHS = { ...originalPaths, ...MAKE_BATCH_PATHS };
