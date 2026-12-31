@@ -70,6 +70,9 @@ module.exports = async function checkSiteMotion(browser, origin, out) {
           await page.goto(origin+catalogue,{waitUntil:'networkidle'});
           const toggle=page.locator('.task-toggle');
           await toggle.click();
+          // Zoneless Angular can commit the click on the next frame.
+          await page.locator('#filter-options').waitFor({state:'visible', timeout:2000});
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
           assert(await page.locator('#filter-options').isVisible());
           assert.equal(await page.locator('#filter-options').evaluate(e=>getComputedStyle(e).animationName),'menz-surface-in');
           await page.locator('#technology').selectOption('DATEV');
