@@ -1,6 +1,6 @@
 import type { PageLanguage, PagePath, SectionItem } from './page.types';
 
-export const DATEV_CASE_ROOTS = ['/faelle/datev/', '/en/cases/datev/'] as const;
+export const DATEV_CASE_ROOTS = ['/workflows/datev/', '/en/cases/datev/'] as const;
 
 const DATEV_CASES = {
   'purchase-match': {

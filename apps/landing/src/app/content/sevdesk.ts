@@ -30,7 +30,7 @@ const sizes = {
 const cases = [
   {
     id: 'sevdesk-receipt',
-    paths: ['/faelle/sevdesk/belegabgleich/', '/en/cases/sevdesk/receipt-check/'],
+    paths: ['/workflows/sevdesk/belegabgleich/', '/en/cases/sevdesk/receipt-check/'],
     files: ['A-flow', 'X62', 'A-amount', 'A-term', 'A-io'],
     title: [
       'Betrag und Fälligkeit mit dem PDF abgleichen',
@@ -95,7 +95,7 @@ const cases = [
   },
   {
     id: 'sevdesk-follow-up',
-    paths: ['/faelle/sevdesk/fehlende-angaben/', '/en/cases/sevdesk/missing-details/'],
+    paths: ['/workflows/sevdesk/fehlende-angaben/', '/en/cases/sevdesk/missing-details/'],
     files: ['B-flow', 'X63', 'B-today', 'B-later', 'B-today-io'],
     title: [
       'Fehlende Belege nach Fälligkeit sortieren',
@@ -160,7 +160,7 @@ const cases = [
   },
   {
     id: 'sevdesk-limit',
-    paths: ['/faelle/sevdesk/einkaufslimit/', '/en/cases/sevdesk/purchase-limit/'],
+    paths: ['/workflows/sevdesk/einkaufslimit/', '/en/cases/sevdesk/purchase-limit/'],
     files: ['C-flow', 'X62', 'C-limit', 'C-ok', 'C-limit-io'],
     title: [
       'Entwurf mit dem Einkaufslimit vergleichen',
@@ -225,7 +225,7 @@ const cases = [
   },
   {
     id: 'sevdesk-fee',
-    paths: ['/faelle/sevdesk/projektpauschale/', '/en/cases/sevdesk/project-fee/'],
+    paths: ['/workflows/sevdesk/projektpauschale/', '/en/cases/sevdesk/project-fee/'],
     files: ['E-flow', 'X61', 'E-fee', 'E-review', 'E-review-io'],
     title: [
       'Auslagen vor der Projektabrechnung prüfen',
@@ -290,7 +290,7 @@ const cases = [
   },
   {
     id: 'sevdesk-months',
-    paths: ['/faelle/sevdesk/faelligkeitsmonat/', '/en/cases/sevdesk/due-month/'],
+    paths: ['/workflows/sevdesk/faelligkeitsmonat/', '/en/cases/sevdesk/due-month/'],
     files: ['D-flow', 'X61', 'D-january', 'D-totals', 'D-totals-io'],
     title: [
       'Anhang · Entwürfe nach Fälligkeit gruppieren',

@@ -33,7 +33,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "goods-receipt-balance",
     paths: ["/wissen/restmenge-im-wareneingang-pruefen/", "/en/insights/check-outstanding-goods-receipts/"],
-    casePaths: ["/faelle/tryton/wareneingang/#result", "/en/cases/tryton/goods-receipt/#result"],
+    casePaths: ["/workflows/tryton/wareneingang/#result", "/en/cases/tryton/goods-receipt/#result"],
     images: [
       { src: "/workflow-evidence/tryton/balance-log.png", width: 334, height: 645 },
       { src: "/workflow-evidence/tryton/receipts.png", width: 1440, height: 900 },
@@ -92,7 +92,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "dolibarr-draft-read",
     paths: ["/wissen/dolibarr-auftragsabfrage-pruefen/", "/en/insights/check-a-dolibarr-order-read/"],
-    casePaths: ["/faelle/dolibarr/kundenauftrag/#amount-025", "/en/cases/dolibarr/customer-order/#amount-025"],
+    casePaths: ["/workflows/dolibarr/kundenauftrag/#amount-025", "/en/cases/dolibarr/customer-order/#amount-025"],
     images: [
       { src: "/workflow-evidence/dolibarr-025-review.png", width: 483, height: 167 },
       { src: "/workflow-evidence/dolibarr-025-timeout.png", width: 483, height: 152 },
@@ -153,7 +153,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "supplier-invoice-reversal",
     paths: ["/wissen/storno-einer-eingangsrechnung-nachvollziehen/", "/en/insights/trace-a-supplier-invoice-reversal/"],
-    casePaths: ["/faelle/tryton/eingangsrechnung-stornieren/#result", "/en/cases/tryton/reverse-supplier-invoice/#result"],
+    casePaths: ["/workflows/tryton/eingangsrechnung-stornieren/#result", "/en/cases/tryton/reverse-supplier-invoice/#result"],
     images: [
       { src: "/workflow-evidence/tryton-invoice/ledger-1440.png", width: 1440, height: 900 },
     ],
@@ -211,7 +211,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "corrected-complaint",
     paths: ["/wissen/korrigierte-reklamation-zuordnen/", "/en/insights/match-a-corrected-complaint/"],
-    casePaths: ["/faelle/tryton/reklamation/#result", "/en/cases/tryton/duplicate-complaint/#result"],
+    casePaths: ["/workflows/tryton/reklamation/#result", "/en/cases/tryton/duplicate-complaint/#result"],
     images: [
       { src: "/workflow-evidence/tryton/conflict-log.png", width: 585, height: 210 },
       { src: "/workflow-evidence/tryton/complaint.png", width: 1440, height: 900 },
@@ -268,7 +268,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "invoice-review-queue",
     paths: ["/wissen/rechnungsdaten-zur-pruefung-vormerken/", "/en/insights/queue-invoice-data-for-review/"],
-    casePaths: ["/faelle/make/rechnungsdaten-pruefen/#result", "/en/cases/make/invoice-data-review/#result"],
+    casePaths: ["/workflows/make/rechnungsdaten-pruefen/#result", "/en/cases/make/invoice-data-review/#result"],
     images: [
       { src: "/workflow-evidence/make/document-readback.png", width: 1756, height: 195 },
       { src: "/workflow-evidence/make/document-agent.png", width: 526, height: 309 },
@@ -325,7 +325,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "ocr-carton-count",
     paths: ["/wissen/fehlende-menge-im-lieferschein-pruefen/", "/en/insights/check-a-missing-delivery-note-quantity/"],
-    casePaths: ["/faelle/mistral/lieferschein-ocr/#result", "/en/cases/mistral/delivery-note-ocr/#result"],
+    casePaths: ["/workflows/mistral/lieferschein-ocr/#result", "/en/cases/mistral/delivery-note-ocr/#result"],
     images: [
       { src: "/workflow-evidence/captures/mistral-delivery-note-ocr-4.webp", width: 900, height: 423 },
       { src: "/workflow-evidence/mistral-studio-delivery.webp", width: 1300, height: 385 },
@@ -382,7 +382,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "invoice-draft-access",
     paths: ["/wissen/lesezugriff-auf-rechnungsentwuerfe-pruefen/", "/en/insights/test-read-access-to-invoice-drafts/"],
-    casePaths: ["/faelle/tryton/eingangsrechnung-stornieren/#read-check", "/en/cases/tryton/reverse-supplier-invoice/#read-check"],
+    casePaths: ["/workflows/tryton/eingangsrechnung-stornieren/#read-check", "/en/cases/tryton/reverse-supplier-invoice/#read-check"],
     images: [
       { src: "/workflow-evidence/tryton-invoice/mcp-1280.png", width: 1280, height: 900 },
     ],
@@ -440,7 +440,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "installation-access",
     paths: ["/wissen/montagetermin-verschieben-zugang-pruefen/", "/en/insights/recheck-access-after-rescheduling/"],
-    casePaths: ["/faelle/make/montagetermin/#result", "/en/cases/make/installation-date/#result"],
+    casePaths: ["/workflows/make/montagetermin/#result", "/en/cases/make/installation-date/#result"],
     images: [{ src: "/workflow-evidence/make/installation-date-output.jpg", width: 486, height: 314 }],
     de: {
       label: "Montage",
@@ -496,7 +496,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "cleaning-acceptance",
     paths: ["/wissen/bestaetigung-fuer-sonderreinigung-pruefen/", "/en/insights/check-extra-cleaning-sign-off/"],
-    casePaths: ["/faelle/make/sonderreinigung/#result", "/en/cases/make/extra-cleaning/#result"],
+    casePaths: ["/workflows/make/sonderreinigung/#result", "/en/cases/make/extra-cleaning/#result"],
     images: [{ src: "/workflow-evidence/make/extra-cleaning-output.jpg", width: 450, height: 290 }],
     de: {
       label: "Gebäudereinigung",
@@ -550,7 +550,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "drying-tariff-period",
     paths: ["/wissen/tarifzeitraum-fuer-trocknungsstrom-pruefen/", "/en/insights/check-the-tariff-period-for-drying-costs/"],
-    casePaths: ["/faelle/make/trocknungsbelege/#result", "/en/cases/make/drying-records/#result"],
+    casePaths: ["/workflows/make/trocknungsbelege/#result", "/en/cases/make/drying-records/#result"],
     images: [{ src: "/workflow-evidence/make/drying-records-output.jpg", width: 450, height: 220 }],
     de: {
       label: "Hausverwaltung",
@@ -604,7 +604,7 @@ const guides: readonly PracticeGuide[] = [
   {
     id: "shared-lift-hire",
     paths: ["/wissen/gemeinsame-mietbuehne-rueckgabe-pruefen/", "/en/insights/check-a-shared-lift-before-off-hire/"],
-    casePaths: ["/faelle/make/mietbuehne/#result", "/en/cases/make/shared-lift/#result"],
+    casePaths: ["/workflows/make/mietbuehne/#result", "/en/cases/make/shared-lift/#result"],
     images: [{ src: "/workflow-evidence/make/shared-lift-output.jpg", width: 450, height: 258 }],
     de: {
       label: "Gerätemiete",

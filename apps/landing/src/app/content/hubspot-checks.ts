@@ -26,7 +26,7 @@ interface SalesCheck {
 const checks: readonly SalesCheck[] = [
   {
     id: 'hubspot-meeting-deadline',
-    paths: ['/faelle/hubspot/termin-und-frist/', '/en/cases/hubspot/meeting-deadline/'],
+    paths: ['/workflows/hubspot/termin-und-frist/', '/en/cases/hubspot/meeting-deadline/'],
     series: 'B',
     runs: '3 / 4',
     sizes: [[1285, 425], [285, 380], [473, 143], [285, 380], [473, 143]],
@@ -63,7 +63,7 @@ const checks: readonly SalesCheck[] = [
   },
   {
     id: 'hubspot-list-replay',
-    paths: ['/faelle/hubspot/kontaktliste-wiederholen/', '/en/cases/hubspot/repeat-contact-list/'],
+    paths: ['/workflows/hubspot/kontaktliste-wiederholen/', '/en/cases/hubspot/repeat-contact-list/'],
     series: 'C',
     runs: '9 / 10',
     sizes: [[1285, 425], [473, 225], [473, 198], [473, 198], [473, 198]],
@@ -100,7 +100,7 @@ const checks: readonly SalesCheck[] = [
   },
   {
     id: 'hubspot-overdue-tasks',
-    paths: ['/faelle/hubspot/offene-aufgaben/', '/en/cases/hubspot/overdue-tasks/'],
+    paths: ['/workflows/hubspot/offene-aufgaben/', '/en/cases/hubspot/overdue-tasks/'],
     series: 'A',
     runs: '5 / 6',
     sizes: [[1285, 546], [285, 284], [473, 171], [473, 171], [473, 143]],
@@ -137,7 +137,7 @@ const checks: readonly SalesCheck[] = [
   },
   {
     id: 'hubspot-lead-owner',
-    paths: ['/faelle/hubspot/lead-zustaendigkeit/', '/en/cases/hubspot/lead-ownership/'],
+    paths: ['/workflows/hubspot/lead-zustaendigkeit/', '/en/cases/hubspot/lead-ownership/'],
     series: 'D',
     runs: '1 / 2',
     sizes: [[1094, 440], [473, 198], [473, 171], [473, 143]],
@@ -172,7 +172,7 @@ const checks: readonly SalesCheck[] = [
   },
   {
     id: 'hubspot-note-check',
-    paths: ['/faelle/hubspot/notiz-und-aufgabe/', '/en/cases/hubspot/note-and-task/'],
+    paths: ['/workflows/hubspot/notiz-und-aufgabe/', '/en/cases/hubspot/note-and-task/'],
     series: 'E',
     runs: '7 / 8',
     sizes: [[1285, 425], [285, 222], [473, 143], [473, 143]],

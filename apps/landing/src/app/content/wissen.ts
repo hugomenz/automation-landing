@@ -10,7 +10,7 @@ import { contactAction, pageFooter, pageHeader, PAGE_PAIRS, pageSeo } from './pa
 import type { PageDefinition, PageLanguage, PageEvidence, SectionItem } from './page.types';
 
 const ORDER_ARTICLE = ['/wissen/bestellungen-sicher-pruefen/', '/en/insights/check-orders-safely/'] as const;
-const ORDER_CASE = ['/faelle/make/bestellungen-pruefen/', '/en/cases/make/order-review/'] as const;
+const ORDER_CASE = ['/workflows/make/bestellungen-pruefen/', '/en/cases/make/order-review/'] as const;
 const MAKE_IMAGES = {
   canvas: { src: '/workflow-evidence/make/order-canvas.png', width: 1970, height: 440 },
   intake: { src: '/workflow-evidence/make/order-nodes-intake.png', width: 970, height: 440 },
@@ -116,9 +116,9 @@ function makeEditorialPages(lang: PageLanguage): readonly PageDefinition[] {
     caption: de ? 'Abb. 1 · Originalaufnahme: Make-Szenario mit 20 Modulen und zwei KI-Agenten.' : 'Fig. 1 · Original capture: Make scenario with 20 modules and two AI agents.',
   };
   const casePaths = [
-    de ? '/faelle/n8n/retry-reparatur/' : '/en/cases/n8n/retry-repair/',
+    de ? '/workflows/n8n/retry-reparatur/' : '/en/cases/n8n/retry-repair/',
     PAGE_PAIRS.dolibarr[i],
-    de ? '/faelle/mistral/lieferschein-ocr/#invoice-ocr' : '/en/cases/mistral/delivery-note-ocr/#invoice-ocr',
+    de ? '/workflows/mistral/lieferschein-ocr/#invoice-ocr' : '/en/cases/mistral/delivery-note-ocr/#invoice-ocr',
     PAGE_PAIRS.angular[i] + '#navigation-qa',
   ];
   const cards: SectionItem[] = c.cards.map(([label, title, body], n) => ({

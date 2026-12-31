@@ -1,5 +1,5 @@
 {
-  "/faelle/datev/bestellung-lieferschein-rechnung/": {
+  "/workflows/datev/bestellung-lieferschein-rechnung/": {
     "amounts": [
       {
         "text": "RE-630 · 1,00 € netto Differenz",
@@ -27,7 +27,7 @@
       }
     ]
   },
-  "/faelle/datev/offene-kundenrechnungen-pruefen/": {
+  "/workflows/datev/offene-kundenrechnungen-pruefen/": {
     "amounts": [
       {
         "text": "Von 575,00 € bleiben nach 45,00 € Gutschrift und 200,00 € Zahlung noch 330,00 € offen. Der n8n-Test ordnet den Restbetrag der Rechnung zu und zeigt die Belegbezüge.",
@@ -65,7 +65,7 @@
       }
     ]
   },
-  "/faelle/datev/monatsabschluss-vorbereiten/": {
+  "/workflows/datev/monatsabschluss-vorbereiten/": {
     "amounts": [
       {
         "text": "Ein Zahlungseingang über 357,00 € passt zu zwei offenen Posten. Im n8n-Test blieb er auf der Prüfliste, während die Schlussbestände getrennt nach Währung geprüft wurden.",

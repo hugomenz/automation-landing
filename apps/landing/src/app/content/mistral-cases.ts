@@ -217,7 +217,7 @@ const sampleRevision = '9503f584228a96944e74f97c41962559290ebc6a';
 const codeUrl = `${repository}/tree/${sampleRevision}/examples/mistral`;
 
 function mistralPaths(entry: MistralCase): readonly [PagePath, PagePath] {
-  return [`/faelle/mistral/${entry.deSlug}/`, `/en/cases/mistral/${entry.id}/`];
+  return [`/workflows/mistral/${entry.deSlug}/`, `/en/cases/mistral/${entry.id}/`];
 }
 
 function studioTest(entry: MistralCase): boolean {

@@ -18,33 +18,33 @@ import { mistralWorkflowCards } from './content/mistral-cases';
 import replay from './content/power-automate-proof.fixture.json';
 
 const REQUIRED_PATHS = [
-  '/faelle/fava/beleg-zuordnen/',
+  '/workflows/fava/beleg-zuordnen/',
   '/en/cases/fava/missing-receipt-link/',
-  '/faelle/fava/fehlende-lizenzrate/',
+  '/workflows/fava/fehlende-lizenzrate/',
   '/en/cases/fava/missing-licence-charge/',
-  '/faelle/fava/umbuchung-pruefen/',
+  '/workflows/fava/umbuchung-pruefen/',
   '/en/cases/fava/transfer-pairs/',
-  '/faelle/fava/materialbudget/',
+  '/workflows/fava/materialbudget/',
   '/en/cases/fava/material-budget/',
-  '/faelle/fava/restbetrag/',
+  '/workflows/fava/restbetrag/',
   '/en/cases/fava/overdue-balance/',
-  '/faelle/dolibarr/menge-stueckpreis/',
+  '/workflows/dolibarr/menge-stueckpreis/',
   '/en/cases/dolibarr/order-quantity-price/',
-  '/faelle/dolibarr/bestellnummer-abgleichen/',
+  '/workflows/dolibarr/bestellnummer-abgleichen/',
   '/en/cases/dolibarr/purchase-order-reference/',
-  '/faelle/dolibarr/angebotsfrist-pruefen/',
+  '/workflows/dolibarr/angebotsfrist-pruefen/',
   '/en/cases/dolibarr/quote-validity/',
-  '/faelle/dolibarr/wartungszeitraum-pruefen/',
+  '/workflows/dolibarr/wartungszeitraum-pruefen/',
   '/en/cases/dolibarr/service-period/',
-  '/faelle/sevdesk/belegabgleich/',
+  '/workflows/sevdesk/belegabgleich/',
   '/en/cases/sevdesk/receipt-check/',
-  '/faelle/sevdesk/fehlende-angaben/',
+  '/workflows/sevdesk/fehlende-angaben/',
   '/en/cases/sevdesk/missing-details/',
-  '/faelle/sevdesk/einkaufslimit/',
+  '/workflows/sevdesk/einkaufslimit/',
   '/en/cases/sevdesk/purchase-limit/',
-  '/faelle/sevdesk/projektpauschale/',
+  '/workflows/sevdesk/projektpauschale/',
   '/en/cases/sevdesk/project-fee/',
-  '/faelle/sevdesk/faelligkeitsmonat/',
+  '/workflows/sevdesk/faelligkeitsmonat/',
   '/en/cases/sevdesk/due-month/',
   '/',
   '/leistungen/',
@@ -56,33 +56,33 @@ const REQUIRED_PATHS = [
   '/standorte/stuttgart/',
   '/en/locations/stuttgart/',
   '/n8n-beratung-stuttgart/',
-  '/faelle/',
-  '/faelle/n8n/sets-je-lager/',
-  '/faelle/buchhaltung/',
-  '/faelle/buchhaltung/buchung-stornieren/',
-  '/faelle/buchhaltung/wiso-buchungssaetze/',
-  '/faelle/n8n/verwalterwechsel/',
-  '/faelle/n8n/lexware-zugriff/',
-  '/faelle/tryton/auftragsentwurf/',
-  '/faelle/tryton/reklamation/',
-  '/faelle/tryton/wareneingang/',
-  '/faelle/tryton/auftragsfreigabe/',
-  '/faelle/tryton/einkaufsbedarf/',
-  '/faelle/tryton/eingangsrechnung-stornieren/',
-  '/faelle/dolibarr/kundenauftrag/',
-  '/faelle/e-rechnung/',
-  '/faelle/mcp/',
-  '/faelle/mistral/',
-  '/faelle/n8n/montagesets-pruefen/',
-  '/faelle/n8n/werk-17/',
-  '/faelle/n8n/arbeitsnachweise/',
-  '/faelle/n8n/messe-stuttgart-zeitfenster/',
-  '/faelle/make/bestellungen-pruefen/',
-  '/faelle/make/rechnungsdaten-pruefen/',
-  '/faelle/make/montagetermin/',
-  '/faelle/make/sonderreinigung/',
-  '/faelle/make/trocknungsbelege/',
-  '/faelle/make/mietbuehne/',
+  '/workflows/',
+  '/workflows/n8n/sets-je-lager/',
+  '/workflows/buchhaltung/',
+  '/workflows/buchhaltung/buchung-stornieren/',
+  '/workflows/buchhaltung/wiso-buchungssaetze/',
+  '/workflows/n8n/verwalterwechsel/',
+  '/workflows/n8n/lexware-zugriff/',
+  '/workflows/tryton/auftragsentwurf/',
+  '/workflows/tryton/reklamation/',
+  '/workflows/tryton/wareneingang/',
+  '/workflows/tryton/auftragsfreigabe/',
+  '/workflows/tryton/einkaufsbedarf/',
+  '/workflows/tryton/eingangsrechnung-stornieren/',
+  '/workflows/dolibarr/kundenauftrag/',
+  '/workflows/e-rechnung/',
+  '/workflows/mcp/',
+  '/workflows/mistral/',
+  '/workflows/n8n/montagesets-pruefen/',
+  '/workflows/n8n/werk-17/',
+  '/workflows/n8n/arbeitsnachweise/',
+  '/workflows/n8n/messe-stuttgart-zeitfenster/',
+  '/workflows/make/bestellungen-pruefen/',
+  '/workflows/make/rechnungsdaten-pruefen/',
+  '/workflows/make/montagetermin/',
+  '/workflows/make/sonderreinigung/',
+  '/workflows/make/trocknungsbelege/',
+  '/workflows/make/mietbuehne/',
   '/en/',
   '/en/services/',
   '/en/angular-development/',
@@ -104,7 +104,7 @@ const REQUIRED_PATHS = [
   '/en/cases/tryton/purchase-coverage/',
   '/en/cases/tryton/reverse-supplier-invoice/',
   '/en/cases/dolibarr/customer-order/',
-  '/faelle/dolibarr/teillieferung/',
+  '/workflows/dolibarr/teillieferung/',
   '/en/cases/dolibarr/partial-delivery/',
   '/en/cases/e-invoicing/',
   '/en/cases/mcp/',
@@ -119,15 +119,15 @@ const REQUIRED_PATHS = [
   '/en/cases/make/extra-cleaning/',
   '/en/cases/make/drying-records/',
   '/en/cases/make/shared-lift/',
-  '/faelle/hubspot/termin-und-frist/',
+  '/workflows/hubspot/termin-und-frist/',
   '/en/cases/hubspot/meeting-deadline/',
-  '/faelle/hubspot/kontaktliste-wiederholen/',
+  '/workflows/hubspot/kontaktliste-wiederholen/',
   '/en/cases/hubspot/repeat-contact-list/',
-  '/faelle/hubspot/offene-aufgaben/',
+  '/workflows/hubspot/offene-aufgaben/',
   '/en/cases/hubspot/overdue-tasks/',
-  '/faelle/hubspot/lead-zustaendigkeit/',
+  '/workflows/hubspot/lead-zustaendigkeit/',
   '/en/cases/hubspot/lead-ownership/',
-  '/faelle/hubspot/notiz-und-aufgabe/',
+  '/workflows/hubspot/notiz-und-aufgabe/',
   '/en/cases/hubspot/note-and-task/',
   '/wissen/',
   '/wissen/bestellungen-sicher-pruefen/',
@@ -147,19 +147,19 @@ const REQUIRED_PATHS = [
   '/en/insights/prepare-service-voice-notes/',
   '/wissen/xrechnung-datei-nicht-lesbar/',
   '/en/insights/xrechnung-unreadable-file/',
-  '/faelle/datev/bestellung-lieferschein-rechnung/',
+  '/workflows/datev/bestellung-lieferschein-rechnung/',
   '/en/cases/datev/match-order-receipt-invoice/',
-  '/faelle/datev/offene-kundenrechnungen-pruefen/',
+  '/workflows/datev/offene-kundenrechnungen-pruefen/',
   '/en/cases/datev/check-outstanding-customer-invoices/',
-  '/faelle/datev/monatsabschluss-vorbereiten/',
+  '/workflows/datev/monatsabschluss-vorbereiten/',
   '/en/cases/datev/prepare-month-end-package/',
-  '/faelle/datev/einkaufsrechnung-freigeben/',
+  '/workflows/datev/einkaufsrechnung-freigeben/',
   '/en/cases/datev/approve-supplier-invoice/',
-  '/faelle/datev/rechnungseingang-pruefen/',
+  '/workflows/datev/rechnungseingang-pruefen/',
   '/en/cases/datev/check-invoice-intake/',
-  '/faelle/datev/rechnungsstapel-pruefen/',
+  '/workflows/datev/rechnungsstapel-pruefen/',
   '/en/cases/datev/check-invoice-batch/',
-  '/faelle/datev/geprueften-stapel-exportieren/',
+  '/workflows/datev/geprueften-stapel-exportieren/',
   '/en/cases/datev/export-reviewed-invoice-batch/',
   '/wissen/rechnung-an-die-kanzlei-vorbereiten/',
   '/en/insights/prepare-invoices-for-your-accountant/',
@@ -216,7 +216,7 @@ describe('public service page registry', () => {
       expect(values.every((value) => value.trim().length > 0)).toBe(true);
     }
     expect(PAGE_REGISTRY.filter(page => page.hero.h1 === 'Workflows').map(page => page.path).sort())
-      .toEqual(['/en/cases/', '/faelle/']);
+      .toEqual(['/en/cases/', '/workflows/']);
     for (const page of PAGE_REGISTRY) {
       expect(page.seo.canonicalPath, page.key).toBe(page.path);
       expect(getCanonicalUrl(page)).toBe(new URL(page.path, 'https://www.hugomenz.de/').href);
@@ -279,7 +279,12 @@ describe('public service page registry', () => {
   });
 
   it('keeps legacy redirects outside the registry and resolves them without chains', () => {
-    expect(legacyRedirects.length).toBeGreaterThan(0);
+    const workflowAliases = legacyRedirects.filter(({ from }) => from.startsWith('/faelle/'));
+    expect(workflowAliases).toHaveLength(77);
+    for (const { from, to } of workflowAliases) {
+      expect(to).toBe(from.replace('/faelle/', '/workflows/'));
+    }
+    expect(PAGE_REGISTRY.some(page => page.path.startsWith('/faelle/'))).toBe(false);
     expect(new Set(legacyRedirects.map(({ from }) => from)).size).toBe(legacyRedirects.length);
     for (const { from, to } of legacyRedirects) {
       expect(pageByPath.has(from as PagePath), from).toBe(false);
@@ -448,7 +453,7 @@ describe('workflow catalogue and evidence', () => {
       expect(destinations.filter(path => path !== getPageByKey(`workflow-work-reports-${language}`).path)).toHaveLength(37);
       expect(destinations.every((path) => !path.includes('#'))).toBe(true);
       expect(destinations.some(path => path.includes('/hubspot/'))).toBe(false);
-      expect(pageByPath.get(language === 'de' ? '/faelle/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
+      expect(pageByPath.get(language === 'de' ? '/workflows/hubspot/freigabeaufgabe/' : '/en/cases/hubspot/review-task/')?.workflowOverview).toBeTruthy();
       for (const path of destinations) {
         const detail = pageByPath.get(path)!;
         const overview = detail.workflowOverview!;

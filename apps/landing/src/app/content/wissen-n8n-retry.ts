@@ -76,7 +76,7 @@ const copy = {
         id: 'quellen',
         heading: 'Praxisfall und Anleitung',
         links: [
-          { label: 'Versuche mit Auftrag O-123', href: '/faelle/n8n/retry-reparatur/' },
+          { label: 'Versuche mit Auftrag O-123', href: '/workflows/n8n/retry-reparatur/' },
           { label: 'Error Trigger bei n8n (Englisch)', href: ERROR_TRIGGER, external: true },
         ],
       },

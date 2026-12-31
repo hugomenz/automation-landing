@@ -15,17 +15,17 @@ const MINIMUM_MAIN_WORDS = 70;
 const SOCIAL_IMAGE_PATH = { de: '/og-ai-services.png', en: '/og-ai-services-en.png' };
 const ORIGINAL_SOCIAL_IMAGES = new Map([
   ...Object.entries(ledgerChecks).map(([path, { image }]) => [path, image]),
-  ['/faelle/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
+  ['/workflows/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
   ['/en/cases/n8n/werk-17/', '/workflow-evidence/werk-17/Werk17Main.png'],
-  ['/faelle/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
+  ['/workflows/buchhaltung/buchung-stornieren/', '/workflow-evidence/fava-journal.png'],
   ['/en/cases/accounting/reverse-entry/', '/workflow-evidence/fava-journal.png'],
-  ['/faelle/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],
+  ['/workflows/dolibarr/kundenauftrag/', '/workflow-evidence/dolibarr-order.png'],
   ['/en/cases/dolibarr/customer-order/', '/workflow-evidence/dolibarr-order.png'],
-  ['/faelle/dolibarr/teillieferung/', '/workflow-evidence/dolibarr-lines/flow.png'],
+  ['/workflows/dolibarr/teillieferung/', '/workflow-evidence/dolibarr-lines/flow.png'],
   ['/en/cases/dolibarr/partial-delivery/', '/workflow-evidence/dolibarr-lines/flow.png'],
 ]);
-const MISTRAL_CASE_PATH = /^\/(?:faelle|en\/cases)\/mistral\//;
-const WORKFLOW_DETAIL_PATH = /^\/(?:faelle|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make|fava|datev)\/[^/]+\/$/;
+const MISTRAL_CASE_PATH = /^\/(?:workflows|en\/cases)\/mistral\//;
+const WORKFLOW_DETAIL_PATH = /^\/(?:workflows|en\/cases)\/(?:n8n|mistral|hubspot|sevdesk|power-automate|buchhaltung|accounting|dolibarr|tryton|make|fava|datev)\/[^/]+\/$/;
 const FAVICON_PATH = '/hugo-martin-m.svg';
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 const legacyRedirects = JSON.parse(
@@ -274,8 +274,8 @@ function validatePage(page) {
   } else {
     const previous = seenHeadings.get(h1s[0]);
     const directoryPair = h1s[0] === 'Workflows' &&
-      ((page.path === '/faelle/' && previous === '/en/cases/') ||
-       (page.path === '/en/cases/' && previous === '/faelle/'));
+      ((page.path === '/workflows/' && previous === '/en/cases/') ||
+       (page.path === '/en/cases/' && previous === '/workflows/'));
     if (!directoryPair) verifyUnique('H1', h1s[0], page.path, seenHeadings, errors);
   }
 
@@ -354,15 +354,15 @@ function validatePage(page) {
         '/en/about/': 'ProfilePage',
         '/kontakt/': 'ContactPage',
         '/en/contact/': 'ContactPage',
-        '/faelle/': 'CollectionPage',
-        '/faelle/buchhaltung/': 'CollectionPage',
+        '/workflows/': 'CollectionPage',
+        '/workflows/buchhaltung/': 'CollectionPage',
         '/en/cases/accounting/': 'CollectionPage',
         '/en/cases/': 'CollectionPage',
         '/leistungen/github-copilot/': 'CollectionPage',
         '/en/github-copilot/': 'CollectionPage',
-        '/faelle/mcp/': 'CollectionPage',
+        '/workflows/mcp/': 'CollectionPage',
         '/en/cases/mcp/': 'CollectionPage',
-        '/faelle/mistral/': 'CollectionPage',
+        '/workflows/mistral/': 'CollectionPage',
         '/en/cases/mistral/': 'CollectionPage',
         '/wissen/n8n-retry-dubletten-vermeiden/': 'WebPage',
         '/en/insights/avoid-n8n-retry-duplicates/': 'WebPage',
@@ -404,7 +404,7 @@ function validatePage(page) {
         '/en/insights/check-orders-safely/': 'WebPage',
         '/wissen/wiso-buchungssaetze-lesen/': 'WebPage',
         '/en/insights/read-wiso-entries/': 'WebPage',
-        '/faelle/e-rechnung/': 'WebPage',
+        '/workflows/e-rechnung/': 'WebPage',
         '/en/cases/e-invoicing/': 'WebPage',
       }[page.path] ?? (WORKFLOW_DETAIL_PATH.test(page.path) || /^\/(?:wissen|en\/insights)\/[^/]+\/$/.test(page.path) ? 'WebPage' : 'Service');
       if (!types.has(expectedPrimaryType)) {
@@ -461,7 +461,7 @@ function validatePage(page) {
     }
     // Only strip a documented proof row if both the row and its text occur once.
     const verifiedRows = {
-      '/faelle/make/trocknungsbelege/': ['S7 D1/T1 · 120 kWh 0,32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0,32 EUR/kWh'],
+      '/workflows/make/trocknungsbelege/': ['S7 D1/T1 · 120 kWh 0,32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0,32 EUR/kWh'],
       '/en/cases/make/drying-records/': ['S7 D1/T1 · 120 kWh 0.32 EUR/kWh', 'S7 D6/T6 · 120 kWh 0.32 EUR/kWh'],
       '/wissen/bestellungen-sicher-pruefen/': ['Betrag (vorgegebene Eingabe) 170,00 €'],
       '/en/insights/check-orders-safely/': ['Amount (supplied input) 170.00 €'],
@@ -588,7 +588,10 @@ function validateRedirect({ from, to }) {
   }
   const refresh = singleAttributeValue(matchingTags(html, 'meta', 'http-equiv', 'refresh'), 'content');
   if (refresh !== `0; url=${destination}`) errors.push('redirect must have an immediate meta refresh');
-  if (/<script\b/i.test(html)) errors.push('redirect must work without JavaScript');
+  if (from.startsWith('/faelle/')) {
+    if (to !== from.replace('/faelle/', '/workflows/')) errors.push('wrong workflow destination');
+    if (!html.includes('location.search + location.hash')) errors.push('workflow redirect must retain query and hash');
+  } else if (/<script\b/i.test(html)) errors.push('unexpected script on legacy redirect');
   const links = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
   if (!links.some(([, attrs, text]) => attributes(`<a ${attrs}>`).get('href') === destination && normalizeText(text))) {
     errors.push('redirect must include an accessible destination link');

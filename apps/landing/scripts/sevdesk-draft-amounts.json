@@ -1,5 +1,5 @@
 {
-  "/faelle/sevdesk/belegabgleich/": [
+  "/workflows/sevdesk/belegabgleich/": [
     "X62 liegt 18 € unter dem Beleg. Der Entwurf nennt den 28. Dezember, das PDF den 30. Die Buchhaltung prüft beide Werte vor der Buchung.",
     "18 € und zwei Tage Unterschied",
     "157,20 € im Entwurf und 175,20 € im PDF"
@@ -9,9 +9,9 @@
     "A difference of €18 and two days",
     "€157.20 in the draft and €175.20 in the PDF"
   ],
-  "/faelle/sevdesk/fehlende-angaben/": [],
+  "/workflows/sevdesk/fehlende-angaben/": [],
   "/en/cases/sevdesk/missing-details/": [],
-  "/faelle/sevdesk/einkaufslimit/": [
+  "/workflows/sevdesk/einkaufslimit/": [
     "Der Entwurf für TEST-P2 liegt 7,20 € über dem fiktiven Limit. Der Einkauf klärt den Betrag vor der Freigabe.",
     "n8n zieht den Entwurfsbetrag vom Limit für den Auftrag ab. X61 bleibt 1 € darunter.",
     "7,20 € über der Freigabe",
@@ -25,7 +25,7 @@
     "€157.20 against a €150 limit",
     "TEST-P1 has €1 left"
   ],
-  "/faelle/sevdesk/projektpauschale/": [
+  "/workflows/sevdesk/projektpauschale/": [
     "Nur im separaten Kommandozeilentest mit Belegpflicht für TEST-P2 führte die Differenz von 18 € zur Originalprüfung. Die Bilder zeigen den Grundfall.",
     "Der Knoten gibt 124 € zur Prüfung aus. Eine Rechnung entsteht erst nach einer eigenen Entscheidung."
   ],
@@ -33,7 +33,7 @@
     "Only a separate command-line test requiring receipts for TEST-P2 flagged the €18 difference for review. The screenshots show the original agreement.",
     "The node flags €124 for review. Invoicing requires a separate decision."
   ],
-  "/faelle/sevdesk/faelligkeitsmonat/": [
+  "/workflows/sevdesk/faelligkeitsmonat/": [
     "Von drei Dezemberbelegen ist X61 über 124 € erst im Januar fällig. Der vorläufige Dezemberwert enthält einen absichtlichen Fehler.",
     "Die 246,90 € für Dezember enthalten den Testfehler in X62. Zahlungen sind ungeprüft. Die Werte eignen sich nicht zur Liquiditätsplanung.",
     "124 € sind am 8. Januar fällig",

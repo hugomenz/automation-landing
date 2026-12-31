@@ -10,8 +10,8 @@ module.exports = async function checkSiteMotion(browser, origin, out) {
     const height = de ? 844 : 900;
     const pages = [
       [de ? '/' : '/en/', '.stitch-home-proofs h2'],
-      [de ? '/faelle/' : '/en/cases/', '.workflow-group[data-platform="DATEV"] > h2'],
-      [de ? '/faelle/datev/bestellung-lieferschein-rechnung/' : '/en/cases/datev/match-order-receipt-invoice/', '.section-head > h2:not([id])'],
+      [de ? '/workflows/' : '/en/cases/', '.workflow-group[data-platform="DATEV"] > h2'],
+      [de ? '/workflows/datev/bestellung-lieferschein-rechnung/' : '/en/cases/datev/match-order-receipt-invoice/', '.section-head > h2:not([id])'],
       [de ? '/leistungen/' : '/en/services/', '.section-head > h2:not([id])'],
       [de ? '/wissen/' : '/en/insights/', '.featured-article > h2'],
       [de ? '/wissen/datev-sandbox-lesetest-einordnen/' : '/en/insights/understand-a-datev-sandbox-read-test/', '.article-section > h2'],
@@ -66,10 +66,13 @@ module.exports = async function checkSiteMotion(browser, origin, out) {
           await sample(.12);
           await page.screenshot({path:path.join(out,`motion-${lang}-${width}-settled.png`)});
           results.push({lang,width,reduce,entrance:{entering,settled}});
-          const catalogue = de?'/faelle/':'/en/cases/';
+          const catalogue = de?'/workflows/':'/en/cases/';
           await page.goto(origin+catalogue,{waitUntil:'networkidle'});
           const toggle=page.locator('.task-toggle');
           await toggle.click();
+          // Zoneless Angular can commit the click on the next frame.
+          await page.locator('#filter-options').waitFor({state:'visible', timeout:2000});
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
           assert(await page.locator('#filter-options').isVisible());
           assert.equal(await page.locator('#filter-options').evaluate(e=>getComputedStyle(e).animationName),'menz-surface-in');
           await page.locator('#technology').selectOption('DATEV');

@@ -102,7 +102,7 @@ const copy = {
           },
           {
             label: "Weiteres Beispiel zur E-Rechnung",
-            href: "/faelle/e-rechnung/"
+            href: "/workflows/e-rechnung/"
           }
         ]
       }

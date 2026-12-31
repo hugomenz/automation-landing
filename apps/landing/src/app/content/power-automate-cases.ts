@@ -438,7 +438,7 @@ export function supportDesigns(lang: PageLanguage): PageSection {
 const featured = new Set(['form-intake', 'attachment-intake', 'reconciliation']);
 
 function pathsFor(scenario: Scenario): readonly [PagePath, PagePath] {
-  return [`/faelle/power-automate/${scenario.deSlug}/`, `/en/cases/power-automate/${scenario.id}/`];
+  return [`/workflows/power-automate/${scenario.deSlug}/`, `/en/cases/power-automate/${scenario.id}/`];
 }
 
 export function powerAutomateCatalogueLink(lang: PageLanguage): ContentLink {

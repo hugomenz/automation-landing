@@ -1,7 +1,7 @@
 import type { PageEvidence, PageLanguage, PagePath, SectionItem } from './page.types';
 import { workflowDetailPage } from './workflow-detail';
 
-const paths = ['/faelle/n8n/montagesets-pruefen/', '/en/cases/n8n/kit-check/'] as const satisfies readonly [PagePath, PagePath];
+const paths = ['/workflows/n8n/montagesets-pruefen/', '/en/cases/n8n/kit-check/'] as const satisfies readonly [PagePath, PagePath];
 const id = 'kit-check';
 const title = (de: boolean) => de ? 'Montagesets vor dem Versand prüfen' : 'Check assembly kits before shipping';
 

@@ -117,7 +117,7 @@ describe('editorial pages', () => {
     expect(review.points![3]).toContain('Offen');
     expect(automation.callout).toMatch(/n8n.*API/);
     expect(automation.paragraphs!.at(-1)).toMatch(/steht noch aus|still outstanding/);
-    expect(sources.links![0].href).toBe(de ? '/faelle/buchhaltung/wiso-buchungssaetze/' : '/en/cases/accounting/wiso-posting-check/');
+    expect(sources.links![0].href).toBe(de ? '/workflows/buchhaltung/wiso-buchungssaetze/' : '/en/cases/accounting/wiso-posting-check/');
     const copy = JSON.stringify([item, article.hero, article.sections]);
     expect(copy).not.toMatch(/docs\.google|drive\.google|app\.meinbuero|MENZTEST|\b\d{7,}\b|\d{2}\.\d{2}\.20\d{2}|Hugo Martin/);
     expect(copy.match(/\d+[.,]\d+\s*€/g)).toEqual(de
@@ -193,12 +193,12 @@ describe('editorial pages', () => {
 
   it.each(['de', 'en'] as const)('distinguishes invoice review from an executed approval and keeps designer exercises separate in %s', lang => {
     const de = lang === 'de';
-    const accounting = getPageByPath(de ? '/faelle/buchhaltung/' : '/en/cases/accounting/');
+    const accounting = getPageByPath(de ? '/workflows/buchhaltung/' : '/en/cases/accounting/');
     const content = JSON.stringify(accounting.sections);
     expect(content).toContain('F-04');
     expect(content).toContain(de ? 'eine menschliche Freigabe wurde nicht getestet' : 'human approval was not tested');
     expect(content).toContain(de ? '+15 € Abweichung' : '+15 € discrepancy');
-    const gallery = getPageByPath(de ? '/faelle/' : '/en/cases/');
+    const gallery = getPageByPath(de ? '/workflows/' : '/en/cases/');
     expect(JSON.stringify(gallery.sections)).toContain(de ? 'simulierten Microsoft-Verbindungen. Keine getestete Live-Anbindung.' : 'simulated Microsoft connectors. No live connection was tested.');
   });
 

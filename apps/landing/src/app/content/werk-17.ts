@@ -3,7 +3,7 @@ import { workflowChecks, type WorkflowWalkthrough } from './workflow-walkthrough
 import type { PageEvidence, PageImage, PageLanguage, SectionItem } from './page.types';
 import proof from './werk-17-proof.json';
 
-const paths = ['/faelle/n8n/werk-17/', '/en/cases/n8n/werk-17/'] as const;
+const paths = ['/workflows/n8n/werk-17/', '/en/cases/n8n/werk-17/'] as const;
 const { order, replay } = proof;
 
 function image(key: keyof typeof proof.images, alt: string): PageImage {

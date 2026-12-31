@@ -25,7 +25,7 @@ interface Check {
 const checks: readonly Check[] = [
   {
     number: 3, id: 'dolibarr-order-line',
-    paths: ['/faelle/dolibarr/menge-stueckpreis/', '/en/cases/dolibarr/order-quantity-price/'],
+    paths: ['/workflows/dolibarr/menge-stueckpreis/', '/en/cases/dolibarr/order-quantity-price/'],
     erpSize: [635, 104], outputSize: [476, 140],
     de: {
       title: 'Menge und Stückpreis im Auftrag vergleichen',
@@ -50,7 +50,7 @@ const checks: readonly Check[] = [
   },
   {
     number: 4, id: 'dolibarr-po-reference',
-    paths: ['/faelle/dolibarr/bestellnummer-abgleichen/', '/en/cases/dolibarr/purchase-order-reference/'],
+    paths: ['/workflows/dolibarr/bestellnummer-abgleichen/', '/en/cases/dolibarr/purchase-order-reference/'],
     erpSize: [330, 58], outputSize: [416, 165],
     de: {
       title: 'Bestellnummer im Rechnungsentwurf prüfen',
@@ -75,7 +75,7 @@ const checks: readonly Check[] = [
   },
   {
     number: 5, id: 'dolibarr-quote-validity',
-    paths: ['/faelle/dolibarr/angebotsfrist-pruefen/', '/en/cases/dolibarr/quote-validity/'],
+    paths: ['/workflows/dolibarr/angebotsfrist-pruefen/', '/en/cases/dolibarr/quote-validity/'],
     erpSize: [372, 89], outputSize: [476, 138],
     de: {
       title: 'Angebotsfrist mit dem Vergabetag abgleichen',
@@ -100,7 +100,7 @@ const checks: readonly Check[] = [
   },
   {
     number: 6, id: 'dolibarr-service-period',
-    paths: ['/faelle/dolibarr/wartungszeitraum-pruefen/', '/en/cases/dolibarr/service-period/'],
+    paths: ['/workflows/dolibarr/wartungszeitraum-pruefen/', '/en/cases/dolibarr/service-period/'],
     erpSize: [477, 102], outputSize: [476, 156],
     de: {
       title: 'Betriebspause im Wartungszeitraum erkennen',

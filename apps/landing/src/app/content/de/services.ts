@@ -163,7 +163,7 @@ export const GITHUB_COPILOT_DE = {
           id: 'uebergabe',
           title: 'Verdächtige Anweisung in einer Bestellung',
           body: 'Eine feste Regel in Make stoppte den Testauftrag vor dem KI-Aufruf. Es entstand kein neuer Datensatz. Geprüft wurden strukturierte Bestelldaten, keine E-Mails oder PDFs.',
-          link: { label: 'Make-Testergebnis ansehen', href: '/faelle/make/bestellungen-pruefen/#result' },
+          link: { label: 'Make-Testergebnis ansehen', href: '/workflows/make/bestellungen-pruefen/#result' },
         },
       ],
       layout: 'list',
@@ -252,7 +252,7 @@ export const PROCESS_AUTOMATION_DE = {
       ],
       links: [
         { label: 'Dolibarr-Test ansehen', href: PAGE_PAIRS.dolibarr[0] },
-        { label: 'Bestelldaten mit Make prüfen', href: '/faelle/make/bestellungen-pruefen/' },
+        { label: 'Bestelldaten mit Make prüfen', href: '/workflows/make/bestellungen-pruefen/' },
       ],
       layout: 'list',
     },
@@ -280,7 +280,7 @@ export const PROCESS_AUTOMATION_DE = {
         caption: 'Originalaufnahme: Testlieferung im Journal, Lauf 51.',
       },
       links: [
-        { label: 'Belege aus Telegram testen', href: '/faelle/n8n/telegram-belegjournal/' },
+        { label: 'Belege aus Telegram testen', href: '/workflows/n8n/telegram-belegjournal/' },
         { label: 'Aufträge mit n8n automatisieren', href: '/n8n-beratung-stuttgart/' },
         { label: 'XRechnung mit n8n auslesen', href: PAGE_PAIRS.eInvoice[0] },
       ],

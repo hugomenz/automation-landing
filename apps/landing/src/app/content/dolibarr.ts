@@ -77,7 +77,7 @@ export const DOLIBARR_PAGES = (['de', 'en'] as const).map(lang => {
           { label: de ? 'Auftragserfassung automatisieren' : 'Automate order entry', href: PAGE_PAIRS.automation[index] },
           {
             label: de ? 'Gleiche Summe bei vier oder sechs Teilen?' : 'Same total for four or six parts?',
-            href: de ? '/faelle/dolibarr/menge-stueckpreis/#result' : '/en/cases/dolibarr/order-quantity-price/#result',
+            href: de ? '/workflows/dolibarr/menge-stueckpreis/#result' : '/en/cases/dolibarr/order-quantity-price/#result',
           },
         ],
         intro: de

@@ -22,7 +22,7 @@ const scenarios = [
 ];
 
 for (const [lang, home, gallery, path] of [
-  ['de', '/', '/faelle/', '/faelle/buchhaltung/'],
+  ['de', '/', '/workflows/', '/workflows/buchhaltung/'],
   ['en', '/en/', '/en/cases/', '/en/cases/accounting/'],
 ]) {
   const html = read(path + 'index.html');

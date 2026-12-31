@@ -30,7 +30,7 @@ describe('local retry case with original n8n screenshots', () => {
       '/workflow-evidence/captures/retry-before.webp',
       '/workflow-evidence/captures/retry-rollback.webp',
     ]);
-    const page = getPageByPath(lang === 'de' ? '/faelle/n8n/retry-reparatur/' : '/en/cases/n8n/retry-repair/');
+    const page = getPageByPath(lang === 'de' ? '/workflows/n8n/retry-reparatur/' : '/en/cases/n8n/retry-repair/');
     expect(page.workflowOverview?.evidenceKind).toBe('local-check');
     expect(page.sections.flatMap(s => s.captures ?? [])).toEqual(captures);
     const catalogue = getPageByKey(`cases-${lang}`).sections.find(s => s.id === 'cases')!;

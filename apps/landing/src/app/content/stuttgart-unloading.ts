@@ -3,7 +3,7 @@ import { workflowDetailPage } from './workflow-detail';
 import { workflowChecks, type WorkflowWalkthrough } from './workflow-walkthrough';
 import type { PageLanguage, PageSection } from './page.types';
 
-const paths = ['/faelle/n8n/messe-stuttgart-zeitfenster/', '/en/cases/n8n/stuttgart-unloading-slot/'] as const;
+const paths = ['/workflows/n8n/messe-stuttgart-zeitfenster/', '/en/cases/n8n/stuttgart-unloading-slot/'] as const;
 const guide = 'https://www.messe-stuttgart.de/ausstellerservice/logistik/auf-abbaulogistik-einfahrtregelung/visifair-leitfaden/';
 
 export function unloadingSection(lang: PageLanguage): PageSection {
