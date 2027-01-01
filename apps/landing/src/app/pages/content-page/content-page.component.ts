@@ -1,4 +1,6 @@
 import { afterNextRender, ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, input, signal, type TemplateRef } from '@angular/core';
+import { WorkflowFilmComponent } from './workflow-film.component';
+import { workflowFilm } from './workflow-videos';
 import { PlatformStrip } from './platform-strip';
 import { serviceAreas } from '../../content/service-areas';
 import { CaptureTriggerDirective } from '../../shared/capture-viewer/capture-viewer.component';
@@ -27,7 +29,7 @@ import { EditorialPageComponent } from '../editorial-page/editorial-page.compone
     BreadcrumbsComponent,
     ContentLinkComponent,
     ServiceFlowComponent,
-    PlatformStrip,
+    PlatformStrip, WorkflowFilmComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-page.component.html',
@@ -40,6 +42,7 @@ export class ContentPageComponent {
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly page: PageDefinition = this.route.snapshot.data['page'];
+  readonly film = workflowFilm(this.page.key);
   readonly workflowPreview = input<TemplateRef<unknown>>();
   readonly workflowEvidence = input<TemplateRef<{ $implicit: PageSection }>>();
   readonly de = this.page.lang === 'de';

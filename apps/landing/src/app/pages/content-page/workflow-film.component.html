@@ -1,0 +1,30 @@
+<button #trigger class="play" type="button" aria-haspopup="dialog"
+  [attr.aria-label]="(de() ? 'Video ansehen: ' : 'Watch video in German: ') + titleText() + ', 0:' + seconds()"
+  (click)="open(trigger, dialog, video)">
+  <span class="preview">
+    <img [src]="base() + '.webp'" alt="" width="112" height="63" loading="lazy" decoding="async" />
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="15" fill="var(--accent-action)" stroke="white" />
+      <path d="M13 9.5V22.5L23 16Z" fill="white" />
+    </svg>
+  </span>
+  <span>{{ de() ? 'Video ansehen' : 'Watch video' }}
+    <small>0:{{ seconds() }}{{ de() ? '' : ' · German' }}</small>
+  </span>
+</button>
+<dialog #dialog class="film" [class.vertical]="film() === 'datev-purchase-match'"
+  [attr.aria-label]="titleText()" (close)="release(dialog, video)"
+  (click)="$event.target === dialog && dialog.close()">
+  <div class="bar">
+    <span>{{ titleText() }}</span>
+    <button type="button" (click)="dialog.close()">{{ de() ? 'Schließen' : 'Close' }}</button>
+  </div>
+  <video #video controls playsinline preload="none" [attr.aria-label]="titleText()"
+    [poster]="base() + '.webp'" (error)="failed.set(true)"></video>
+  @if (failed()) {
+    <div role="alert">
+      {{ de() ? 'Das Video konnte nicht geladen werden.' : 'The video could not load.' }}
+      <a [href]="base() + '.mp4'">{{ de() ? 'MP4 direkt öffnen' : 'Open MP4 directly' }}</a>
+    </div>
+  }
+</dialog>
