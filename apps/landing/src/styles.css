@@ -386,7 +386,7 @@ button.capture-trigger:is([data-capture-src^="/workflow-evidence/fava/"], [data-
   margin: 4px 0 0 auto;
 }
 button.capture-trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-body:has(dialog.capture-viewer[open]) { overflow: hidden; }
+body:has(dialog.capture-viewer[open]), body:has(dialog.film[open]) { overflow: hidden; }
 
 button.capture-trigger.capture-text-trigger::after { display:none; }
 button.capture-trigger.capture-text-trigger { cursor: pointer; }

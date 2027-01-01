@@ -1,0 +1,19 @@
+:host { display: block; grid-column: 1 / -1; margin-block: 16px 4px; }
+button { padding: 0; border: 0; color: var(--accent-action); background: none; cursor: pointer; font: inherit; font-weight: 600; }
+.play { display: flex; align-items: center; gap: 14px; text-align: left; }
+.preview { display: grid; place-items: center; background: var(--surface-2); }
+.preview > * { grid-area: 1 / 1; }
+img { object-fit: contain; width: 112px; height: 63px; }
+small { display: block; font: .84rem/1.5 var(--mono); color: var(--text-secondary); }
+button:hover { text-decoration: underline; text-underline-offset: .2em; }
+dialog { width: min(96vw, 72rem); max-width: none; max-height: 96dvh; padding: 0; margin: auto;
+  border: 0; background: var(--surface); color: var(--text); overscroll-behavior: contain; }
+dialog::backdrop { background: #07111fee; }
+dialog.vertical { width: min(96vw, 30rem); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 12px; }
+.bar span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar button { min-height: 48px; min-width: 44px; }
+video { display: block; width: 100%; aspect-ratio: 16/9; max-height: calc(96dvh - 48px); background: black; }
+.vertical video { aspect-ratio: 9/16; }
+video:focus-visible { outline: 3px solid var(--accent-warm); outline-offset: -3px; }
+[role=alert] { padding: 12px; }

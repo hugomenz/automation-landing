@@ -129,6 +129,9 @@
             }
           </div>
         }
+        @if (film) {
+          <app-workflow-film [film]="film" [de]="de" [titleText]="page.hero.h1" />
+        }
         @if (page.hero.trustLine) {
           <p class="trust-line mono"><span aria-hidden="true">●</span>{{ page.hero.trustLine }}</p>
         }
